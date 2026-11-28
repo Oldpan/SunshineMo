@@ -15,7 +15,7 @@ master:
   id: prodpage
   name_zh: 产品页舞台（母版）
   kit: shared/prodpage.tsx
-  status: new
+  status: ready             # always-on-primitives
   palette: {bg: '#F1EEE7', card: '#FCFBFA', ink: '#1B1B1B', accent: '#E2603F'}
   uses: [产品介绍, 流程, 对比, 步骤清单, 数字结论, 开场, 结尾来源]
   avoid: [纯情绪段, 需要大场面的段落]
@@ -35,7 +35,7 @@ interludes:
   - id: comic
     name_zh: 美漫波普
     kit: shared/comicpop.tsx
-    status: new
+    status: ready             # always-on-primitives
     palette: {dots: '#35C5F1', panel: '#FEF5E1', ink: '#2C3243', burst: '#FFD23F', red: '#E8412F'}
     uses: [痛点和崩溃时刻, 社区吐槽, 产品突然出现, 问题就在这]
     avoid: [数据密集的段落, 超过 15 秒的平铺直叙]
@@ -89,7 +89,7 @@ interludes:
   - id: glass
     name_zh: 渐变玻璃卡
     kit: shared/glass.tsx
-    status: new
+    status: ready             # always-on-primitives
     palette: {from: '#F9C9DD', via: '#CDB8F7', to: '#9CC6FB', card: 'rgba(255,255,255,0.62)'}
     uses: [产品功能, 模型对比, 版本和档位, 两个新模型并列介绍]
     avoid: [暗色大数据]

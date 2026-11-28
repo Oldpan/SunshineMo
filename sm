@@ -14,8 +14,7 @@ Each episode is a directory video/series/<series>/episodes/<slug>/ with a video.
         - {from: 介绍和文案.md}  # narrated: {from: source/video.md, as: 介绍和文案.md}
     drive: ...                # written by `sm publish`; keep it last in the file
 
-介绍和文案.md is the Mac format and nothing else: an H1 title, a blank line, then one 100–200 character
-introduction (whitespace not counted). No alternative titles, references or hashtags; `sm publish` checks it.
+介绍和文案.md follows the short-post format: an H1 title, a blank line, then plain paragraphs (with optional standalone bold `**【...】**` section headers) written in Notion「写新闻短贴」style (no forced 100–200 character cap; target ~900–999 visible chars). No Markdown `#` headings, lists, quotes, alternative titles, references or hashtags; `sm publish` checks it.
 
 Commands:
     sm new <slug> --series S --title T [--source URL] [--article md]   start an episode
@@ -62,6 +61,12 @@ def die(msg):
 
 
 def run(cmd, cwd=None, env=None):
+    if sys.platform == "darwin":
+        env = dict(os.environ if env is None else env)
+        env.setdefault("BROWSERSLIST", "defaults")
+        guard = f'--require "{ROOT / "scripts" / "icloud_fs_guard.cjs"}"'
+        if "icloud_fs_guard.cjs" not in env.get("NODE_OPTIONS", ""):
+            env["NODE_OPTIONS"] = f"{env['NODE_OPTIONS']} {guard}".strip() if env.get("NODE_OPTIONS") else guard
     print("$", " ".join(str(c) for c in cmd), flush=True)
     r = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env)
     if r.returncode:
@@ -165,6 +170,7 @@ def cmd_build(a):
             return
         if not a.no_synth:
             run([py, s / "synth.py", ep])
+            run([py, ROOT / "video" / "tools" / "check_tts.py", ep])
         run([py, s / "build_timeline.py", ep])
         run(["bash", s / "render.sh", ep, *(["--preview"] if a.preview else []), *a.rest])
         if not a.preview:
@@ -188,6 +194,7 @@ def cmd_verify(a):
     skill_engine(v)
     if v.get("engine") == "narrated":
         need_atv()
+        run([atv_py(), ROOT / "video" / "tools" / "check_tts.py", ep])
         run([atv_py(), ATV / "scripts" / "check_beats.py", ep])
         run([atv_py(), ATV / "scripts" / "verify_video.py", ep])
         stutter_check(ep, v)
@@ -228,17 +235,17 @@ def deliverables(ep, v):
 
 
 def check_copy(src):
-    """Same rule as article-to-video's scripts/link_video.py (the Mac format): `# 标题`, then a 100–200 character
-    introduction, and nothing else."""
+    """Same rule as article-to-video's scripts/link_video.py: `# 标题`, then plain paragraphs (or standalone bold
+    `**【...】**` section headers) with no forced 100–200 char upper cap."""
     lines = src.read_text(encoding="utf-8").strip().splitlines()
     if not lines or not lines[0].startswith("# ") or not lines[0][2:].strip():
         die(f"{src.relative_to(ROOT)}: first line must be the title as `# 标题`")
     body = lines[1:]
     if any(line.lstrip().startswith(("#", ">", "- ", "1. ")) for line in body):
-        die(f"{src.relative_to(ROOT)}: only a title and one introduction paragraph (no headings, lists or quotes)")
+        die(f"{src.relative_to(ROOT)}: use plain paragraphs or **【小标题】** only (no # headings, lists or quotes)")
     count = len("".join("".join(body).split()))
-    if not 100 <= count <= 200:
-        die(f"{src.relative_to(ROOT)}: introduction must be 100–200 characters excluding whitespace (got {count})")
+    if count < 50:
+        die(f"{src.relative_to(ROOT)}: introduction is too short (got {count} characters excluding whitespace)")
 
 
 def write_drive(ep, record):
@@ -352,6 +359,8 @@ def cmd_doctor(a):
     names = [line.split("|")[0] for line in lock.read_text().splitlines() if line and not line.startswith("#")]
     missing = [n for n in names if not (ROOT / ".claude" / "skills" / n / "SKILL.md").exists()]
     check(f"{len(names) - len(missing)}/{len(names)} fetched", not missing, "sh scripts/fetch_skills.sh")
+    print("media generation (gflow-cli):")
+    check("gflow CLI", shutil.which("gflow"), "uv tool install gflow-cli")
 
 
 # ---------------------------------------------------------------- main

@@ -11,7 +11,7 @@ engine: narrated
 episodes/<slug>/        slug = Remotion 的 composition id：小写字母、数字、短横线
   video.yaml            标题、引擎、风格、交付清单；sm publish 在末尾写回 Drive 记录
   script.yaml           旁白脚本，写法见 article-to-video 的 references/script.md
-  source/               article.md（原文和所有用到的资料）、video.md（标题 + 100–200 字介绍，原样作为 `介绍和文案.md` 传 Drive，别的都不写）、小配图
+  source/               article.md（原文和所有用到的资料）、video.md（# 标题 + 按 Notion「写新闻短贴」风格写的完整介绍：不限 100–200 字，默认 900–999 字、用 **【...】** 分节，原样作为 `介绍和文案.md` 传 Drive，不加参考链接和话题标签）、小配图
   scenes/               自定义场景：index.tsx 导出 id = '<slug>' 和 registry，场景文件和它同级，用 '@atv/lib/...' 引用渲染器
   out/                  不进 git
 ```
@@ -24,8 +24,8 @@ source env.sh
 # 写 source/article.md、script.yaml；通用版式不够时再写 scenes/
 ./sm build <slug> --dry              # 按字数估时长，先看画面
 ./sm build <slug> --preview          # 配音 + 半分辨率
-./sm build <slug>                    # 正式 1080p + 封面
-./sm verify <slug>                   # check_beats + 成片按时间轴回听、截图拼板
+./sm build <slug>                    # 正式 1080p + 封面（synth 后自动跑 check_tts）
+./sm verify <slug>                   # check_tts + check_beats + 成片按时间轴回听、截图拼板 + stutter
 ./sm publish <slug>                  # 上传 Drive，写回 video.yaml
 ```
 
@@ -50,6 +50,8 @@ source env.sh
 | weight-space-programming-shorts | （竖屏 · 非技术向）AI 给 AI 动手术：只改 0.016% 的数字，千问数学答对率 7.9% 涨到 48.1% | Drive video_from_opus/权重空间编程（竖屏） |
 | agent-manager | Claude Code 团队的 Addy Osmani：天天用 AI 写代码，你已经是个经理了 | Drive video_from_opus/AI 让你成了经理 |
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
+| always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
+| inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
@@ -131,11 +133,10 @@ source env.sh
 
 `shared/scene-styles.yaml`：分场候选清单（2026-11-10，来自 Drive 参考集）。一个母版（产品页舞台）加 14 种风格插曲，每种写明用在什么内容、不适合什么、一次最长多久、底纹怎么动、对应哪个套件。出分场候选板时从这里挑：每个场景给母版 + 最合适的插曲 + 一个备选。拆解和选风格表见 `docs/reference/ai-news-explainer-style.md`。
 
-`shared/prodpage.tsx`：产品页舞台，参考集里 20 条 AI 新闻讲解的共同母版（奶油 / 淡蓝底 + 点阵缓移 + 白卡片 + 一个强调色）。`Head` 画等宽小标题 + 粗黑体大标题（`<A>` 染关键词），`Card` 三种状态（`wait` 灰占位 → `lit` 强调色描边 → `done` 变淡，配 `cardState(b, k)` 跟旁白节拍走），还有 `Ghost`、`Chip`、`Struck`（被推翻的旧说法）、`Arrow`、`Num`、`Gauge`、`Bar`、开场用的 `Poster`（两侧大数字）和倒数榜单用的 `RankBadge`。字幕仍由引擎画。
-`shared/comicpop.tsx`：美漫波普插曲（青色半调圆点底、5 px 墨线、硬投影、`Burst` 星爆、`Bubble` 气泡、`Banner`、`InkStamp` 红印、`Sweat`）。只用来表达痛点和吐槽，一次别超过 15 秒。
+`shared/prodpage.tsx`：产品页舞台，参考集里 20 条 AI 新闻讲解的共同母版（奶油 / 淡蓝底 + 点阵缓移 + 白卡片 + 一个强调色），always-on-primitives 首用。`Head` 画等宽小标题 + 粗黑体大标题（`<A>` 染关键词），`Card` 三种状态（`wait` 灰占位 → `lit` 强调色描边 → `done` 变淡，配 `cardState(b, k)` 跟旁白节拍走），还有 `Ghost`、`Chip`、`Struck`（被推翻的旧说法）、`Arrow`、`Num`、`Gauge`、`Bar`、开场用的 `Poster`（两侧大数字）和倒数榜单用的 `RankBadge`。字幕仍由引擎画。
+`shared/comicpop.tsx`：美漫波普插曲（青色半调圆点底、5 px 墨线、硬投影、`Burst` 星爆、`Bubble` 气泡、`Banner`、`InkStamp` 红印、`Sweat`），always-on-primitives 首用。只用来表达痛点和吐槽，一次别超过 15 秒。
 `shared/notebook.tsx`：螺旋笔记本（`NotebookBg`、`Sticky`、`RedCircle` 红笔一笔圈、`FigTab`）和它的黑底孪生黑板粉笔（`ChalkBg`、`ChalkText` 逐字写出、`ChalkLine`）。
-`shared/glass.tsx`：渐变玻璃卡（粉紫蓝渐变 + 漂浮球 + 毛玻璃卡 `GlassCard` + 渐变产品块 `Tile`），产品功能和模型对比用。
-四个新套件 2026-11-10 只渲染了样张核对版式，还没有哪一期用过；第一次用时按那期的实际场景再打磨。
+`shared/glass.tsx`：渐变玻璃卡（粉紫蓝渐变 + 漂浮球 + 毛玻璃卡 `GlassCard` + 渐变产品块 `Tile`），产品功能和模型对比用，always-on-primitives 首用。
 
 - 讲解篇可以按内容逐场换风格：先给每场 2–4 个候选画面让用户挑，再按挑中的组合写场景，每场一个文件按风格分组（见 agent-manager/scenes）。
 - 配乐跟着画风换编曲：agent-manager/music.py 按 `STYLE` 表给每种风格一套写法，在每小节下垫一层很轻的弦乐 `bed`，避免鼓组空拍正好碰上句间停顿时出现近静音；script.yaml 里 `meta.bgm_db: -11`，人声比配乐高约 9 dB，听得清又不抢。
@@ -147,3 +148,35 @@ source env.sh
 - 官方样图配文要对照模型主页的 alt 文字核实画种（这期旁白原写「工笔花鸟、青绿山水」，alt 写的是油画鸳鸯、淡水彩园林、塔罗牌、工笔鹈鹕，渲染前改了旁白重配）。
 - `prog()` 已经带缓动，外面再套 `EASE()` 会变成两次 ease-out，开头冲得很快；快门、收缩这类要「慢起快收」的动作直接写幂函数。
 - 「某拍之后 N 帧」写成 `b[i] - N`，写成 `+ N` 会提前 N 帧出现（这期改了四处）。
+
+## Mac / iCloud 环境打包与渲染踩坑记录（2026-11-15 · always-on-primitives）
+
+1. **对齐画风必须出实拍静帧，不能只发文字**：
+   - 和用户对齐分场画风前，先跑 `./sm build <slug> --dry` 生成按字数估算的时间轴（不调 TTS），再用 `stills.mjs` 把母版和候选插曲画出来嵌入选择板文档给用户看。
+2. **iCloud 目录下 Remotion / Webpack 打包与渲染卡死的三重根因与固化修复**：
+   - **根因 A（向上越界读 `package.json` 阻塞）**：仓库位于 iCloud 目录（`~/Library/Mobile Documents/com~apple~CloudDocs/work-station/zmt/SunshineMo`），上层目录 `work-station/package.json` 存在仓库外的 iCloud 文件；`browserslist`（`findConfigFile`）、Webpack `enhanced-resolve`（`DescriptionFilePlugin`）以及 Node C++ ESM 解析器向上逐级寻找配置时，一旦对仓库外上层的 `work-station/package.json` 调用 `open()` 就会在内核态 `__open` 永久阻塞。同时注意：拦截时只能对仓库外的**文件**返回 `ENOENT`，绝不能把 `SM_ROOT` 的祖先目录节点（如 `.../work-station`、`.../zmt`）本身的 `stat`/`lstat` 也拦成 `ENOENT`，否则 `enhanced-resolve` 会因父目录不存在而解析失败。
+   - **根因 B（Webpack 文件系统缓存锁死）**：`@remotion/bundler` 默认开启 `enableCaching: true`（`type: 'filesystem'`），在 iCloud 目录下读写 `node_modules.nosync/.cache/webpack` 的 packfile 会卡死在 `progress: 6%`。
+   - **根因 C（`@remotion/cli` 的 `esbuild --service` 子进程卡死）**：`npx remotion render` 走 `@remotion/cli` 时会起一个 `esbuild --service` 子进程去加载 `remotion.config.ts` 并扫描目录，在 iCloud 目录下卡死在内核态 (`?E`)；而直接调用 `@remotion/bundler` (`bundle`) + `@remotion/renderer` 的 Node ESM API 则 3 秒即可完成打包。
+   - **固化方案**：
+     - 仓库根目录与 `renderer/` 均保留带 `"browserslist": ["defaults"]` 的 `package.json` 边界；
+     - 新增 `third_party/article-to-video/renderer/render.mjs`（直接调用 `bundle()` + `selectComposition()` + `renderMedia()`），`scripts/render.sh` 直接调用 `node render.mjs` 绕开 `@remotion/cli`；
+     - `scripts/icloud_fs_guard.cjs` 预加载脚本拦截仓库外 iCloud 文件读写并强制向 `@remotion/bundler` 的 `computeHashAndFinalConfig` 注入 `enableCaching: false`；`env.sh` 与 `./sm` 在 macOS 下已自动注入 `BROWSERSLIST=defaults` 和 `NODE_OPTIONS="--require $SM_ROOT/scripts/icloud_fs_guard.cjs"`；
+     - `remotion.config.ts`、`render.mjs`、`covers.mjs`、`stills.mjs` 均已显式设置 `enableCaching: false`。
+3. **`stills.mjs` 与 `covers.mjs` 的调用姿势**：
+   - 必须在 `third_party/article-to-video/renderer/` 目录下执行（脚本内用相对路径 `src/index.ts` 和 `node_modules`）。
+   - `stills.mjs` 只接受**位置参数**：`node stills.mjs <project-dir> <out-dir> <sceneId[:beat[:offsetFrames]]> ...`，不要传 `--project`、`--out` 等命名参数。
+4. **套件函数名核对**：
+   - `shared/prodpage.tsx` 的字体钩子是内部 `useFonts()`（已在 `ProdPage` / `Poster` 内自动调用），没有导出 `useProdFonts()`；写 `poster.tsx` 时直接用 `<ProdBg>` 和 `PP.sans` / `PP.mono` 即可，或在开跑整片前先跑一次 `node covers.mjs <ep>` 快速验证打包与组件导出无报错。
+
+## TTS 配音防卡顿与强制听审沉淀（2026-11-21 · inkling-2-mini-shorts）
+
+1. **为什么之前没自动拦下**：
+   - **文案触发**：`say:` / `lexicon:` 在中文数字与单位字母之间保留了空格（如 `"二十七 B 稠密"`），且同一短句重复出现数字缩写（`"27B 稠密的千问 27B"`），导致 Qwen TTS（`qwen-longanhuan`）在 `"二十七"` 和 `"B"` 之间插入了 0.51 秒词中卡顿；
+   - **混音遮蔽盲区**：`video/tools/stutter.py` 只检测混完 BGM 后的最终 MP4（`-45 dBFS`），持续背景音乐会把配音停顿完全垫满，报 `"0 audio dropouts"`；
+   - **仅看 ASR 文本放行盲区**：仅凭 `"B→币"` 这类转写字面差异主观判定“同音可放行”，没有直接点开原始 `.wav` 听，导致卡顿和连读吞字（如 `"省约→型约"`）漏到用户侧。
+2. **新增工具链卡点**：
+   - 新增 [`video/tools/check_tts.py`](../../../video/tools/check_tts.py)，并在 [`./sm`](../../../sm) 中同时接入 `./sm build`（`synth.py` 之后立刻拦，不等渲染）与 `./sm verify`（在混音前扫原始 `.wav` 句中非标点停顿、`>= 0.75s` 长静默、`cps` 异常慢速、`cer > 0.05` 及中英空格写法风险）。
+3. **写稿与听审三条铁律**：
+   - 字幕 `text:`（可带空格便于阅读）与 `say:` / `lexicon:` 分离；句中 `say:` 写 `二十七B` 或 `二十七亿`，不在数字与单位字母之间留空格，不在同短句重复同一个数字缩写。
+   - **严禁仅凭 ASR 文本猜测放行 `cer > 0.05` / `<-- CHECK` 或异常停顿告警**：必须用 `read_file` 直接打开原始 `.wav` 听审。
+   - 重配任何句子后，必须**同时用 `read_file` 听审新原始 `.wav` 与最终混音 MP4 抽出的对应片段**，确认既不卡顿也不含糊才能交付。

@@ -18,5 +18,11 @@ if [ "$SM_PROFILE" = cloud ]; then
   export DASHSCOPE_VIA_PROXY=1   # HTTPS_PROXY adds the real DashScope key
   export ATV_ASR=dashscope       # qwen3-asr-flash; mlx is Mac-only
   export CONCURRENCY="${CONCURRENCY:-4}"
+else
+  export BROWSERSLIST="${BROWSERSLIST:-defaults}"
+  case "${NODE_OPTIONS:-}" in
+    *icloud_fs_guard.cjs*) ;;
+    *) export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--require \"$SM_ROOT/scripts/icloud_fs_guard.cjs\"" ;;
+  esac
 fi
 export GDRIVE_TOKEN_FILE="${GDRIVE_TOKEN_FILE:-$SM_ROOT/.gdrive_tokens.json}"

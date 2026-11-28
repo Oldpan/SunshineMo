@@ -513,6 +513,117 @@ export const DataBg: React.FC = () => {
   );
 };
 
+/** Data story: a big headline number that counts up (tabular figures, optional unit and caption). */
+export const BigNum: React.FC<{f: number; to: number; from?: number; unit?: string; size?: number; color?: string; decimals?: number; caption?: React.ReactNode; dur?: number}> = ({
+  f,
+  to,
+  from = 0,
+  unit = '',
+  size = 150,
+  color = COL.ink,
+  decimals = 0,
+  caption,
+  dur = 30,
+}) => {
+  const v = lerp(from, to, prog(f, dur));
+  return (
+    <div style={{...rise(f, 18)}}>
+      <span style={{fontFamily: FONT_ZH, fontWeight: 900, fontSize: size, color, lineHeight: 1, letterSpacing: -3, fontVariantNumeric: 'tabular-nums'}}>
+        {v.toFixed(decimals)}
+        <span style={{fontSize: size * 0.42, marginLeft: 8, letterSpacing: 0}}>{unit}</span>
+      </span>
+      {caption && <div style={{marginTop: 10, fontFamily: FONT_ZH, fontSize: 28, fontWeight: 600, color: '#5B5852'}}>{caption}</div>}
+    </div>
+  );
+};
+
+/** Kraft board (added for always-on-primitives, 2026-11-15): brown kraft paper with fibre speckle on a dark
+ *  cork frame; the speckle creeps so held lines still move. Pair with KraftBox cards and Stamp. */
+export const KRAFT = {paper: '#C8A574', paperDark: '#B48F5C', card: '#F6EEDC', ink: '#2B2118', red: '#B3261E', tape: 'rgba(244,232,190,0.82)', frame: '#5A3E26'};
+THEMES['mx-kraft'] = light(KRAFT.paper);
+export const KraftBg: React.FC<{frame?: boolean}> = ({frame: withFrame = true}) => {
+  const {frame} = useT();
+  return (
+    <AbsoluteFill style={{background: '#3B2A1C'}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: withFrame ? 28 : 0,
+          top: withFrame ? 24 : 0,
+          right: withFrame ? 28 : 0,
+          bottom: withFrame ? 24 : 0,
+          borderRadius: withFrame ? 10 : 0,
+          background: `radial-gradient(ellipse at ${40 + 8 * Math.sin(frame / 110)}% 35%, #D4B282 0%, ${KRAFT.paper} 55%, ${KRAFT.paperDark} 100%)`,
+          boxShadow: withFrame ? `inset 0 0 0 14px ${KRAFT.frame}, inset 0 0 60px rgba(60,30,10,0.35)` : 'none',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage:
+              'radial-gradient(rgba(90,55,20,0.22) 1.2px, transparent 1.6px), radial-gradient(rgba(255,240,210,0.18) 1px, transparent 1.4px)',
+            backgroundSize: '17px 13px, 23px 29px',
+            backgroundPosition: `${frame * 0.18}px ${frame * 0.06}px, ${-frame * 0.12}px ${frame * 0.1}px`,
+          }}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Kraft card: off-white paper slip with a strip of tape (or a pin), slides down into place at f.
+ *  `state` follows prodpage's cardState: wait = faint outline only, lit = full + red edge, done = settled. */
+export const KraftBox: React.FC<{
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  f: number;
+  rot?: number;
+  state?: 'wait' | 'lit' | 'done';
+  pin?: boolean;
+  bg?: string;
+  children?: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({x, y, w, h, f, rot = 0, state = 'lit', pin = false, bg = KRAFT.card, children, style}) => {
+  const p = prog(f, 18);
+  if (state === 'wait')
+    return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, border: '3px dashed rgba(60,35,15,0.35)', borderRadius: 6, transform: `rotate(${rot}deg)`, ...style}} />;
+  const lit = state === 'lit';
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        background: bg,
+        borderRadius: 4,
+        boxShadow: `3px ${6 + 6 * p}px ${12 + 8 * p}px rgba(40,20,5,${lit ? 0.38 : 0.26})`,
+        outline: lit ? `4px solid ${KRAFT.red}` : 'none',
+        outlineOffset: 6,
+        transform: `translateY(${(1 - p) * -34}px) rotate(${rot + (1 - p) * 3}deg)`,
+        opacity: p * (state === 'done' ? 0.92 : 1),
+        padding: '26px 30px',
+        boxSizing: 'border-box',
+        fontFamily: FONT_ZH,
+        color: KRAFT.ink,
+        ...style,
+      }}
+    >
+      {pin ? (
+        <div style={{position: 'absolute', top: -14, left: '50%', marginLeft: -14, width: 28, height: 28, borderRadius: 14, background: 'radial-gradient(circle at 35% 35%, #FF8A7A, #B52A1C)', boxShadow: '2px 4px 4px rgba(0,0,0,0.4)'}} />
+      ) : (
+        <div style={{position: 'absolute', top: -16, left: '50%', marginLeft: -60, width: 120, height: 32, background: KRAFT.tape, transform: 'rotate(-3deg)', boxShadow: '0 1px 2px rgba(0,0,0,0.15)'}} />
+      )}
+      {children}
+    </div>
+  );
+};
+
 /** Editorial: cream with a soft warm vignette. */
 export const EditBg: React.FC = () => {
   const {frame} = useT();

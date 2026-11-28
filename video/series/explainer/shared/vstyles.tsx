@@ -21,6 +21,7 @@ THEMES.darkroom = {bg: '#0D0807', bg2: '#241210', accent: '#FF5A3C', accentSoft:
 THEMES.editorial = {bg: '#F6F3EC', bg2: '#ECE7DC', accent: '#B22A1D', accentSoft: '#F1DCD6', ink: '#161616', dark: false};
 THEMES.data = {bg: '#FFFFFF', bg2: '#F3EFFC', accent: '#6D3FE0', accentSoft: '#EDE6FC', ink: '#16181D', dark: false};
 THEMES.blueprint = {bg: '#0F3A6E', bg2: '#0B2E58', accent: '#FFE08A', accentSoft: '#1D4F8A', ink: '#E8F2FF', dark: true};
+THEMES.keynote = {bg: '#0B0D12', bg2: '#1A1F2B', accent: '#FF7A2F', accentSoft: '#2E1E16', ink: '#EEF2F8', dark: true};
 
 export const V = {
   // gallery
@@ -33,6 +34,8 @@ export const V = {
   white: '#FFFFFF', purple: '#6D3FE0', lilac: '#EDE6FC', slate: '#16181D', mute: '#8C8A95', bar: '#D9D6E0',
   // blueprint
   blue: '#0F3A6E', line: '#E8F2FF', note: '#9FD0FF', yellow: '#FFE08A',
+  // keynote (曜石黑 × 熔岩琥珀精密发布会)
+  obsidian: '#0B0D12', panelDark: 'rgba(20,24,34,0.88)', amber: '#FF7A2F', amberHi: '#FFB870', ice: '#52C4FF', titanium: '#EEF2F8', slateDim: '#8E99AD',
 };
 export const FONT_ZH = '"Noto Sans SC", "PingFang SC", sans-serif';
 export const FONT_NUM = '"Outfit", "Noto Sans SC", sans-serif';
@@ -295,11 +298,11 @@ export const EKicker: React.FC<{children: React.ReactNode; f: number; y?: number
 export const DataStage: React.FC<{children: React.ReactNode; cy?: number}> = ({children, cy = 800}) => {
   const frame = useCurrentFrame();
   const zoom = usePush(0.018);
-  const off = (frame * 0.6) % 60;
+  const off = (frame * 0.85) % 60;
   return (
     <AbsoluteFill style={{background: V.white, overflow: 'hidden'}}>
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(109,63,224,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(109,63,224,0.07) 1px, transparent 1px)', backgroundSize: '60px 60px', backgroundPosition: `0 ${off}px`}} />
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.92) 30%, rgba(255,255,255,0.4) 100%)'}} />
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(109,63,224,0.13) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(109,63,224,0.13) 1.5px, transparent 1.5px)', backgroundSize: '60px 60px', backgroundPosition: `${off * 0.5}px ${off}px`}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.62) 20%, rgba(243,239,252,0.22) 100%)'}} />
       <Content zoom={zoom} cy={cy}>
         {children}
       </Content>
@@ -348,7 +351,7 @@ export const HBar: React.FC<{x: number; y: number; w: number; v: number; max: nu
 };
 
 // ------------------------------------------------------------------ blueprint 蓝图
-export const BlueprintStage: React.FC<{children: React.ReactNode; cy?: number; sheet?: string}> = ({children, cy = 800, sheet = 'DWG H3-IMAGE · SHEET 1/1'}) => {
+export const BlueprintStage: React.FC<{children: React.ReactNode; cy?: number; sheet?: string; shake?: {dx: number; dy: number}}> = ({children, cy = 800, sheet = 'DWG H3-IMAGE · SHEET 1/1', shake}) => {
   const frame = useCurrentFrame();
   const zoom = usePush(0.02);
   const off = frame * 0.4;
@@ -363,12 +366,14 @@ export const BlueprintStage: React.FC<{children: React.ReactNode; cy?: number; s
         }}
       />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(15,58,110,0) 40%, rgba(7,30,60,0.75) 100%)'}} />
-      <Abs x={720} y={1262} style={{border: `2px solid ${V.note}`, padding: '4px 12px'}}>
-        <Mono size={18} color={V.note}>
-          {sheet}
-        </Mono>
-      </Abs>
-      <Content zoom={zoom} cy={cy}>
+      {sheet && (
+        <Abs x={720} y={1262} style={{border: `2px solid ${V.note}`, padding: '4px 12px'}}>
+          <Mono size={18} color={V.note}>
+            {sheet}
+          </Mono>
+        </Abs>
+      )}
+      <Content zoom={zoom} cy={cy} shake={shake}>
         {children}
       </Content>
     </AbsoluteFill>
@@ -402,3 +407,47 @@ export const BpArrow: React.FC<{x1: number; y1: number; x2: number; y2: number; 
     </svg>
   );
 };
+
+// ------------------------------------------------------------------ keynote 曜石黑 × 熔岩琥珀精密发布会
+export const KeynoteStage: React.FC<{children: React.ReactNode; cy?: number; shake?: {dx: number; dy: number}}> = ({children, cy = 800, shake}) => {
+  const frame = useCurrentFrame();
+  const zoom = usePush(0.02);
+  const off = (frame * 0.45) % 48;
+  const sweep = -400 + ((frame * 3.5) % 2400);
+  const glow = 0.88 + 0.12 * Math.sin(frame / 28);
+  return (
+    <AbsoluteFill style={{background: V.obsidian, overflow: 'hidden'}}>
+      <AbsoluteFill
+        style={{
+          backgroundImage: 'linear-gradient(rgba(238,242,248,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(238,242,248,0.045) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          backgroundPosition: `${off}px ${off * 0.6}px`,
+        }}
+      />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 82% 16%, rgba(255,122,47,${0.22 * glow}) 0%, rgba(11,13,18,0) 56%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 18% 82%, rgba(82,196,255,${0.14 * glow}) 0%, rgba(11,13,18,0) 54%)`}} />
+      <div
+        style={{
+          position: 'absolute',
+          left: sweep,
+          top: -300,
+          width: 260,
+          height: 2600,
+          background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,184,112,0.045) 50%, rgba(255,255,255,0) 100%)',
+          transform: 'rotate(24deg)',
+          pointerEvents: 'none',
+        }}
+      />
+      <Content zoom={zoom} cy={cy} shake={shake}>
+        {children}
+      </Content>
+    </AbsoluteFill>
+  );
+};
+export const KKicker: React.FC<{children: React.ReactNode; f: number; x?: number; y?: number}> = ({children, f, x = 100, y = 330}) => (
+  <Abs x={x} y={y} style={rise(f, 0, 18)}>
+    <Mono size={26} color={V.amber} w={700} style={{letterSpacing: 5}}>
+      {children}
+    </Mono>
+  </Abs>
+);

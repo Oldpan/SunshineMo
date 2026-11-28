@@ -14,7 +14,7 @@ data source `collection://06e0027d-e885-42ee-9316-3020f5e68082`）。动手前�
 ## 页面里的「## 视频」分区
 
 1. 16:9 封面：`notion-create-file-upload` 拿上传地址，用 curl 按返回的 header POST 文件（`file` 字段），再写 `<image source="file-upload://<id>" />`。
-2. 介绍：`介绍和文案.md` 标题下面那段，原样。
+2. 介绍：把 `介绍和文案.md` 标题下面的完整正文（按 Notion「写新闻短贴」+「中文去 AI 味」写的导语和 `**【...】**` 分节，不限 100–200 字，默认 900–999 字）原样贴入；含点号的软件名（如 `` `llama.cpp` ``）放进行内代码避免 Notion 自动识别成链接。
 3. `[视频（Drive）](https://drive.google.com/file/d/<mp4 id>/view) · [文件夹](<Drive 文件夹 url>)`，id 在 `video.yaml` 的 `drive:` 记录里。
 
 Mac 上做的片子不传 Drive（存 iCloud），登记时没有 Drive 链接就先不填链接那行，或者问用户。

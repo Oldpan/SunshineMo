@@ -1,0 +1,22 @@
+# 常驻 Agent 五个原语（竖屏，非技术向）— see `sm --help` for the fields
+title: 24 小时待命的 AI，其实大部分时间都在睡觉？Claude 官方拆解背后 5 个零件
+engine: narrated
+style: pop  # shared/popflat.tsx master + pixelplay / vstyles (blueprint, data) interludes, 1080×1920 for 抖音 / 小红书 / 视频号
+source: https://claude.com/resources/articles/building-always-on-agents
+deliver:
+  drive: video_from_opus/常驻Agent五个元语（竖屏）
+  files:
+  - {from: out/always-on-primitives-shorts.mp4, as: 常驻Agent五个元语_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: 常驻Agent五个元语_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: 常驻Agent五个元语_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: 常驻Agent五个元语_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/常驻Agent五个元语（竖屏）
+  url: https://drive.google.com/drive/folders/1lkrHzzAJi7kcjgy1cVi9uDy8s8nqAPtq
+  files:
+  - {name: 常驻Agent五个元语_竖屏.mp4, id: 1Xynnb79f7xRWVrEDaiHDu5uRSyiEutuv, bytes: 84145680}
+  - {name: 常驻Agent五个元语_竖屏_封面_9x16.png, id: 18Q3RI1pj6oprfG7MzWZA4RDVIA-4d3mj, bytes: 285888}
+  - {name: 常驻Agent五个元语_竖屏_封面_3x4.png, id: 1nzdWPGQZZ_zodv1ScMhaZxACDAL0URRK, bytes: 256091}
+  - {name: 常驻Agent五个元语_竖屏_封面_6x7.png, id: 19BBREI-84j6CmUeNkB3zgg5Raeuffg9V, bytes: 241943}
+  - {name: 介绍和文案.md, id: 1nKW7a427CQnodbWDMMll-8A4E-X3LCOr, bytes: 583}

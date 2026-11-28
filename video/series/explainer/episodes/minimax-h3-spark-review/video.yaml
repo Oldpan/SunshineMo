@@ -1,0 +1,12 @@
+# 通宵狂跑330张0崩溃！DGX Spark实测MiniMax H3-Image：真香画质与大型翻车全记录 — see `sm --help` for the fields
+title: 通宵狂跑330张0崩溃！DGX Spark实测MiniMax H3-Image：真香画质与大型翻车全记录
+engine: narrated
+style: prodpage  # 16:9 Option A multi-style mix (prodpage + gallery + darkroom + comicpop + datajournal/console)
+source: https://app.notion.com/p/4161081a28be81c79925ece65d3f8528
+deliver:
+  drive: video_from_opus/MiniMax H3-Image DGX Spark实测
+  files:
+  - {from: out/minimax-h3-spark-review.mp4, as: MiniMax H3-Image DGX Spark实测.mp4}
+  - {from: out/封面_16x9.png, as: MiniMax H3-Image DGX Spark实测_封面_16x9.png}
+  - {from: out/封面_3x4.png, as: MiniMax H3-Image DGX Spark实测_封面_3x4.png}
+  - {from: source/video.md, as: 介绍和文案.md}

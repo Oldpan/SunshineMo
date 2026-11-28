@@ -1,0 +1,22 @@
+# Inkling 2 Mini：循环架构、Qwen 对比与本地部署（竖屏）— see `sm --help` for the fields
+title: 24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？
+engine: narrated
+style: vstyles  # shared/vstyles.tsx multi-style cinema mix (gallery / blueprint / particle / keynote / editorial / data / darkroom), 1080×1920 for 抖音 / 小红书 / 视频号
+source: https://app.notion.com/p/41f1081a28be81c1993eff8ae6011004
+deliver:
+  drive: video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏）
+  files:
+  - {from: out/inkling-2-mini-shorts.mp4, as: Inkling 2 Mini 循环架构与千问对比_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: Inkling 2 Mini_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Inkling 2 Mini_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Inkling 2 Mini_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏）
+  url: https://drive.google.com/drive/folders/1MwOsJgcoVlcqHny1n1UlBR1SaAnY58EG
+  files:
+  - {name: Inkling 2 Mini 循环架构与千问对比_竖屏.mp4, id: 1KUiVFcwqFVNJXqq3D5BDsmac2RYz-6bO, bytes: 121818378}
+  - {name: Inkling 2 Mini_竖屏_封面_9x16.png, id: 1UAe-cL38M2ebQPZplcZCKWYPhzqhliv0, bytes: 1199229}
+  - {name: Inkling 2 Mini_竖屏_封面_3x4.png, id: 1MsDTpUaibWQLEZGDsoSNspUNoHeCXDmc, bytes: 887042}
+  - {name: Inkling 2 Mini_竖屏_封面_6x7.png, id: 1hwvdHqWEIDfheuWVKrdTnBjDyhG1Xip1, bytes: 760257}
+  - {name: 介绍和文案.md, id: 11UIbeehtwqmxkcHCFzNtyO0HgPbHaYDR, bytes: 2195}

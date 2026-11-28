@@ -1,0 +1,13 @@
+# SenseNova U1.6 美学进阶 +10.5% · 竖屏高能实测大秀（1080×1920 @ 30fps）
+title: 美学暴涨 10.5%！SenseNova U1.6 65+ 张实测神图全拉片
+engine: narrated
+style: vstyles  # 9:16 custom kinetic cinema mix (gallery / blueprint / particles / keynote / editorial / darkroom / popflat)
+source: https://github.com/OpenSenseNova/SenseNova-U1
+deliver:
+  drive: video_from_opus/SenseNova U1.6 美学进阶与实测展示（竖屏）
+  files:
+  - {from: out/sensenova-u16-shorts.mp4, as: SenseNova U1.6_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: SenseNova U1.6_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: SenseNova U1.6_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: SenseNova U1.6_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

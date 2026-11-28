@@ -1,0 +1,12 @@
+# OpenAI 怎么管住 500 多个常驻小龙虾：OpenClaw 五层安全防线拆解 — see `sm --help` for the fields
+title: OpenAI 怎么管住 500 多个常驻小龙虾：OpenClaw 五层安全防线拆解
+engine: narrated
+style: prodpage  # master: prodpage; interludes: glass (open) / comic (inside_threat) / console (toml_lock) / blueprint (agent_identity) / kraft (oce_pilot)
+source: https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai
+deliver:
+  drive: video_from_carbon/OpenAI常驻OpenClaw安全防线
+  files:
+  - {from: out/openclaw-security.mp4, as: OpenAI常驻OpenClaw安全防线_OpenClawSecurity.mp4}
+  - {from: out/封面_16x9.png, as: OpenAI常驻OpenClaw安全防线_封面_16x9.png}
+  - {from: out/封面_3x4.png, as: OpenAI常驻OpenClaw安全防线_封面_3x4.png}
+  - {from: source/video.md, as: 介绍和文案.md}

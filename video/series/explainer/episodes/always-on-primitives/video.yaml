@@ -1,0 +1,20 @@
+# 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 — see `sm --help` for the fields
+title: 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语
+engine: narrated
+style: prodpage  # master: prodpage; interludes picked by user: glass (open) / comic (inbox_pain) / blueprint (timers) / datajournal (context_chart) / kraft (outbox)
+source: https://claude.com/resources/articles/building-always-on-agents
+deliver:
+  drive: video_from_opus/常驻Agent五个元语
+  files:
+  - {from: out/always-on-primitives.mp4, as: 常驻Agent五个元语_AlwaysOnPrimitives.mp4}
+  - {from: out/封面_16x9.png, as: 常驻Agent五个元语_封面_16x9.png}
+  - {from: out/封面_3x4.png, as: 常驻Agent五个元语_封面_3x4.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/常驻Agent五个元语
+  url: https://drive.google.com/drive/folders/1LrmjjQWvXr9dBY01Xo92Ate86B314dm_
+  files:
+  - {name: 常驻Agent五个元语_AlwaysOnPrimitives.mp4, id: 1aWAxfqUxbt90fyKmipvPNo5IJX8mwU_3, bytes: 230247849}
+  - {name: 常驻Agent五个元语_封面_16x9.png, id: 138aGiZRp_Zqu8IDZfPbmhwubOSD-3yws, bytes: 171367}
+  - {name: 常驻Agent五个元语_封面_3x4.png, id: 1ncUfemaPiYwI6CnM9Z0EAZs8gnUxY2Tl, bytes: 162237}
+  - {name: 介绍和文案.md, id: 1rLPgR0fmMCZ8G8gQQxwpIVWoys-zCwor, bytes: 535}

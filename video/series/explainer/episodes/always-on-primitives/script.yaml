@@ -1,0 +1,219 @@
+# 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 · William Hu《Building always-on agents》（2026-11-13）
+# 完整出处见 source/article.md（复核只认这份资料）。
+# 画风按场景切换（用户拍板 2026-11-15）：母版 prodpage + 插曲 glass (open) / comic (inbox_pain) / blueprint (timers) / datajournal (context_chart) / kraft (outbox)。
+meta:
+  title: 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语
+  topic: 常驻Agent五个元语
+  source: https://claude.com/resources/articles/building-always-on-agents
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1920
+  height: 1080
+  gap: 0.12
+  scene_tail: 0.4
+  bgm: build/music/music.wav
+  bgm_db: -11
+
+readings:
+  长程: cháng
+  去重: chóng
+  回调: diào
+  还可以: hái
+  尽量: liàng
+  少量: liàng
+  都行: xíng
+  也要调: tiáo
+  不重: chóng
+  重复: chóng
+  重新: chóng
+  进行: xíng
+  便宜: pián
+  降低: jiàng
+  转下去: zhuàn
+  处理: chǔ
+
+lexicon:
+  "agent": "agent"
+  "Anthropic": "Anthropic"
+  "Claude": "Claude"
+  "William Hu": "William Hu"
+  "Opus 5.5": "Opus 五点五"
+  "Opus 5": "Opus 五"
+  "primitives": "primitives"
+  "token": "token"
+  "run": "run"
+  "GitHub": "GitHub"
+  "race condition": "race condition"
+  "Event inbox": "Event inbox"
+  "handler": "handler"
+  "ID": "I D"
+  "worker": "worker"
+  "follow-up": "follow up"
+  "schedule": "schedule"
+  "scheduler": "scheduler"
+  "instructions.md": "instructions 点 M D"
+  "index.md": "index 点 M D"
+  "reported.md": "reported 点 M D"
+  "notes": "notes"
+  "progress": "progress"
+  "dreaming": "dreaming"
+  "context window": "context window"
+  "prompt caching": "prompt caching"
+  "PR": "P R"
+  "existing session": "existing session"
+  "compaction": "compaction"
+  "new session": "new session"
+  "permissions": "permissions"
+  "proxy": "proxy"
+  "auto mode": "auto mode"
+  "deferred tool calls": "deferred tool calls"
+  "outbox": "outbox"
+  "nothing to say": "nothing to say"
+  "send": "send"
+  "ask the user": "ask the user"
+  "dispatcher": "dispatcher"
+  "evals": "evals"
+  "session": "session"
+  "webhook": "webhook"
+
+scenes:
+  # ---------------------------------------------------------------- Scene 1 · open · glass（渐变玻璃卡）
+  - id: open
+    theme: glass
+    style: flat
+    beats:
+      - 提到常驻 agent，很多人以为它二十四小时一直醒着。
+      - 这是 Claude 官方在十一月十三日发的一篇工程长文，作者是 William Hu。
+      - 文章点破了一个反常识的事实：所谓常驻，其实绝大部分时间都在睡觉。
+      - 为什么常驻 agent 最近重新火了起来，也变得更实用了？
+      - 一是最新模型的判断力更好了，更能读懂用户意图，也知道什么时候该来问一下；二是智能越来越便宜，长程任务受益最大。
+      - 官方举的例子是：在一个长程编码基准上，Opus 5.5 每解决一道题的成本，比 Opus 5 低了百分之七十八。
+      - 而在常规工作负载上，只低了百分之四十。
+      - 但这套后台系统怎么搭？官方把它拆成了五个基础构件，也就是五个核心元语 primitives。
+
+  # ---------------------------------------------------------------- Scene 2 · cycle · prodpage（母版 · 原图1还原）
+  - id: cycle
+    theme: prodpage
+    style: flat
+    beats:
+      - 先看底层运行模型：常驻只是对外的体验，不是底层的实现。
+      - 在底下，agent 跑的是一个睡眠加唤醒的离散循环。
+      - 有事件进来，它才醒来跑一轮，这叫一次运行 run。
+      - 每一轮都分四步：先是一个事件到达，接着开启一个会话，从存下的状态里读出上下文。
+      - 然后 agent 循环开始干活，最后这一轮把发生的事写回存下的状态。
+      - 干完立刻睡回去，睡眠期间消耗零个 token，只留状态跨轮存活。
+      - 每轮运行都在一个会话 session 里进行，也就是消息和工具调用的记录，这个循环就这样无限重复。
+
+  # ---------------------------------------------------------------- Scene 3 · inbox_pain · comic（美漫波普插曲）
+  - id: inbox_pain
+    theme: comic
+    style: flat
+    beats:
+      - 要跑通这个循环，第一个元语是事件收件箱，解决怎么安全地叫醒它。
+      - 唤醒源五花八门：用户消息、webhook 回调、定时任务，还有后台作业。
+      - 一个很诱人的做法，是让每个事件源直接调用 agent。
+      - 可一旦两个事件同时到达，就会启动两轮互相竞争的运行。
+      - 两轮运行可能重复干活，或者互相覆盖对方写下的结果。
+      - 更糟的是，一次崩溃就可能让这条事件彻底丢掉。
+
+  # ---------------------------------------------------------------- Scene 4 · inbox_arch · prodpage（母版 · 原图2还原）
+  - id: inbox_arch
+    theme: prodpage
+    style: flat
+    beats:
+      - 官方的解法：事件源不再直接调用 agent，而是把事件发进一个收件箱 Event inbox。
+      - 第一步，接收器 handler 收到事件，快速确认，把它写进收件箱这张数据库表。
+      - 表里记着每个事件的状态，按事件源自带的唯一 ID 去重，重复送达的直接丢弃。
+      - 第二步，handler 唤醒后台工作进程 worker；第三步，worker 读出所有待处理的事件。
+      - 同一个聊天里接连来的两条会合并成一批，交给第四步：启动一轮运行。
+      - 第五步，等这轮运行结束；第六步，把这些事件标记为完成。
+      - 收件箱是唯一的事实来源，同一时间只有一个 worker；就算它半路挂了，新的 worker 也能接着重试。
+
+  # ---------------------------------------------------------------- Scene 5 · timers · blueprint（工程蓝图插曲 · 原图3还原）
+  - id: timers
+    theme: blueprint
+    style: flat
+    beats:
+      - 光等外部消息还不够，第二个元语是定时器，让它在没人找的时候也会自己醒。
+      - 官方把定时器分成两类：第一类叫跟进定时器 follow-up，由 agent 自己在运行中设下死线。
+      - 比如定一个周四下午六点的跟进：到点醒来，看看对方的回复到了没有。
+      - 定时器存在自己的数据库表里，和收件箱分开，收件箱只放已经可以处理的事件。
+      - 第二类叫周期日程 schedule，由用户设定，按固定节奏重复，比如每天一份简报。
+      - 定时器自己不会启动运行：调度器 scheduler 定期扫描，找出到期的，往收件箱塞一条事件。
+      - 到期的跟进标记完成，周期日程改到下一次的时间，然后唤醒 worker，开始下一轮。
+
+  # ---------------------------------------------------------------- Scene 6 · memory_files · prodpage（母版 · 原图4还原）
+  - id: memory_files
+    theme: prodpage
+    style: flat
+    beats:
+      - 每次醒来都是一次全新运行，它怎么记住之前的事？这就是第三个元语：记忆。
+      - 官方产品里的做法是一个文件目录；常驻 agent 要把它放在数据库或对象存储上，让记忆比 worker 活得更久。
+      - 前三个文件每轮必读：instructions.md 存用户的指令，index.md 是笔记和进度的目录，reported.md 记下已经告诉用户的事，避免重复。
+      - 后两个子目录按需读取：notes 存学到的用户信息，progress 给每个任务一个进度文件。
+      - 这里有一条经验法则：记忆里只存 agent 再也查不到的东西。
+      - 已经存在别的系统里的，比如工单系统，就只存一条指针。
+      - 还可以加上 dreaming：回看过去的会话来整理记忆，替换过期条目，找出跨很多轮才看得出的规律。
+
+  # ---------------------------------------------------------------- Scene 7 · context_chart · datajournal（数据新闻插曲 · 原图5还原）
+  - id: context_chart
+    theme: datajournal
+    style: flat
+    beats:
+      - 目录解决的是磁盘状态，那模型脑子里的上下文窗口 context window 怎么管？
+      - 看这张折线图：最底下深色一层，是系统提示词、工具定义和必读记忆，每轮固定加载。
+      - 这一层每轮都要带上，所以官方建议尽量精简，再用提示词缓存 prompt caching 降低成本。
+      - 如果事件是在接着之前的事，比如用户回复了，就复用现有会话 existing session。
+      - 把完整对话记录带进来接着聊，上下文会一路往上爬升。
+      - 一旦快顶到窗口上限，就触发上下文压缩 compaction，把老对话浓缩成摘要，折线瞬间回落。
+      - 要么开新会话 new session，只带最近几条消息；两种做法都会丢细节，要紧的要随时写进记忆。
+
+  # ---------------------------------------------------------------- Scene 8 · permissions · prodpage（母版 · 权限三件套）
+  - id: permissions
+    theme: prodpage
+    style: flat
+    beats:
+      - 半夜三点自己跑的 agent，怎么防止它闯祸？第四个元语是权限 permissions。
+      - 每次调用工具，它都要决定：自己放行、拦下，还是等用户批准。靠的是三个组件。
+      - 第一个是凭证存储：agent 发出的请求不带凭证，由它环境之外的代理 proxy 注入真实凭证，再转发出去。
+      - 这样，密码、访问令牌这些敏感凭证，始终不进 agent 自己的环境。
+      - 第二个是自动模式 auto mode：用分类器审查高风险动作，拦下危险的，让 Claude 换个更安全的做法。
+      - 第三个是延迟工具调用 deferred tool calls：需要澄清或批准时，本轮运行直接结束，会话停在调用中途存下来。
+      - 请求展示给用户，答复作为新事件回到收件箱，启动新一轮、恢复会话；等待期间，worker 照样处理别的事件。
+
+  # ---------------------------------------------------------------- Scene 9 · outbox · kraft（牛皮纸软木板插曲 · 原图6还原）
+  - id: outbox
+    theme: kraft
+    style: flat
+    beats:
+      - 最后一个元语是发件箱 outbox，管的是怎么对外说话，以及什么时候闭嘴。
+      - 常驻 agent 大多在后台干活，用户拿到的是结果和少量细节；多数时候，一个 send 工具直接发就够了。
+      - 只有要控制发消息的节奏、或者从错误中恢复时，才需要正式的发件箱：一张待发消息表，加一个投递器。
+      - 每轮运行有三种结局：什么都不说 nothing to say，发送 send，或者用延迟调用向用户提问 ask the user。
+      - 提问可以作为一条消息进发件箱，也可以直接在你自己的界面里展示，两条路都行。
+      - 投递器 dispatcher 读取待发的消息，决定发哪些，再送到用户手上。
+      - 发多少也要调：太吵招人烦，太少会漏事，用评测 evals 找平衡。官方建议先保持安静，再慢慢赢得用户的注意力。
+
+  # ---------------------------------------------------------------- Scene 10 · fit_together · prodpage（母版 · 原图7全景还原）
+  - id: fit_together
+    theme: prodpage
+    style: flat
+    beats:
+      - 把这五个元语拼在一起，就是一张完整的常驻 agent 全景图。
+      - 左栏是启动运行的：定时器到点往收件箱塞事件，收件箱里的事件启动或恢复一轮运行。
+      - 中间是运行要打交道的：读写记忆，每次工具调用都过权限检查，还可以给自己设一个跟进。
+      - 右栏是离开运行的：要么写进发件箱、送到用户手上，要么什么都不说。
+      - 用户的回答，会顺着底部的回路，作为一条新事件流回左边的收件箱。
+      - 每轮都很短，但循环一直转下去，这就是 agent 看起来一直在线的原因。
+
+  # ---------------------------------------------------------------- Scene 11 · outro · prodpage（母版 · 带走清单与收尾）
+  - id: outro
+    theme: prodpage
+    style: flat
+    beats:
+      - 最后总结一下：搭常驻 agent，核心不是让模型死撑着不睡，而是把五个元语做成扎实的脚手架。
+      - 收件箱管唤醒不丢不重，定时器管跟进和周期自启动。
+      - 文件记忆管跨轮的延续，凭证代理、自动模式和延迟调用管无人值守时的安全。
+      - 发件箱管对外说话，先保持安静，再慢慢赢得注意力。
+      - 文章开头也说了，模型越来越聪明、越来越便宜，常驻 agent 正变得越来越实用。
+      - {text: 我是老潘，下期再见。, pause: 0.8}

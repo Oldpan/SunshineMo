@@ -1,0 +1,173 @@
+# OpenAI 怎么管住 500 多个常驻小龙虾：OpenClaw 五层安全防线拆解 · Kevin S Lin《Securing persistent agents like OpenClaw at OpenAI》（2026-11-12）
+# 完整出处见 source/article.md（复核只认这份资料）。
+# 默认推荐画风：母版 prodpage（60%）+ 插曲 glass (open) / comic (inside_threat) / console (toml_lock) / blueprint (agent_identity)。
+meta:
+  title: OpenAI 怎么管住 500 多个常驻小龙虾：OpenClaw 五层安全防线拆解
+  topic: OpenAI常驻OpenClaw安全防线
+  source: https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1920
+  height: 1080
+  gap: 0.12
+  scene_tail: 0.4
+  bgm: build/music/music.wav
+  bgm_db: -11
+
+readings:
+  全量: liàng
+  这么难: nán
+  传统: chuán
+  此外还: hái
+  行动: xíng
+  少数: shù
+  仅供: gōng
+  调阅: diào
+  处于: chǔ
+
+lexicon:
+  "OpenAI": "Open A I"
+  "OpenClaw": "Open Claw"
+  "OpenClaw Gateway": "Open Claw Gateway"
+  "OpenClaw Enterprise": "Open Claw Enterprise"
+  "OCE": "O C E"
+  "agent": "agent"
+  "Codex": "Codex"
+  "Kevin S Lin": "Kevin S Lin"
+  "PR": "P R"
+  "LLM": "L L M"
+  "remote harness execution": "remote harness execution"
+  "Gateway": "Gateway"
+  "Harness": "Harness"
+  "agent harness": "agent harness"
+  "Linux": "Linux"
+  "credential broker": "credential broker"
+  "requirements.toml": "requirements 点 toml"
+  "config.toml": "config 点 toml"
+  "GitHub": "GitHub"
+  "pastebin": "pastebin"
+  "webhook": "webhook"
+  "SSH": "S S H"
+  "SOCKS5": "SOCKS 五"
+  "Unix": "Unix"
+  "Shell": "Shell"
+  "Auto-review": "Auto review"
+  "WAG": "W A G"
+  "XAA": "X A A"
+  "OAuth": "O Auth"
+  "ChatGPT": "Chat G P T"
+  "standard codex preset": "standard codex preset"
+
+scenes:
+  # ---------------------------------------------------------------- Scene 1 · open · glass（暖珊瑚渐变玻璃卡）
+  - id: open
+    theme: glass
+    style: flat
+    beats:
+      - OpenClaw 发布快一年了，让大家第一次见识到常驻 agent 的威力。
+      - 十一月十二日，OpenAI 工程师 Kevin S Lin 发文拆解了他们的内部部署方案。
+      - 普通 Codex 会话目标固定、有人盯着；常驻 agent 却二十四小时在线，不用人点就会主动出手。
+      - 目前 OpenAI 全公司跑着五百多个常驻 agent，其中包含好几百只 OpenClaw。
+      - 它们能根据产品反馈自动提 PR，还会连续跑新功能的数据实验。
+      - 管住五百多个后台智能体，靠的是五道防线：执行隔离、硬沙箱、模型审批、独立身份和全量观测。
+
+  # ---------------------------------------------------------------- Scene 2 · inside_threat · comic（网点纸美漫痛点）
+  - id: inside_threat
+    theme: comic
+    style: flat
+    beats:
+      - 为什么常驻 agent 这么难落地？因为传统软件的配置和代码都是确定性的。
+      - 过去做安全，默认防的是外部攻击者。
+      - 但常驻 agent 能自己改配置，还能现场写出任意代码。
+      - 一旦动作跑偏，攻击直接从系统内部发起！
+
+  # ---------------------------------------------------------------- Scene 3 · gateway_split · prodpage（母版：控制面与执行面分离）
+  - id: gateway_split
+    theme: light
+    style: flat
+    beats:
+      - 第一道防线，是把受信任的确定性逻辑和不受信任的 LLM 执行拆开。
+      - 网络、身份和沙箱属于静态确定性代码，归入受信任侧。
+      - 而 agent 本身、运行环境和它动态写出的代码没有行为保证，一律视为不受信任。
+      - 为此他们在开源 OpenClaw 里实现了远程执行，也就是 remote harness execution。
+      - 负责配置路由和策略的 OpenClaw Gateway 独立装进容器；在 OpenAI 内部干脆和 agent harness 分属两个集群。
+      - 存储与推理凭证也彻底隔离，哪怕执行侧失陷，也碰不到 Gateway 的会话库和通道密钥。
+
+  # ---------------------------------------------------------------- Scene 4 · sandbox_four · prodpage（母版：四重沙箱边界）
+  - id: sandbox_four
+    theme: light
+    style: flat
+    beats:
+      - 拆出不受信任负载后，第二道防线是用硬沙箱给它套上四把锁。
+      - 第一把管网络：组织级白名单放行必要域名，受限端点显式拒绝。
+      - 第二把管工作区：严格限制读写，只允许写 agent 自己的工作目录。
+      - 第三把管进程：复用 Codex 自带的 Linux 沙箱做进程隔离。
+      - 第四把管密钥：统一走 credential broker 凭证代理，密钥明文对 agent 完全不可见。
+      - 此外还禁掉了高危全权限模式，网页搜索也只准走经过 OpenAI 自有索引的缓存模式。
+
+  # ---------------------------------------------------------------- Scene 5 · toml_lock · console（暗色终端配置锁）
+  - id: toml_lock
+    theme: dark
+    style: flat
+    beats:
+      - 这四把锁在配置上拆成两层文件：管理员锁上限，运行态定细节。
+      - 上层 requirements.toml 只开放只读和工作区可写，禁止用户私自扩充域名白名单。
+      - 白名单只放行 GitHub 域名；pastebin、webhook 站点和一六九点二五四云元数据地址统统拉黑。
+      - 下层 config.toml 里，工作区目录可写、托管资产只读，存放私钥的 SSH 目录直接拒绝。
+      - 网络强制走受管代理，本地端口绑定、SOCKS5 和任意 Unix 套接字全部关死。
+      - Shell 环境还会剔除各类 GitHub 令牌，并默认关掉外部应用的破坏性与开放世界操作。
+
+  # ---------------------------------------------------------------- Scene 6 · auto_review · prodpage（母版：模型级动态审查）
+  - id: auto_review
+    theme: light
+    style: flat
+    beats:
+      - 前两层都是静态确定性代码；但模型越聪明，防御也越得跟着算力一起扩展。
+      - 如果每次越界都弹窗让人审，人很快会审批疲劳，看都不看就一路狂点同意。
+      - 所以第三道防线引入 Auto-review，派第二个 LLM 监控并审批主 agent 的动作。
+      - 按 OpenAI 对齐团队的数据，越界请求先由审查模型把关，拦住数据外泄等高危动作。
+      - 这能把打断人类的频率压低约两百倍，把人的精力真正留给高价值审批。
+      - 该能力已在 OpenClaw 和 Codex 原生支持，OpenAI 内部对所有 agent 动作强制开启。
+
+  # ---------------------------------------------------------------- Scene 7 · agent_identity · blueprint（工程蓝图：独立身份与服务账号）
+  - id: agent_identity
+    theme: blueprint
+    style: flat
+    beats:
+      - 第四道防线，是把 agent 身份和背后的人类身份拆开。
+      - 只有身份独立，才能准确审计操作、授权资源，分清动作是人点的还是 agent 自己干的。
+      - 新兴规范里，WAG 给 agent 独立的资源访问权，XAA 则通过 OAuth 委托替用户办事。
+      - 注意 agent 身份不等于服务账号：它应该带着自身身份行动，再通过绑定该身份的服务账号连外部系统。
+      - 在 OpenAI 内部，每只 OpenClaw 都有唯一身份并绑定 ChatGPT 服务账号，使用独立的推理凭证。
+      - 这样既能按身份挂插件、查审计，一旦异常还能直接关停推理开关紧急止损。
+
+  # ---------------------------------------------------------------- Scene 8 · observe_all · prodpage（母版：全量观测与日志锁死）
+  - id: observe_all
+    theme: light
+    style: flat
+    beats:
+      - 第五道防线是全量可观测性，完整覆盖 agent 从配置到行动的生命周期。
+      - 只有全链路留痕，遇到跑偏动作才能迅速追踪和检测。
+      - OpenAI 会记录两类全量日志：控制面的每次配置变更，以及 agent 的每一轮交互。
+      - 由于交互记录常含敏感信息，日志权限被严格锁死，仅供安全团队极少数人员调阅。
+
+  # ---------------------------------------------------------------- Scene 9 · oce_pilot · prodpage（母版：开源 OpenClaw Enterprise 预设）
+  - id: oce_pilot
+    theme: light
+    style: flat
+    beats:
+      - 企业落地常驻 agent 还在早期，最大痛点就是缺少现成的安全最佳实践。
+      - 为此 OpenAI 在开发者日发布了开源、厂商中立的控制面：OpenClaw Enterprise，简称 OCE。
+      - 用 OCE 搭配内置的 standard codex preset 预设档，上述多层防护就能开箱即用。
+      - 目前 OCE 处于试点阶段，计划在今年年底前推出正式的一点零版本。
+
+  # ---------------------------------------------------------------- Scene 10 · outro · prodpage（母版：五层纵深防御总览）
+  - id: outro
+    theme: light
+    style: flat
+    beats:
+      - 回看整套方案，OpenAI 管住五百多只小龙虾靠的是层层递进的纵深防御。
+      - 先拆开受信任的 Gateway 控制面与不受信任的 Harness 执行面。
+      - 再用 Codex 硬沙箱和双层配置锁死边界，叠加上抗疲劳的 Auto-review 模型审批。
+      - 最后用独立身份配服务账号管住权限开关，拿锁死权限的全量日志兜底。
+      - 当威胁可能来自内部跑偏，只有静态隔离加动态审查双管齐下，常驻 agent 才真正敢放手去跑。

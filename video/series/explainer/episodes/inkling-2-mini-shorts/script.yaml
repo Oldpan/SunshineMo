@@ -1,0 +1,184 @@
+# Inkling 2 Mini 循环架构与 Qwen 对比 · 竖屏版（1080×1920 @ 30fps）
+# 事实唯一来源：source/article.md（Notion 深度解析 + Thinking Machines / AA / vLLM / Goodfire 官方公开资料）
+# Phase 1 对齐配置：--dry 估算约 3 分钟出头，正式配音与全套动效待风格确认板通过后执行。
+meta:
+  title: 24层权重跑出48层深度！Inkling 2 Mini 循环架构拆解与千问对比
+  topic: Inkling 2 Mini 架构与对比
+  source: https://app.notion.com/p/41f1081a28be81c1993eff8ae6011004
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.08
+  scene_tail: 0.55
+  bgm: build/music/music.wav
+  bgm_db: -11
+
+readings:
+  权重: zhòng
+  重新: chóng
+  长文本: cháng
+  还抓: hái
+  还差: hái chā
+  执行: xíng
+  反直觉: jué
+  指数: shù
+  计算量: liàng
+  向量: liàng
+  量化: liàng
+  容量: liàng
+  字数: shù
+  省约: shěng
+  省权重: shěng zhòng
+  省显存: shěng
+  差距: chā
+  差出: chā
+
+lexicon:
+  "Inkling 2 Mini": "Inkling 二 Mini"
+  "Thinking Machines": "Thinking Machines"
+  "Qwen3.8-27B": "千问三点八 二十七 B"
+  "Qwen3.8-Flash-Next": "千问三点八 Flash Next"
+  "Flash-Next": "Flash Next"
+  "Artificial Analysis": "Artificial Analysis"
+  "DeepSWE": "Deep S W E"
+  "SWE-bench Pro": "S W E bench Pro"
+  "LongBench": "Long Bench"
+  "Prelude": "Prelude"
+  "Coda": "Coda"
+  "Block Attention Residuals": "Block Attention Residuals"
+  "Gated DeltaNet": "Gated DeltaNet"
+  "NVFP4": "N V F P 四"
+  "MXFP8": "M X F P 八"
+  "BF16": "B F 十六"
+  "MoE": "M O E"
+  "DSpark": "D Spark"
+  "RTX 5090": "R T X 五零九零"
+  "vLLM": "v L L M"
+  "SGLang": "S G Lang"
+  "Ollama Preview": "Ollama Preview"
+  "llama.cpp": "llama 点 C P P"
+  "GGUF": "G G U F"
+  "Goodfire": "Goodfire"
+  "Mac": "Mac"
+  "Kimi": "Kimi"
+  "26.4B": "二十六点四 B"
+  "3.4B": "三点四 B"
+  "5.4B": "五点四 B"
+  "27B": "二十七 B"
+  "180B": "一百八十 B"
+  "125B": "一百二十五 B"
+  "51B": "五十一 B"
+  "4B": "四 B"
+  "6B": "六 B"
+  "20GB": "二十 G B"
+  "32GB": "三十二 G B"
+  "128GB": "一百二十八 G B"
+  "1M": "一 M"
+  "64K": "六十四 K"
+  "32K": "三十二 K"
+  "KV": "K V"
+  "Q、K、V": "Q K V"
+
+scenes:
+  # ---------------------------------------------------------------- 1. hook · gallery 黑金展厅聚光灯
+  - id: hook
+    theme: gallery
+    data:
+      join: out
+    beats:
+      - text: 只有 24 层权重，凭什么跑出 48 层深度？刚开源的 Inkling 2 Mini 压进约 20GB，32GB Mac 就能跑。
+        say: 只有二十四层权重，凭什么跑出四十八层深度？刚开源的 Inkling 2 Mini 压进约二十 G B，三十二 G B Mac 就能跑。
+      - text: 更反直觉的是，它等效只算 5.4B，却在综合指数追平全稠密的千问 27B，总计算量能省约 2.8 倍。
+        say: 更反直觉的是，它等效只算五点四B，却在综合指数追平全稠密的千问二十七B，总计算量能省约二点八倍。
+      - text: 这期三分钟拆透它的循环跑法，以及跟千问 27B、千问 3.8 Flash Next 的真实差距。
+        say: 这期三分钟拆透它的循环跑法，以及跟千问二十七 B、千问 3.8 Flash-Next 的真实差距。
+
+  # ---------------------------------------------------------------- 2. loop_run · blueprint 工程蓝图（24 层怎么循环跑出 48 层深度）
+  - id: loop_run
+    theme: blueprint
+    data:
+      join: both
+    beats:
+      - text: 秘密在三段式结构：前 6 层 Prelude 进场初始化，后 6 层 Coda 收尾交卷，中间第 7 到 18 层固定连跑 3 遍！
+        say: 秘密在三段式结构：前六层 Prelude 进场初始化，后六层 Coda 收尾交卷，中间第七到十八层固定连跑三遍！
+      - text: 6 加 3 乘 12 再加 6，共跑 48 次层执行。消融证明循环中段比尾段在 28 项里赢了 27 项。
+        say: 六加三乘十二再加六，共跑四十八次层执行。消融证明循环中段比尾段在二十八项里赢了二十七项。
+      - 更巧的是，每轮都重新从相同的 Prelude 出发，不覆写主干，而是走独立旁路往里递消息。
+
+  # ---------------------------------------------------------------- 3. attn_res · particle 数字粒子（Block Attention Residuals + 跨轮门控 + 第 2027 维路标）
+  - id: attn_res
+    theme: particle
+    data:
+      join: both
+    beats:
+      - 每轮从头起跑，线索怎么跨轮接力？它靠源自 Kimi 团队的 Block Attention Residuals。
+      - text: 全网每 6 层成一块，第二轮起每层 Q、K、V 与 MoE 四路分别读取上轮块输出，再靠门控动态筛选混入比例。
+        say: 全网每六层成一块，第二轮起每层 Q、K、V 与 M O E 四路分别读取上轮块输出，再靠门控动态筛选混入比例。
+      - text: Goodfire 还抓到一个神细节：向量里第 2027 维像一枚路标灯，跑到 18 层亮起指路，三轮结束自动清零。
+        say: Goodfire 还抓到一个神细节：向量里第二千零二十七维像一枚路标灯，跑到十八层亮起指路，三轮结束自动清零。
+
+  # ---------------------------------------------------------------- 4. moe_precision · keynote 曜石黑 × 熔岩琥珀（专家剪枝 + 原生低比特 + 48组缓存与 DSpark）
+  - id: moe_precision
+    theme: keynote
+    data:
+      join: both
+    beats:
+      - text: 26.4B 怎么压进 20GB？每层从 384 专家剪到 128 个，每次仅唤醒 8 个，三遍循环等效 5.4B。
+        say: 二十六点四 B 怎么压进二十 G B？每层从三百八十四专家剪到一百二十八个，每次仅唤醒八个，三遍循环等效五点四 B。
+      - text: 前 20 层专家全程原生跑 4-bit NVFP4，后 4 层 8-bit MXFP8，直接加载没有量化掉点。
+        say: 前二十层专家全程原生跑四比特 N V F P 四，后四层八比特 M X F P 八，直接加载没有量化掉点。
+      - text: 但省权重不等于省显存缓存！每轮状态都不同，vLLM 必须开出 48 组逻辑 KV 与卷积缓存，再配 DSpark 投机解码提速。
+        say: 但省权重不等于省显存缓存！每轮状态都不同，v L L M 必须开出四十八组逻辑 K V 与卷积缓存，再配 DSpark 投机解码提速。
+
+  # ---------------------------------------------------------------- 5. arch_vs_qwen · editorial 瑞士红米白杂志排版（对比千问 27B 与 Flash-Next 架构路线）
+  - id: arch_vs_qwen
+    theme: editorial
+    data:
+      join: both
+    beats:
+      - text: 对比两款千问，三条路线高下立判。千问 27B 是 64 层稠密模型，每个字都跑满 27B，配 Gated DeltaNet 控长文。
+        say: 对比两款千问，三条路线高下立判。千问二十七 B 是六十四层稠密模型，每个字都跑满二十七 B，配 Gated DeltaNet 控长文。
+      - text: 千问 3.8 Flash Next 走超大总容路线：125B 主体配 51B 词表与 4B 预测头，总计约 180B，每字激活约 6B。
+        say: 千问 3.8 Flash-Next 走超大总容路线：一百二十五 B 主体配五十一 B 词表与四 B 预测头，总计约一百八十 B，每字激活约六 B。
+      - text: Mini 的 5.4B 激活虽然接近 Flash Next，但总权重只有 26.4B，本地内存门槛差出好几个档次。
+        say: Mini 的五点四 B 激活虽然接近 Flash-Next，但总权重只有二十六点四 B，本地内存门槛差出好几个档次。
+
+  # ---------------------------------------------------------------- 6. bench_advantage · data 数据叙事（跑分反超点、2.8倍算力节省与短板边界）
+  - id: bench_advantage
+    theme: data
+    data:
+      join: both
+    beats:
+      - text: 看实战成绩：Artificial Analysis 综合指数上，Mini 和千问 27B 同为 20 分，大容量 Flash Next 拿到 29 分。
+        say: 看实战成绩：Artificial Analysis 综合指数上，Mini 和千问二十七 B 同为二十分，大容量 Flash-Next 拿到二十九分。
+      - text: 代码 Agent 与长文本 Mini 非常能打：DeepSWE 48.2 胜 42.2，SWE-bench Pro v2 Hard 77.9 胜 73.8，LongBench v2 更是 66.9 反超 52.3。
+        say: 代码 Agent 与长文本 Mini 非常能打：Deep S W E 四十八点二胜四十二点二，S W E bench Pro Hard 七十七点九胜七十三点八，LongBench v2 更是六十六点九反超五十二点三。
+      - text: 独立评测发现，Mini 输出字数多出约 38%，但激活乘字数折算后，总计算量依然比千问 27B 低约 2.8 倍。
+        say: 独立评测发现，Mini 输出字数多出约三成八，但激活乘字数折算后，总计算量依然比千问二十七 B 低约二点八倍。
+      - text: 短板也诚实：拔掉 Python 后纯视觉与闭卷知识还差千问 27B 一截，中文多约束偏弱，靠搜索和工具找补。
+        say: 短板也诚实：拔掉 Python 后纯视觉与闭卷知识还差千问二十七 B 一截，中文多约束偏弱，靠搜索和工具找补。
+
+  # ---------------------------------------------------------------- 7. local_deploy · darkroom 红灯胶片暗房审片（本地运行与 1M 显存避坑）
+  - id: local_deploy
+    theme: darkroom
+    data:
+      join: both
+    beats:
+      - text: 本地部署方面，vLLM、SGLang 已有专用镜像，32GB 苹果芯片 Mac 可用 Ollama Preview 或新版 llama.cpp 跑 GGUF。
+        say: 本地部署方面，v L L M、S G Lang 已有专用镜像，三十二 G B 苹果芯片 Mac 可用 Ollama Preview 或新版 llama 点 c p p 跑 G G U F。
+      - text: 切记选适配 Mini 的专用分支；另外虽然标称 1M 上下文，但 BF16 下光 1M 的 48 组 KV 就要吃约 32GB。
+        say: 切记选适配 Mini 的专用分支；另外虽然标称一 M 上下文，但 B F 十六下光一 M 的四十八组 K V 就要吃约三十二 G B。
+      - text: 所以单卡 RTX 5090 配方会先把上限卡在 32K 到 64K，32GB 小卡别指望原生跑满 1M。
+        say: 所以单卡 R T X 五零九零配方会先把上限卡在三十二 K 到六十四 K，三十二 G B 小卡别指望原生跑满一 M。
+
+  # ---------------------------------------------------------------- 8. outro · editorial 杂志社论收尾（总结选型与收尾）
+  - id: outro
+    theme: editorial
+    data:
+      join: in
+    hold: 1.2
+    beats:
+      - Inkling 2 Mini 证明了模型能力、权重体积与单字计算深度可以拆开设计。
+      - text: 32GB 本地偏爱代码 Agent 选 Mini，128GB 大内存求稳与全能天花板还是 Flash Next，我是老潘，下期见。
+        say: 三十二 G B 本地偏爱代码 Agent 选 Mini，一百二十八 G B 大内存求稳与全能天花板还是 Flash-Next，我是老潘，下期见。

@@ -1,0 +1,204 @@
+# 常驻 Agent 五个原语 · 竖屏版（抖音 / 小红书 / 视频号），面向非技术观众（大白话讲透）
+# 事实出处 100% 忠于 ../always-on-primitives/source/article.md（William Hu《Building always-on agents》，2026-11-13）。
+# 1080×1920 母版：关键画面放 SAFE（x 100–960, y 330–1290），避开顶部导航区和底部字幕区（y 1300+）。
+# 分场画风推荐组合：母版 popflat 占 6/9 (66.7%) + 竖版插曲 pixel (loop) / blueprint (timers) / data (context_data)。
+meta:
+  title: 24 小时待命的 AI，其实大部分时间都在睡觉？Claude 官方拆解背后 5 个零件
+  topic: 常驻Agent五个元语（竖屏）
+  source: https://claude.com/resources/articles/building-always-on-agents
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.08
+  scene_tail: 0.3
+  bgm: build/music/music.wav
+  bgm_db: -11
+  # 全片高频动态卡点音效（已对齐 Qwen 龙安欢实测配音 build/timeline.json 精确帧号）
+  sfx:
+    - {at: "hook:10", sound: pop, db: -16}
+    - {at: "hook:66", sound: whoosh, db: -14}
+    - {at: "hook:72", sound: pop, db: -13}
+    - {at: "hook:119", sound: pop, db: -13}
+    - {at: "hook:294", sound: pop, db: -15}
+    - {at: "hook:342", sound: pop, db: -15}
+    - {at: "hook:406", sound: whoosh, db: -12}
+    - {at: "hook:412", sound: pop, db: -9}
+    - {at: "hook:550", sound: pop, db: -14}
+    - {at: "hook:636", sound: pop, db: -13}
+    - {at: "loop:10", sound: pop, db: -17}
+    - {at: "loop:78", sound: pop, db: -15}
+    - {at: "loop:214", sound: whoosh, db: -13}
+    - {at: "loop:322", sound: pop, db: -15}
+    - {at: "loop:389", sound: pop, db: -15}
+    - {at: "loop:428", sound: pop, db: -15}
+    - {at: "loop:474", sound: pop, db: -15}
+    - {at: "loop:507", sound: pop, db: -15}
+    - {at: "loop:551", sound: pop, db: -16}
+    - {at: "loop:601", sound: pop, db: -16}
+    - {at: "inbox:10", sound: pop, db: -15}
+    - {at: "inbox:174", sound: whoosh, db: -13}
+    - {at: "inbox:256", sound: pop, db: -11}
+    - {at: "inbox:306", sound: pop, db: -12}
+    - {at: "inbox:341", sound: whoosh, db: -13}
+    - {at: "inbox:435", sound: pop, db: -12}
+    - {at: "inbox:561", sound: pop, db: -14}
+    - {at: "timers:10", sound: pop, db: -16}
+    - {at: "timers:147", sound: pop, db: -14}
+    - {at: "timers:289", sound: pop, db: -14}
+    - {at: "timers:489", sound: whoosh, db: -13}
+    - {at: "timers:559", sound: pop, db: -14}
+    - {at: "memory:91", sound: pop, db: -15}
+    - {at: "memory:237", sound: pop, db: -15}
+    - {at: "memory:311", sound: pop, db: -15}
+    - {at: "memory:361", sound: pop, db: -15}
+    - {at: "memory:514", sound: pop, db: -15}
+    - {at: "memory:557", sound: pop, db: -15}
+    - {at: "memory:667", sound: whoosh, db: -14}
+    - {at: "memory:736", sound: pop, db: -13}
+    - {at: "context_data:48", sound: pop, db: -15}
+    - {at: "context_data:118", sound: pop, db: -14}
+    - {at: "context_data:147", sound: pop, db: -15}
+    - {at: "context_data:390", sound: whoosh, db: -13}
+    - {at: "context_data:476", sound: pop, db: -10}
+    - {at: "context_data:537", sound: pop, db: -14}
+    - {at: "context_data:611", sound: pop, db: -13}
+    - {at: "permissions:134", sound: pop, db: -13}
+    - {at: "permissions:177", sound: pop, db: -14}
+    - {at: "permissions:269", sound: pop, db: -14}
+    - {at: "permissions:330", sound: pop, db: -14}
+    - {at: "permissions:380", sound: pop, db: -12}
+    - {at: "permissions:541", sound: pop, db: -11}
+    - {at: "permissions:592", sound: whoosh, db: -13}
+    - {at: "outbox:10", sound: pop, db: -15}
+    - {at: "outbox:65", sound: pop, db: -16}
+    - {at: "outbox:127", sound: pop, db: -16}
+    - {at: "outbox:172", sound: pop, db: -15}
+    - {at: "outbox:250", sound: pop, db: -15}
+    - {at: "outbox:284", sound: pop, db: -15}
+    - {at: "outbox:414", sound: whoosh, db: -14}
+    - {at: "outbox:594", sound: pop, db: -12}
+    - {at: "outro:10", sound: pop, db: -15}
+    - {at: "outro:58", sound: pop, db: -15}
+    - {at: "outro:119", sound: pop, db: -15}
+    - {at: "outro:185", sound: pop, db: -15}
+    - {at: "outro:240", sound: whoosh, db: -13}
+    - {at: "outro:302", sound: pop, db: -13}
+    - {at: "outro:373", sound: pop, db: -14}
+    - {at: "outro:472", sound: pop, db: -9}
+
+readings:
+  长任务: cháng
+  降价: jiàng
+  省了: shěng
+  省四成: shěng
+  省钱: shěng
+  重复: chóng
+  重干: chóng
+  重试: chóng
+  重新: chóng
+  冲进: chōng
+  还会: hái
+  还能: hái
+  还有: hái
+  别处: chù
+  处理: chǔ
+  容量: liàng
+  背上: bēi
+
+lexicon:
+  "AI": "A I"
+  "Claude": "Claude"
+  "William Hu": "William Hu"
+  "Opus 5.5": "Opus 五点五"
+  "Opus 5": "Opus 五"
+  "run": "run"
+  "ID": "I D"
+  "instructions.md": "instructions 点 M D"
+  "index.md": "index 点 M D"
+  "reported.md": "reported 点 M D"
+  "notes": "notes"
+  "progress": "progress"
+
+scenes:
+  # ---------------------------------------------------------------- 1. hook · popflat 母版（4 拍：反常识钩子 + Opus 5.5 降本 78% + 五零件）
+  - id: hook
+    theme: pop
+    beats:
+      - 二十四小时待命的常驻 AI，其实大部分时间都在睡觉，一分钱不花。
+      - 这是 Claude 官方十一月十三号发的指南，作者是 William Hu。
+      - 它重新火起来，一是新模型更有分寸，二是算力大降价：官方自报，长任务编程测试上 Opus 5.5 比 Opus 5 省了百分之七十八，日常活也省四成。
+      - 怎么搭这套 AI 管家？官方拆成了五个好懂的基础零件。
+
+  # ---------------------------------------------------------------- 2. loop · pixel 像素游戏关卡（4 拍：窗口客服 vs 睡眠+唤醒四步循环 Fig 1）
+  - id: loop
+    theme: pixel
+    data: {join: both}
+    beats:
+      - 普通 AI 你问一句才动一下；常驻 AI 不用人盯，能跨对话主动干活。
+      - 它平时躺着休眠，来事才醒来跑一轮，官方叫一次运行 run。
+      - 醒来就走四步：收到事件，读出之前的存档，开动循环干活，再写回存档。
+      - 干完立刻睡回去，只留存档跨轮活着，靠一睡一醒无限循环。
+
+  # ---------------------------------------------------------------- 3. inbox · popflat 母版（4 拍：事件收件箱防撞车去重 Fig 2）
+  - id: inbox
+    theme: pop
+    beats:
+      - 第一个零件叫事件收件箱，专门防多路消息撞车。
+      - 你的消息、外部通知、定时任务要是全都直接冲进去叫它，撞一起就会抢着重干，崩溃还会丢单。
+      - 所以门口摆张收件箱表：接待员秒收登记，重复的唯一 ID 直接丢掉。
+      - 后台只留一个办事员取件，连发几条还能合并办，挂了换人也能接着重试。
+
+  # ---------------------------------------------------------------- 4. timers · blueprint 工程蓝图（4 拍：跟进闹钟与固定日程 Fig 3）
+  - id: timers
+    theme: blueprint
+    beats:
+      - 第二个零件是定时器，单独建张闹钟表，没人找也能到点自己醒。
+      - 一种是 AI 自己设的跟进闹钟，比如周四傍晚六点看对方回信没有。
+      - 另一种是你定的固定日程，比如周五早上九点发一份每日简报。
+      - 后台调度员定期看表，到点往收件箱塞字条叫醒它，固定日程翻到下一次。
+
+  # ---------------------------------------------------------------- 5. memory · popflat 母版（4 拍：两层文件夹记忆本 + 做梦整理 Fig 4）
+  - id: memory
+    theme: pop
+    beats:
+      - 每次醒来是新的一轮，怎么不失忆？第三个零件是持久文件夹记忆本。
+      - 第一层三页薄本每轮必读：instructions.md 记规矩，index.md 当目录，还有 reported.md 防重复汇报。
+      - 第二层两个厚夹子按需再翻：notes 存你的偏好，progress 记任务进度。
+      - 别处有的只记个门牌号；还能靠做梦机制回看旧记录，换掉过期事、找规律。
+
+  # ---------------------------------------------------------------- 6. context_data · data 数据叙事（4 拍：脑容量水位曲线对比 Fig 5）
+  - id: context_data
+    theme: data
+    beats:
+      - 为什么分两层？因为模型的脑容量窗口有上限，塞越多越贵。
+      - 官方水位图最底下是固定底座：提示词、工具和必读记忆，精简加缓存最省钱。
+      - 要是顺着老对话接着聊，把全部聊天记录背上，水位会一路飙高。
+      - 快满时要么浓缩成摘要，要么开新对话只带最近几条；要紧事平时就要写进记忆本。
+
+  # ---------------------------------------------------------------- 7. permissions · popflat 母版（4 拍：无人值守三道硬锁）
+  - id: permissions
+    theme: pop
+    beats:
+      - 半夜没人盯怎么防闯祸？第四个零件是权限闸门，靠三道硬锁把关。
+      - 第一道屋外密码代理：AI 请求不带密码，出门才由外面的代理填上；第二道自动模式安检，拦下危险动作换安全招。
+      - 第三道延迟调用暂停键：碰到批不批准退款这种事，当场存好会话弹卡问你。
+      - 你的答复变新事件流回收件箱接着干，等待期间办事员照样处理别的事。
+
+  # ---------------------------------------------------------------- 8. outbox · popflat 母版（4 拍：发件箱与打扰分寸 Fig 6）
+  - id: outbox
+    theme: pop
+    beats:
+      - 第五个零件叫发件箱，管后台干完怎么通知你，也管啥时候闭嘴。
+      - 每轮结束就三种结局：没事闭嘴，有结果发送，拿不准向你提问。
+      - 想控节奏或防报错，就先存进发件箱表，让投递员挑好送到你手上。
+      - 官方提醒：太吵烦人、太少漏事，用评测找平衡，先保持安静再慢慢赢得注意力。
+
+  # ---------------------------------------------------------------- 9. outro · popflat 母版（3 拍：五零件拼合闭环 Fig 7 + 总结收尾）
+  - id: outro
+    theme: pop
+    hold: 0.8
+    beats:
+      - 五个零件拼成闭环：定时器和收件箱管叫醒，记忆本和权限锁陪它干活，发件箱把结果送给你，你的回答又流回收件箱。
+      - 常驻 AI 从来不是死撑着不睡，而是靠这五个小零件，转起随叫随醒的循环。
+      - {text: 我是老潘，下期再见。, pause: 0.8}

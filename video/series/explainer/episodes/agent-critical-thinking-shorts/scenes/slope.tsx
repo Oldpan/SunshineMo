@@ -3,14 +3,14 @@
 // and the last beat points at a line of code nobody can explain.
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {Card, Mascot, Pin, Pow, Question, S, Spark, Stage, Sweat, Tag, Title, Tx, Wheel, Zzz, ease, grow, lerp, peel, slap, wiggle} from './common';
+import {Card, Agents, Mascot, Pin, Pow, Question, S, Stage, Sweat, Tag, Title, Tx, Wheel, Zzz, ease, grow, lerp, peel, slap, wiggle} from './common';
 
 const P = [
   {x: 220, y: 650},
   {x: 540, y: 890},
   {x: 860, y: 1130},
 ];
-const ROBOT = {x: 860, y: 560};
+const ROBOT = {x: 780, y: 580};
 const LABELS = [
   {t: '① 外包', sub: '你掌舵', bg: S.mint},
   {t: '② 顺延', sub: '照单全收', bg: S.yellow},
@@ -51,7 +51,7 @@ export const Slope: React.FC = () => {
       {/* the agent */}
       <Pin x={ROBOT.x} y={ROBOT.y} anim={{...slap(b[0], 14, 4), opacity: dim}}>
         <div style={{transform: `translateY(${wiggle(b[0] + b[1], 5, 28)}px)`}}>
-          <Spark s={210} t={b[0] + b[1] + b[2] + b[3]} glow={wheelGone ? 1 : 0} />
+          <Agents s={300} t={b[0] + b[1] + b[2] + b[3]} glow={wheelGone ? 1 : 0} />
         </div>
       </Pin>
       <Pin x={ROBOT.x - 4} y={ROBOT.y + 160} anim={{...grow(b[0], 16, 0.4), opacity: dim}}>

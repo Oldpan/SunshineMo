@@ -2,7 +2,7 @@
 // agent's ✕ bounces it back to Clawd, who holds the wheel; confetti and a wave to close.
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {Check, Confetti, Cross, Mascot, Pin, Pow, S, Spark, Stage, Tag, Title, Wheel, ease, grow, lerp, peel, shakeAt, slap, wiggle} from './common';
+import {Check, Confetti, Cross, Agents, Mascot, Pin, Pow, S, Stage, Tag, Title, Wheel, ease, grow, lerp, peel, shakeAt, slap, wiggle} from './common';
 
 export const Outro: React.FC = () => {
   const b = useBeats();
@@ -15,32 +15,32 @@ export const Outro: React.FC = () => {
         {b[1] >= 0 ? '留在你手里' : '可以外包'}
       </Title>
 
-      <Pin x={830} y={760} anim={{...slap(b[0], 6, 4), ...(b[1] >= 0 ? {} : {})}}>
+      <Pin x={740} y={740} anim={slap(b[0], 6, 4)}>
         <div style={{transform: `translateY(${wiggle(b[0], 5, 26)}px)`}}>
-          <Spark s={260} t={b[0] + b[1]} glow={f2 >= 1 ? 1 : 0} off={b[1] >= 0} />
+          <Agents s={340} t={b[0] + b[1]} glow={f2 >= 1 ? 1 : 0} off={b[1] >= 0} />
         </div>
       </Pin>
 
       {/* beat 0: two jobs fly into the agent */}
       {b[1] < 0 && (
         <>
-          <Pin x={lerp(250, 760, f1)} y={lerp(640, 740, f1) - Math.sin(f1 * Math.PI) * 90} anim={{...slap(b[0], 10, -4, 1.4), opacity: f1 >= 1 ? 0 : undefined}}>
+          <Pin x={lerp(250, 700, f1)} y={lerp(640, 740, f1) - Math.sin(f1 * Math.PI) * 90} anim={{...slap(b[0], 10, -4, 1.4), opacity: f1 >= 1 ? 0 : undefined}}>
             <Tag bg={S.white} size={56}>
               干活
             </Tag>
           </Pin>
-          <Pin x={lerp(250, 760, f2)} y={lerp(900, 770, f2) - Math.sin(f2 * Math.PI) * 90} anim={{...slap(b[0], 30, 4, 1.4), opacity: f2 >= 1 ? 0 : undefined}}>
+          <Pin x={lerp(250, 700, f2)} y={lerp(900, 770, f2) - Math.sin(f2 * Math.PI) * 90} anim={{...slap(b[0], 30, 4, 1.4), opacity: f2 >= 1 ? 0 : undefined}}>
             <Tag bg={S.white} size={56}>
               审查
             </Tag>
           </Pin>
           {f1 >= 1 && (
-            <Pin x={700} y={900} anim={slap(b[0], 44, 0, 1.8)}>
+            <Pin x={640} y={920} anim={slap(b[0], 44, 0, 1.8)}>
               <Check s={90} />
             </Pin>
           )}
           {f2 >= 1 && (
-            <Pin x={960} y={900} anim={slap(b[0], 76, 0, 1.8)}>
+            <Pin x={860} y={920} anim={slap(b[0], 76, 0, 1.8)}>
               <Check s={90} />
             </Pin>
           )}
@@ -57,7 +57,7 @@ export const Outro: React.FC = () => {
             </Tag>
           </Pin>
           <Pow x={470} y={940} f={b[1] - 8} n={16} r0={260} r1={420} seed={61} />
-          <Pin x={880} y={640} anim={slap(b[1], 20, 8, 2.2)}>
+          <Pin x={820} y={610} anim={slap(b[1], 20, 8, 2.2)}>
             <Cross s={140} p={ease(b[1], 22, 40)} />
           </Pin>
           <Mascot x={760} y={1170} size={300} pose={{arms: 'up', eyes: 'open'}} anim={grow(b[1], 0, 0.9)} />

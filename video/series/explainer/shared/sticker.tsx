@@ -208,19 +208,6 @@ export const Wheel: React.FC<Ic & {spin?: number}> = ({s = 120, style, spin = 0}
     <path d="M60 30 L60 14 M34 74 L20 82 M86 74 L100 82" {...L} strokeWidth="9" />
     <circle cx="60" cy="60" r="10" fill={S.ink} />
   </g>);
-/** The "agent": a big four-point sparkle with two satellite stars. `glow` 0..1 swells the satellites, `off` greys it out. */
-export const Spark: React.FC<Ic & {t?: number; glow?: number; off?: boolean}> = ({s = 200, style, t = 0, glow = 0, off = false}) => {
-  const star = (cx: number, cy: number, r: number, fill: string, w = 6) => (
-    <path d={`M${cx} ${cy - r} C${cx + r * 0.1} ${cy - r * 0.35} ${cx + r * 0.35} ${cy - r * 0.1} ${cx + r} ${cy} C${cx + r * 0.35} ${cy + r * 0.1} ${cx + r * 0.1} ${cy + r * 0.35} ${cx} ${cy + r} C${cx - r * 0.1} ${cy + r * 0.35} ${cx - r * 0.35} ${cy + r * 0.1} ${cx - r} ${cy} C${cx - r * 0.35} ${cy - r * 0.1} ${cx - r * 0.1} ${cy - r * 0.35} ${cx} ${cy - r} Z`} fill={fill} stroke={S.ink} strokeWidth={w} />
-  );
-  const pulse = 1 + 0.05 * Math.sin(t / 5);
-  return sv(s, style, <g transform={`rotate(${Math.sin(t / 22) * 8} 60 60) scale(${pulse})`} style={{transformOrigin: '60px 60px'}}>
-    {star(58, 64, 50, off ? S.grey : S.yellow, 7)}
-    {star(58, 64, 20, off ? S.white : S.white, 0)}
-    {star(100 + glow * 4, 22 - glow * 4, 14 + glow * 8, off ? S.grey : S.pink, 5)}
-    {star(18 - glow * 3, 100 + glow * 3, 11 + glow * 7, off ? S.grey : S.blue, 5)}
-  </g>);
-};
 export const Magnifier: React.FC<Ic> = ({s = 120, style}) =>
   sv(s, style, <>
     <path d="M78 78 L108 108" stroke={S.ink} strokeWidth="16" />

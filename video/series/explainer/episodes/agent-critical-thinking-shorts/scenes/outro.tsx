@@ -2,7 +2,7 @@
 // agent's ✕ bounces it back to Clawd, who holds the wheel; confetti and a wave to close.
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {Check, Confetti, Cross, Mascot, Pin, Pow, Robot, S, Stage, Tag, Title, Wheel, ease, grow, lerp, peel, shakeAt, slap, wiggle} from './common';
+import {Check, Confetti, Cross, Mascot, Pin, Pow, S, Spark, Stage, Tag, Title, Wheel, ease, grow, lerp, peel, shakeAt, slap, wiggle} from './common';
 
 export const Outro: React.FC = () => {
   const b = useBeats();
@@ -17,7 +17,7 @@ export const Outro: React.FC = () => {
 
       <Pin x={830} y={760} anim={{...slap(b[0], 6, 4), ...(b[1] >= 0 ? {} : {})}}>
         <div style={{transform: `translateY(${wiggle(b[0], 5, 26)}px)`}}>
-          <Robot s={250} eyes={b[1] >= 0 ? 'x' : f2 >= 1 ? 'happy' : 'open'} mouth={b[1] < 0} flap={wiggle(b[0], 6, 14)} />
+          <Spark s={260} t={b[0] + b[1]} glow={f2 >= 1 ? 1 : 0} off={b[1] >= 0} />
         </div>
       </Pin>
 

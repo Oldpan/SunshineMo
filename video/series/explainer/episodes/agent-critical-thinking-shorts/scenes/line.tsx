@@ -2,7 +2,7 @@
 // 能不能上线) drops in with a thud and Clawd keeps the wheel.
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {Check, Mascot, Pin, Pow, Robot, S, Stage, Tag, Title, Wheel, ease, grow, lerp, shakeAt, slap, wiggle} from './common';
+import {Check, Mascot, Pin, Pow, S, Spark, Stage, Tag, Title, Wheel, ease, grow, lerp, shakeAt, slap, wiggle} from './common';
 
 const drop = (f: number, delay: number, from = -420): React.CSSProperties => {
   const t = f - delay;
@@ -30,7 +30,7 @@ export const Line: React.FC = () => {
       </Pin>
       <Pin x={850} y={680} anim={slap(b[0], 10, 4)}>
         <div style={{transform: `translateY(${wiggle(b[0] + b[1], 4, 26)}px)`}}>
-          <Robot s={190} eyes={fly >= 1 ? 'happy' : 'open'} flap={wiggle(b[1], 6, 14)} />
+          <Spark s={200} t={b[0] + b[1]} glow={fly >= 1 ? 1 : 0} />
         </div>
       </Pin>
       <Pin x={lerp(290, 760, fly)} y={lerp(690, 700, fly) - Math.sin(fly * Math.PI) * 80} anim={{...slap(b[1], 14, 3, 1.4), opacity: fly >= 1 ? 0 : undefined}}>

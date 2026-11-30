@@ -2,7 +2,7 @@
 // 「？」 slaps over the whole thing — did you really look?
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {Card, Check, Mascot, Pin, Pow, Question, Robot, S, shakeAt, slap, squash, grow, peel, Title, Tx, Tag, ease, lerp, wiggle, Stage, Sweat} from './common';
+import {Card, Check, Mascot, Pin, Pow, Question, S, shakeAt, slap, squash, grow, peel, Title, Tx, Tag, ease, lerp, wiggle, Stage, Sweat} from './common';
 
 const ROWS = ['改完代码', '测试通过', '检查通过', '全部完成'];
 

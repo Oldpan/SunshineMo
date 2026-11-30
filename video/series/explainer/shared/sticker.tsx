@@ -208,19 +208,19 @@ export const Wheel: React.FC<Ic & {spin?: number}> = ({s = 120, style, spin = 0}
     <path d="M60 30 L60 14 M34 74 L20 82 M86 74 L100 82" {...L} strokeWidth="9" />
     <circle cx="60" cy="60" r="10" fill={S.ink} />
   </g>);
-export const Robot: React.FC<Ic & {eyes?: 'open' | 'happy' | 'x'; mouth?: boolean; flap?: number}> = ({s = 160, style, eyes = 'open', mouth = true, flap = 0}) =>
-  sv(s, style, <>
-    <path d="M60 14 L60 28" {...L} />
-    <circle cx="60" cy="12" r="8" fill={S.tomato} {...L} />
-    <rect x="14" y="28" width="92" height="74" rx="24" fill={S.blue} {...L} />
-    <rect x="26" y="40" width="68" height="40" rx="16" fill={S.white} {...L} />
-    {eyes === 'open' && <><circle cx="45" cy="60" r="7" fill={S.ink} /><circle cx="75" cy="60" r="7" fill={S.ink} /></>}
-    {eyes === 'happy' && <><path d="M37 64 Q45 52 53 64" fill="none" {...L} /><path d="M67 64 Q75 52 83 64" fill="none" {...L} /></>}
-    {eyes === 'x' && <><path d="M38 53 L52 67 M52 53 L38 67 M68 53 L82 67 M82 53 L68 67" {...L} strokeWidth="5" /></>}
-    {mouth && <path d="M50 90 Q60 98 70 90" fill="none" {...L} strokeWidth="5" />}
-    <path d={`M14 ${60 + flap} L2 ${72 + flap}`} {...L} strokeWidth="9" />
-    <path d={`M106 ${60 - flap} L118 ${72 - flap}`} {...L} strokeWidth="9" />
-  </>);
+/** The "agent": a big four-point sparkle with two satellite stars. `glow` 0..1 swells the satellites, `off` greys it out. */
+export const Spark: React.FC<Ic & {t?: number; glow?: number; off?: boolean}> = ({s = 200, style, t = 0, glow = 0, off = false}) => {
+  const star = (cx: number, cy: number, r: number, fill: string, w = 6) => (
+    <path d={`M${cx} ${cy - r} C${cx + r * 0.1} ${cy - r * 0.35} ${cx + r * 0.35} ${cy - r * 0.1} ${cx + r} ${cy} C${cx + r * 0.35} ${cy + r * 0.1} ${cx + r * 0.1} ${cy + r * 0.35} ${cx} ${cy + r} C${cx - r * 0.1} ${cy + r * 0.35} ${cx - r * 0.35} ${cy + r * 0.1} ${cx - r} ${cy} C${cx - r * 0.35} ${cy - r * 0.1} ${cx - r * 0.1} ${cy - r * 0.35} ${cx} ${cy - r} Z`} fill={fill} stroke={S.ink} strokeWidth={w} />
+  );
+  const pulse = 1 + 0.05 * Math.sin(t / 5);
+  return sv(s, style, <g transform={`rotate(${Math.sin(t / 22) * 8} 60 60) scale(${pulse})`} style={{transformOrigin: '60px 60px'}}>
+    {star(58, 64, 50, off ? S.grey : S.yellow, 7)}
+    {star(58, 64, 20, off ? S.white : S.white, 0)}
+    {star(100 + glow * 4, 22 - glow * 4, 14 + glow * 8, off ? S.grey : S.pink, 5)}
+    {star(18 - glow * 3, 100 + glow * 3, 11 + glow * 7, off ? S.grey : S.blue, 5)}
+  </g>);
+};
 export const Magnifier: React.FC<Ic> = ({s = 120, style}) =>
   sv(s, style, <>
     <path d="M78 78 L108 108" stroke={S.ink} strokeWidth="16" />

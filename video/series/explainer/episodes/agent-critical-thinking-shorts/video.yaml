@@ -1,0 +1,12 @@
+# 当 agent 替你干活时，别交出判断 — see `sm --help` for the fields
+title: 当 agent 替你干活时，别交出判断
+engine: narrated
+style: flat
+source: https://app.notion.com/p/4281081a28be816fa083f499f32fb099
+deliver:
+  drive: video_from_opus/当 agent 替你干活时，别交出判断
+  files:
+  - {from: out/agent-critical-thinking-shorts.mp4, as: 当 agent 替你干活时，别交出判断.mp4}
+  - {from: out/封面_16x9.png, as: 当 agent 替你干活时，别交出判断_封面_16x9.png}
+  - {from: out/封面_3x4.png, as: 当 agent 替你干活时，别交出判断_封面_3x4.png}
+  - {from: source/video.md, as: 介绍和文案.md}

@@ -14,7 +14,8 @@ meta:
   gap: 0.08
   scene_tail: 0.3
 
-readings: {}
+readings:
+  还握在: hái
 
 lexicon:
   "AI": "A I"

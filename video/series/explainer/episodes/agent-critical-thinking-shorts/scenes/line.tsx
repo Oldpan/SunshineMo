@@ -63,10 +63,10 @@ export const Line: React.FC = () => {
       <Pow x={300} y={1130} f={b[2] - 17} n={10} r0={130} r1={220} seed={51} />
       <Pow x={470} y={1280} f={b[2] - 47} n={10} r0={150} r1={250} seed={52} />
 
-      {b[2] >= 96 && (
+      {b[2] >= 124 && (
         <>
-          <Mascot x={850} y={1140} size={250} pose={{arms: 'up', eyes: 'wink'}} anim={slap(b[2], 96, 0, 1.5)} />
-          <Pin x={850} y={1175} anim={slap(b[2], 100, 0, 1.6)}>
+          <Mascot x={850} y={1140} size={250} pose={{arms: 'up', eyes: 'wink'}} anim={slap(b[2], 124, 0, 1.5)} />
+          <Pin x={850} y={1175} anim={slap(b[2], 128, 0, 1.6)}>
             <Wheel s={104} spin={wiggle(b[2], 8, 40)} />
           </Pin>
         </>

@@ -35,6 +35,11 @@ export const Hook: React.FC = () => {
               任务进度
             </Tx>
           </div>
+          <div style={{position: 'absolute', right: 30, top: 22}}>
+            <Tag bg={S.grey} size={28}>
+              示意
+            </Tag>
+          </div>
           {ROWS.map((t, i) => (
             <div key={t} style={{position: 'absolute', left: 36, top: 100 + i * 96, width: 708, height: 76, borderRadius: 22, background: S.cream, border: `5px solid ${S.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 26px', justifyContent: 'space-between'}}>
               <Tx size={40}>{t}</Tx>

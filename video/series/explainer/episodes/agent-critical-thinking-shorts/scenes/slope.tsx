@@ -11,6 +11,12 @@ const P = [
   {x: 860, y: 1130},
 ];
 const ROBOT = {x: 780, y: 580};
+// where each 「有道理」 lands relative to its stop (kept clear of the agent label and the stop labels)
+const TALK = [
+  [150, -130],
+  [-130, -125],
+  [-160, -180],
+];
 const LABELS = [
   {t: '① 外包', sub: '你掌舵', bg: S.mint},
   {t: '② 顺延', sub: '照单全收', bg: S.yellow},
@@ -132,7 +138,7 @@ export const Slope: React.FC = () => {
       {/* beat 4: "有道理" at every stop */}
       {b[4] >= 0 &&
         P.map((p, i) => (
-          <Pin key={i} x={p.x + (i === 2 ? -150 : 150)} y={p.y - 130} anim={{...slap(b[4], i * 16, i % 2 ? -6 : 6), opacity: dim}}>
+          <Pin key={i} x={p.x + TALK[i][0]} y={p.y + TALK[i][1]} anim={{...slap(b[4], i * 16, i % 2 ? -6 : 6), opacity: dim}}>
             <Tag bg={S.white} size={34}>
               有道理
             </Tag>
@@ -150,18 +156,18 @@ export const Slope: React.FC = () => {
               <div style={{position: 'absolute', left: 14, top: 34 + 2 * 58 - 14, width: 492, height: 52, borderRadius: 14, border: `5px solid ${S.tomato}`, boxSizing: 'border-box', opacity: 0.9 + wiggle(b[5], 0.1, 10)}} />
             </Card>
           </Pin>
-          <Pin x={560} y={1000} anim={slap(b[5], 14, 10, 2)}>
+          <Pin x={560} y={1000} anim={slap(b[5], 36, 10, 2)}>
             <Question s={150} />
           </Pin>
-          <Pin x={P[2].x + 60} y={pos.y - 160} anim={slap(b[5], 24, 0, 1.6)}>
+          <Pin x={P[2].x + 60} y={pos.y - 160} anim={slap(b[5], 52, 0, 1.6)}>
             <Sweat s={60} />
           </Pin>
-          <Pin x={330} y={940} anim={slap(b[5], 28, -4)}>
+          <Pin x={330} y={940} anim={slap(b[5], 64, -4)}>
             <Tag bg={S.tomato} color={S.white} size={40}>
               解释不清
             </Tag>
           </Pin>
-          <Pow x={560} y={1000} f={b[5] - 14} n={10} r0={100} r1={190} seed={23} />
+          <Pow x={560} y={1000} f={b[5] - 36} n={10} r0={100} r1={190} seed={23} />
         </>
       )}
     </Stage>

@@ -50,6 +50,7 @@ source env.sh
 | weight-space-programming-shorts | （竖屏 · 非技术向）AI 给 AI 动手术：只改 0.016% 的数字，千问数学答对率 7.9% 涨到 48.1% | Drive video_from_opus/权重空间编程（竖屏） |
 | agent-manager | Claude Code 团队的 Addy Osmani：天天用 AI 写代码，你已经是个经理了 | Drive video_from_opus/AI 让你成了经理 |
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
+| agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 72 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 
@@ -180,3 +181,14 @@ source env.sh
    - 字幕 `text:`（可带空格便于阅读）与 `say:` / `lexicon:` 分离；句中 `say:` 写 `二十七B` 或 `二十七亿`，不在数字与单位字母之间留空格，不在同短句重复同一个数字缩写。
    - **严禁仅凭 ASR 文本猜测放行 `cer > 0.05` / `<-- CHECK` 或异常停顿告警**：必须用 `read_file` 直接打开原始 `.wav` 听审。
    - 重配任何句子后，必须**同时用 `read_file` 听审新原始 `.wav` 与最终混音 MP4 抽出的对应片段**，确认既不卡顿也不含糊才能交付。
+
+`shared/sticker.tsx` + `shared/ailogos.tsx`：贴纸炸弹（竖屏），agent-critical-thinking-shorts 首用。画面里的一切都是带白边的模切贴纸（`Pin` + `cut()`：8 个方向的 drop-shadow 描白边，再加一层软投影），拍在奶油 / 粉彩的点阵「贴纸板」（`Stage`，点阵缓移 + 整场推镜 1.4%，没有静帧）上。动作词汇：`slap`（放大、带几度旋转拍上去再回弹）、`grow`、`peel`、`squash`、`shakeAt`（命中后抖屏）、`Pow` 火花、`Confetti`。吉祥物 `Mascot` 就是 Clawd（也做成贴纸）。`Agents` 是三个 agent 图标：OpenAI、Gemini 取 Simple Icons 的路径，Grok Bot 用引擎自带的 app 图标，不重画。
+
+- 贴纸要在旁白说到那个词时拍下来：配音出来后，用「静音分段 + 按字数摊时间」估每个分句在拍内的帧数，再排 `slap` 的延迟。按 `--dry` 估的时长排的动画会在拍尾来不及：outro 的第二个 ✓ 排在节拍结束之后，永远不出现，只有出每一拍结尾的静帧才发现。
+- 改旁白会改拍长：重配后重跑 build_timeline，再核对 `meta.sfx` 里按「拍起点 + 延迟 + 约 4 帧」算的帧数（每个贴纸一声 `pop`，音量 −10 到 −26 dB）。
+- 白边按像素透明度描：两张贴纸重叠时，上面那张的白边会盖住下面那张的字（封面里「判断」盖住「别交出」的下半截）。标题贴纸之间要留出间距，出放大帧看。
+- 封面没有 `useScene`，`Stage` 用不了：`poster.tsx` 自己画点阵底。
+- 画面里自编的界面（任务进度板、检查覆盖格）都盖「示意」角标。
+- 旁白比原文更满的地方，审稿时再对一遍原文：原文是「如果写测试时犯了跟写功能时一样的错」，旁白曾写成定论；原文是「大部分审查」，旁白曾漏掉「大部分」。
+- 英文人名在云端 TTS 里读法不稳（Addy Osmani 同一句两次分别听成 Eddie Ossmani、Eddie O'shaughnessy）：配音用 `say:` 写中文译名（阿迪·奥斯马尼），字幕保留英文；转写差异本身判不了读没读对，仍要人听。
+- `lexicon: "AI": "A I"` 会触发 check_tts 的 SPACED_LEXICON_VALUE（逐字母停顿）：不加词表，`say:` 里直接写 `AI`，与中文之间不留空格。

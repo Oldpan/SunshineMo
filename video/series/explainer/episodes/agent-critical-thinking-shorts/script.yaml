@@ -13,12 +13,62 @@ meta:
   height: 1920
   gap: 0.08
   scene_tail: 0.3
+  # slaps of the stickers (scene:frame = beat start + the slap's delay + ~4 frames)
+  sfx:
+    - {at: "hook:14", sound: pop, db: -22}
+    - {at: "hook:28", sound: pop, db: -26}
+    - {at: "hook:37", sound: pop, db: -26}
+    - {at: "hook:46", sound: pop, db: -26}
+    - {at: "hook:55", sound: pop, db: -26}
+    - {at: "hook:73", sound: pop, db: -22}
+    - {at: "hook:103", sound: pop, db: -13}
+    - {at: "hook:122", sound: pop, db: -20}
+    - {at: "hook:126", sound: pop, db: -13}
+    - {at: "hook:134", sound: pop, db: -17}
+    - {at: "hook:142", sound: pop, db: -22}
+    - {at: "slope:14", sound: pop, db: -22}
+    - {at: "slope:28", sound: pop, db: -24}
+    - {at: "slope:85", sound: pop, db: -20}
+    - {at: "slope:225", sound: pop, db: -20}
+    - {at: "slope:339", sound: pop, db: -16}
+    - {at: "slope:477", sound: pop, db: -24}
+    - {at: "slope:493", sound: pop, db: -24}
+    - {at: "slope:509", sound: pop, db: -24}
+    - {at: "slope:552", sound: pop, db: -20}
+    - {at: "slope:588", sound: pop, db: -14}
+    - {at: "slope:616", sound: pop, db: -20}
+    - {at: "green:14", sound: pop, db: -22}
+    - {at: "green:42", sound: pop, db: -14}
+    - {at: "green:95", sound: pop, db: -20}
+    - {at: "green:105", sound: pop, db: -20}
+    - {at: "green:140", sound: pop, db: -20}
+    - {at: "green:205", sound: pop, db: -20}
+    - {at: "green:227", sound: pop, db: -20}
+    - {at: "green:261", sound: pop, db: -22}
+    - {at: "green:289", sound: pop, db: -22}
+    - {at: "green:299", sound: pop, db: -22}
+    - {at: "green:309", sound: pop, db: -18}
+    - {at: "green:343", sound: pop, db: -14}
+    - {at: "habits:14", sound: pop, db: -22}
+    - {at: "habits:81", sound: pop, db: -18}
+    - {at: "habits:165", sound: pop, db: -18}
+    - {at: "habits:263", sound: pop, db: -18}
+    - {at: "line:14", sound: pop, db: -22}
+    - {at: "line:65", sound: pop, db: -20}
+    - {at: "line:129", sound: pop, db: -22}
+    - {at: "line:131", sound: pop, db: -20}
+    - {at: "line:144", sound: pop, db: -12}
+    - {at: "line:174", sound: pop, db: -12}
+    - {at: "line:255", sound: pop, db: -16}
+    - {at: "outro:14", sound: pop, db: -22}
+    - {at: "outro:44", sound: pop, db: -22}
+    - {at: "outro:84", sound: pop, db: -22}
+    - {at: "outro:106", sound: pop, db: -10}
+    - {at: "outro:120", sound: pop, db: -14}
+    - {at: "outro:157", sound: whoosh, db: -16}
 
 readings:
   还握在: hái
-
-lexicon:
-  "AI": "A I"
 
 scenes:
   # ------------------------------------------------------------------ 0 hook: green ticks, one glance, approved
@@ -47,7 +97,7 @@ scenes:
       - 还有个陷阱，叫绿勾。
       - 一个绿勾，只说明了一件事。
       - 它到底查了什么？又漏查了什么？
-      - 写测试和写功能的是同一个 AI，错也是同一个错，测试照样全绿。
+      - {text: 写测试和写功能的是同一个 AI，要是犯了同样的错，测试照样全绿。, say: 写测试和写功能的是同一个AI，要是犯了同样的错，测试照样全绿。}
 
   # ------------------------------------------------------------------ 3 three habits
   - id: habits
@@ -70,6 +120,6 @@ scenes:
   - id: outro
     theme: sticker
     beats:
-      - 干活可以外包，审查也能外包，
+      - 干活可以外包，大部分审查也能外包，
       - 唯独责任，外包不出去。
-      - 以上想法，来自 Addy Osmani 的文章。
+      - {text: 以上想法，来自 Addy Osmani 的文章。, say: 以上想法，来自阿迪·奥斯马尼的文章。}

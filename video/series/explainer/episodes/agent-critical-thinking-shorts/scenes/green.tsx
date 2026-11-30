@@ -16,23 +16,23 @@ export const Green: React.FC = () => {
   const y = lerp(820, 700, t1);
   const board = b[2] >= 0 && b[3] < 0;
   const pair = b[3] >= 0;
-  const sweep = ease(b[2], 24, 120);
+  const sweep = ease(b[2], 14, 66);
   return (
     <Stage bg={S.mint}>
       <Title y={400} size={86} anim={slap(b[0], 0, -2)}>
-        {pair ? '同一个错，照样全绿' : '陷阱：绿勾'}
+        {b[3] >= 80 ? '同样的错，照样全绿' : '陷阱：绿勾'}
       </Title>
 
-      <Pin x={x} y={y} anim={{...slap(b[0], 4, 0, 2), transform: pair ? `scale(${1 + 0.05 * Math.sin(b[3] / 5)})` : slap(b[0], 4, 0, 2).transform}}>
+      <Pin x={x} y={y} anim={{...slap(b[0], 28, 0, 2), transform: pair ? `scale(${1 + 0.05 * Math.sin(b[3] / 5)})` : slap(b[0], 28, 0, 2).transform}}>
         <Check s={s} />
       </Pin>
-      <Pow x={540} y={820} f={b[0] - 6} n={14} r0={250} r1={390} color={S.green} seed={31} />
+      <Pow x={540} y={820} f={b[0] - 30} n={14} r0={250} r1={390} color={S.green} seed={31} />
       {b[1] >= 0 && (
         <>
-          <Pin x={500} y={700} anim={slap(b[1], 12, 0, 1.8)}>
+          <Pin x={500} y={700} anim={slap(b[1], 20, 0, 1.8)}>
             <Tx size={110}>=</Tx>
           </Pin>
-          <Pin x={750} y={700} anim={slap(b[1], 18, 4, 1.8)}>
+          <Pin x={750} y={700} anim={slap(b[1], 30, 4, 1.8)}>
             <Tag bg={S.yellow} size={68} sub="只说明">
               1 件事
             </Tag>
@@ -62,12 +62,17 @@ export const Green: React.FC = () => {
               查了
             </Tag>
           </Pin>
-          <Pin x={470} y={900} anim={grow(b[2], 20, 0.4)}>
+          <Pin x={850} y={905} anim={grow(b[2], 8, 0.4)}>
+            <Tag bg={S.grey} size={28}>
+              示意
+            </Tag>
+          </Pin>
+          <Pin x={470} y={900} anim={grow(b[2], 40, 0.4)}>
             <Tag bg={S.grey} size={34}>
               没查
             </Tag>
           </Pin>
-          <Pin x={lerp(170, 860, sweep)} y={1090 + Math.sin(sweep * Math.PI * 3) * 80} anim={{...grow(b[2], 22, 0.4), transform: `rotate(${wiggle(b[2], 8, 20)}deg)`}}>
+          <Pin x={lerp(170, 860, sweep)} y={1090 + Math.sin(sweep * Math.PI * 3) * 80} anim={{...grow(b[2], 10, 0.4), transform: `rotate(${wiggle(b[2], 8, 20)}deg)`}}>
             <Magnifier s={190} />
           </Pin>
         </>
@@ -79,37 +84,37 @@ export const Green: React.FC = () => {
           <Pin x={290} y={1080} anim={slap(b[3], 0, -3, 1.5)}>
             <Card w={340} h={260} bg={S.white}>
               <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center'}}>
-                <Tx size={44}>写功能</Tx>
-              </div>
-              <div style={{position: 'absolute', left: 120, top: 100}}>
-                <Bug s={100} />
-              </div>
-            </Card>
-          </Pin>
-          <Pin x={790} y={1080} anim={slap(b[3], 14, 3, 1.5)}>
-            <Card w={340} h={260} bg={S.white}>
-              <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center'}}>
                 <Tx size={44}>写测试</Tx>
               </div>
-              <div style={{position: 'absolute', left: 120, top: 100}}>
+              <div style={{position: 'absolute', left: 120, top: 100, ...grow(b[3], 84, 0.2)}}>
                 <Bug s={100} />
               </div>
             </Card>
           </Pin>
-          <Pin x={540} y={1080} anim={slap(b[3], 24, 0, 2)}>
+          <Pin x={790} y={1080} anim={slap(b[3], 22, 3, 1.5)}>
+            <Card w={340} h={260} bg={S.white}>
+              <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center'}}>
+                <Tx size={44}>写功能</Tx>
+              </div>
+              <div style={{position: 'absolute', left: 120, top: 100, ...grow(b[3], 94, 0.2)}}>
+                <Bug s={100} />
+              </div>
+            </Card>
+          </Pin>
+          <Pin x={540} y={1080} anim={slap(b[3], 104, 0, 2)}>
             <Tx size={110}>=</Tx>
           </Pin>
-          <Pin x={540} y={900} anim={slap(b[3], 8, -2)}>
+          <Pin x={540} y={900} anim={slap(b[3], 56, -2)}>
             <Tag bg={S.lemon} size={40}>
               同一个 AI 写的
             </Tag>
           </Pin>
-          <Pin x={540} y={1250} anim={slap(b[3], 60, 2, 1.8)}>
+          <Pin x={540} y={1250} anim={slap(b[3], 138, 2, 1.8)}>
             <Tag bg={S.green} color={S.white} size={48}>
               ✓ 全绿
             </Tag>
           </Pin>
-          <Pow x={540} y={1250} f={b[3] - 60} n={10} r0={110} r1={200} color={S.green} seed={32} />
+          <Pow x={540} y={1250} f={b[3] - 138} n={10} r0={110} r1={200} color={S.green} seed={32} />
         </>
       )}
     </Stage>

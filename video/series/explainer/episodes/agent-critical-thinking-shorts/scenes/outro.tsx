@@ -7,8 +7,8 @@ import {Check, Confetti, Cross, Agents, Mascot, Pin, Pow, S, Stage, Tag, Title, 
 export const Outro: React.FC = () => {
   const b = useBeats();
   const sh = shakeAt(b[1], [6], 14);
-  const f1 = ease(b[0], 14, 44);
-  const f2 = ease(b[0], 46, 76);
+  const f1 = ease(b[0], 4, 30);
+  const f2 = ease(b[0], 42, 70);
   return (
     <Stage bg={S.lemon} shake={sh}>
       <Title y={400} size={84} anim={slap(b[0], 0, -2)}>
@@ -24,23 +24,23 @@ export const Outro: React.FC = () => {
       {/* beat 0: two jobs fly into the agent */}
       {b[1] < 0 && (
         <>
-          <Pin x={lerp(250, 700, f1)} y={lerp(640, 740, f1) - Math.sin(f1 * Math.PI) * 90} anim={{...slap(b[0], 10, -4, 1.4), opacity: f1 >= 1 ? 0 : undefined}}>
+          <Pin x={lerp(250, 700, f1)} y={lerp(640, 740, f1) - Math.sin(f1 * Math.PI) * 90} anim={{...slap(b[0], 0, -4, 1.4), opacity: f1 >= 1 ? 0 : undefined}}>
             <Tag bg={S.white} size={56}>
               干活
             </Tag>
           </Pin>
-          <Pin x={lerp(250, 700, f2)} y={lerp(900, 770, f2) - Math.sin(f2 * Math.PI) * 90} anim={{...slap(b[0], 30, 4, 1.4), opacity: f2 >= 1 ? 0 : undefined}}>
+          <Pin x={lerp(250, 700, f2)} y={lerp(900, 770, f2) - Math.sin(f2 * Math.PI) * 90} anim={{...slap(b[0], 38, 4, 1.4), opacity: f2 >= 1 ? 0 : undefined}}>
             <Tag bg={S.white} size={56}>
               审查
             </Tag>
           </Pin>
           {f1 >= 1 && (
-            <Pin x={640} y={920} anim={slap(b[0], 44, 0, 1.8)}>
+            <Pin x={640} y={920} anim={slap(b[0], 30, 0, 1.8)}>
               <Check s={90} />
             </Pin>
           )}
           {f2 >= 1 && (
-            <Pin x={860} y={920} anim={slap(b[0], 76, 0, 1.8)}>
+            <Pin x={860} y={920} anim={slap(b[0], 70, 0, 1.8)}>
               <Check s={90} />
             </Pin>
           )}

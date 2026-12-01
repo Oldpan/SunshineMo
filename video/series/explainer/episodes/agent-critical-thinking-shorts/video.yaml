@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 当 agent 替你干活时，别交出判断_竖屏_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 当 agent 替你干活时，别交出判断_竖屏_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/当 agent 替你干活时，别交出判断（竖屏）
+  url: https://drive.google.com/drive/folders/1g7BIZkQOjIC87GJuar50oOB3gLa1sZMY
+  files:
+  - {name: 当 agent 替你干活时，别交出判断_竖屏.mp4, id: 1bCOLzYk4dDWKFF7BdDb0Nag7TeWVWdsp, bytes: 28971028}
+  - {name: 当 agent 替你干活时，别交出判断_竖屏_封面_9x16.png, id: 1DgsEU9D2GtFCoqwwTUo7wp1HaQbM55vu, bytes: 570099}
+  - {name: 当 agent 替你干活时，别交出判断_竖屏_封面_3x4.png, id: 1KsGT_CixLpznb6UVqbSC4bEPUbnJM42s, bytes: 546955}
+  - {name: 当 agent 替你干活时，别交出判断_竖屏_封面_6x7.png, id: 1NpRJjhFm-59c-8gx_8-WSIE_4q64D9rb, bytes: 536736}
+  - {name: 介绍和文案.md, id: 16sk9QuarPsJuNBRyStOLoevcsOjauNAh, bytes: 2725}

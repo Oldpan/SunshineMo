@@ -13,59 +13,60 @@ meta:
   height: 1920
   gap: 0.08
   scene_tail: 0.3
-  # slaps of the stickers (scene:frame = beat start + the slap's delay + ~4 frames)
+  # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it also rewrites this list
+  # from its TABLE: scene:frame = beat start + offset).
   sfx:
-    - {at: "hook:14", sound: pop, db: -22}
-    - {at: "hook:28", sound: pop, db: -26}
-    - {at: "hook:37", sound: pop, db: -26}
-    - {at: "hook:46", sound: pop, db: -26}
-    - {at: "hook:55", sound: pop, db: -26}
-    - {at: "hook:73", sound: pop, db: -22}
-    - {at: "hook:103", sound: pop, db: -13}
-    - {at: "hook:122", sound: pop, db: -20}
-    - {at: "hook:126", sound: pop, db: -13}
-    - {at: "hook:134", sound: pop, db: -17}
-    - {at: "hook:142", sound: pop, db: -22}
-    - {at: "slope:14", sound: pop, db: -22}
-    - {at: "slope:28", sound: pop, db: -24}
-    - {at: "slope:85", sound: pop, db: -20}
-    - {at: "slope:197", sound: pop, db: -20}
-    - {at: "slope:311", sound: pop, db: -16}
-    - {at: "slope:425", sound: pop, db: -24}
-    - {at: "slope:441", sound: pop, db: -24}
-    - {at: "slope:457", sound: pop, db: -24}
-    - {at: "slope:500", sound: pop, db: -20}
-    - {at: "slope:536", sound: pop, db: -14}
-    - {at: "slope:564", sound: pop, db: -20}
-    - {at: "green:14", sound: pop, db: -22}
-    - {at: "green:46", sound: pop, db: -14}
-    - {at: "green:86", sound: pop, db: -20}
-    - {at: "green:96", sound: pop, db: -20}
-    - {at: "green:131", sound: pop, db: -20}
-    - {at: "green:196", sound: pop, db: -20}
-    - {at: "green:218", sound: pop, db: -20}
-    - {at: "green:252", sound: pop, db: -22}
-    - {at: "green:280", sound: pop, db: -22}
-    - {at: "green:290", sound: pop, db: -22}
-    - {at: "green:300", sound: pop, db: -18}
-    - {at: "green:334", sound: pop, db: -14}
-    - {at: "habits:14", sound: pop, db: -22}
-    - {at: "habits:81", sound: pop, db: -18}
-    - {at: "habits:165", sound: pop, db: -18}
-    - {at: "habits:263", sound: pop, db: -18}
-    - {at: "line:14", sound: pop, db: -22}
-    - {at: "line:65", sound: pop, db: -20}
-    - {at: "line:129", sound: pop, db: -22}
-    - {at: "line:131", sound: pop, db: -20}
-    - {at: "line:144", sound: pop, db: -12}
-    - {at: "line:174", sound: pop, db: -12}
-    - {at: "line:255", sound: pop, db: -16}
-    - {at: "outro:14", sound: pop, db: -22}
-    - {at: "outro:44", sound: pop, db: -22}
-    - {at: "outro:84", sound: pop, db: -22}
-    - {at: "outro:106", sound: pop, db: -10}
-    - {at: "outro:120", sound: pop, db: -14}
-    - {at: "outro:134", sound: pop, db: -16}
+    - {at: "hook:14", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "hook:28", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "hook:37", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "hook:46", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "hook:55", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "hook:73", sound: build/sfx/slap_b.wav, db: -22}
+    - {at: "hook:103", sound: build/sfx/wood_b.wav, db: -18}
+    - {at: "hook:126", sound: build/sfx/slap_c.wav, db: -16}
+    - {at: "hook:142", sound: build/sfx/wood_a.wav, db: -24}
+    - {at: "slope:14", sound: build/sfx/slap_a.wav, db: -22}
+    - {at: "slope:28", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "slope:85", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "slope:197", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "slope:311", sound: build/sfx/slap_b.wav, db: -18}
+    - {at: "slope:425", sound: build/sfx/wood_a.wav, db: -25}
+    - {at: "slope:441", sound: build/sfx/wood_b.wav, db: -25}
+    - {at: "slope:457", sound: build/sfx/wood_c.wav, db: -25}
+    - {at: "slope:500", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "slope:536", sound: build/sfx/slap_c.wav, db: -18}
+    - {at: "slope:564", sound: build/sfx/slap_b.wav, db: -20}
+    - {at: "green:14", sound: build/sfx/slap_a.wav, db: -22}
+    - {at: "green:46", sound: build/sfx/ding.wav, db: -18}
+    - {at: "green:46", sound: build/sfx/slap_b.wav, db: -22}
+    - {at: "green:96", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "green:131", sound: build/sfx/slap_b.wav, db: -20}
+    - {at: "green:196", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "green:218", sound: build/sfx/slap_b.wav, db: -20}
+    - {at: "green:252", sound: build/sfx/slap_c.wav, db: -22}
+    - {at: "green:280", sound: build/sfx/wood_a.wav, db: -24}
+    - {at: "green:290", sound: build/sfx/wood_b.wav, db: -24}
+    - {at: "green:300", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "green:334", sound: build/sfx/ding.wav, db: -17}
+    - {at: "habits:14", sound: build/sfx/slap_a.wav, db: -22}
+    - {at: "habits:81", sound: build/sfx/slap_b.wav, db: -19}
+    - {at: "habits:165", sound: build/sfx/slap_c.wav, db: -19}
+    - {at: "habits:263", sound: build/sfx/slap_a.wav, db: -19}
+    - {at: "line:14", sound: build/sfx/slap_a.wav, db: -22}
+    - {at: "line:65", sound: build/sfx/slap_b.wav, db: -20}
+    - {at: "line:129", sound: build/sfx/tick3.wav, db: -22}
+    - {at: "line:129", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "line:144", sound: build/sfx/thud.wav, db: -14}
+    - {at: "line:174", sound: build/sfx/thud.wav, db: -13}
+    - {at: "line:255", sound: build/sfx/ding.wav, db: -18}
+    - {at: "line:255", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "outro:14", sound: build/sfx/slap_a.wav, db: -22}
+    - {at: "outro:44", sound: build/sfx/tick1.wav, db: -22}
+    - {at: "outro:84", sound: build/sfx/tick3.wav, db: -22}
+    - {at: "outro:106", sound: build/sfx/thud.wav, db: -13}
+    - {at: "outro:106", sound: build/sfx/slap_c.wav, db: -16}
+    - {at: "outro:120", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "outro:134", sound: build/sfx/confetti.wav, db: -18}
 
 scenes:
   # ------------------------------------------------------------------ 0 hook: green ticks, one glance, approved

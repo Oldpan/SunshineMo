@@ -185,7 +185,8 @@ source env.sh
 `shared/sticker.tsx` + `shared/ailogos.tsx`：贴纸炸弹（竖屏），agent-critical-thinking-shorts 首用。画面里的一切都是带白边的模切贴纸（`Pin` + `cut()`：8 个方向的 drop-shadow 描白边，再加一层软投影），拍在奶油 / 粉彩的点阵「贴纸板」（`Stage`，点阵缓移 + 整场推镜 1.4%，没有静帧）上。动作词汇：`slap`（放大、带几度旋转拍上去再回弹）、`grow`、`peel`、`squash`、`shakeAt`（命中后抖屏）、`Pow` 火花、`Confetti`。吉祥物 `Mascot` 就是 Clawd（也做成贴纸）。`Agents` 是三个 agent 图标：OpenAI、Gemini 取 Simple Icons 的路径，Grok Bot 用引擎自带的 app 图标，不重画。
 
 - 贴纸要在旁白说到那个词时拍下来：配音出来后，用「静音分段 + 按字数摊时间」估每个分句在拍内的帧数，再排 `slap` 的延迟。按 `--dry` 估的时长排的动画会在拍尾来不及：outro 的第二个 ✓ 排在节拍结束之后，永远不出现，只有出每一拍结尾的静帧才发现。
-- 改旁白会改拍长：重配后重跑 build_timeline，再核对 `meta.sfx` 里按「拍起点 + 延迟 + 约 4 帧」算的帧数（每个贴纸一声 `pop`，音量 −10 到 −26 dB）。
+- 音效不用引擎自带的 `pop`（短促的正弦「噗」，听着廉价，连排更像机关枪）。本期的 `sfx.py` 用代码合成一套：贴纸「啪」（低频闷响 + 带通噪声 + 点击声，三种音高轮用）、绿勾的上行木琴音、重物「咚」、木块「笃」、彩带拉炮，按 `TABLE` 里的「拍内偏移」写进 `meta.sfx`（`sound: build/sfx/*.wav`）。顺序：`python3 sfx.py`（先生成 wav）→ synth → build_timeline → `python3 sfx.py`（按新时间轴改帧数）→ build_timeline。改旁白会改拍长，必须重跑这两步。
+- 只换音效不用重渲画面：重跑 build_timeline 得到新的 `build/public/narration.wav`，再 `ffmpeg -i out/x.mp4 -i build/public/narration.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/y.mp4`（wav 比视频长 1 秒，要加 `-shortest`）。渲染进行中不要跑 build_timeline：它会重建 `build/public`，而且和渲染抢 CPU 时，背景音闪避里的 `np.convolve` 会慢到几十分钟。
 - 白边按像素透明度描：两张贴纸重叠时，上面那张的白边会盖住下面那张的字（封面里「判断」盖住「别交出」的下半截）。标题贴纸之间要留出间距，出放大帧看。
 - 封面没有 `useScene`，`Stage` 用不了：`poster.tsx` 自己画点阵底。
 - 画面里自编的界面（任务进度板、检查覆盖格）都盖「示意」角标。

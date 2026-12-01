@@ -23,10 +23,10 @@ export const Green: React.FC = () => {
         {b[3] >= 80 ? '同样的错，照样全绿' : '陷阱：绿勾'}
       </Title>
 
-      <Pin x={x} y={y} anim={{...slap(b[0], 28, 0, 2), transform: pair ? `scale(${1 + 0.05 * Math.sin(b[3] / 5)})` : slap(b[0], 28, 0, 2).transform}}>
+      <Pin x={x} y={y} anim={{...slap(b[0], 32, 0, 2), transform: pair ? `scale(${1 + 0.05 * Math.sin(b[3] / 5)})` : slap(b[0], 32, 0, 2).transform}}>
         <Check s={s} />
       </Pin>
-      <Pow x={540} y={820} f={b[0] - 30} n={14} r0={250} r1={390} color={S.green} seed={31} />
+      <Pow x={540} y={820} f={b[0] - 34} n={14} r0={250} r1={390} color={S.green} seed={31} />
       {b[1] >= 0 && (
         <>
           <Pin x={500} y={700} anim={slap(b[1], 20, 0, 1.8)}>

@@ -66,7 +66,7 @@ export const Outro: React.FC = () => {
           </Pin>
         </>
       )}
-      {b[2] >= 0 && <Confetti f={b[2]} seed={63} />}
+      {b[1] >= 38 && <Confetti f={b[1] - 38} seed={63} />}
     </Stage>
   );
 };

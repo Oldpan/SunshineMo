@@ -32,9 +32,9 @@ export const Slope: React.FC = () => {
   const stage = b[3] >= 0 ? 3 : b[2] >= 0 ? 2 : 1;
   const last = b[5] >= 0;
   const dim = last ? 0.35 : 1;
-  const eyes = stage === 3 && t2 >= 1 ? 'closed' : 'open';
+  const eyes = stage === 3 && b[3] >= 70 ? 'closed' : 'open';
   const cy = pos.y - 38;
-  const wheelGone = b[3] >= 4;
+  const wheelGone = b[3] >= 24;
   return (
     <Stage bg={S.sky}>
       <Title y={390} size={80} anim={slap(b[0], 0, -2)}>
@@ -68,7 +68,7 @@ export const Slope: React.FC = () => {
 
       {/* task card to the agent (beat 1) */}
       {b[1] >= 0 && b[2] < 0 && (
-        <Pin x={lerp(P[0].x + 60, ROBOT.x - 90, ease(b[1], 40, 70))} y={lerp(cy - 20, ROBOT.y + 20, ease(b[1], 40, 70)) - Math.sin(ease(b[1], 40, 70) * Math.PI) * 60} anim={{...grow(b[1], 36, 0.4), opacity: ease(b[1], 70, 80) > 0.9 ? 0 : 1}}>
+        <Pin x={lerp(P[0].x + 60, ROBOT.x - 90, ease(b[1], 28, 56))} y={lerp(cy - 20, ROBOT.y + 20, ease(b[1], 28, 56)) - Math.sin(ease(b[1], 28, 56) * Math.PI) * 60} anim={{...grow(b[1], 24, 0.4), opacity: ease(b[1], 56, 64) > 0.9 ? 0 : 1}}>
           <Tag bg={S.white} size={34}>
             任务
           </Tag>
@@ -98,7 +98,7 @@ export const Slope: React.FC = () => {
 
       {/* Clawd */}
       <Mascot x={pos.x} y={cy} size={240} pose={{eyes, arms: stage === 1 ? 'one-up' : 'down', feet: moving ? 'left' : 'both'}} hop={moving} anim={grow(b[0], 4, 0.4)} />
-      {stage === 3 && t2 >= 1 && (
+      {stage === 3 && b[3] >= 70 && (
         <Pin x={pos.x + 90} y={pos.y - 150} anim={{opacity: dim}} shadow={false}>
           <Zzz f={b[3]} size={56} />
         </Pin>
@@ -110,8 +110,8 @@ export const Slope: React.FC = () => {
           <Wheel s={118} />
         </Pin>
       )}
-      {b[3] >= 4 && b[4] < 0 && (
-        <Pin x={lerp(pos.x, ROBOT.x - 110, ease(b[3], 4, 30))} y={lerp(cy + 34, ROBOT.y + 30, ease(b[3], 4, 30))} anim={{transform: `rotate(${ease(b[3], 4, 30) * 300}deg)`}}>
+      {b[3] >= 24 && b[4] < 0 && (
+        <Pin x={lerp(pos.x, ROBOT.x - 110, ease(b[3], 24, 50))} y={lerp(cy + 34, ROBOT.y + 30, ease(b[3], 24, 50))} anim={{transform: `rotate(${ease(b[3], 24, 50) * 300}deg)`}}>
           <Wheel s={118} />
         </Pin>
       )}

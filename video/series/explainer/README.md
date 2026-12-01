@@ -50,7 +50,7 @@ source env.sh
 | weight-space-programming-shorts | （竖屏 · 非技术向）AI 给 AI 动手术：只改 0.016% 的数字，千问数学答对率 7.9% 涨到 48.1% | Drive video_from_opus/权重空间编程（竖屏） |
 | agent-manager | Claude Code 团队的 Addy Osmani：天天用 AI 写代码，你已经是个经理了 | Drive video_from_opus/AI 让你成了经理 |
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
-| agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 72 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
+| agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 68 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 
@@ -191,4 +191,6 @@ source env.sh
 - 画面里自编的界面（任务进度板、检查覆盖格）都盖「示意」角标。
 - 旁白比原文更满的地方，审稿时再对一遍原文：原文是「如果写测试时犯了跟写功能时一样的错」，旁白曾写成定论；原文是「大部分审查」，旁白曾漏掉「大部分」。
 - 英文人名在云端 TTS 里读法不稳（Addy Osmani 同一句两次分别听成 Eddie Ossmani、Eddie O'shaughnessy）：配音用 `say:` 写中文译名（阿迪·奥斯马尼），字幕保留英文；转写差异本身判不了读没读对，仍要人听。
+- check_tts 的 SLOW_CPS 多半是冒号 / 逗号处的停顿拉的（实听确认过）。引擎没有单句语速，别动全局 `tempo`（整片都变）：去掉冒号、少一个逗号、「第一层，外包：」写成「第一层外包，」、「还有个」写成「还有一个」，单句能短 8–15%（4.58 → 3.80 秒），告警清零。云端 TTS 同一文本每次合成的时长也会浮动 ±5%，重配后要重新测各分句帧数、重排动画。
+- 结尾直接收在最后一句：引擎已经在整片末尾多留 1 秒，再给最后一个场景加 `hold` 会拖得很长，0.4 秒够彩带落完。
 - `lexicon: "AI": "A I"` 会触发 check_tts 的 SPACED_LEXICON_VALUE（逐字母停顿）：不加词表，`say:` 里直接写 `AI`，与中文之间不留空格。

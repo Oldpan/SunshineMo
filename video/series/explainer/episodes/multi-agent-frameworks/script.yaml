@@ -1,0 +1,171 @@
+# 四个多 agent 协同框架：T3 Code、Orca、Paseo、herdr（横版，约 5 分钟）
+# 资料只取官方 README 和官方文档，见 source/article.md（复核只认这份）；不是实测，片中会明说。
+# 画风：shared/stickerh.tsx（贴纸炸弹的 16:9 版），场景在浅色贴纸板和深色贴纸板之间交替；
+# 四个项目的吉祥物 / Logo 和官方界面截图当贴纸贴上去（T3 图标、Orca 虎鲸、Paseo 标志、herdr 的羊）。
+meta:
+  title: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选
+  topic: 四个多 agent 协同框架对比
+  source: https://github.com/pingdotgg/t3code
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1920
+  height: 1080
+  gap: 0.12
+  scene_tail: 0.4
+
+readings:
+  协调: tiáo
+  还停在: hái
+  还想: hái
+  长在: zhǎng
+
+lexicon:
+  "T3 Code": "T三 Code"
+  "Orca": "奥尔卡"
+  "Paseo": "帕赛欧"
+  "herdr": "赫德"
+  "Herdr": "赫德"
+  "herdr-core": "赫德 core"
+  "worktree": "work tree"
+  "MCP": "M C P"
+  "OSC 7501": "O S C 七五零一"
+  "MIT": "M I T"
+  "daemon": "daemon"
+  "hc": "H C"
+  "diff": "diff"
+  "skill": "skill"
+  "PR": "P R"
+  "TUI": "T U I"
+
+scenes:
+  # ------------------------------------------------------------------ 0 hook (light)
+  - id: hook
+    theme: sticker
+    beats:
+      - 一个 agent 写代码，你盯着就行。
+      - 同时开五个呢？谁在跑，谁卡住了，谁改乱了文件？
+      - 于是出现了一类新工具，专门管 agent。
+      - 今天把最常见的四个放在一起讲：T3 Code、Orca、Paseo 和 herdr。
+      - 核心机制、相同点、不同点，还有各自的短板，一次讲清楚。
+
+  # ------------------------------------------------------------------ 1 what they are (dark)
+  - id: what
+    theme: stickerdark
+    beats:
+      - 先说清楚，这四个都不是模型，也不是新的编码 agent。
+      - 它们管的，是你电脑上已经装好的 Claude Code、Codex 这类 agent。
+      - 要解决四件事：怎么并行不打架，怎么隔离，谁在等你，人不在电脑前怎么办。
+      - 四个项目，给出的答案并不一样。
+
+  # ------------------------------------------------------------------ 2 T3 Code (light)
+  - id: t3
+    theme: sticker
+    beats:
+      - 先看 T3 Code。
+      - 它给自己的定位是，编码 agent 的开源控制面。
+      - 自己不带模型，驱动你已经登录的 agent。
+      - Claude Code、Codex、OpenCode 都能接，不转卖 token。
+      - 一个 server，桌面、网页、手机看到的是同一批 thread。
+      - 在工位上开个头，躺在沙发上用手机点批准。
+      - 每个 thread 可以用自己的 worktree。
+      - 改完审 diff，一个按钮提交、推送、开 PR。
+      - 权限分四档，从逐条批准到完全放开。
+      - 协作上，Claude 能把任务交给 Codex。
+      - 外部 agent 也能通过 MCP，启动和读取它的 thread。
+      - 它的取舍是，新 thread 默认就是完全放开权限。
+      - 另外官方说审查精力有限，新功能要先在讨论区通过。
+
+  # ------------------------------------------------------------------ 3 Orca (dark)
+  - id: orca
+    theme: stickerdark
+    beats:
+      - 再看 Orca。
+      - 它的口号是，装在 agent IDE 里的机器人。
+      - 核心单位是 worktree，每个任务一份独立的仓库副本。
+      - 多个 agent 并排干活，不会踩到彼此的文件。
+      - 任何命令行 agent 都能跑，聊天界面和原生终端可以来回切。
+      - 审查做得细，在 diff 的某一行写批注，再发回给 agent。
+      - 编排上，一个协调 agent 把大任务拆开，
+      - 拉起 worker 在各自的工作区干活，再把结果带回来。
+      - worker 还能再拉 worker，默认嵌套四层。
+      - 不过文档把这块标成了实验功能。
+      - 还有 Bots，在 Slack、Linear 或 GitHub 里提需求，
+      - bot 用你自己的 Claude Code 或 Codex 去做，回来交一个 PR。
+      - 它的短板是功能铺得很宽，官方自己说每天发版，清单永远落后。
+
+  # ------------------------------------------------------------------ 4 Paseo (light)
+  - id: paseo
+    theme: sticker
+    beats:
+      - 第三个，Paseo。
+      - 它是一个开源的 agent 开发环境。
+      - 本机跑一个 daemon，桌面、手机、网页和命令行，都是它的客户端。
+      - 每个任务一个 workspace，自带 worktree、终端、diff 和浏览器。
+      - 它最特别的是编排，agent 自己能建 worktree，拉起别的 agent，
+      - 还能跨 provider 跟它们对话。
+      - 自带三个 skill：交接、顾问和委员会。
+      - 交接，比如 Claude 做计划，Codex 来实现。
+      - 委员会，拉两个观点对立的 agent，一起做根因分析。
+      - 手机端是完整应用，远程走可选的端到端加密 relay。
+      - 没有遥测，也不强制登录。
+      - 它的提醒是，官方说项目由一个人开发，
+      - 插件能访问 daemon 所在的机器，只装你信任的。
+
+  # ------------------------------------------------------------------ 5 herdr (dark)
+  - id: herdr
+    theme: stickerdark
+    beats:
+      - 最后是 herdr。
+      - 它从给 agent 用的终端复用器起步，现在分成了几层。
+      - 底层是 herdr-core，让终端一直活着的运行时，命令叫 hc。
+      - 上面是桌面 app，再加 iPhone、iPad 和安卓的手机端。
+      - 手机通过 SSH 直连你的机器，中间没有它的服务器，也不用账号。
+      - 关掉窗口，终端和 agent 照样在 core 里运行。
+      - 它不包装 agent，跑的就是真终端。
+      - 谁在跑、谁做完了、谁在等你，由程序通过 OSC 7501 这个开放协议自己报告。
+      - 协作靠 hc 命令：一个 agent 可以拉起另一个，发消息，等它做完再读结果。
+      - 布局和插件都是纯文件，让 agent 帮你改。
+      - 官网上社区分享的布局已有七百多个。
+      - 它的限制是，状态显示要 agent 支持协议，版本号还停在零点九。
+
+  # ------------------------------------------------------------------ 6 what they share (light)
+  - id: same
+    theme: sticker
+    beats:
+      - 把四个放在一起，先看相同点。
+      - 第一，都不卖模型，用你自己已经登录的 agent。
+      - 第二，都支持多家 agent，Claude Code 和 Codex 都在列表里。
+      - 第三，四个都有手机端，人不在电脑前也能接着管。
+      - 第四，都在做 agent 指挥 agent，只是做法各不相同。
+      - 许可也很接近，T3 Code 和 Orca 是 MIT，Paseo 和 herdr 是 Apache 二点零。
+
+  # ------------------------------------------------------------------ 7 how they differ (dark)
+  - id: diff
+    theme: stickerdark
+    beats:
+      - 再看不同点，先看四句话定位。
+      - T3 Code 是统一的界面，Orca 是并行工作台，Paseo 是一体化环境，herdr 是终端运行时。
+      - 协作的做法差别最大。
+      - T3 Code 靠交接和 MCP，Orca 有 Run、Task 和 worker，
+      - Paseo 内置交接、顾问和委员会，herdr 用 hc 命令来拉起、发消息、等结果。
+      - 官方自己写明的限制也各不相同。
+      - T3 Code 默认权限最松，Orca 的编排是实验功能，Paseo 由一个人维护，herdr 还没到一点零。
+
+  # ------------------------------------------------------------------ 8 which one (light)
+  - id: pick
+    theme: sticker
+    beats:
+      - 怎么选，看你想把控制权放在哪一层。
+      - 想要一个统一、顺手的界面，多端同步，选 T3 Code。
+      - 想把派活、审 diff、提 PR 都放进一个工具，还想从 Slack 触发，选 Orca。
+      - 想让 agent 自己调度别的 agent，又要手机随时看，选 Paseo。
+      - 本来就长在终端里，想要终端不死、多台机器一个侧栏，选 herdr。
+      - 这是我按官方文档做的归纳，没有做实测对比。
+
+  # ------------------------------------------------------------------ 9 sign-off (dark)
+  - id: outro
+    theme: stickerdark
+    hold: 0.4
+    beats:
+      - agent 越多，越需要一个看得清、管得住的地方。
+      - 这四个项目更新很快，以上内容截至二零二六年十二月，以官方文档为准。

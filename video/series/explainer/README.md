@@ -51,6 +51,7 @@ source env.sh
 | agent-manager | Claude Code 团队的 Addy Osmani：天天用 AI 写代码，你已经是个经理了 | Drive video_from_opus/AI 让你成了经理 |
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
 | agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 68 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
+| multi-agent-frameworks | （横版）T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（贴纸炸弹 16:9，浅色 / 深色场景交替，官方 Logo 和界面截图，约 5 分钟） | Drive video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选 |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 

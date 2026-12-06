@@ -43,19 +43,19 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
       <Title x={560} y={152} size={118} anim={slap(b[0], 5, 2)}>
         {br.name}
       </Title>
-      <Pin x={470} y={262} anim={slap(b[tl], 0, -2, 1.3)}>
+      <Pin x={470} y={262} anim={slap(b[tl], 0, -2, 1.3)} r={19}>
         <Tag bg={br.color} size={38}>
           {cfg.tagline}
         </Tag>
       </Pin>
 
       {/* official UI */}
-      <Pin x={1380} y={shotY} anim={{...slap(b[cfg.shotBeat], 0, rot, 1.35), ...(b[cfg.shotBeat] > 30 ? {transform: `rotate(${rot + wiggle(b[cfg.shotBeat], 0.35, 90)}deg) scale(1)`} : {})}}>
+      <Pin x={1380} y={shotY} r={26} anim={{...slap(b[cfg.shotBeat], 0, rot, 1.35), ...(b[cfg.shotBeat] > 30 ? {transform: `rotate(${rot + wiggle(b[cfg.shotBeat], 0.35, 90)}deg) scale(1)`} : {})}}>
         <Shot src={br.ui} w={shotW} h={shotH} f={b[cfg.shotBeat]} frame={S.ink} />
       </Pin>
       <Pow x={1380} y={shotY} f={b[cfg.shotBeat] - 4} n={12} r0={Math.round(shotW * 0.52)} r1={Math.round(shotW * 0.52) + 90} color={br.color === S.lemon ? S.ink : br.color} seed={5} />
       {cfg.phone && (
-        <Pin x={1760} y={shotY + shotH / 2 - phoneH / 2 + 40} anim={slap(b[cfg.phone.beat], 0, 4, 1.5)}>
+        <Pin x={1760} y={shotY + shotH / 2 - phoneH / 2 + 40} anim={slap(b[cfg.phone.beat], 0, 4, 1.5)} r={30}>
           <img src={PHONE.src} style={{width: phoneW, height: phoneH, display: 'block', borderRadius: 30, border: `6px solid ${S.ink}`, boxSizing: 'border-box'}} />
         </Pin>
       )}
@@ -66,7 +66,7 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
         const rotC = i % 2 === 0 ? -1.2 : 1;
         return (
           <React.Fragment key={it.title}>
-            <Pin x={70 + CARD_W / 2} y={y} anim={slap(b[it.beat], 0, rotC, 1.4)}>
+            <Pin x={70 + CARD_W / 2} y={y} anim={slap(b[it.beat], 0, rotC, 1.4)} r={28}>
               <Card w={CARD_W} h={CARD_H} r={28}>
                 <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 22, background: br.color, borderRight: `5px solid ${S.ink}`}} />
                 <div style={{position: 'absolute', left: 50, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
@@ -82,7 +82,7 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
         );
       })}
       {(cfg.stamps ?? []).map((st) => (
-        <Pin key={st.text} x={70 + CARD_W - 40} y={TOP + st.item * (CARD_H + GAP) + 6} anim={slap(b[st.beat], 0, 8, 2)}>
+        <Pin key={st.text} x={70 + CARD_W - 40} y={TOP + st.item * (CARD_H + GAP) + 6} anim={slap(b[st.beat], 0, 8, 2)} r={15}>
           <Tag bg={st.bg ?? S.yellow} size={30}>
             {st.text}
           </Tag>
@@ -90,7 +90,7 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
       ))}
 
       {/* the catch */}
-      <Pin x={1380} y={cfg.brand === 'herdr' ? 836 : 856} anim={slap(b[cfg.weak.beat], 0, -3, 1.8)}>
+      <Pin x={1380} y={cfg.brand === 'herdr' ? 836 : 856} anim={slap(b[cfg.weak.beat], 0, -3, 1.8)} r={20}>
         <Tag bg={S.tomato} color={S.white} size={40} sub="短板 / 限制">
           {cfg.weak.text}
         </Tag>

@@ -57,7 +57,7 @@ export const Hook: React.FC = () => {
         const anim = slap(b[bi], d, i % 2 ? 2.5 : -2.5, 1.5);
         const pl = peel(b[2], i * 3, (i - 2) * 60, -420, (i - 2) * 6);
         return (
-          <Pin key={i} x={x} y={i === 2 && b[1] < 0 ? 480 : 520} anim={{...anim, transform: `${anim.transform} ${pl.transform}`, opacity: Math.min(Number(anim.opacity ?? 1), Number(pl.opacity ?? 1))}}>
+          <Pin key={i} r={22} x={x} y={i === 2 && b[1] < 0 ? 480 : 520} anim={{...anim, transform: `${anim.transform} ${pl.transform}`, opacity: Math.min(Number(anim.opacity ?? 1), Number(pl.opacity ?? 1))}}>
             <div style={{transform: `scale(${i === 2 ? big : 1})`}}>
               <Win i={i} f={b[1]} />
             </div>
@@ -78,7 +78,7 @@ export const Hook: React.FC = () => {
         </>
       )}
       {/* the category */}
-      <Pin x={960} y={320} anim={slap(b[2], 4, -2, 1.7)}>
+      <Pin x={960} y={320} r={32} anim={slap(b[2], 4, -2, 1.7)}>
         <Tag bg={S.white} size={64} sub="多 agent 协同框架">
           {b[3] >= 0 ? '四个常用的' : '管 agent 的工具'}
         </Tag>
@@ -87,7 +87,7 @@ export const Hook: React.FC = () => {
       {ORDER.map((k, i) => (
         <React.Fragment key={k}>
           <LogoPin id={k} x={390 + i * 380} y={600} s={190} anim={slap(b[3], 6 + i * 14, i % 2 ? 4 : -4, 1.6)} />
-          <Pin x={390 + i * 380} y={748} anim={slap(b[3], 14 + i * 14, 0, 1.4)}>
+          <Pin x={390 + i * 380} y={748} r={19} anim={slap(b[3], 14 + i * 14, 0, 1.4)}>
             <Tag bg={BRANDS[k].color} size={38}>
               {names[i]}
             </Tag>
@@ -96,7 +96,7 @@ export const Hook: React.FC = () => {
         </React.Fragment>
       ))}
       {['核心机制', '相同点', '不同点', '短板'].map((t, i) => (
-        <Pin key={t} x={390 + i * 380} y={868} anim={slap(b[4], i * 12, i % 2 ? 2 : -2, 1.5)}>
+        <Pin key={t} r={20} x={390 + i * 380} y={868} anim={slap(b[4], i * 12, i % 2 ? 2 : -2, 1.5)}>
           <Tag bg={[S.pink, S.mint, S.sky, S.peach][i]} size={40}>
             {t}
           </Tag>
@@ -156,7 +156,7 @@ export const What: React.FC = () => {
       {ORDER.map((k, i) => (
         <React.Fragment key={k}>
           <LogoPin id={k} x={390 + i * 380} y={380} s={190} anim={slap(b[3], 6 + i * 12, i % 2 ? 4 : -4, 1.6)} />
-          <Pin x={390 + i * 380} y={528} anim={slap(b[3], 14 + i * 12, 0, 1.4)}>
+          <Pin x={390 + i * 380} y={528} r={19} anim={slap(b[3], 14 + i * 12, 0, 1.4)}>
             <Tag bg={BRANDS[k].color} size={38}>
               {names[i]}
             </Tag>
@@ -164,7 +164,7 @@ export const What: React.FC = () => {
         </React.Fragment>
       ))}
       {PROBLEMS.map((t, i) => (
-        <Pin key={t} x={330 + i * 420} y={730} anim={slap(b[2], 18 + i * 52, i % 2 ? 1.5 : -1.5, 1.5)}>
+        <Pin key={t} r={30} x={330 + i * 420} y={730} anim={slap(b[2], 18 + i * 52, i % 2 ? 1.5 : -1.5, 1.5)}>
           <Card w={390} h={150} r={30}>
             <div style={{position: 'absolute', left: 22, top: 0, bottom: 0, display: 'flex', alignItems: 'center', gap: 20}}>
               <div style={{width: 62, height: 62, borderRadius: 31, background: [S.green, S.sky, S.yellow, S.pink][i], border: `5px solid ${S.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -205,7 +205,7 @@ export const Same: React.FC = () => {
         const y = i < 2 ? 360 : 640;
         return (
           <React.Fragment key={it.title}>
-            <Pin x={x} y={y} anim={slap(b[it.beat], 0, i % 2 ? 1.5 : -1.5, 1.45)}>
+            <Pin x={x} y={y} r={36} anim={slap(b[it.beat], 0, i % 2 ? 1.5 : -1.5, 1.45)}>
               <Card w={840} h={226} r={36}>
                 <div style={{position: 'absolute', left: 36, top: 0, bottom: 0, display: 'flex', alignItems: 'center', gap: 30}}>
                   <Check s={112} p={ease(b[it.beat], 8, 20)} />
@@ -290,7 +290,7 @@ export const Diff: React.FC = () => {
       {ORDER.map((k, i) => (
         <React.Fragment key={k}>
           <LogoPin id={k} x={COLX[i] - 110} y={150} s={104} anim={slap(b[0], 4 + i * 8, i % 2 ? 3 : -3, 1.5)} />
-          <Pin x={COLX[i] + 50} y={150} anim={slap(b[0], 10 + i * 8, 0, 1.4)}>
+          <Pin x={COLX[i] + 50} y={150} r={18} anim={slap(b[0], 10 + i * 8, 0, 1.4)}>
             <Tag bg={BRANDS[k].color} size={36}>
               {names[i]}
             </Tag>
@@ -299,13 +299,13 @@ export const Diff: React.FC = () => {
       ))}
       {ROWS.map((row, r) => (
         <React.Fragment key={row.label}>
-          <Pin x={135} y={ROWY[r]} anim={slap(b[labelBeat[r]], 0, -3, 1.5)}>
+          <Pin x={135} y={ROWY[r]} r={22} anim={slap(b[labelBeat[r]], 0, -3, 1.5)}>
             <Tag bg={r === 2 ? S.tomato : S.yellow} color={r === 2 ? S.white : S.ink} size={44} style={{padding: '12px 30px'}}>
               {row.label}
             </Tag>
           </Pin>
           {row.cells.map(([t, sub], i) => (
-            <Pin key={t} x={COLX[i]} y={ROWY[r]} anim={slap(b[row.beats[i]], Math.max(0, Math.round(row.delay[i] * sc.beats[row.beats[i]].duration) - 4), (i + r) % 2 ? 1.2 : -1.2, 1.4)}>
+            <Pin key={t} r={30} x={COLX[i]} y={ROWY[r]} anim={slap(b[row.beats[i]], Math.max(0, Math.round(row.delay[i] * sc.beats[row.beats[i]].duration) - 4), (i + r) % 2 ? 1.2 : -1.2, 1.4)}>
               <Card w={384} h={168} r={30} bg={row.bg}>
                 <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
                   <Tx size={t.length > 12 ? 30 : t.length > 8 ? 36 : 42}>{t}</Tx>
@@ -319,7 +319,7 @@ export const Diff: React.FC = () => {
           ))}
         </React.Fragment>
       ))}
-      <Pin x={1560} y={900} anim={slap(b[6], Math.round(0.8 * sc.beats[6].duration), 2, 1.5)}>
+      <Pin x={1560} y={900} r={15} anim={slap(b[6], Math.round(0.8 * sc.beats[6].duration), 2, 1.5)}>
         <Tag bg={S.grey} size={30}>
           限制一栏只引用官方自己写明的
         </Tag>
@@ -344,7 +344,7 @@ export const Pick: React.FC = () => {
         怎么选？看控制权放哪一层
       </Title>
       {PICKS.map((p, i) => (
-        <Pin key={p.k} x={960} y={300 + i * 160} anim={slap(b[i + 1], 0, i % 2 ? 1 : -1, 1.4)}>
+        <Pin key={p.k} r={34} x={960} y={300 + i * 160} anim={slap(b[i + 1], 0, i % 2 ? 1 : -1, 1.4)}>
           <Card w={1640} h={132} r={34}>
             <div style={{position: 'absolute', left: 26, top: 0, bottom: 0, display: 'flex', alignItems: 'center', gap: 28}}>
               <Logo id={p.k} s={92} />
@@ -361,7 +361,7 @@ export const Pick: React.FC = () => {
           </Card>
         </Pin>
       ))}
-      <Pin x={1440} y={890} anim={slap(b[5], 0, -3, 1.8)}>
+      <Pin x={1440} y={890} r={17} anim={slap(b[5], 0, -3, 1.8)}>
         <Tag bg={S.grey} size={34}>
           按官方文档归纳 · 非实测
         </Tag>
@@ -381,7 +381,7 @@ export const Outro: React.FC = () => {
       {ORDER.map((k, i) => (
         <LogoPin key={k} id={k} x={390 + i * 380} y={610} s={190} anim={{...slap(b[0], 14 + i * 12, i % 2 ? 4 : -4, 1.6)}} />
       ))}
-      <Pin x={960} y={846} anim={slap(b[1], 0, 1, 1.5)}>
+      <Pin x={960} y={846} r={18} anim={slap(b[1], 0, 1, 1.5)}>
         <Tag bg={S.white} size={36}>
           资料：四个项目的官方仓库与文档 · 截至 2026 年 12 月
         </Tag>

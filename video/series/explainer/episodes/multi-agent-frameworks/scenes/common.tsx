@@ -48,7 +48,7 @@ export const Logo: React.FC<{id: BrandId; s?: number}> = ({id, s = 160}) => {
 };
 
 export const LogoPin: React.FC<{id: BrandId; x: number; y: number; s?: number; anim?: React.CSSProperties}> = ({id, x, y, s = 160, anim}) => (
-  <Pin x={x} y={y} anim={anim} o={Math.max(5, s * 0.035)}>
+  <Pin x={x} y={y} anim={anim} o={Math.max(5, s * 0.035)} r={s * 0.22}>
     <Logo id={id} s={s} />
   </Pin>
 );

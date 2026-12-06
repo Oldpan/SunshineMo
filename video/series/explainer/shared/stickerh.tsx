@@ -8,12 +8,27 @@ import React from 'react';
 import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
 import {THEMES} from '@atv/lib/theme';
 import {prog, useScene} from '@atv/lib/timing';
-import {S, rng, clamp01, Title as TitleP} from './sticker';
+import {S, rng, clamp01, Title as TitleP, Pin as PinP} from './sticker';
 
 export * from './sticker';
 // local declarations below shadow the portrait-only ones re-exported from ./sticker
 /** Headline printed on the sheet — centred on the 1920 canvas unless `x` says otherwise. */
 export const Title: React.FC<React.ComponentProps<typeof TitleP>> = (props) => <TitleP x={960} {...props} />;
+/**
+ * Die-cut wrapper. With `r` (the child's border radius) the white border + shadow are a box-shadow, which is far cheaper
+ * to render than the 9-layer drop-shadow filter and looks the same on rounded rectangles; without `r` (text, circles,
+ * odd shapes) it falls back to the filter version.
+ */
+export const Pin: React.FC<{x: number; y: number; anim?: React.CSSProperties; o?: number; shadow?: boolean; r?: number; style?: React.CSSProperties; children: React.ReactNode}> = ({x, y, anim, o = 4, shadow = true, r, style, children}) => {
+  if (r === undefined) return <PinP x={x} y={y} anim={anim} o={o} shadow={shadow} style={style}>{children}</PinP>;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0, ...style}}>
+      <div style={{position: 'absolute', left: 0, top: 0, transform: 'translate(-50%, -50%)'}}>
+        <div style={{...anim, display: 'block', borderRadius: r, boxShadow: `0 0 0 ${o}px #fff${shadow ? ', 0 9px 10px rgba(43,33,64,0.30)' : ''}`}}>{children}</div>
+      </div>
+    </div>
+  );
+};
 export const W = 1920;
 export const H = 1080;
 export const DARK = '#1E1736';

@@ -65,7 +65,7 @@ scenes:
       - {text: Claude Code、Codex、OpenCode 都能接，不转卖 token。, say: 像 Claude Code 和 Codex 这些，都能接，而且不转卖 token。}
       - 一个 server，桌面、网页、手机看到的是同一批 thread。
       - 在工位上开个头，躺在沙发上用手机点批准。
-      - {text: 每个 thread 都可以用自己的 worktree。, say: 每个对话线程，都可以用自己独立的 work tree。}
+      - {text: 每个 thread 都可以用自己的 worktree。, say: 每个对话线程，都可以有自己独立的工作副本，也就是 work tree。}
       - 改完审 diff，一个按钮提交、推送、开 PR。
       - 权限分四档，从逐条批准到完全放开。
       - 协作上，Claude 能把任务交给 Codex。

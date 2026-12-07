@@ -319,11 +319,6 @@ export const Diff: React.FC = () => {
           ))}
         </React.Fragment>
       ))}
-      <Pin x={1560} y={900} r={15} anim={slap(b[6], Math.round(0.8 * sc.beats[6].duration), 2, 1.5)}>
-        <Tag bg={S.grey} size={30}>
-          限制一栏只引用官方自己写明的
-        </Tag>
-      </Pin>
     </Stage>
   );
 };
@@ -361,11 +356,6 @@ export const Pick: React.FC = () => {
           </Card>
         </Pin>
       ))}
-      <Pin x={1440} y={890} r={17} anim={slap(b[5], 0, -3, 1.8)}>
-        <Tag bg={S.grey} size={34}>
-          按官方文档归纳 · 非实测
-        </Tag>
-      </Pin>
     </Stage>
   );
 };
@@ -381,9 +371,9 @@ export const Outro: React.FC = () => {
       {ORDER.map((k, i) => (
         <LogoPin key={k} id={k} x={390 + i * 380} y={610} s={190} anim={{...slap(b[0], 14 + i * 12, i % 2 ? 4 : -4, 1.6)}} />
       ))}
-      <Pin x={960} y={846} r={18} anim={slap(b[1], 0, 1, 1.5)}>
-        <Tag bg={S.white} size={36}>
-          资料：四个项目的官方仓库与文档 · 截至 2026 年 12 月
+      <Pin x={960} y={846} r={34} anim={slap(b[1], 0, 1, 1.6)}>
+        <Tag bg={S.yellow} size={64} style={{padding: '14px 56px'}}>
+          我是老潘，下期再见
         </Tag>
       </Pin>
       <Confetti f={b[1] - 8} cx={960} cy={520} />

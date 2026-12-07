@@ -1,12 +1,18 @@
 // The four project profiles: configs for the shared <Profile> template. Beat numbers follow script.yaml.
 import React from 'react';
 import {Profile, ProfileCfg} from './profile';
+import {T3Demo} from './demo-t3';
+import {OrcaDemo} from './demo-orca';
+import {PaseoDemo} from './demo-paseo';
+import {HerdrDemo} from './demo-herdr';
 
 const T3: ProfileCfg = {
   brand: 't3',
   dark: false,
   tagline: '编码 agent 的开源控制面',
-  shotBeat: 2,
+  shotBeat: 1,
+  demo: T3Demo,
+  demoBeat: 2,
   items: [
     {beat: 3, title: '接各家 agent', sub: 'Claude Code · Codex · OpenCode…，不转卖 token'},
     {beat: 4, title: '一个 server，多端同步', sub: '桌面 · 网页 · iOS · Android 看同一批 thread'},
@@ -22,6 +28,8 @@ const ORCA: ProfileCfg = {
   dark: true,
   tagline: '装在 agent IDE 里的机器人',
   shotBeat: 1,
+  demo: OrcaDemo,
+  demoBeat: 2,
   items: [
     {beat: 2, title: 'worktree 为核心', sub: '每个任务一份独立的仓库副本'},
     {beat: 4, title: '任何命令行 agent', sub: 'Chat 界面 ⇄ 原生终端，来回切换'},
@@ -38,6 +46,8 @@ const PASEO: ProfileCfg = {
   dark: false,
   tagline: '开源的 agent 开发环境',
   shotBeat: 1,
+  demo: PaseoDemo,
+  demoBeat: 2,
   items: [
     {beat: 2, title: '本机 daemon + 多客户端', sub: '桌面 · 手机 · 网页 · 命令行'},
     {beat: 3, title: '一个任务一个 workspace', sub: 'worktree · 终端 · diff · 浏览器'},
@@ -53,7 +63,8 @@ const HERDR: ProfileCfg = {
   dark: true,
   tagline: '给 agent 用的终端运行时',
   shotBeat: 1,
-  phone: {beat: 3},
+  demo: HerdrDemo,
+  demoBeat: 2,
   items: [
     {beat: 2, title: 'herdr-core（hc）', sub: '让终端一直活着的运行时'},
     {beat: 3, title: '桌面 app + 手机端', sub: 'iPhone · iPad · Android，SSH 直连、无账号'},

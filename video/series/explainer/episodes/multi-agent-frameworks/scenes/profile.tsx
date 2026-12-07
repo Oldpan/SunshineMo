@@ -3,7 +3,7 @@
 // narration reaches each point, and a red 「短板」 sticker closes the scene. Light / dark sheet alternates by scene.
 import React from 'react';
 import {useBeats} from '@atv/lib/timing';
-import {BRANDS, BrandId, Card, LogoPin, PHONE, Pin, Pow, S, Shot, Stage, Tag, Title, Tx, shakeAt, slap, wiggle} from './common';
+import {ease, lerp, BRANDS, BrandId, Card, LogoPin, PHONE, Pin, Pow, S, Shot, Stage, Tag, Title, Tx, shakeAt, slap, wiggle} from './common';
 
 export type Item = {beat: number; title: string; sub: string};
 export type ProfileCfg = {
@@ -17,6 +17,9 @@ export type ProfileCfg = {
   /** 实验 / 新 / 等小印章：贴在第 n 张卡右上角 */
   stamps?: {item: number; beat: number; text: string; bg?: string}[];
   phone?: {beat: number};
+  /** 动画界面演示：从 demoBeat 起接管右侧，官方截图缩成角上的小贴纸 */
+  demo?: React.FC<{b: number[]}>;
+  demoBeat?: number;
   hideAt?: number;
 };
 
@@ -34,6 +37,8 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
   const shotH = Math.round(shotW * br.ratio);
   const shotY = cfg.brand === 'herdr' ? 400 : 438;
   const rot = cfg.brand === 'orca' || cfg.brand === 'herdr' ? -2 : 2;
+  const demoOn = !!cfg.demo && cfg.demoBeat !== undefined && b[cfg.demoBeat] >= 0;
+  const dT = demoOn ? ease(b[cfg.demoBeat as number], 0, 16) : 0;
   const phoneH = 520;
   const phoneW = Math.round(phoneH / PHONE.ratio);
   return (
@@ -50,9 +55,19 @@ export const Profile: React.FC<{cfg: ProfileCfg}> = ({cfg}) => {
       </Pin>
 
       {/* official UI */}
-      <Pin x={1380} y={shotY} r={26} anim={{...slap(b[cfg.shotBeat], 0, rot, 1.35), ...(b[cfg.shotBeat] > 30 ? {transform: `rotate(${rot + wiggle(b[cfg.shotBeat], 0.35, 90)}deg) scale(1)`} : {})}}>
+      <Pin x={1380} y={shotY} r={26} anim={demoOn ? {transform: `translate(${lerp(0, 372, dT)}px, ${lerp(0, 96 - shotY, dT)}px) rotate(${rot}deg) scale(${lerp(1, 0.25, dT)})`} : {...slap(b[cfg.shotBeat], 0, rot, 1.35), ...(b[cfg.shotBeat] > 30 ? {transform: `rotate(${rot + wiggle(b[cfg.shotBeat], 0.35, 90)}deg) scale(1)`} : {})}}>
         <Shot src={br.ui} w={shotW} h={shotH} f={b[cfg.shotBeat]} frame={S.ink} />
       </Pin>
+      {demoOn && dT > 0.9 && (
+        <Pin x={1752} y={196} anim={{transform: 'rotate(3deg)'}} r={17}>
+          <Tag bg={S.white} size={22}>官方界面</Tag>
+        </Pin>
+      )}
+      {cfg.demo && cfg.demoBeat !== undefined && (
+        <Pin x={1380} y={440} r={26} anim={slap(b[cfg.demoBeat], 6, -1.5, 1.25)}>
+          <cfg.demo b={b} />
+        </Pin>
+      )}
       <Pow x={1380} y={shotY} f={b[cfg.shotBeat] - 4} n={12} r0={Math.round(shotW * 0.52)} r1={Math.round(shotW * 0.52) + 90} color={br.color === S.lemon ? S.ink : br.color} seed={5} />
       {cfg.phone && (
         <Pin x={1760} y={shotY + shotH / 2 - phoneH / 2 + 40} anim={slap(b[cfg.phone.beat], 0, 4, 1.5)} r={30}>

@@ -3,13 +3,14 @@ title: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选
 engine: narrated
 style: stickerh  # shared/stickerh.tsx: 16:9 die-cut stickers on a light / dark dotted sheet (alternating per scene), each project's own mark + official UI shot
 deliver:
-  drive: video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选
+  drive: video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（动画版）
   files:
-  - {from: out/multi-agent-frameworks.mp4, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选.mp4}
-  - {from: out/封面_16x9.png, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选_封面_16x9.png}
-  - {from: out/封面_3x4.png, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选_封面_3x4.png}
+  - {from: out/multi-agent-frameworks.mp4, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（动画版）.mp4}
+  - {from: out/封面_16x9.png, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（动画版）_封面_16x9.png}
+  - {from: out/封面_3x4.png, as: T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（动画版）_封面_3x4.png}
   - {from: source/video.md, as: 介绍和文案.md}
-drive:
+# v1 (static cards, delivered 2026-12-06); kept so both versions stay on Drive. `sm publish` writes the v2 record to `drive:` below.
+drive_v1:
   folder: video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选
   url: https://drive.google.com/drive/folders/17llVp2la8Nq6AVrqx66h1iRTP-ZZHq-r
   files:

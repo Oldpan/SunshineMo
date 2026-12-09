@@ -197,11 +197,13 @@ readings:
 
 lexicon:
   "Antigravity": "Antigravity"
+  "swarm": "斯沃姆"
+  "Swarm": "斯沃姆"
+  "token": "托肯"
+  "verifier": "验证员"
   "worktree": "work tree"
   "fsync": "F sync"
-  "jsonl": "J S O N L"
-  "Spanner": "Spanner"
-  "capsule": "capsule"
+  "jsonl": "JSON Lines"
 
 scenes:
   # ------------------------------------------------------------------ 0 hook (light)
@@ -226,7 +228,7 @@ scenes:
       - 有人发了新帖，唤醒引擎就判断，该叫醒谁。
       - 任务怎么拆，不是代码决定的。
       - 策略写在内嵌的 skill 文档里，由队长模型自己执行。
-      - 代码硬管的只有：校验、可见性、点名、唤醒、权限和限流。
+      - 代码只硬管六件事：校验、可见性、点名、唤醒、权限和限流。
       - 桌面端和命令行，用的是同一套核心。
 
   # ------------------------------------------------------------------ 2 the four tools (light)
@@ -355,7 +357,7 @@ scenes:
   - id: monitor
     theme: sticker
     beats:
-      - 监工 monitor 的机制，也全在 skill 文档里。
+      - 监工 monitor 的机制，也全写在 skill 文档里。
       - 代码里没有给它写任何定时器。
       - 它启动后，给自己挂一个定时任务，每三分钟醒一次。
       - 每次醒来读板，判断是不是所有人都停了。
@@ -383,7 +385,7 @@ scenes:
     beats:
       - 把这些零件拼起来，看一次完整的协作。
       - 你输入斜杠 swarm，让它把解析器拆成两个包。
-      - 队长加了三个人：parser、api，还有 verifier。
+      - 队长加了三个人：parser 和 api，还有 verifier。
       - 三份任务书贴上板，各自点名，队长就去睡了。
       - parser 和 api 写完活，点名 verifier，然后也睡下。
       - verifier 被门铃叫醒，跑测试，发现两处失败，点名 parser。

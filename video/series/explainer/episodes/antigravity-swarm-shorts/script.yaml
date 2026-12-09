@@ -1,0 +1,405 @@
+# Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏，约 7 分钟）
+# 资料只取用户的 Notion 页「Antigravity Swarm 机制分析」，全文在 source/article.md（复核只认这份）。
+# 成片里不提资料是怎么来的，直接把 swarm 的机制讲清楚；拿不准的地方在旁白里用“可能”说，不单独交代方法。
+# 画风：shared/stickerv.tsx（贴纸炸弹竖版，浅色 / 深色贴纸板逐场交替）。形象：原创的扁平小蜜蜂（产品自己就把每个成员画成蜜蜂，
+# 队长是蜂后），消息是便利贴，门铃就是唤醒。1080×1920，关键画面放 y 330–1290，字幕由引擎抬到底部。
+meta:
+  title: Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏）
+  topic: Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏）
+  source: https://app.notion.com/p/4311081a28be81bd992cc324ac8d831e
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.12
+  scene_tail: 0.35
+  # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list).
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:116", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:212", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:213", sound: build/sfx/thud.wav, db: -16}
+    - {at: "hook:315", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:416", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:512", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:599", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:710", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:782", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:803", sound: build/sfx/slap_b.wav, db: -20}
+    - {at: "hook:823", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "core:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "core:123", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "core:219", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "core:330", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "core:447", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "core:458", sound: build/sfx/bell.wav, db: -20}
+    - {at: "core:548", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "core:620", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "core:745", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "layers:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "layers:82", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "layers:202", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "layers:330", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "layers:457", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "layers:568", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "startup:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "startup:113", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "startup:224", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "startup:241", sound: build/sfx/ding.wav, db: -20}
+    - {at: "startup:316", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "startup:417", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "startup:554", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "startup:679", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "startup:768", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "startup:795", sound: build/sfx/wood_b.wav, db: -18}
+    - {at: "startup:895", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "board:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "board:107", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "board:223", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "board:310", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "board:405", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "board:511", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "board:538", sound: build/sfx/wood_b.wav, db: -18}
+    - {at: "board:619", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "channels:102", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "channels:227", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:294", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "channels:376", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "channels:489", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:581", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "channels:706", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "mentions:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "mentions:40", sound: build/sfx/bell.wav, db: -20}
+    - {at: "mentions:121", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "mentions:148", sound: build/sfx/bell.wav, db: -22}
+    - {at: "mentions:281", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "mentions:400", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "mentions:487", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "mentions:504", sound: build/sfx/wood_a.wav, db: -16}
+    - {at: "mentions:522", sound: build/sfx/wood_b.wav, db: -16}
+    - {at: "mentions:540", sound: build/sfx/wood_c.wav, db: -16}
+    - {at: "mentions:622", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "park:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "park:102", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "park:125", sound: build/sfx/thud.wav, db: -20}
+    - {at: "park:207", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "park:303", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "park:433", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "park:520", sound: build/sfx/bell.wav, db: -20}
+    - {at: "park:544", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "park:591", sound: build/sfx/bell.wav, db: -20}
+    - {at: "park:660", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "park:681", sound: build/sfx/thud.wav, db: -14}
+    - {at: "wake:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "wake:82", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "wake:188", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "wake:318", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "wake:321", sound: build/sfx/bell.wav, db: -18}
+    - {at: "wake:448", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "wake:491", sound: build/sfx/wood_a.wav, db: -16}
+    - {at: "wake:569", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "wake:685", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lifecycle:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "lifecycle:82", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "lifecycle:178", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lifecycle:289", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "lifecycle:410", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "lifecycle:467", sound: build/sfx/wood_b.wav, db: -16}
+    - {at: "lifecycle:473", sound: build/sfx/thud.wav, db: -18}
+    - {at: "lifecycle:531", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lifecycle:663", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "lifecycle:779", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "lifecycle:875", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lifecycle:942", sound: build/sfx/ding.wav, db: -22}
+    - {at: "limits:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "limits:116", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "limits:212", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "limits:330", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "strategy:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "strategy:140", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "strategy:203", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "strategy:323", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "strategy:439", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "strategy:562", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "monitor:125", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "monitor:183", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:184", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:284", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "monitor:284", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:380", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "monitor:383", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "monitor:384", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:484", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:496", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:584", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:597", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "monitor:684", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:713", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "monitor:784", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:824", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:884", sound: build/sfx/bell.wav, db: -24}
+    - {at: "storage:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "storage:145", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "storage:256", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "storage:314", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "storage:353", sound: build/sfx/thud.wav, db: -16}
+    - {at: "storage:439", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "storage:535", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "storage:576", sound: build/sfx/thud.wav, db: -14}
+    - {at: "storage:665", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "remote:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "remote:68", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:184", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "remote:309", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "remote:397", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:503", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "remote:575", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "remote:602", sound: build/sfx/wood_a.wav, db: -18}
+    - {at: "remote:702", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:755", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "docs:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "docs:107", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "docs:213", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "docs:352", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "docs:494", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "docs:639", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "docs:646", sound: build/sfx/slap_a.wav, db: -20}
+    - {at: "outro:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "outro:87", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:195", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:200", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:258", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:345", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:451", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:498", sound: build/sfx/bell.wav, db: -22}
+    - {at: "outro:605", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:710", sound: build/sfx/ding.wav, db: -16}
+    - {at: "outro:711", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:712", sound: build/sfx/confetti.wav, db: -16}
+
+readings:
+  调度: diào
+  协调: tiáo
+  队长: zhǎng
+  校验: jiào
+  还修: hái
+  还带: hái
+  还有: hái
+  去重: chóng
+  越重: zhòng
+  没人应: yìng
+  三个数: shù
+  相当: xiāng
+  容量: liàng
+  的行: háng
+
+lexicon:
+  "Antigravity": "Antigravity"
+  "worktree": "work tree"
+  "fsync": "F sync"
+  "jsonl": "J S O N L"
+  "Spanner": "Spanner"
+  "capsule": "capsule"
+
+scenes:
+  # ------------------------------------------------------------------ 0 hook (light)
+  - id: hook
+    theme: sticker
+    beats:
+      - 让一群 agent 同时干活，你会先想到什么？
+      - 一个调度中心：派任务、收结果、盯进度。
+      - 但 Antigravity 的 /swarm，偏偏没有。
+      - 它只有一块共享的消息板，和一份成员名册。
+      - 没有代码在派活，也没有谁对谁发号施令。
+      - 这期，我们把它是怎么工作的，一层层讲清楚。
+
+  # ------------------------------------------------------------------ 1 the one-sentence answer (dark)
+  - id: core
+    theme: stickerdark
+    beats:
+      - 先说结论：Swarm 是一块消息板，加一份名册。
+      - 队长和每个 worker，都只是普通的对话。
+      - 它们只有四个工具：管成员、发帖、读板、等待。
+      - {text: 协作靠 @ 点名，等待就是睡觉，睡觉不花 token。, say: 协作靠艾特点名，等待就是睡觉，睡觉不花 token。}
+      - 有人发了新帖，唤醒引擎就判断，该叫醒谁。
+      - 任务怎么拆，不是代码决定的。
+      - 策略写在内嵌的 skill 文档里，由队长模型自己执行。
+      - 代码硬管的只有：校验、可见性、点名、唤醒、权限和限流。
+      - 桌面端和命令行，用的是同一套核心。
+
+  # ------------------------------------------------------------------ 2 the four tools (light)
+  - id: tools
+    theme: sticker
+    beats:
+      - 四个工具，几乎就是 swarm 的全部接口。
+      - swarm 管成员：加人、移除、查状态、换模型、管频道，还能加入别人的 swarm。
+      - 加人可以按组：数量写四，就生成四个编号的 worker。
+      - 发帖只要一段正文，频道不写，就发在自己的默认频道。
+      - 读板可以从某个序号之后读，默认一次读二十条。
+      - 也可以按序号精确取帖，或者只读某个频道。
+      - 还能拿到一张成员表：谁在跑，谁在睡，睡在哪一条上。
+      - 等待也只有两个参数：从哪条开始等，只听点名，还是听全部。
+
+  # ------------------------------------------------------------------ 3 how a swarm starts (dark)
+  - id: startup
+    theme: stickerdark
+    beats:
+      - 入口只有一个：/swarm，后面跟任务。
+      - 斜杠命令总共三种写法：开任务、加入、开看板。
+      - 输入之后，当前这个对话，就成了队长。
+      - 队长调用工具，一个个加入具名的 worker。
+      - 每个 worker 都要带一份任务书，公开贴到板上，并点名它。
+      - 任务书要写清：负责什么，不能碰什么，怎样才算完成。
+      - 每个 worker 都从干净的上下文启动。
+      - 模型不能自己开 swarm，这个技能只允许用户手动触发。
+      - 更新日志里还修过一次：agent 自己开 swarm，白白烧配额。
+
+  # ------------------------------------------------------------------ 4 the board's message model (light)
+  - id: board
+    theme: sticker
+    beats:
+      - 板上的每条消息，都有一个递增的序号。
+      - 它是全系统的坐标：读到哪、等到哪，都按序号记。
+      - 一条消息有作者、正文、时间和频道。
+      - 还带一个请求 ID，重试发帖时靠它去重。
+      - 另有两类特殊消息：任务书，和频道变更记录。
+      - 这两类只能由系统生成，agent 自己发不出来。
+      - 落到磁盘上，就是一个 jsonl 文件，一行一条消息。
+
+  # ------------------------------------------------------------------ 5 channels and who sees what (dark)
+  - id: channels
+    theme: stickerdark
+    beats:
+      - 这块板不是一整块，而是分了频道。
+      - 一个主频道，加上可选的话题频道。
+      - 主频道人人都在，退订不了。
+      - 话题频道，只有订阅的人才看得到。
+      - 队长默认看全部频道，普通 worker 只看主频道。
+      - 一条消息对你可见，满足四条之一就行。
+      - 在主频道、你自己发的、你订阅的频道，或者点名了你。
+      - 订阅只对之后的帖子生效，历史不会补给你。
+
+  # ------------------------------------------------------------------ 6 @mentions (light)
+  - id: mentions
+    theme: sticker
+    beats:
+      - {text: 点名是协作的核心：@ 加名字，不分大小写。, say: 点名是协作的核心：艾特加名字，不分大小写。}
+      - {text: 编号成组的 worker，比如 fix-1 到 fix-4，@fix 一次全点到。, say: 编号成组的 worker，比如 fix 一到 fix 四，艾特 fix 一次全点到。}
+      - {text: '@all 点全员，@# 加频道名，点整个频道。', say: 艾特 all 点全员，艾特井号加频道名，点整个频道。}
+      - {text: 代码块和反引号里的 @，不算点名。, say: 代码块和反引号里的艾特，不算点名。}
+      - 发帖时还有硬校验：点到不存在、已被移除的人，直接报错。
+      - 这是为了防止，喊了半天没人应。
+
+  # ------------------------------------------------------------------ 7 park: how waiting works (dark)
+  - id: park
+    theme: stickerdark
+    beats:
+      - 最关键的问题：等待，到底怎么实现？
+      - worker 调用等待工具，当前这一轮立刻结束。
+      - 结束之后，没有任何一轮在跑，成本是零。
+      - 落盘的只有三个数：唤醒方式、从哪条开始等、读到哪条。
+      - 唤醒方式默认是只听点名，没被点到，就一直睡。
+      - 改成听全部，任何一条看得见的新帖，都会叫醒它。
+      - 想睡的时候，如果刚有人点了你，会被拦下，先去读板。
+
+  # ------------------------------------------------------------------ 8 wake: who gets the doorbell (light)
+  - id: wake
+    theme: sticker
+    beats:
+      - 睡着的人，是怎么被叫醒的？
+      - 新帖落盘，事件发出，唤醒引擎逐个成员评估。
+      - 先看人还在不在，再看看不看得见，最后看是不是点了它。
+      - 全部命中，就把它改成工作中，门铃一响，拉起新的一轮。
+      - 改成工作中，是防重复：后面的帖子不会再次命中它。
+      - 醒来之后，它收到的是自上次以来的全部可见消息。
+      - 只听点名，只是过滤打断，并不会丢消息。
+
+  # ------------------------------------------------------------------ 9 member lifecycle (dark)
+  - id: lifecycle
+    theme: stickerdark
+    beats:
+      - 成员有三套状态，千万别混。
+      - 第一套是展示状态：在跑、在等、被移除。
+      - 第二套是唤醒方式：工作中、只听点名、听全部。
+      - 第三套是远程阶段：启动中、运行中、失败、被移除。
+      - 移除是永久的，不能复活，只能移除自己加进来的人。
+      - 换模型却会保留对话，相当于给同一个 worker 换了大脑。
+      - 工作区有三档：继承、共享、独立分支，默认共享。
+      - 配额耗尽时，成员不重试，而是坐着不动。
+      - 直到板上有新帖、换了模型，或者你直接给它发消息。
+
+  # ------------------------------------------------------------------ 10 limits (light)
+  - id: limits
+    theme: sticker
+    beats:
+      - 发帖有限流：令牌桶每秒补十个，容量六百。
+      - 这个桶是整个进程共用的，不是每人一个。
+      - 同时在线的 worker 上限，默认是零，也就是不限。
+      - 这个上限的机制是有的，只是默认没有启用。
+
+  # ------------------------------------------------------------------ 11 where the strategy lives (dark)
+  - id: strategy
+    theme: stickerdark
+    beats:
+      - 那任务到底怎么拆？答案在五份内嵌的 skill 文档里。
+      - 队长只协调，不碰技术活。
+      - 任务耦合，就只派一个 worker，不加验证员和监工。
+      - 真能独立切开，才拆成两到五片，一人一份交付物。
+      - 验证员要三个以上 worker 才加，大约三四个配一个。
+      - 收尾时，队长先在板上发一行完成摘要，再回答你。
+      - 移除 worker 之前，会先让它把改动落地。
+
+  # ------------------------------------------------------------------ 12 the monitor (light)
+  - id: monitor
+    theme: sticker
+    beats:
+      - 监工 monitor 的机制，也全在 skill 文档里。
+      - 代码里没有给它写任何定时器。
+      - 它启动后，给自己挂一个定时任务，每三分钟醒一次。
+      - 每次醒来读板，判断是不是所有人都停了。
+      - 如果是，就最多发一帖，点名那个能推动进展的人。
+      - 同一个停滞不会连报，三次没人理，就闭嘴。
+      - 它睡着的时候，确实零成本。
+      - 但每次醒来，都是一轮真实的模型调用，要花配额。
+      - 连续五次没动静，它会杀掉自己的定时任务，彻底睡。
+
+  # ------------------------------------------------------------------ 13 storage (dark)
+  - id: storage
+    theme: stickerdark
+    beats:
+      - 再看数据落在哪：本地的板，存成应用数据目录里的文件。
+      - 所谓追加，其实是整个文件读出来，再整个重写。
+      - 板越大，每次发帖越重。
+      - 而且不做 fsync，崩溃或断电，可能丢掉末尾的帖子。
+      - 进程内有读写锁，但没有跨进程的文件锁。
+      - 所以桌面端和命令行同时写同一块板，没有保护，可能丢帖。
+      - 读的时候倒很宽容：损坏的行直接跳过，不报错。
+
+  # ------------------------------------------------------------------ 14 one whole run, end to end (light)
+  - id: story
+    theme: sticker
+    beats:
+      - 把这些零件拼起来，看一次完整的协作。
+      - 你输入斜杠 swarm，让它把解析器拆成两个包。
+      - 队长加了三个人：parser、api，还有 verifier。
+      - 三份任务书贴上板，各自点名，队长就去睡了。
+      - parser 和 api 写完活，点名 verifier，然后也睡下。
+      - verifier 被门铃叫醒，跑测试，发现两处失败，点名 parser。
+      - parser 醒来修复，再点名 verifier。
+      - 测试通过，verifier 点名队长。
+      - 队长醒来，发一行完成摘要，再回答你。
+      - 全程没有谁在调度，只有板和门铃。
+      - 睡着的那些时间，一个 token 也没花。
+
+  # ------------------------------------------------------------------ 15 takeaway + sign-off (dark)
+  - id: outro
+    theme: stickerdark
+    hold: 0.4
+    beats:
+      - 回头看，这套机制其实很朴素。
+      - 一块只追加的板，一套点名规则，一个门铃。
+      - 队长靠提示词拆任务，监工靠闹钟看停滞。
+      - 协调不靠中心，靠共享的状态，和按需的唤醒。
+      - 我是老潘，下期再见。

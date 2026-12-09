@@ -52,12 +52,15 @@ source env.sh
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
 | agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 68 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
 | multi-agent-frameworks | （横版）T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（贴纸炸弹 16:9，浅色 / 深色场景交替，官方 Logo 和界面截图，约 5 分钟） | Drive video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选 |
+| antigravity-swarm-shorts | （竖屏）Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（贴纸炸弹竖版，浅色 / 深色场景交替，原创小蜜蜂 + 便利贴 + 门铃，约 7 分钟） | 待上传 Drive video_from_opus/Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
 ## 共用场景套件
+
+`shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
 
 `shared/claudeblog.tsx`：Claude 博客风（象牙底 + 陶土色）的版式和小组件，fold-subagents 和 managed-agents 都从这里取，每期的 `scenes/common.tsx` 只做 re-export 再加本期专用的零件。
 

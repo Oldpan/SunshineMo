@@ -325,7 +325,7 @@ export const Story: React.FC = () => {
       {b[1] >= 0 && b[3] < 0 && (
         <Pin x={540} y={860} r={26} anim={slap(b[1], 6, -1)}>
           <div style={{width: 800, background: '#2B2140', border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', padding: '16px 24px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 30, color: '#F4F1FF'}}>
-            <span style={{color: '#FFD60A'}}>› </span>/swarm 把解析器拆成两个包
+            <span style={{color: '#FFD60A'}}>› </span>/swarm 拆成两个包，再加个 verifier
           </div>
         </Pin>
       )}

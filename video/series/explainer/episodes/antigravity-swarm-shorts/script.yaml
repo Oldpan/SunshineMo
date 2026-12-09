@@ -210,7 +210,7 @@ scenes:
   - id: hook
     theme: sticker
     beats:
-      - 一群 agent 要同时干活，你会先想到什么？
+      - {text: 一群 agent 要同时干活，你会先想到什么？, say: 一群智能体要同时干活，你会先想到什么？}
       - 一个调度中心：派任务、收结果、盯进度。
       - 但 Antigravity 的 /swarm，偏偏没有。
       - 它只有一块共享的消息板，和一份成员名册。

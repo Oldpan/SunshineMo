@@ -27,8 +27,8 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
           Antigravity /swarm 拆解
         </Tag>
       </Pin>
-      <Title x={430} y={y(280)} size={170} anim={{transform: 'rotate(-3deg)'}}>
-        没有
+      <Title x={440} y={y(270)} size={150} anim={{transform: 'rotate(-3deg)'}}>
+        没有中心
       </Title>
       <Title x={540} y={y(530)} size={250} color={S.tomato} anim={{transform: 'rotate(2deg)'}}>
         调度器
@@ -44,20 +44,20 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
       </Pin>
 
       {/* the board, with the doorbell */}
-      <CardP x={400} y={y(900)} w={560} h={360} bg="#F6D9A8" r={40} anim={{transform: 'rotate(-3deg)'}}>
+      <CardP x={400} y={y(910)} w={560} h={440} bg="#F6D9A8" r={40} anim={{transform: 'rotate(-3deg)'}}>
         <div style={{padding: 20, display: 'flex', flexDirection: 'column', gap: 12}}>
           <Note seq={1} who="coordinator" w={500} size={28} text="@parser 开工" />
           <Note seq={2} who="parser" w={500} size={28} text="@verifier 请测试" />
           <Note seq={3} who="verifier" w={500} size={28} text="@parser 有 2 处失败" />
         </div>
       </CardP>
-      <Pin x={850} y={y(880)} anim={{transform: 'rotate(10deg)'}}>
+      <Pin x={850} y={y(870)} anim={{transform: 'rotate(10deg)'}}>
         <Bell s={190} f={6} />
       </Pin>
       {[
-        [900, 1080, S.sky, 0],
+        [925, 1030, S.sky, 0],
         [120, 1130, S.mint, 1],
-        [700, 1150, S.peach, 2],
+        [740, 1110, S.peach, 2],
         [95, 770, S.lilac, 3],
         [965, 660, S.pink, 4],
       ].map(([x, yy, c, i]) => (

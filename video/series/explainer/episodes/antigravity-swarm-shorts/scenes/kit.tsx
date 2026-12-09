@@ -233,25 +233,6 @@ export const CodeCard: React.FC<{w: number; lines: React.ReactNode[]; size?: num
 );
 export const K: React.FC<{c?: string; children: React.ReactNode}> = ({c = '#FFD60A', children}) => <span style={{color: c}}>{children}</span>;
 
-// ------------------------------------------------------------------ evidence stamps
-export const LEVEL = {
-  实证: {bg: S.green, fg: '#fff'},
-  推断: {bg: S.yellow, fg: S.ink},
-  未知: {bg: S.lilac, fg: S.ink},
-} as const;
-export const Stamp: React.FC<{kind: keyof typeof LEVEL; size?: number; sub?: string}> = ({kind, size = 50, sub}) => (
-  <div style={{display: 'inline-block', background: LEVEL[kind].bg, border: `${Math.max(5, size * 0.1)}px solid ${S.ink}`, borderRadius: size * 0.34, padding: `${size * 0.1}px ${size * 0.5}px`, textAlign: 'center', boxShadow: `inset 0 0 0 3px rgba(255,255,255,0.55)`}}>
-    <Tx size={size} color={LEVEL[kind].fg} style={{display: 'block', letterSpacing: size * 0.12}}>
-      {kind}
-    </Tx>
-    {sub && (
-      <Tx size={size * 0.46} color={LEVEL[kind].fg} w={800} style={{display: 'block', opacity: 0.9}}>
-        {sub}
-      </Tx>
-    )}
-  </div>
-);
-
 // ------------------------------------------------------------------ arrows
 /** Curved arrow that draws itself (p 0..1). Full-canvas svg layer; white under-stroke gives the die-cut look. */
 export const Arr: React.FC<{x1: number; y1: number; x2: number; y2: number; p?: number; color?: string; w?: number; bend?: number; dash?: boolean; head?: boolean}> = ({x1, y1, x2, y2, p = 1, color = S.ink, w = 8, bend = 0, dash = false, head = true}) => {
@@ -286,16 +267,6 @@ export const Pill: React.FC<{bg?: string; color?: string; size?: number; mono?: 
   <div style={{display: 'inline-block', background: bg, border: `${Math.max(3, size * 0.12)}px solid ${S.ink}`, borderRadius: size * 0.7, padding: `${size * 0.1}px ${size * 0.5}px`, ...style}}>
     <Tx size={size} color={color} style={{display: 'block', fontFamily: mono ? FONT_MONO : FONT_ST}}>
       {children}
-    </Tx>
-  </div>
-);
-
-/** Corner chip: what kind of evidence a scene rests on. */
-export const Ev: React.FC<{kind: keyof typeof LEVEL; text: string}> = ({kind, text}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
-    <Stamp kind={kind} size={30} />
-    <Tx size={28} color={S.ink} w={800} style={{whiteSpace: 'nowrap'}}>
-      {text}
     </Tx>
   </div>
 );

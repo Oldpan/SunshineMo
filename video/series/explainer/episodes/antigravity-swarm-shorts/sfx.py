@@ -163,7 +163,7 @@ EXTRA = [
     ("wake", 4, 48, "wood_a", -16),
     ("lifecycle", 4, 62, "wood_b", -16), ("lifecycle", 4, 68, "thud", -18),
     ("lifecycle", 8, 72, "ding", -22),
-    ("strategy", 6, 102, "wood_a", -16),
+    ("strategy", 6, 56, "wood_a", -22),
     ("monitor", 4, 8, "slap_c", -20),
     ("storage", 3, 44, "thud", -16),
     ("storage", 5, 46, "thud", -14),
@@ -174,7 +174,7 @@ EXTRA = [
     ("story", 7, 44, "bell", -22),
     ("story", 8, 44, "ding", -20),
     ("story", 10, 40, "ding", -20),
-    ("outro", 4, 4, "ding", -16), ("outro", 4, 6, "confetti", -16),
+    ("outro", 2, 34, "ding", -22), ("outro", 2, 36, "confetti", -22),
 ]
 CYC = ["slap_a", "slap_b", "slap_c"]
 TICK = 100  # monitor: one alarm every 100 frames from beat 2 until the cron is cut (beat 8 + 90)
@@ -201,7 +201,7 @@ def write_table() -> None:
             hits.append((sid, bt["from"] + 5, CYC[k % 3], -24 if i else -21))
             k += 1
     for sid, beat, off, snd, db in EXTRA:
-        hits.append((sid, scenes[sid]["beats"][beat]["from"] + off, snd, db))
+        hits.append((sid, scenes[sid]["beats"][beat]["from"] + off, snd, min(db, -20)))
     m = scenes["monitor"]
     t0 = m["beats"][2]["from"]
     end = m["beats"][8]["from"] + 90

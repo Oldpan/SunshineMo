@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
-import {Arr, At, Bee, Bell, Check, CodeCard, Cross, K, Note, Pill, Pin, Pow, S, Stage, Stamp, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO} from './kit';
+import {Arr, At, Bee, Bell, Check, CodeCard, Cross, K, Note, Pill, Pin, Pow, S, Stage, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO} from './kit';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const Illus: React.FC = () => (
@@ -27,14 +27,14 @@ export const Strategy: React.FC = () => {
         <>
           {SKILLS.map((n, i) => (
             <Pin key={n} x={540 + (i - 2) * 14} y={600 + i * 112} r={24} anim={slap(b[0], 6 + i * 10, (i - 2) * 1.5, 1.4)}>
-              <div style={{width: 700, background: i === 1 ? S.yellow : S.white, border: `5px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', padding: '8px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+              <div style={{width: 700, background: i <= 1 ? S.yellow : S.white, border: `5px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', padding: '8px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
                 <Tx size={30} style={{fontFamily: FONT_MONO}}>{n}</Tx>
                 <Tx size={26} color={S.greyDk} style={{fontFamily: FONT_MONO}}>SKILL.md</Tx>
               </div>
             </Pin>
           ))}
           <TagP x={540} y={1190} bg={S.mint} size={34} anim={slap(b[0], 60, 1)}>
-            五份内嵌文档，随二进制带着
+            共五份文档，两份管拆任务
           </TagP>
         </>
       )}
@@ -82,8 +82,8 @@ export const Strategy: React.FC = () => {
           <At x={540} y={1030 + bob(f, 6, 44, 10)} anim={grow(b[2], 24, 0.3)}>
             <Bee s={130} color={S.sky} t={f} />
           </At>
-          <TagP x={540} y={1130} bg={S.white} size={28} sub="只派 1 个" anim={slap(b[2], 30, 0)}>
-            worker
+          <TagP x={540} y={1130} bg={S.white} size={32} anim={slap(b[2], 30, 0)}>
+            默认只派 1 个
           </TagP>
           {[
             ['verifier', S.lilac, 250],
@@ -201,8 +201,8 @@ export const Strategy: React.FC = () => {
       {/* beat 6: land the changes before a worker is removed */}
       {b[6] >= 0 && (
         <>
-          <At x={300} y={700 + bob(f, 6, 44)} anim={b[6] >= 120 ? {opacity: 0.2} : grow(b[6], 0, 0.3)}>
-            <Bee s={130} color={S.sky} mood={b[6] >= 120 ? 'dead' : 'work'} t={f} />
+          <At x={300} y={700 + bob(f, 6, 44)} anim={b[6] >= 60 ? {opacity: 0.2} : grow(b[6], 0, 0.3)}>
+            <Bee s={130} color={S.sky} mood={b[6] >= 60 ? 'dead' : 'work'} t={f} />
           </At>
           <TagP x={300} y={810} bg={S.white} size={26} anim={grow(b[6], 6, 0.3)}>
             parser
@@ -213,8 +213,8 @@ export const Strategy: React.FC = () => {
               <Tx size={28} w={800}>独立工作区</Tx>
             </div>
           </Pin>
-          <Arr x1={470} y1={940} x2={660} y2={940} p={ease(b[6], 40, 64)} w={9} color={S.yellow} />
-          <TagP x={540} y={880} bg={S.yellow} size={34} anim={slap(b[6], 40, 1)}>
+          <Arr x1={470} y1={940} x2={660} y2={940} p={ease(b[6], 10, 30)} w={9} color={S.yellow} />
+          <TagP x={540} y={880} bg={S.yellow} size={34} anim={slap(b[6], 12, 1)}>
             先落地
           </TagP>
           <Pin x={800} y={940} r={26} anim={slap(b[6], 24, 2)}>
@@ -222,12 +222,12 @@ export const Strategy: React.FC = () => {
               <Tx size={30} style={{fontFamily: FONT_MONO}}>主工作区</Tx>
             </div>
           </Pin>
-          {b[6] >= 100 && (
+          {b[6] >= 50 && (
             <>
-              <Pin x={300} y={1080} anim={{...grow(b[6] - 100, 0, 0.3), opacity: clamp((b[6] - 100) / 8)}}>
-                <Cross s={90} p={clamp((b[6] - 100) / 12)} />
+              <Pin x={300} y={1080} anim={{...grow(b[6] - 50, 0, 0.3), opacity: clamp((b[6] - 50) / 8)}}>
+                <Cross s={90} p={clamp((b[6] - 50) / 12)} />
               </Pin>
-              <TagP x={540} y={1210} bg={S.tomato} color="#fff" size={34} sub="移除会删掉它的独立工作区" anim={slap(b[6] - 100, 8, -1)}>
+              <TagP x={540} y={1210} bg={S.tomato} color="#fff" size={34} sub="移除会删掉它的独立工作区" anim={slap(b[6] - 50, 8, -1)}>
                 落地之后，才移除
               </TagP>
             </>
@@ -289,7 +289,7 @@ export const Monitor: React.FC = () => {
       )}
       {b[1] >= 0 && !clockOn && (
         <>
-          <Pin x={540} y={930} r={30} anim={slap(b[1], 0, -1)}>
+          <Pin x={540} y={1010} r={30} anim={slap(b[1], 0, -1)}>
             <div style={{position: 'relative', background: S.white, border: `6px solid ${S.ink}`, borderRadius: 30, padding: '12px 34px', display: 'flex', alignItems: 'center', gap: 20}}>
               <svg width={80} height={80} viewBox="0 0 80 80">
                 <circle cx="40" cy="42" r="30" fill="#fff" stroke={S.ink} strokeWidth={6} />
@@ -302,7 +302,7 @@ export const Monitor: React.FC = () => {
               </svg>
             </div>
           </Pin>
-          <TagP x={540} y={1070} bg={S.yellow} size={30} anim={slap(b[1], 26, 1)}>
+          <TagP x={540} y={1150} bg={S.yellow} size={30} anim={slap(b[1], 26, 1)}>
             闹钟不在代码里，在它自己的提示词里
           </TagP>
         </>
@@ -344,7 +344,10 @@ export const Monitor: React.FC = () => {
         <>
           <Pin x={540} y={1040} r={30} anim={slap(b[3], 0, -1)}>
             <div style={{width: 820, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '12px 22px'}}>
-              <Tx size={28} w={800} style={{display: 'block', marginBottom: 6}}>read_board status=true</Tx>
+              <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6}}>
+                <Tx size={28} w={800}>read_board status=true</Tx>
+                <Illus />
+              </div>
               <div style={{display: 'flex', gap: 10, flexWrap: 'wrap'}}>
                 {[
                   ['coordinator', 'waiting', S.lemon],
@@ -448,15 +451,18 @@ export const Monitor: React.FC = () => {
             </div>
           </Pin>
           <TagP x={540} y={1090} bg={S.white} size={30} sub="大约 15 分钟，板没变" anim={slap(b[8], 40, 1)}>
-            连续 5 次没动静
+            五次没动静，没人干活
           </TagP>
           {b[8] >= 90 && (
             <>
               <Pin x={600} y={690} anim={{...slap(b[8] - 90, 0, 0), opacity: clamp((b[8] - 90) / 5)}}>
                 <Cross s={150} p={clamp((b[8] - 90) / 14)} />
               </Pin>
-              <TagP x={540} y={1210} bg={S.mint} size={34} anim={slap(b[8] - 90, 10, -1)}>
-                杀掉自己的定时任务，彻底睡
+              <TagP x={540} y={1200} bg={S.mint} size={34} anim={slap(b[8] - 90, 10, -1)}>
+                关掉定时任务，改成纯等待
+              </TagP>
+              <TagP x={540} y={1285} bg={S.white} size={28} anim={slap(b[8] - 90, 24, 1)}>
+                有新帖，再挂回来
               </TagP>
             </>
           )}
@@ -525,13 +531,13 @@ export const Storage: React.FC = () => {
       {/* beat 1–2: "append" = read all, concatenate, rewrite all */}
       {b[1] >= 0 && b[3] < 0 && (
         <>
-          <Pin x={260} y={820} r={26} anim={slap(b[1], 0, -2)}>
+          <Pin x={260} y={850} r={26} anim={slap(b[1], 0, -2)}>
             <div style={{width: 340, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', padding: '12px 16px'}}>
               <Tx size={26} style={{fontFamily: FONT_MONO, display: 'block', marginBottom: 8}}>board.jsonl</Tx>
               <LineBars n={b[2] >= 0 ? Math.min(growN, 14) : 8} w={300} hot={back > 0.5 ? (b[2] >= 0 ? Math.min(growN, 14) - 1 : 7) : -1} />
             </div>
           </Pin>
-          <Pin x={800} y={820} r={26} anim={slap(b[1], 6, 2)}>
+          <Pin x={800} y={850} r={26} anim={slap(b[1], 6, 2)}>
             <div style={{width: 340, background: '#2B2140', border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', padding: '12px 16px', minHeight: 230}}>
               <Tx size={26} color="#fff" style={{fontFamily: FONT_MONO, display: 'block', marginBottom: 8}}>内存</Tx>
               <div style={{opacity: copy}}>
@@ -542,8 +548,8 @@ export const Storage: React.FC = () => {
               )}
             </div>
           </Pin>
-          <Arr x1={430} y1={780} x2={630} y2={780} p={copy} w={8} color={S.yellow} />
-          <Arr x1={630} y1={880} x2={430} y2={880} p={back} w={8} color={S.tomato} />
+          <Arr x1={430} y1={810} x2={630} y2={810} p={copy} w={8} color={S.yellow} />
+          <Arr x1={630} y1={910} x2={430} y2={910} p={back} w={8} color={S.tomato} />
           {[
             ['① 整个读出', 700, S.sky, 10],
             ['② 拼上新的一行', 1040, S.peach, 46],

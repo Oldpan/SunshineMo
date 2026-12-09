@@ -208,10 +208,27 @@ export const Wake: React.FC = () => {
         谁会被门铃叫醒
       </Title>
 
+      {b[0] >= 0 && b[1] < 0 && (
+        <>
+          {WB.map((w, i) => (
+            <React.Fragment key={w.n}>
+              <At x={w.x} y={800 + bob(f, 4, 50, i * 12)} anim={grow(b[0], 6 + i * 8, 0.2)}>
+                <Bee s={150} color={w.c} mood="sleep" t={f + i * 9} />
+              </At>
+              <Pin x={w.x + 60} y={720} anim={{opacity: 1}} shadow={false}>
+                <Zzz size={46} f={f + i * 20} />
+              </Pin>
+              <TagP x={w.x} y={910} bg={S.white} size={28} anim={grow(b[0], 12 + i * 8, 0.3)}>
+                {w.n}
+              </TagP>
+            </React.Fragment>
+          ))}
+        </>
+      )}
       {b[1] >= 0 && b[5] < 0 && (
         <>
           <Pin x={540} y={555} r={26} anim={slap(b[4] >= 0 ? b[4] : b[1], 0, -1)}>
-            {b[4] >= 0 ? <Note seq={9} who="verifier" w={720} size={30} text="@parser 再确认一下" /> : <Note seq={8} who="coordinator" w={720} size={30} text="@parser 该你了" />}
+            {b[4] >= 0 ? <Note seq={9} who="verifier" w={720} size={30} text="@parser 再确认一下" /> : <Note seq={8} who="coordinator" ch="db" w={720} size={30} text="@parser 该你了" />}
           </Pin>
           <Arr x1={540} y1={618} x2={540} y2={672} p={ease(b[1], 14, 28)} w={8} color={S.tomato} />
           <Pin x={540} y={745} r={32} anim={slap(b[1], 24, 1)}>
@@ -307,7 +324,7 @@ export const Wake: React.FC = () => {
           </TagP>
           {[
             ['api', '接口先定下来，别改', 6, 0],
-            ['coordinator', '@parser 该你了', 7, 1],
+            ['coordinator', '@parser 该你了', 8, 1],
             ['verifier', '@parser 再确认一下', 9, 2],
           ].map(([w, t, n, i]) => (
             <Pin key={n as number} x={540} y={590 + (i as number) * 120} r={26} anim={slap(b[5], 8 + (i as number) * 16, ((i as number) % 2 ? 1.5 : -1.5))}>
@@ -320,10 +337,9 @@ export const Wake: React.FC = () => {
           </TagP>
           {b[6] >= 0 && (
             <>
-              <TagP x={800} y={590} bg={S.mint} size={28} anim={slap(b[6], 6, 3)}>
+              <TagP x={790} y={490} bg={S.mint} size={28} anim={slap(b[6], 6, 3)}>
                 没点名，也读得到
               </TagP>
-              <Arr x1={780} y1={640} x2={720} y2={640} p={ease(b[6], 12, 24)} w={6} />
               <Pin x={300} y={1110} r={24} anim={slap(b[6], 20, -2)}>
                 <Pill bg={S.white} size={28}>只过滤打断</Pill>
               </Pin>
@@ -418,8 +434,8 @@ export const Lifecycle: React.FC = () => {
             <Bee s={100} color={S.lilac} mood={b[4] >= 70 ? 'dead' : 'work'} t={f + 4} />
           </At>
           <TagP x={300} y={1165} bg={S.white} size={24} anim={grow(b[4], 18, 0.3)}>helper</TagP>
-          <Arr x1={500} y1={655} x2={320} y2={780} p={ease(b[4], 10, 24)} w={5} color={S.greyDk} dash head={false} bend={0.1} />
-          <Arr x1={580} y1={655} x2={760} y2={780} p={ease(b[4], 12, 26)} w={5} color={S.greyDk} dash head={false} bend={-0.1} />
+          <Arr x1={500} y1={705} x2={320} y2={780} p={ease(b[4], 10, 24)} w={5} color={S.greyDk} dash head={false} bend={0.1} />
+          <Arr x1={580} y1={705} x2={760} y2={780} p={ease(b[4], 12, 26)} w={5} color={S.greyDk} dash head={false} bend={-0.1} />
           <Arr x1={300} y1={935} x2={300} y2={1030} p={ease(b[4], 14, 28)} w={5} color={S.greyDk} dash head={false} />
           {b[4] >= 40 && (
             <>
@@ -504,8 +520,8 @@ export const Lifecycle: React.FC = () => {
             </Pin>
           ))}
           {b[6] >= 50 && (
-            <TagP x={650} y={830} bg={S.tomato} color="#fff" size={32} anim={slap(b[6] - 50, 0, -3)}>
-              默认
+            <TagP x={540} y={1190} bg={S.tomato} color="#fff" size={32} anim={slap(b[6] - 50, 0, -3)}>
+              默认：共用用户的工作区
             </TagP>
           )}
         </>
@@ -526,10 +542,10 @@ export const Lifecycle: React.FC = () => {
             <div style={{width: 620, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', padding: '10px 22px'}}>
               <div style={{display: 'flex', justifyContent: 'space-between'}}>
                 <Tx size={30}>配额</Tx>
-                <Tx size={30} color={b[8] >= 70 ? S.green : S.tomato}>{b[8] >= 70 ? '被唤醒' : '耗尽'}</Tx>
+                <Tx size={30} color={b[8] >= 70 ? S.green : S.tomato}>{b[8] >= 70 ? '再试一次' : '耗尽'}</Tx>
               </div>
               <div style={{height: 30, borderRadius: 15, border: `5px solid ${S.ink}`, background: S.grey, overflow: 'hidden', marginTop: 4}}>
-                <div style={{height: '100%', width: b[8] >= 70 ? '18%' : '0%', background: S.green}} />
+                <div style={{height: '100%', width: '0%', background: S.green}} />
               </div>
             </div>
           </Pin>

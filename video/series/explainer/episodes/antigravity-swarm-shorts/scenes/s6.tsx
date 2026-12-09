@@ -54,19 +54,24 @@ export const Tools: React.FC = () => {
         </>
       )}
 
+      {b[2] >= 0 && (
+        <Pin x={880} y={395} r={12} anim={{opacity: 1}}>
+          <Illus />
+        </Pin>
+      )}
       {/* beat 0: the four cards */}
       {b[0] >= 0 && b[1] < 0 && (
         <>
           {TABS.map((t, i) => (
-            <Pin key={t.n} x={[300, 780, 300, 780][i]} y={[660, 660, 880, 880][i]} r={30} anim={slap(b[0], 6 + i * 12, i % 2 ? 2 : -2)}>
-              <div style={{width: 440, height: 170, background: t.c, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '12px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6}}>
+            <Pin key={t.n} x={[300, 750, 300, 750][i]} y={[660, 660, 880, 880][i]} r={30} anim={slap(b[0], 6 + i * 12, i % 2 ? 2 : -2)}>
+              <div style={{width: 400, height: 170, background: t.c, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '12px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6}}>
                 <Tx size={36} style={{fontFamily: FONT_MONO}}>{t.n}</Tx>
                 <Tx size={44}>{t.zh}</Tx>
               </div>
             </Pin>
           ))}
           <TagP x={540} y={1080} bg={S.white} size={34} anim={slap(b[0], 60, 0)}>
-            没有别的了
+            协作接口就这四个
           </TagP>
         </>
       )}
@@ -76,8 +81,8 @@ export const Tools: React.FC = () => {
         <>
           {b[2] < 0 &&
             ACTIONS.map(([n, zh], i) => (
-              <Pin key={n} x={[290, 790][i % 2]} y={640 + Math.floor(i / 2) * 120} r={28} anim={slap(b[1], 6 + i * 7, i % 2 ? 1.5 : -1.5)}>
-                <div style={{width: 440, background: S.sky, border: `6px solid ${S.ink}`, borderRadius: 28, boxSizing: 'border-box', padding: '8px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+              <Pin key={n} x={[300, 750][i % 2]} y={640 + Math.floor(i / 2) * 120} r={28} anim={slap(b[1], 6 + i * 7, i % 2 ? 1.5 : -1.5)}>
+                <div style={{width: 400, background: S.sky, border: `6px solid ${S.ink}`, borderRadius: 28, boxSizing: 'border-box', padding: '8px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
                   <Tx size={34} style={{fontFamily: FONT_MONO}}>{n}</Tx>
                   <Tx size={36}>{zh}</Tx>
                 </div>
@@ -152,9 +157,12 @@ export const Tools: React.FC = () => {
               </Pin>
             );
           })}
-          <TagP x={540} y={b[5] >= 0 ? 1190 : 1150} bg={S.white} size={32} sub={b[5] >= 0 ? '按序号 / 按频道' : '#12 之后最旧的 20 条'} anim={slap(b[4], 40, -1)}>
-            {b[5] >= 0 ? '精确取帖' : '默认一次 20 条'}
+          <TagP x={540} y={b[5] >= 0 ? 1180 : 1140} bg={S.white} size={32} anim={slap(b[4], 40, -1)}>
+            {b[5] >= 0 ? '精确取帖' : '默认一次读 20 条'}
           </TagP>
+          <Pin x={540} y={b[5] >= 0 ? 1250 : 1210} r={22} anim={slap(b[4], 50, 1)}>
+            <Pill bg={S.cream} size={26}>{b[5] >= 0 ? '按序号，或按频道' : '从 #12 之后最旧的读起'}</Pill>
+          </Pin>
         </>
       )}
 
@@ -293,6 +301,25 @@ export const Story: React.FC = () => {
         一次完整的协作
       </Title>
 
+      {b[0] >= 0 && (
+        <Pin x={880} y={395} r={12} anim={{opacity: 1}}>
+          <Illus />
+        </Pin>
+      )}
+      {b[0] >= 0 && b[1] < 0 && (
+        <>
+          <At x={540} y={700 + bob(f, 6, 44)} anim={grow(b[0], 6, 0.3)}>
+            <Bee s={190} color={S.lemon} queen mood="happy" t={f} />
+          </At>
+          <CardP x={540} y={1030} w={700} h={320} bg="#F6D9A8" r={36} anim={slap(b[0], 18, -1)}>
+            <div style={{position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <div style={{width: 560, height: 200, border: `6px dashed ${S.greyDk}`, borderRadius: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <Tx size={44} color={S.greyDk}>一块空的板</Tx>
+              </div>
+            </div>
+          </CardP>
+        </>
+      )}
       {/* the four members */}
       {MEM.map((m, i) => {
         const on = isAwake(i);
@@ -325,7 +352,7 @@ export const Story: React.FC = () => {
       {b[1] >= 0 && b[3] < 0 && (
         <Pin x={540} y={860} r={26} anim={slap(b[1], 6, -1)}>
           <div style={{width: 800, background: '#2B2140', border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', padding: '16px 24px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 30, color: '#F4F1FF'}}>
-            <span style={{color: '#FFD60A'}}>› </span>/swarm 拆成两个包，再加个 verifier
+            <span style={{color: '#FFD60A'}}>› </span>/swarm 重构解析器并补测试，要有人验证
           </div>
         </Pin>
       )}
@@ -350,7 +377,7 @@ export const Story: React.FC = () => {
         })}
       {b[3] >= 0 && b[10] < 0 && (
         <TagP x={540} y={1300} bg={S.white} size={26} anim={{opacity: 1}}>
-          {b[9] >= 0 ? '没有调度中心' : b[8] >= 0 ? '完成摘要不点名' : b[4] >= 100 ? '已在工作：不重复按铃' : '点名 = 门铃'}
+          {b[9] >= 0 ? '没有代码在调度' : b[8] >= 0 ? '完成摘要不点名' : b[7] >= 0 ? '通过，点名队长' : b[6] >= 0 ? '修好，再点名 verifier' : b[5] >= 0 ? '有失败，点名 parser' : b[4] >= 0 ? '已在工作：不重复按铃' : '点名 = 门铃'}
         </TagP>
       )}
 
@@ -392,11 +419,11 @@ export const Story: React.FC = () => {
               </div>
             </div>
           </Pin>
-          <Pin x={880} y={800} anim={{opacity: 1}}>
+          <Pin x={850} y={742} anim={{opacity: 1}}>
             <Illus />
           </Pin>
           <TagP x={540} y={1130} bg={S.green} color="#fff" size={38} anim={slap(b[10], 40, 1)}>
-            睡着的时间，一分不花
+            睡着的时间，不花 token
           </TagP>
         </>
       )}

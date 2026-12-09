@@ -1,13 +1,13 @@
-# Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏） — see `sm --help` for the fields
-title: Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏）
+# Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（竖屏） — see `sm --help` for the fields
+title: Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（竖屏）
 engine: narrated
 style: sticker  # shared/stickerv.tsx: portrait die-cut stickers on light / dark sheets, original bee mascots, 1080×1920 for 抖音 / 小红书 / 视频号
 source: https://app.notion.com/p/4311081a28be81bd992cc324ac8d831e
 deliver:
-  drive: video_from_opus/Antigravity Swarm 没有调度器：一块消息板，协调所有 agent（竖屏）
+  drive: video_from_opus/Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（竖屏）
   files:
-  - {from: out/antigravity-swarm-shorts.mp4, as: Antigravity Swarm 没有调度器_竖屏.mp4}
-  - {from: out/封面_9x16.png, as: Antigravity Swarm 没有调度器_竖屏_封面_9x16.png}
-  - {from: out/封面_3x4.png, as: Antigravity Swarm 没有调度器_竖屏_封面_3x4.png}
-  - {from: out/封面_6x7.png, as: Antigravity Swarm 没有调度器_竖屏_封面_6x7.png}
+  - {from: out/antigravity-swarm-shorts.mp4, as: Antigravity Swarm 没有中心调度器_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: Antigravity Swarm 没有中心调度器_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Antigravity Swarm 没有中心调度器_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Antigravity Swarm 没有中心调度器_竖屏_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}

@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
-import {Arr, At, Bee, Bell, CardP, Cross, Note, Pin, Pill, S, Stage, Stamp, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO, Pow} from './kit';
+import {Arr, At, Bee, Bell, CardP, Cross, Note, Pin, Pill, S, Stage, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO, Pow} from './kit';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -12,14 +12,14 @@ const HB = [
   {x: 420, y: 560, c: S.mint},
   {x: 650, y: 590, c: S.peach},
   {x: 850, y: 680, c: S.lilac},
-  {x: 320, y: 790, c: S.pink},
-  {x: 760, y: 810, c: S.lemon},
+  {x: 320, y: 735, c: S.pink},
+  {x: 760, y: 750, c: S.lemon},
 ];
 
 export const Hook: React.FC = () => {
   const b = useBeats();
   const f = useCurrentFrame();
-  const title = b[5] >= 0 ? '它是怎么工作的' : b[2] >= 0 ? '偏偏没有调度中心' : '一群 agent 同时干活';
+  const title = b[5] >= 0 ? '它是怎么工作的' : b[2] >= 0 ? '没有调度中心' : '一群 agent 同时干活';
   const tf = b[5] >= 0 ? b[5] : b[2] >= 0 ? b[2] : b[0];
   return (
     <Stage>
@@ -79,17 +79,17 @@ export const Hook: React.FC = () => {
       {/* beat 3–5: a board and a roster, nothing else */}
       {b[3] >= 0 && (
         <>
-          <CardP x={330} y={1095} w={470} h={350} bg="#F6D9A8" r={36} anim={slap(b[3], 0, -2)}>
+          <CardP x={330} y={1040} w={470} h={350} bg="#F6D9A8" r={36} anim={slap(b[3], 0, -2)}>
             <div style={{position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, padding: 20, display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', justifyContent: 'center'}}>
               <Note seq={1} who="coordinator" w={410} size={22} text="@parser 你负责解析器" />
               <Note seq={2} who="parser" w={410} size={22} text="@coordinator 已完成，见 #5" />
               <Note seq={3} who="verifier" w={410} size={22} text="@parser 有 2 处失败" />
             </div>
           </CardP>
-          <TagP x={330} y={885} bg={S.lemon} size={40} anim={slap(b[3], 6, 3)}>
+          <TagP x={330} y={830} bg={S.lemon} size={40} anim={slap(b[3], 6, 3)}>
             消息板
           </TagP>
-          <CardP x={800} y={1095} w={300} h={350} bg={S.white} r={36} anim={slap(b[3], 10, 2)}>
+          <CardP x={800} y={1040} w={300} h={350} bg={S.white} r={36} anim={slap(b[3], 10, 2)}>
             <div style={{padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 18}}>
               {[
                 ['coordinator', S.lemon],
@@ -108,14 +108,14 @@ export const Hook: React.FC = () => {
               </Tx>
             </div>
           </CardP>
-          <TagP x={800} y={885} bg={S.mint} size={40} anim={slap(b[3], 14, -3)}>
+          <TagP x={800} y={830} bg={S.mint} size={40} anim={slap(b[3], 14, -3)}>
             名册
           </TagP>
         </>
       )}
       {/* beat 4: no code does the dispatching */}
       {b[4] >= 0 && (
-        <Pin x={540} y={1330} r={36} anim={slap(b[4], 0, -2)}>
+        <Pin x={540} y={1262} r={36} anim={slap(b[4], 0, -2)}>
           <div style={{position: 'relative', background: S.white, border: `6px solid ${S.ink}`, borderRadius: 36, padding: '8px 34px'}}>
             <Tx size={44}>代码在派活</Tx>
             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', left: 0, top: 0}}>
@@ -259,17 +259,17 @@ export const Core: React.FC = () => {
       )}
       {b[6] >= 0 && b[7] < 0 && (
         <>
-          <CardP x={650} y={835} w={380} h={170} bg="#FFF4B8" r={26} anim={slap(b[6], 0, 2)}>
+          <CardP x={650} y={855} w={400} h={235} bg="#FFF4B8" r={26} anim={slap(b[6], 0, 2)}>
             <div style={{padding: '12px 18px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 24, lineHeight: 1.5, color: S.ink}}>
               <div style={{fontSize: 30, fontWeight: 900}}>SKILL.md</div>
               <div># 只协调，不做活</div>
-              <div># 耦合 → 1 个 worker</div>
+              <div># 耦合 → 默认 1 个</div>
               <div># 独立 → 拆 2–5 片</div>
             </div>
           </CardP>
-          <Arr x1={470} y1={870} x2={270} y2={930} p={ease(b[6], 14, 30)} color={S.ink} w={7} bend={-0.15} />
-          <TagP x={300} y={850} bg={S.yellow} size={30} anim={slap(b[6], 24, -2)}>
-            队长模型照着执行
+          <Arr x1={440} y1={940} x2={290} y2={940} p={ease(b[6], 14, 30)} color={S.ink} w={7} bend={-0.1} />
+          <TagP x={290} y={850} bg={S.yellow} size={30} anim={slap(b[6], 24, -2)}>
+            照着做，也可以偏离
           </TagP>
         </>
       )}

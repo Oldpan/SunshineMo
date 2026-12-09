@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
-import {Arr, At, Bee, Bell, CardP, Check, CodeCard, Cross, K, MT, Note, Pill, Pin, Pow, S, Stage, Stamp, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO, whoColor} from './kit';
+import {Arr, At, Bee, Bell, CardP, Check, CodeCard, Cross, K, MT, Note, Pill, Pin, Pow, S, Stage, TagP, Title, Tx, Zzz, bob, ease, grow, peel, slap, FONT_MONO, whoColor} from './kit';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const typeTo = (f: number, text: string, cps = 16) => text.slice(0, Math.max(0, Math.floor((f / 30) * cps)));
@@ -22,7 +22,7 @@ const WK = [
 export const Startup: React.FC = () => {
   const b = useBeats();
   const f = useCurrentFrame();
-  const cmd = '/swarm 把解析器重构成两个包';
+  const cmd = '/swarm 重构解析器并补测试';
   return (
     <Stage dark>
       <Title y={395} size={68} anim={slap(b[0], 0, -1.5)}>
@@ -68,11 +68,11 @@ export const Startup: React.FC = () => {
       {/* beat 2: this conversation becomes the coordinator */}
       {b[2] >= 0 && (
         <>
-          <At x={540} y={700 + bob(f, 6, 46)} anim={grow(b[2], 6, 0.2)}>
+          <At x={540} y={675 + bob(f, 6, 46)} anim={grow(b[2], 6, 0.2)}>
             <Bee s={190} color={S.lemon} queen={b[2] >= 22} mood="happy" t={f} />
           </At>
-          <Pow x={540} y={640} f={b[2] - 22} n={10} r0={90} r1={180} color={S.yellow} seed={9} />
-          <TagP x={540} y={820} bg={S.yellow} size={36} sub="coordinator" anim={slap(b[2], 26, -2)}>
+          <Pow x={540} y={615} f={b[2] - 22} n={10} r0={90} r1={180} color={S.yellow} seed={9} />
+          <TagP x={540} y={778} bg={S.yellow} size={36} sub="coordinator" anim={slap(b[2], 26, -2)}>
             队长
           </TagP>
         </>
@@ -86,7 +86,7 @@ export const Startup: React.FC = () => {
             const k = ease(t, 0, 24);
             return (
               <React.Fragment key={w.n}>
-                <Arr x1={540} y1={880} x2={w.x} y2={1040} p={ease(b[3], 8 + i * 8, 30 + i * 8)} w={6} dash head={false} bend={i === 1 ? 0 : i === 0 ? 0.15 : -0.15} />
+                <Arr x1={540} y1={845} x2={w.x} y2={1040} p={ease(b[3], 8 + i * 8, 30 + i * 8)} w={6} dash head={false} bend={i === 1 ? 0 : i === 0 ? 0.15 : -0.15} />
                 {t >= 0 && (
                   <At x={w.x} y={1115 + bob(f, 6, 44, i * 14) - (1 - k) * 60} anim={grow(t, 0, 0.2)}>
                     <Bee s={118} color={w.c} t={f + i * 8} mood={b[6] >= 0 ? 'happy' : 'work'} />
@@ -104,7 +104,7 @@ export const Startup: React.FC = () => {
             <Pin x={540} y={945} r={22} anim={slap(b[3], 0, 0)}>
               <div style={{background: '#2B2140', border: `5px solid ${S.ink}`, borderRadius: 22, padding: '4px 20px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 28, color: '#F4F1FF', whiteSpace: 'pre'}}>
                 <span style={{color: '#FFD60A'}}>swarm</span>
-                {'{action:"add", name:"parser"}'}
+                {'{action:"add", name:"parser", brief:"…"}'}
               </div>
             </Pin>
           )}
@@ -186,7 +186,7 @@ export const Startup: React.FC = () => {
       {/* beat 8: the changelog fix — quota drains */}
       {b[8] >= 0 && (
         <>
-          <TagP x={540} y={870} bg={S.white} size={34} sub="更新日志里修过的问题" anim={slap(b[8], 0, -1)}>
+          <TagP x={540} y={870} bg={S.white} size={34} sub="后来不再给 agent 提供这个 skill" anim={slap(b[8], 0, -1)}>
             agent 自己开 swarm
           </TagP>
           <Pin x={540} y={985} r={30} anim={slap(b[8], 10, 1)}>
@@ -245,12 +245,12 @@ export const Board: React.FC = () => {
       {b[0] >= 0 && b[2] < 16 && (
         <>
           {POSTS.map(([w, t], i) => (
-            <Pin key={i} x={b[2] >= 0 ? 380 : 400} y={560 + i * 125} r={26} anim={b[2] >= 0 ? peel(b[2], 0, -260, 30, -12) : slap(b[0], i * 16, i % 2 ? 1 : -1, 1.4)}>
+            <Pin key={i} x={b[2] >= 0 ? 420 : 430} y={560 + i * 125} r={26} anim={b[2] >= 0 ? peel(b[2], 0, -260, 30, -12) : slap(b[0], i * 16, i % 2 ? 1 : -1, 1.4)}>
               <Note seq={i + 1} who={w} w={630} size={28} text={t} hi={b[1] >= 0 && (i === 1 || i === 3)} />
             </Pin>
           ))}
-          <Arr x1={110} y1={520} x2={110} y2={1130} p={ease(b[0], 6, 80)} w={8} color={S.tomato} />
-          <Pin x={110} y={1190} r={20} anim={grow(b[0], 60, 0.3)}>
+          <Arr x1={135} y1={520} x2={135} y2={1130} p={ease(b[0], 6, 80)} w={8} color={S.tomato} />
+          <Pin x={175} y={1190} r={20} anim={grow(b[0], 60, 0.3)}>
             <Pill bg={S.white} size={26}>只增不减</Pill>
           </Pin>
         </>
@@ -276,10 +276,10 @@ export const Board: React.FC = () => {
             <Note seq={4} who="parser" ch="main" time="12:03:41" w={780} size={34} text="@verifier 请跑一遍测试" />
           </Pin>
           {[
-            ['作者 agent', 300, 570, S.sky, 285, 668],
-            ['频道 channel', 790, 570, S.lilac, 880, 668],
-            ['正文 text', 300, 880, S.mint, 360, 770],
-            ['时间 time', 760, 880, S.peach, 740, 668],
+            ['作者 agent', 300, 570, S.sky, 285, 652],
+            ['频道 channel', 790, 570, S.lilac, 880, 652],
+            ['正文 text', 300, 880, S.mint, 360, 775],
+            ['时间 time', 760, 880, S.peach, 735, 790],
           ].map(([t, x, y, c, ax, ay], i) => (
             <React.Fragment key={t as string}>
               <Pin x={x as number} y={y as number} r={22} anim={b[4] >= 0 ? peel(b[4], 0, 0, -300, 6) : slap(b[2], 30 + i * 12, i % 2 ? 2 : -2)}>
@@ -290,13 +290,18 @@ export const Board: React.FC = () => {
           ))}
         </>
       )}
+      {b[2] >= 0 && b[4] < 0 && (
+        <Pin x={885} y={805} r={12} anim={{opacity: 1}}>
+          <Illus />
+        </Pin>
+      )}
       {b[3] >= 0 && b[4] < 16 && (
         <>
           <Pin x={540} y={1010} r={26} anim={b[4] >= 0 ? peel(b[4], 0, 0, 300, 6) : slap(b[3], 0, 1)}>
             <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
               <div style={{width: 270, background: S.white, border: `5px dashed ${S.greyDk}`, borderRadius: 22, padding: '6px 12px', opacity: 0.55}}>
                 <Tx size={22} style={{fontFamily: FONT_MONO}}>request_id: 7f3a</Tx>
-                <Tx size={24} color={S.greyDk} w={800} style={{display: 'block'}}>重试的同一帖</Tx>
+                <Tx size={24} color={S.greyDk} w={800} style={{display: 'block'}}>同一请求重试</Tx>
               </div>
               <Tx size={50}>→</Tx>
               <div style={{width: 270, background: S.white, border: `5px solid ${S.ink}`, borderRadius: 22, padding: '6px 12px'}}>
@@ -306,7 +311,7 @@ export const Board: React.FC = () => {
             </div>
           </Pin>
           <TagP x={540} y={1120} bg={S.yellow} size={32} anim={slap(b[3], 14, -1)}>
-            请求 ID 去重
+            同一请求，只落一条
           </TagP>
         </>
       )}
@@ -442,7 +447,7 @@ export const Channels: React.FC = () => {
         <>
           {BEES.map((w, i) => {
             const showAll = b[4] >= 0;
-            const lit = (k: number) => (k === 0 ? 1 : k === 1 ? (w.subs[1] && (showAll || w.n === 'parser') ? 1 : 0) : w.subs[2] && showAll ? 1 : 0);
+            const lit = (k: number) => (k === 0 ? 1 : k === 1 ? (w.queen ? (showAll ? 1 : 0) : w.n === 'parser' && !showAll ? 1 : 0) : w.queen && showAll ? 1 : 0);
             return (
               <React.Fragment key={w.n}>
                 <At x={w.x} y={1130 + bob(f, 6, 44, i * 12)} anim={grow(b[3], i * 6, 0.2)}>
@@ -658,7 +663,7 @@ export const Mentions: React.FC = () => {
           {[
             ['unknown member', '没有这个人', 740],
             ['killed member', '已被移除', 850],
-            ['inactive member', '已停用', 960],
+            ['inactive member', '', 960],
           ].map(([e, c, y], i) => (
             <Pin key={e as string} x={540} y={y as number} r={28} anim={slap(b[4], 18 + i * 18, i % 2 ? 2 : -2)}>
               <div style={{minWidth: 640, background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 28, padding: '6px 26px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20}}>

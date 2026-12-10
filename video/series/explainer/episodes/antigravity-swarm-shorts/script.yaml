@@ -60,7 +60,7 @@ meta:
     - {at: "board:404", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "board:517", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "board:544", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "board:637", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "board:640", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "channels:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "channels:58", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "channels:189", sound: build/sfx/slap_c.wav, db: -24}
@@ -117,30 +117,30 @@ meta:
     - {at: "limits:213", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "limits:318", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "strategy:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "strategy:133", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "strategy:201", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "strategy:310", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "strategy:432", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "strategy:578", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "strategy:690", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "strategy:741", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "strategy:146", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "strategy:214", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "strategy:323", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "strategy:445", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "strategy:591", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "strategy:703", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "strategy:754", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "monitor:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "monitor:144", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "monitor:208", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "monitor:209", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:309", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:321", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "monitor:407", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "monitor:409", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:410", sound: build/sfx/slap_c.wav, db: -20}
-    - {at: "monitor:509", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:530", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "monitor:609", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:639", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "monitor:703", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "monitor:709", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:809", sound: build/sfx/bell.wav, db: -24}
-    - {at: "monitor:811", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "monitor:150", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:214", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "monitor:215", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:315", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:327", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "monitor:413", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:415", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:416", sound: build/sfx/slap_c.wav, db: -20}
+    - {at: "monitor:515", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:536", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "monitor:615", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:645", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "monitor:709", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "monitor:715", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:815", sound: build/sfx/bell.wav, db: -24}
+    - {at: "monitor:817", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "storage:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "storage:89", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "storage:205", sound: build/sfx/slap_c.wav, db: -24}
@@ -171,10 +171,10 @@ meta:
     - {at: "story:1043", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "story:1078", sound: build/sfx/ding.wav, db: -20}
     - {at: "outro:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "outro:159", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "outro:301", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "outro:330", sound: build/sfx/ding.wav, db: -22}
-    - {at: "outro:332", sound: build/sfx/confetti.wav, db: -22}
+    - {at: "outro:161", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:310", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:339", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:341", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
   协调: tiáo

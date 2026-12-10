@@ -551,7 +551,7 @@ export const Storage: React.FC = () => {
           <Arr x1={430} y1={810} x2={630} y2={810} p={copy} w={8} color={S.yellow} />
           <Arr x1={630} y1={910} x2={430} y2={910} p={back} w={8} color={S.tomato} />
           {[
-            ['① 整个读出', 700, S.sky, 10],
+            ['① 整个读出', 665, S.sky, 10],
             ['② 拼上新的一行', 1040, S.peach, 46],
             ['③ 整个重写', 1130, S.tomato, 70],
           ].map(([t, y, c, d]) => (

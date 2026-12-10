@@ -21,7 +21,7 @@ export const Outro: React.FC = () => {
       {b[0] >= 0 && b[1] < 0 && (
         <>
           {[
-            ['一块只追加的板', S.lemon, 0],
+            ['一块只增不删的板', S.lemon, 0],
             ['一套点名规则', S.sky, 1],
             ['一个门铃', S.mint, 2],
           ].map(([t, c, i]) => (

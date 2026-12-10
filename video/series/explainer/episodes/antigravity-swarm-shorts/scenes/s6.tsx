@@ -19,7 +19,7 @@ const TABS = [
   {n: 'swarm_wait', zh: '等待', c: S.lilac, i: 3},
 ];
 const ACTIONS = [
-  ['add', '加人'],
+  ['add', '添加'],
   ['kill', '移除'],
   ['status', '查状态'],
   ['title', '改标题'],
@@ -104,7 +104,7 @@ export const Tools: React.FC = () => {
                   </TagP>
                 </React.Fragment>
               ))}
-              <TagP x={540} y={1150} bg={S.yellow} size={36} sub="n = 4" anim={slap(b[2], 50, -1)}>
+              <TagP x={540} y={1150} bg={S.yellow} size={36} anim={slap(b[2], 50, -1)}>
                 一次加一组
               </TagP>
             </>
@@ -125,8 +125,8 @@ export const Tools: React.FC = () => {
               <Note seq={13} who="parser" w={750} size={28} text="@verifier 请测试" />
             </div>
           </Pin>
-          <TagP x={540} y={1150} bg={S.white} size={34} sub="没写 channel" anim={slap(b[3], 50, -1)}>
-            发在自己的默认频道
+          <TagP x={540} y={1150} bg={S.white} size={32} anim={slap(b[3], 50, -1)}>
+            没写频道，就发在默认频道
           </TagP>
         </>
       )}

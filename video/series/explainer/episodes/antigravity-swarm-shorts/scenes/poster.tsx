@@ -39,8 +39,8 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
           <Tx size={30}>调度中心</Tx>
         </div>
       </Pin>
-      <Pin x={915} y={y(305)} anim={{transform: 'rotate(8deg)'}}>
-        <Cross s={90} />
+      <Pin x={945} y={y(322)} anim={{transform: 'rotate(8deg)'}}>
+        <Cross s={78} />
       </Pin>
 
       {/* the board, with the doorbell */}

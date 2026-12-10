@@ -259,7 +259,7 @@ export const Wake: React.FC = () => {
                   {w.n}
                 </TagP>
                 {i < 2 && (
-                  <Pin x={w.x + 20} y={1032} r={14} anim={grow(b[1], 44 + i * 8, 0.3)}>
+                  <Pin x={w.x + 128} y={985} r={14} anim={grow(b[1], 44 + i * 8, 0.3)}>
                     <Pill bg={S.sky} mono size={20}>订阅 #db</Pill>
                   </Pin>
                 )}

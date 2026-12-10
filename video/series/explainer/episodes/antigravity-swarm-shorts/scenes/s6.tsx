@@ -6,8 +6,8 @@ import {Arr, At, Bee, Bell, CardP, CodeCard, Cross, K, Note, Pill, Pin, S, Stage
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const Illus: React.FC = () => (
-  <div style={{background: S.white, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 10px'}}>
-    <Tx size={22} color={S.greyDk}>示意</Tx>
+  <div style={{background: S.ink, border: '3px solid #fff', borderRadius: 14, padding: '0 12px'}}>
+    <Tx size={28} color={S.cream}>示意</Tx>
   </div>
 );
 
@@ -89,7 +89,7 @@ export const Tools: React.FC = () => {
               </Pin>
             ))}
           <Pin x={540} y={650} r={26} anim={b[2] >= 0 ? slap(b[2], 0, -1) : {opacity: 0}}>
-            {code(840, [<><K c="#FFD60A">swarm</K>{'{action:"add", name:"fix", n:4}'}</>], b[2] / 10)}
+            {code(840, [<><K c="#FFD60A">swarm</K>{'{action:"add", name:"fix", n:4, brief:"…"}'}</>], b[2] / 10)}
           </Pin>
           {b[2] >= 0 && (
             <>
@@ -361,6 +361,11 @@ export const Story: React.FC = () => {
           <Pill bg={S.white} mono size={26}>swarm{'{action:"add", …}'} × 3</Pill>
         </Pin>
       )}
+      {b[2] >= 70 && b[3] < 0 && (
+        <Pin x={540} y={1090} r={22} anim={slap(b[2] - 70, 0, -1)}>
+          <Pill bg={S.cream} size={28}>这次没加监工</Pill>
+        </Pin>
+      )}
 
       {/* the board column */}
       {showBoard &&
@@ -397,10 +402,10 @@ export const Story: React.FC = () => {
             <div style={{width: 880, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '14px 20px 18px'}}>
               {MEM.map((m, i) => (
                 <div key={m.n} style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: i ? 10 : 0}}>
-                  <div style={{width: 128}}>
+                  <div style={{width: 150}}>
                     <Tx size={22} style={{fontFamily: FONT_MONO}}>{m.n}</Tx>
                   </div>
-                  <div style={{position: 'relative', width: 664, height: 44, borderRadius: 22, background: S.grey, border: `4px solid ${S.ink}`, boxSizing: 'border-box', overflow: 'hidden'}}>
+                  <div style={{position: 'relative', width: 640, height: 44, borderRadius: 22, background: S.grey, border: `4px solid ${S.ink}`, boxSizing: 'border-box', overflow: 'hidden'}}>
                     {BARS[i].map(([a, c], k) => (
                       <div key={k} style={{position: 'absolute', left: `${a * 100}%`, width: `${(c - a) * 100 * ease(b[10], 8 + i * 6 + k * 6, 40 + i * 6 + k * 6)}%`, top: 0, bottom: 0, background: m.c, borderRight: `4px solid ${S.ink}`, borderLeft: `4px solid ${S.ink}`, boxSizing: 'border-box'}} />
                     ))}

@@ -14,7 +14,7 @@ export const Outro: React.FC = () => {
   return (
     <Stage dark>
       <Title y={395} size={68} anim={slap(b[ti], 0, -1.5)}>
-        {b[1] >= 0 ? '代价在配额' : '靠什么协调'}
+        {b[1] >= 0 ? '再说一个代价' : '协调靠这三样'}
       </Title>
 
       {/* beat 0: board + mention rule + doorbell */}
@@ -41,25 +41,22 @@ export const Outro: React.FC = () => {
               </div>
             </Pin>
           ))}
-          <TagP x={540} y={1300} bg={S.white} size={30} anim={slap(b[0], 90, 0)}>
-            没有中心，靠共享状态协调
-          </TagP>
         </>
       )}
 
       {/* beat 1: the cost is quota */}
-      {b[1] >= 0 && (
+      {b[1] >= 0 && b[2] < 0 && (
         <>
           {[
-            ['单个对话', 1, 0.28, 290],
-            ['一群同时醒着', 5, 0.95, 790],
+            ['单个对话', 1, 0.28, 300],
+            ['一群同时醒着', 4, 0.95, 780],
           ].map(([t, n, rate, x]) => (
-            <Pin key={t as string} x={x as number} y={800} r={32} anim={slap(b[1], x === 290 ? 0 : 14, x === 290 ? -2 : 2)}>
-              <div style={{width: 400, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 32, boxSizing: 'border-box', padding: '16px 18px 18px', textAlign: 'center'}}>
+            <Pin key={t as string} x={x as number} y={800} r={32} anim={slap(b[1], x === 300 ? 0 : 14, x === 300 ? -2 : 2)}>
+              <div style={{width: 360, background: S.white, border: `6px solid ${S.ink}`, borderRadius: 32, boxSizing: 'border-box', padding: '16px 18px 18px', textAlign: 'center'}}>
                 <div style={{display: 'flex', justifyContent: 'center', height: 130, alignItems: 'center'}}>
                   {Array.from({length: n as number}, (_, i) => (
                     <div key={i} style={{marginLeft: i ? -26 : 0}}>
-                      <Bee s={(n as number) > 1 ? 104 : 124} color={[S.sky, S.mint, S.peach, S.lilac, S.pink][i]} t={f + i * 6} shadow={false} />
+                      <Bee s={(n as number) > 1 ? 84 : 124} color={[S.sky, S.mint, S.peach, S.lilac, S.pink][i]} t={f + i * 6} shadow={false} />
                     </div>
                   ))}
                 </div>
@@ -67,13 +64,13 @@ export const Outro: React.FC = () => {
                 <div style={{height: 34, borderRadius: 17, border: `5px solid ${S.ink}`, background: S.grey, overflow: 'hidden', marginTop: 12}}>
                   <div style={{height: '100%', width: `${Math.max(2, (1 - (rate as number) * ease(b[1], 16, 110)) * 100)}%`, background: S.green}} />
                 </div>
-                <Tx size={24} color={S.greyDk} w={800} style={{display: 'block', marginTop: 6}}>配额</Tx>
+                <Tx size={24} color={S.greyDk} w={800} style={{display: 'block', marginTop: 6}}>同样时间后剩余配额</Tx>
               </div>
             </Pin>
           ))}
           <Pin x={880} y={640} r={12} anim={{opacity: 1}}>
-            <div style={{background: S.white, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 10px'}}>
-              <Tx size={22} color={S.greyDk}>示意</Tx>
+            <div style={{background: S.cream, border: '3px solid #fff', borderRadius: 14, padding: '0 12px'}}>
+              <Tx size={28} color={S.ink}>示意</Tx>
             </div>
           </Pin>
           <TagP x={540} y={1070} bg={S.yellow} size={36} anim={slap(b[1], 50, -1)}>

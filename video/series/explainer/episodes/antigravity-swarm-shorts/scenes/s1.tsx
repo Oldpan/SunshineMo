@@ -242,13 +242,13 @@ export const Core: React.FC = () => {
         <>
           <Pin x={290} y={880} anim={b[6] >= 0 ? {...peel(b[6], 0, -120, -60, -8)} : slap(b[5], 0, -3)} r={26}>
             <Pill bg={S.white} size={40}>
-              任务怎么拆？
+              拆任务
             </Pill>
           </Pin>
           {b[6] < 0 && (
             <Pin x={540} y={780} anim={slap(b[5], 18, 2)} r={26}>
               <div style={{position: 'relative', background: S.white, border: `5px solid ${S.ink}`, borderRadius: 26, padding: '4px 22px'}}>
-                <Tx size={36} color={S.ink}>代码决定？</Tx>
+                <Tx size={36} color={S.ink}>代码决定</Tx>
                 <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', left: 0, top: 0}}>
                   <line x1="3" y1="52" x2="97" y2="52" stroke={S.tomato} strokeWidth={5} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(b[5], 30, 46)} strokeLinecap="round" />
                 </svg>
@@ -259,9 +259,9 @@ export const Core: React.FC = () => {
       )}
       {b[6] >= 0 && b[7] < 0 && (
         <>
-          <CardP x={650} y={855} w={400} h={235} bg="#FFF4B8" r={26} anim={slap(b[6], 0, 2)}>
-            <div style={{padding: '12px 18px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 24, lineHeight: 1.5, color: S.ink}}>
-              <div style={{fontSize: 30, fontWeight: 900}}>SKILL.md</div>
+          <CardP x={650} y={812} w={400} h={196} bg="#FFF4B8" r={26} anim={slap(b[6], 0, 2)}>
+            <div style={{padding: '12px 18px', fontFamily: FONT_MONO, fontWeight: 700, fontSize: 22, lineHeight: 1.45, color: S.ink}}>
+              <div style={{fontSize: 28, fontWeight: 900}}>SKILL.md</div>
               <div># 只协调，不做活</div>
               <div># 耦合 → 默认 1 个</div>
               <div># 独立 → 拆 2–5 片</div>

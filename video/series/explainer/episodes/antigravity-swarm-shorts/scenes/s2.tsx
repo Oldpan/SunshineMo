@@ -7,8 +7,8 @@ import {Arr, At, Bee, Bell, CardP, Check, CodeCard, Cross, K, MT, Note, Pill, Pi
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const typeTo = (f: number, text: string, cps = 16) => text.slice(0, Math.max(0, Math.floor((f / 30) * cps)));
 const Illus: React.FC = () => (
-  <div style={{background: S.white, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 10px'}}>
-    <Tx size={22} color={S.greyDk}>示意</Tx>
+  <div style={{background: S.ink, border: '3px solid #fff', borderRadius: 14, padding: '0 12px'}}>
+    <Tx size={28} color={S.cream}>示意</Tx>
   </div>
 );
 
@@ -174,7 +174,7 @@ export const Startup: React.FC = () => {
               <Tx size={34} style={{fontFamily: FONT_MONO}}>agent: /swarm</Tx>
             </div>
           </Pin>
-          <Pin x={455} y={975} anim={{...grow(b[7], 30, 0.3), opacity: clamp((b[7] - 30) / 6)}}>
+          <Pin x={500} y={955} anim={{...grow(b[7], 30, 0.3), opacity: clamp((b[7] - 30) / 6)}}>
             <Cross s={90} p={clamp((b[7] - 30) / 12)} />
           </Pin>
           <TagP x={760} y={1010} bg={S.mint} size={34} anim={slap(b[7], 24, 2)}>
@@ -245,12 +245,12 @@ export const Board: React.FC = () => {
       {b[0] >= 0 && b[2] < 16 && (
         <>
           {POSTS.map(([w, t], i) => (
-            <Pin key={i} x={b[2] >= 0 ? 420 : 430} y={560 + i * 125} r={26} anim={b[2] >= 0 ? peel(b[2], 0, -260, 30, -12) : slap(b[0], i * 16, i % 2 ? 1 : -1, 1.4)}>
+            <Pin key={i} x={b[2] >= 0 ? 450 : 460} y={560 + i * 125} r={26} anim={b[2] >= 0 ? peel(b[2], 0, -260, 30, -12) : slap(b[0], i * 16, i % 2 ? 1 : -1, 1.4)}>
               <Note seq={i + 1} who={w} w={630} size={28} text={t} hi={b[1] >= 0 && (i === 1 || i === 3)} />
             </Pin>
           ))}
-          <Arr x1={135} y1={520} x2={135} y2={1130} p={ease(b[0], 6, 80)} w={8} color={S.tomato} />
-          <Pin x={175} y={1190} r={20} anim={grow(b[0], 60, 0.3)}>
+          <Arr x1={102} y1={520} x2={102} y2={1130} p={ease(b[0], 6, 80)} w={8} color={S.tomato} />
+          <Pin x={180} y={1190} r={20} anim={grow(b[0], 60, 0.3)}>
             <Pill bg={S.white} size={26}>只增不减</Pill>
           </Pin>
         </>
@@ -342,7 +342,7 @@ export const Board: React.FC = () => {
                     <Cross s={110} p={clamp((b[5] - 30) / 12)} />
                   </Pin>
                   <TagP x={540} y={1150} bg={S.tomato} color="#fff" size={34} anim={slap(b[5], 36, 1)}>
-                    只能由系统生成
+                    只能由添加成员和频道操作生成
                   </TagP>
                 </>
               )}
@@ -392,6 +392,11 @@ export const Channels: React.FC = () => {
         频道与可见性
       </Title>
 
+      {b[1] >= 0 && (
+        <Pin x={885} y={395} r={12} anim={{opacity: 1}}>
+          <Illus />
+        </Pin>
+      )}
       {/* beat 0: one whole board */}
       {b[0] >= 0 && b[1] < 0 && (
         <Pin x={540} y={720} r={34} anim={slap(b[0], 6, -1)}>
@@ -683,7 +688,7 @@ export const Mentions: React.FC = () => {
                 </div>
               </Pin>
               <TagP x={760} y={1240} bg={S.yellow} size={32} anim={slap(b[5], 30, 2)}>
-                喊了没人应：直接拦下
+                点名没人应：发帖就报错
               </TagP>
             </>
           )}

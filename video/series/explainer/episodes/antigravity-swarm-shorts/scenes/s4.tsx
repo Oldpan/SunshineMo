@@ -6,8 +6,8 @@ import {Arr, At, Bee, Bell, Check, CodeCard, Cross, K, Note, Pill, Pin, Pow, S, 
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const Illus: React.FC = () => (
-  <div style={{background: S.white, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 10px'}}>
-    <Tx size={22} color={S.greyDk}>示意</Tx>
+  <div style={{background: S.ink, border: '3px solid #fff', borderRadius: 14, padding: '0 12px'}}>
+    <Tx size={28} color={S.cream}>示意</Tx>
   </div>
 );
 
@@ -249,7 +249,7 @@ export const Monitor: React.FC = () => {
   const ticking = clockOn && ft % TICK < 16;
   const ticks = clockOn ? Math.floor(ft / TICK) + 1 : 0;
   const dead = b[8] >= 90;
-  const mood = dead ? 'sleep' : ticking ? 'alert' : 'sleep';
+  const mood = dead ? 'sleep' : ticking || (b[3] >= 0 && b[4] < 0) ? 'alert' : 'sleep';
   // token chart (beat 6–7): spikes only at the ticks
   const pts: string[] = [];
   const t0 = b[6] >= 0 ? b[6] : 0;
@@ -363,7 +363,7 @@ export const Monitor: React.FC = () => {
             </div>
           </Pin>
           <TagP x={540} y={1190} bg={S.mint} size={32} anim={slap(b[3], 40, 1)}>
-            全员都在等 → 判定停滞
+            全员都在等，活没干完 → 停滞
           </TagP>
         </>
       )}
@@ -399,7 +399,7 @@ export const Monitor: React.FC = () => {
             <Cross s={70} p={clamp((b[5] - 80) / 12)} />
           </Pin>
           <TagP x={540} y={1170} bg={S.yellow} size={34} anim={slap(b[5], 70, -1)}>
-            三次没人理，就闭嘴
+            三次没人理，就不再发
           </TagP>
         </>
       )}

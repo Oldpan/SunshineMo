@@ -6,8 +6,8 @@ import {Arr, At, Bee, Bell, CardP, Check, Cross, Note, Pill, Pin, Pow, S, Stage,
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const Illus: React.FC = () => (
-  <div style={{background: S.white, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 10px'}}>
-    <Tx size={22} color={S.greyDk}>示意</Tx>
+  <div style={{background: S.ink, border: '3px solid #fff', borderRadius: 14, padding: '0 12px'}}>
+    <Tx size={28} color={S.cream}>示意</Tx>
   </div>
 );
 const Toggle: React.FC<{on: boolean; a: string; b: string}> = ({on, a, b}) => (
@@ -258,6 +258,11 @@ export const Wake: React.FC = () => {
                 <TagP x={w.x} y={985} bg={S.white} size={24} anim={grow(b[1], 36 + i * 8, 0.3)}>
                   {w.n}
                 </TagP>
+                {i < 2 && (
+                  <Pin x={w.x + 20} y={1032} r={14} anim={grow(b[1], 44 + i * 8, 0.3)}>
+                    <Pill bg={S.sky} mono size={20}>订阅 #db</Pill>
+                  </Pin>
+                )}
               </React.Fragment>
             );
           })}
@@ -484,7 +489,7 @@ export const Lifecycle: React.FC = () => {
             </div>
           </Pin>
           <TagP x={540} y={1230} bg={S.yellow} size={34} anim={slap(b[5], 44, -1)}>
-            对话保留，只换大脑
+            对话保留，只换模型
           </TagP>
         </>
       )}

@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: Antigravity Swarm 没有中心调度器_竖屏_封面_3x4.png}
   - {from: out/封面_6x7.png, as: Antigravity Swarm 没有中心调度器_竖屏_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（竖屏）
+  url: https://drive.google.com/drive/folders/1ywtHlBVy18zhgsJz97grC50OK09vNQoy
+  files:
+  - {name: Antigravity Swarm 没有中心调度器_竖屏.mp4, id: 1_vdPtYeYB5xcR748YIjtJQ0kxiQBZ2yr, bytes: 151024570}
+  - {name: Antigravity Swarm 没有中心调度器_竖屏_封面_9x16.png, id: 1_SPZfBtNBfuhoAJA1Y4XDArogqqYe_J6, bytes: 647543}
+  - {name: Antigravity Swarm 没有中心调度器_竖屏_封面_3x4.png, id: 1zlSgI_IEVgyB447qPvIYNMkBsV_eCDr5, bytes: 622129}
+  - {name: Antigravity Swarm 没有中心调度器_竖屏_封面_6x7.png, id: 1osc5sMMdMCiRSMfEkS7aoZ3X_QqmUN47, bytes: 611526}
+  - {name: 介绍和文案.md, id: 17keHL2-KK7o5MxG7m8loCtWc8m4iNJR6, bytes: 2834}

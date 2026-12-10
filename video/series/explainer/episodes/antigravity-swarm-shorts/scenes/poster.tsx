@@ -57,7 +57,7 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
       {[
         [925, 1030, S.sky, 0],
         [120, 1130, S.mint, 1],
-        [740, 1110, S.peach, 2],
+        [770, 1070, S.peach, 2],
         [95, 770, S.lilac, 3],
         [965, 660, S.pink, 4],
       ].map(([x, yy, c, i]) => (
@@ -68,7 +68,7 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
       <At x={165} y={y(650)} anim={{transform: 'rotate(-10deg)'}}>
         <Bee s={170} color={S.lemon} queen mood="happy" t={3} />
       </At>
-      <Pin x={540} y={y(1205)} anim={{transform: 'rotate(-2deg)'}}>
+      <Pin x={540} y={y(1185)} anim={{transform: 'rotate(-2deg)'}}>
         <Tag bg={S.tomato} color={S.white} size={44}>
           一块消息板，协调所有 agent
         </Tag>

@@ -255,14 +255,16 @@ export const Wake: React.FC = () => {
                     <Zzz size={34} f={f + i * 20} />
                   </Pin>
                 )}
-                <TagP x={w.x} y={985} bg={S.white} size={24} anim={grow(b[1], 36 + i * 8, 0.3)}>
-                  {w.n}
-                </TagP>
-                {i < 2 && (
-                  <Pin x={w.x + 128} y={985} r={14} anim={grow(b[1], 44 + i * 8, 0.3)}>
-                    <Pill bg={S.sky} mono size={20}>订阅 #db</Pill>
-                  </Pin>
-                )}
+                <Pin x={w.x} y={985} r={26} anim={grow(b[1], 36 + i * 8, 0.3)}>
+                  <div style={{display: 'flex', alignItems: 'center', gap: 8, background: S.white, border: `5px solid ${S.ink}`, borderRadius: 26, padding: '2px 14px'}}>
+                    <Tx size={24}>{w.n}</Tx>
+                    {i < 2 && (
+                      <div style={{background: S.sky, border: `3px solid ${S.ink}`, borderRadius: 12, padding: '0 8px'}}>
+                        <Tx size={20} style={{fontFamily: FONT_MONO}}>#db</Tx>
+                      </div>
+                    )}
+                  </div>
+                </Pin>
               </React.Fragment>
             );
           })}

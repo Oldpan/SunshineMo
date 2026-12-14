@@ -24,7 +24,7 @@ export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
 
       <Pin x={470} y={y(90)} anim={{transform: 'rotate(-2deg)'}}>
         <Tag bg={S.white} size={50}>
-          Meta Muse 拆解
+          Meta Muse 机制图解
         </Tag>
       </Pin>
       <Pin x={900} y={y(110)} r={34} anim={{transform: 'rotate(8deg)'}}>

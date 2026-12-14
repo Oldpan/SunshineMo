@@ -34,7 +34,7 @@ export const Proactive: React.FC = () => {
         ].map(([t, c], i) => {
           const on = span(b, i + 1);
           return (
-            <CardP key={i} x={540} y={600 + i * 220} w={880} h={190} bg={on ? (c as string) : S.white} r={32} anim={{...slap(at(b, 0), 6 + i * 10, i % 2 ? 1 : -1), opacity: span(b, 1) && !on ? 0.55 : 1}}>
+            <CardP key={i} x={540} y={600 + i * 220} w={840} h={190} bg={on ? (c as string) : S.white} r={32} anim={{...slap(at(b, 0), 6 + i * 14, i % 2 ? 1 : -1, 1.15), opacity: span(b, 1) && !on ? 0.55 : 1}}>
               <div style={{position: 'absolute', inset: 0, padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 18}}>
                 <Num n={i + 1} s={60} />
                 <Vol n={i + 1} s={70} />
@@ -65,10 +65,13 @@ export const Proactive: React.FC = () => {
                   )}
                   {i === 2 && on && (
                     <div style={{display: 'flex', gap: 10, ...grow(at(b, 3), 6, 0.3)}}>
-                      <Pill bg="#fff" size={26}>
-                        文档上限：一天 2 期
+                      <Pill bg="#fff" size={24}>
+                        平时一天 2 期
                       </Pill>
-                      <Pill bg="#fff" size={26}>
+                      <Pill bg="#fff" size={24}>
+                        赶时效 3 期
+                      </Pill>
+                      <Pill bg="#fff" size={24}>
                         每期 8 条
                       </Pill>
                     </div>
@@ -95,7 +98,7 @@ export const Proactive: React.FC = () => {
           <Pin x={540} y={760} anim={slap(at(b, 4), 0, 0)}>
             <svg width={820} height={460} viewBox="0 0 820 460" strokeLinejoin="round">
               <path d="M10 10 H810 L520 300 V450 H300 V300 Z" fill={S.lemon} stroke={S.ink} strokeWidth={8} />
-              <line x1="120" y1="120" x2="700" y2="120" stroke={S.ink} strokeWidth={4} strokeDasharray="12 10" />
+              <line x1="190" y1="185" x2="630" y2="185" stroke={S.ink} strokeWidth={4} strokeDasharray="12 10" />
             </svg>
           </Pin>
           <At x={540} y={620} anim={grow(at(b, 4), 10, 0.3)}>
@@ -103,8 +106,8 @@ export const Proactive: React.FC = () => {
               <Tx size={40} style={{display: 'block'}}>
                 找话题的 agent
               </Tx>
-              <Tx size={32} style={{display: 'block'}}>
-                一天建 3 个
+              <Tx size={30} style={{display: 'block'}}>
+                最近一周 · 每天约 3 个
               </Tx>
             </div>
           </At>
@@ -130,24 +133,25 @@ export const Proactive: React.FC = () => {
       {/* beat 5: 18 in nine weeks */}
       {span(b, 5) && (
         <>
-          <CardP x={540} y={780} w={860} h={420} bg={S.white} r={32} anim={slap(at(b, 5), 0, -1)}>
-            <div style={{padding: '18px 26px'}}>
-              <Tx size={34}>九周，主动汇报</Tx>
-              <div style={{display: 'flex', gap: 12, marginTop: 14}}>
-                {Array.from({length: 9}, (_, w) => (
-                  <div key={w} style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-                    {Array.from({length: 7}, (_, d) => {
-                      const dot = d === 1 || d === 4;
-                      const k = w * 2 + (d === 4 ? 1 : 0);
-                      return <div key={d} style={{width: 72, height: 30, borderRadius: 8, background: dot && at(b, 5) > 10 + k * 2 ? S.peach : '#F1EEF8', border: `3px solid ${dot && at(b, 5) > 10 + k * 2 ? S.ink : '#DCD6EA'}`}} />;
-                    })}
-                  </div>
-                ))}
-              </div>
+          <CardP x={540} y={780} w={760} h={380} bg={S.white} r={32} anim={slap(at(b, 5), 0, -1)}>
+            <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
+              {[
+                ['9', '周'],
+                [String(Math.round(18 * ease(at(b, 5), 10, 40))), '条主动汇报'],
+              ].map(([n, u], i) => (
+                <div key={u} style={{textAlign: 'center', ...grow(at(b, 5), 6 + i * 12, 0.3)}}>
+                  <Tx size={150} style={{fontFamily: FONT_MONO, display: 'block', color: i ? S.tomato : S.ink}}>
+                    {n}
+                  </Tx>
+                  <Tx size={40} style={{display: 'block'}}>
+                    {u}
+                  </Tx>
+                </div>
+              ))}
             </div>
           </CardP>
           <TagP x={540} y={1080} bg={S.yellow} size={44} anim={slap(at(b, 5), 50, -2)}>
-            18 条 ≈ 一周两条
+            大约一周两条
           </TagP>
         </>
       )}
@@ -188,7 +192,7 @@ export const Hands: React.FC = () => {
       </Pin>
       {span(b, 0, 1) && (
         <TagP x={540} y={850} bg={S.white} size={36} anim={slap(at(b, 0), 20, -1)}>
-          它怎么知道你的生活？
+          本机数据怎么上云？
         </TagP>
       )}
       {/* beat 1+: six sources around the laptop */}
@@ -253,7 +257,7 @@ export const Hands: React.FC = () => {
       )}
       {/* beat 5: examples */}
       {span(b, 5, 6) && (
-        <CardP x={540} y={870} w={880} h={300} bg={S.white} r={32} anim={slap(at(b, 5), 0, -1)}>
+        <CardP x={540} y={850} w={840} h={260} bg={S.white} r={32} anim={slap(at(b, 5), 0, -1)}>
           <div style={{padding: '18px 22px', display: 'flex', flexWrap: 'wrap', gap: 14}}>
             {[
               ['拍照', 'camera.snap'],
@@ -344,7 +348,7 @@ export const Security: React.FC = () => {
             <Shield s={230} />
           </Pin>
           {['出口审批', '硬件验真', 'PIN 托管'].map((t, i) => (
-            <TagP key={t} x={[260, 540, 820][i]} y={1000} bg={[S.mint, S.sky, S.lemon][i]} size={36} anim={slap(at(b, 0), 20 + i * 8, i - 1)}>
+            <TagP key={t} x={[270, 540, 810][i]} y={1000} bg={[S.mint, S.sky, S.lemon][i]} size={34} anim={slap(at(b, 0), 8 + i * 6, i - 1)}>
               {t}
             </TagP>
           ))}
@@ -353,9 +357,9 @@ export const Security: React.FC = () => {
       {/* beat 1–3: sentinel and the approval card */}
       {span(b, 1, 4) && (
         <>
-          <Pin x={190} y={600} r={22} anim={slap(at(b, 1), 0, -2)}>
+          <Pin x={215} y={600} r={22} anim={slap(at(b, 1), 0, -2)}>
             <div style={{background: S.sky, border: `5px solid ${S.ink}`, borderRadius: 22, padding: '8px 16px'}}>
-              <Tx size={30}>VM 里的 agent</Tx>
+              <Tx size={30}>agent</Tx>
             </div>
           </Pin>
           <Pin x={540} y={600} r={22} anim={slap(at(b, 1), 8, 1)}>
@@ -371,7 +375,7 @@ export const Security: React.FC = () => {
               <Tx size={30}>外面</Tx>
             </div>
           </Pin>
-          <Arr x1={330} y1={600} x2={410} y2={600} p={ease(at(b, 1), 6, 16)} color={S.yellow} w={7} under="#1E1736" />
+          <Arr x1={300} y1={600} x2={410} y2={600} p={ease(at(b, 1), 6, 16)} color={S.yellow} w={7} under="#1E1736" />
           <Arr x1={680} y1={600} x2={790} y2={600} p={ease(at(b, 1), 60, 72)} color={S.yellow} w={7} under="#1E1736" />
           <Arr x1={540} y1={650} x2={540} y2={720} p={ease(at(b, 1), 22, 32)} color={S.yellow} w={7} under="#1E1736" />
         </>
@@ -390,6 +394,11 @@ export const Security: React.FC = () => {
             hi={span(b, 2) ? Math.floor(at(b, 2) / 14) % 5 : -1}
           />
         </Pin>
+      )}
+      {span(b, 1, 4) && (
+        <PillP x={220} y={805} bg={S.white} size={26} anim={slap(at(b, 1), 40, -6)}>
+          示意
+        </PillP>
       )}
       {span(b, 2, 3) && (
         <PillP x={540} y={1180} bg={S.white} size={28} anim={slap(at(b, 2), 30, 1)}>
@@ -427,7 +436,7 @@ export const Security: React.FC = () => {
         ].map(([t, d, c, ok], i) => {
           const on = i === 0 || span(b, 5);
           return (
-            <CardP key={t as string} x={[290, 790][i]} y={850} w={440} h={480} bg={on ? (c as string) : '#3A2F66'} r={34} anim={i === 0 ? slap(at(b, 4), 0, -2) : span(b, 5) ? slap(at(b, 5), 0, 2) : {opacity: 0.4}}>
+            <CardP key={t as string} x={[300, 780][i]} y={850} w={360} h={480} bg={on ? (c as string) : '#3A2F66'} r={34} anim={i === 0 ? slap(at(b, 4), 0, -2) : span(b, 5) ? slap(at(b, 5), 0, 2) : {opacity: 0.4}}>
               {on && (
                 <div style={{position: 'absolute', inset: 0, padding: '20px 22px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
                   <Tx size={40}>{t as string}</Tx>
@@ -492,7 +501,7 @@ export const Security: React.FC = () => {
                 只拿到加密记录
               </Tx>
               <div style={{marginTop: 12, background: S.lemon, border: `4px solid ${S.ink}`, borderRadius: 16, padding: '4px 10px'}}>
-                <Tx size={30}>最多试 10 次</Tx>
+                <Tx size={30}>默认最多 10 次</Tx>
               </div>
               <div style={{position: 'relative', marginTop: 12}}>
                 <Tx size={28}>离线猜 PIN</Tx>
@@ -511,7 +520,7 @@ export const Security: React.FC = () => {
 // ------------------------------------------------------------------ outro
 const TIPS: [string, string][] = [
   ['重要偏好', '直接让它写进 MEMORY.md'],
-  ['想推得更准', '多给 Feed 和点子反馈'],
+  ['Feed 和点子', '长期没反馈，推荐会原地打转'],
   ['连接器', '先只读，外发和跑命令逐次审批'],
   ['在意隐私', '换机密虚拟机，设好恢复 PIN'],
 ];
@@ -524,7 +533,7 @@ export const Outro: React.FC = () => {
   return (
     <Stage>
       <Title y={400} size={74} anim={slap(sign ? at(b, 6) : span(b, 5) ? at(b, 5) : at(b, 0), 0, -1.5)}>
-        {sign ? '下期再见' : span(b, 5) ? '一台全天在线的机器' : '几条使用建议'}
+        {sign ? '下期再见' : span(b, 5) ? '常驻云端的机器' : '几条使用建议'}
       </Title>
       {span(b, 0, 1) && (
         <Pin x={540} y={860 + bob(f, 6, 50)} anim={slap(at(b, 0), 4, -2)}>
@@ -534,7 +543,7 @@ export const Outro: React.FC = () => {
       {tips &&
         TIPS.map(([k, v], i) =>
           span(b, i + 1) ? (
-            <CardP key={k} x={540} y={570 + i * 140} w={880} h={120} bg={['#FFF6D6', '#E6F6FF', '#E9FBF2', '#EFE8FF'][i]} r={28} anim={slap(at(b, i + 1), 0, i % 2 ? 1 : -1)}>
+            <CardP key={k} x={540} y={570 + i * 140} w={840} h={120} bg={['#FFF6D6', '#E6F6FF', '#E9FBF2', '#EFE8FF'][i]} r={28} anim={slap(at(b, i + 1), 0, i % 2 ? 1 : -1)}>
               <div style={{position: 'absolute', inset: 0, padding: '0 22px', display: 'flex', alignItems: 'center', gap: 18}}>
                 <Num n={i + 1} s={60} />
                 <div>
@@ -558,7 +567,7 @@ export const Outro: React.FC = () => {
       {span(b, 5, 6) && (
         <>
           <At x={540} y={760} anim={grow(at(b, 5), 0, 0.3)}>
-            <VMBox w={700} label="全天在线的云端机器" glow={0.5 + 0.5 * Math.sin(f / 10)}>
+            <VMBox w={700} label="常驻云端的虚拟机" glow={0.5 + 0.5 * Math.sin(f / 10)}>
               <div style={{display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', width: 440}}>
                 {['记忆', '调度', '同步', '审批', '模型'].map((t, i) => (
                   <div key={t} style={{background: t === '模型' ? S.yellow : '#fff', border: `4px solid ${S.ink}`, borderRadius: 14, padding: '2px 12px', ...grow(at(b, 5), 10 + i * 6, 0.3)}}>
@@ -569,7 +578,7 @@ export const Outro: React.FC = () => {
             </VMBox>
           </At>
           <TagP x={540} y={1110} bg={S.yellow} size={40} anim={slap(at(b, 5), 40, -2)}>
-            模型只是其中一环
+            模型只是其中一部分
           </TagP>
         </>
       )}
@@ -585,7 +594,12 @@ export const Outro: React.FC = () => {
           <TagP x={540} y={1180} bg={S.yellow} size={60} anim={slap(at(b, 6), 14, -2)}>
             我是老潘，下期再见
           </TagP>
-          <Confetti f={at(b, 6) - 14} />
+          <div style={{position: 'absolute', left: -390, top: 380, width: 1080, height: 1920}}>
+            <Confetti f={at(b, 6) - 14} n={14} seed={8} />
+          </div>
+          <div style={{position: 'absolute', left: 390, top: 380, width: 1080, height: 1920}}>
+            <Confetti f={at(b, 6) - 18} n={14} seed={12} />
+          </div>
         </>
       )}
     </Stage>

@@ -31,14 +31,25 @@ export const Background: React.FC = () => {
           <BigNum n="274,434" unit="次内部请求" size={74} />
         </Pin>
       )}
-      {span(b, 1, 5) && (
-        <CardP x={540} y={900} w={900} h={500} bg={S.white} r={34} anim={slap(at(b, 1), 0, -0.5)}>
+      {span(b, 0, 5) && (
+        <CardP x={540} y={900} w={840} h={500} bg={S.white} r={34} anim={slap(at(b, 0), 14, -0.5)}>
           <div style={{padding: '22px 20px'}}>
             {REQ.map(([k, v, c], i) => {
               const start = i < 2 ? at(b, 1) - i * 10 : i < 6 ? at(b, 2) - (i - 2) * 8 : at(b, 3);
-              return <BarRow key={k} label={k} frac={v / 44.53} value={`${v}%`} color={c} maxW={500} size={30} labelW={150} p={ease(start, 4, 24)} />;
+              return (
+                <div key={k} style={{opacity: start >= 0 ? 1 : 0}}>
+                  <BarRow label={k} frac={v / 44.53} value={`${v}%`} color={c} maxW={480} size={30} labelW={150} p={ease(start, 4, 24)} />
+                </div>
+              );
             })}
           </div>
+          {!span(b, 1) && (
+            <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <Tx size={40} color={S.greyDk}>
+                这些请求都在干什么？
+              </Tx>
+            </div>
+          )}
         </CardP>
       )}
       {span(b, 3, 5) && (
@@ -49,7 +60,7 @@ export const Background: React.FC = () => {
               <Tx size={38}>聊天 370 次</Tx>
             </div>
           </Pin>
-          <Arr x1={640} y1={1060} x2={350} y2={1088} p={ease(at(b, 3), 18, 32)} color={S.tomato} w={6} bend={-0.2} />
+          <Arr x1={620} y1={1070} x2={300} y2={995} p={ease(at(b, 3), 18, 32)} color={S.tomato} w={6} bend={-0.2} />
         </>
       )}
       {span(b, 4, 5) && (
@@ -118,13 +129,13 @@ export const SelfImprove: React.FC = () => {
         九个自我改进目标
       </Title>
       {OBJ.map(([n, sch], i) => {
-        const x = [235, 540, 845][i % 3];
+        const x = [245, 540, 835][i % 3];
         const y = 560 + Math.floor(i / 3) * 120;
         const lit = hi.includes(i);
         const dim = hi.length > 0 && !lit;
         return (
-          <Pin key={n} x={x} y={y} r={24} anim={{...slap(at(b, 0), 4 + i * 4, [-2, 1, 2, -1, 2, -2, 1, -1, 2][i]), opacity: dim ? 0.35 : 1}}>
-            <div style={{width: 270, height: 96, background: lit ? S.yellow : S.white, border: `${lit ? 7 : 5}px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+          <Pin key={n} x={x} y={y} r={24} anim={{...slap(at(b, 0), 4 + i * 9, [-2, 1, 2, -1, 2, -2, 1, -1, 2][i], 1.2), opacity: dim ? 0.35 : 1}}>
+            <div style={{width: 250, height: 96, background: lit ? S.yellow : S.white, border: `${lit ? 7 : 5}px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
               <Tx size={36}>{n}</Tx>
               {sch && (
                 <Tx size={22} color={S.greyDk}>
@@ -135,11 +146,10 @@ export const SelfImprove: React.FC = () => {
           </Pin>
         );
       })}
-      {span(b, 3, 4) && <Arr x1={540} y1={620} x2={540} y2={680} p={ease(at(b, 3), 6, 16)} color={S.ink} w={8} head={false} dash />}
 
       {/* the detail panel below the grid */}
       {panelBeat >= 1 && (
-        <CardP x={540} y={1105} w={880} h={330} bg={S.white} r={34} anim={grow(pf, 0, 0.85)}>
+        <CardP x={540} y={1105} w={840} h={330} bg={S.white} r={34} anim={grow(pf, 0, 0.85)}>
           <div style={{position: 'absolute', inset: 0, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 26}}>
             {panelBeat === 1 && (
               <>
@@ -233,10 +243,10 @@ export const SelfImprove: React.FC = () => {
                 </svg>
                 <div>
                   <Tx size={46} style={{display: 'block'}}>
-                    改完要评估
+                    改之前先评估
                   </Tx>
                   <Tx size={38} color={S.greyDk} style={{display: 'block'}}>
-                    到底有没有用？
+                    证据够不够？
                   </Tx>
                 </div>
               </>
@@ -305,11 +315,9 @@ export const Feed: React.FC = () => {
       )}
       {span(b, 0, 1) && (
         <>
-          <Pin x={700} y={690} r={30} anim={slap(at(b, 0), 16, 2)}>
-            <NoBox p={ease(at(b, 0), 34, 46)} size={40}>
-              订阅聚合
-            </NoBox>
-          </Pin>
+          <PillP x={700} y={700} bg={S.sky} size={40} anim={slap(at(b, 0), 16, 2)}>
+            照着你的口味
+          </PillP>
           <TagP x={700} y={860} bg={S.yellow} size={40} anim={slap(at(b, 0), 50, -2)}>
             一篇一篇现写
           </TagP>
@@ -323,7 +331,7 @@ export const Feed: React.FC = () => {
                 口味说明
               </Tx>
               <Tx size={24} w={700} style={{display: 'block', whiteSpace: 'normal'}}>
-                关心 AI 工具、跑步、东京旅行……
+                AI 工具、跑步、旅行……
               </Tx>
             </div>
           </Pin>
@@ -334,13 +342,13 @@ export const Feed: React.FC = () => {
               <Tx size={34}>现搜 · 现写 · 1 篇</Tx>
             </div>
           </Pin>
-          <PillP x={900} y={600} bg={S.white} size={20} anim={slap(at(b, 1), 30, 6)}>
+          <PillP x={880} y={585} bg={S.white} size={26} anim={slap(at(b, 1), 30, 6)}>
             示意
           </PillP>
         </>
       )}
       {span(b, 2, 4) && (
-        <CardP x={540} y={1165} w={880} h={200} bg={S.white} r={30} anim={slap(at(b, 2), 0, -1)}>
+        <CardP x={540} y={1165} w={840} h={200} bg={S.white} r={30} anim={slap(at(b, 2), 0, -1)}>
           <div style={{padding: '16px 24px'}}>
             {[
               ['选方向', 18.9, S.sky],
@@ -350,7 +358,7 @@ export const Feed: React.FC = () => {
                 <div style={{width: 190, textAlign: 'right'}}>
                   <Tx size={30}>{k as string}</Tx>
                 </div>
-                <div style={{width: (v as number) * 2.9 * ease(at(b, 2), 6 + i * 16, 24 + i * 16), height: 44, background: c as string, border: `4px solid ${S.ink}`, borderRadius: 10}} />
+                <div style={{width: (v as number) * 2.4 * ease(at(b, 2), 6 + i * 16, 24 + i * 16), height: 44, background: c as string, border: `4px solid ${S.ink}`, borderRadius: 10}} />
                 <Tx size={30} style={{fontFamily: FONT_MONO}}>
                   {i ? '≈2.8 分钟' : '≈20 秒'}
                 </Tx>
@@ -472,8 +480,8 @@ export const Ideas: React.FC = () => {
       </Title>
       {/* the official Ideas page */}
       {!span(b, 2) && (
-        <At x={lerp(540, 820, mv)} y={lerp(810, 640, mv)} anim={{...slap(at(b, 0), 4, -2)}}>
-          <div style={{transform: `scale(${lerp(1, 0.42, mv)})`, boxShadow: '0 0 0 6px #fff, 0 10px 12px rgba(43,33,64,0.3)', borderRadius: 28}}>
+        <At x={lerp(540, 815, mv)} y={lerp(810, 600, mv)} anim={{...slap(at(b, 0), 4, -2)}}>
+          <div style={{transform: `scale(${lerp(1, 0.34, mv)})`, boxShadow: '0 0 0 6px #fff, 0 10px 12px rgba(43,33,64,0.3)', borderRadius: 28}}>
             <Shot id="mobile" w={820} />
           </div>
         </At>

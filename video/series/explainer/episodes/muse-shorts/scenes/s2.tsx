@@ -38,7 +38,20 @@ export const Services: React.FC = () => {
         VM 里的六个服务
       </Title>
       {/* the VM frame */}
-      <div style={{position: 'absolute', left: 105, top: 520, width: 870, height: 770, borderRadius: 44, border: `6px dashed #A99BD8`, boxSizing: 'border-box', opacity: ease(at(b, 0), 0, 12)}} />
+      <div style={{position: 'absolute', left: 110, top: 520, width: 850, height: 770, borderRadius: 44, border: `6px dashed #A99BD8`, boxSizing: 'border-box', opacity: ease(at(b, 0), 0, 12)}} />
+      {/* six empty slots until each service lands */}
+      {[
+        [375, 810, 470, 420, 1],
+        [790, 705, 300, 210, 2],
+        [790, 915, 300, 190, 3],
+        [250, 1150, 260, 150, 4],
+        [540, 1150, 260, 150, 4],
+        [830, 1150, 260, 150, 4],
+      ].map(([x, y, w, h, k], i) =>
+        at(b, k) < 0 ? (
+          <div key={i} style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 26, border: `5px dashed #6E648E`, boxSizing: 'border-box', ...grow(at(b, 0), 14 + i * 5, 0.4)}} />
+        ) : null,
+      )}
       <TagP x={540} y={522} bg={S.sky} size={34} anim={slap(at(b, 0), 6, 0)}>
         {`云端 VM · ${count(at(b, 0), 10, 40, 493)} 条路由`}
       </TagP>
@@ -192,7 +205,7 @@ export const MemFiles: React.FC = () => {
         </>
       )}
       {span(b, 2, 3) && (
-        <Pin x={290} y={760} anim={slap(at(b, 2), 4, -12)}>
+        <Pin x={290} y={960} anim={slap(at(b, 2), 4, -12)}>
           <div style={{background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 18, padding: '6px 22px'}}>
             <Tx size={44} color="#fff">
               故意写短
@@ -206,13 +219,13 @@ export const MemFiles: React.FC = () => {
         <>
           {DAILY.map((d, i) => (
             <Pin key={d} x={300 + i * 55} y={880 - i * 22} r={20} anim={{...slap(at(b, 3), 4 + i * 6, -8 + i * 4)}}>
-              <FileCard name={`${d}.md`} w={260} h={330} lines={6} size={26} />
+              <FileCard name="YYYY-MM-DD.md" w={260} h={330} lines={6} size={22} />
             </Pin>
           ))}
-          <Pin x={780} y={900} r={36} anim={slap(at(b, 3), 30, 3)}>
-            <BigNum n={count(at(b, 3), 30, 56, 53)} unit="份日记" size={96} />
+          <Pin x={790} y={1000} r={36} anim={slap(at(b, 3), 30, 3)}>
+            <BigNum n={count(at(b, 3), 30, 56, 53)} unit="份日记" size={90} />
           </Pin>
-          <TagP x={780} y={1060} bg={S.white} size={30} anim={slap(at(b, 3), 44, -2)}>
+          <TagP x={760} y={1140} bg={S.white} size={30} anim={slap(at(b, 3), 44, -2)}>
             每天一份 · 对话和事件
           </TagP>
         </>
@@ -272,24 +285,22 @@ export const MemIndex: React.FC = () => {
       <Title y={400} size={72} anim={slap(claims ? at(b, 4) : at(b, 0), 0, -1.5)}>
         {claims ? '记忆 ③ 断言层' : '记忆 ② 索引层'}
       </Title>
-      <Pin x={870} y={560} r={10} anim={grow(at(b, 0), 0, 0.4)}>
-        <div style={{transform: 'scale(0.5)', margin: '-60px -110px'}}>
-          <Layers3 active={claims ? 2 : 1} w={440} />
-        </div>
-      </Pin>
+      <At x={830} y={525} anim={grow(at(b, 0), 0, 0.4)}>
+        <Layers3 active={claims ? 2 : 1} w={240} />
+      </At>
 
       {!claims && (
         <>
           {/* the sources */}
-          <Pin x={200} y={680} r={18} anim={slap(at(b, 0), 0, -4)}>
+          <Pin x={200} y={700} r={18} anim={slap(at(b, 0), 0, -4)}>
             <FileCard name="日记 ×53" w={220} h={150} lines={2} size={30} />
           </Pin>
-          <Pin x={200} y={860} r={18} anim={slap(at(b, 0), 6, 3)}>
+          <Pin x={200} y={890} r={18} anim={slap(at(b, 0), 6, 3)}>
             <FileCard name="MEMORY.md" w={220} h={150} lines={2} size={28} bg="#FFF8DC" />
           </Pin>
-          <Arr x1={330} y1={770} x2={420} y2={770} p={ease(at(b, 0), 12, 24)} color={S.yellow} w={8} under="#1E1736" />
+          <Arr x1={330} y1={800} x2={420} y2={800} p={ease(at(b, 0), 12, 24)} color={S.yellow} w={8} under="#1E1736" />
           {/* the chunks */}
-          <div style={{position: 'absolute', left: 440, top: 600, width: 520, height: 340}}>
+          <div style={{position: 'absolute', left: 440, top: 640, width: 520, height: 340}}>
             {Array.from({length: GRID_C * GRID_R}, (_, i) => {
               const c = i % GRID_C;
               const rr = Math.floor(i / GRID_C);
@@ -298,8 +309,8 @@ export const MemIndex: React.FC = () => {
               );
             })}
           </div>
-          {!span(b, 3) && (
-            <TagP x={700} y={985} bg={S.white} size={36} anim={slap(at(b, 0), 34, -2)}>
+          {!span(b, 2) && (
+            <TagP x={700} y={1025} bg={S.white} size={36} anim={slap(at(b, 0), 34, -2)}>
               {`${fmt(count(at(b, 0), 34, 60, 1301))} 块`}
             </TagP>
           )}
@@ -307,9 +318,9 @@ export const MemIndex: React.FC = () => {
       )}
 
       {/* beat 1: a chunk becomes a 384-d vector, computed inside the VM */}
-      {span(b, 1, 3) && (
+      {span(b, 1, 2) && (
         <>
-          <Pin x={540} y={1090} r={20} anim={slap(at(b, 1), 0, -1)}>
+          <Pin x={540} y={1120} r={20} anim={slap(at(b, 1), 0, -1)}>
             <div style={{background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 20, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 6}}>
               {Array.from({length: 16}, (_, i) => (
                 <div key={i} style={{width: 30, height: 44, borderRadius: 6, background: `hsl(${200 + Math.sin(i * 1.7) * 40}, 80%, ${55 + Math.cos(i * 2.3) * 20}%)`, border: `3px solid ${S.ink}`, ...grow(at(b, 1), 6 + i * 2, 0.2)}} />
@@ -319,52 +330,49 @@ export const MemIndex: React.FC = () => {
               </Tx>
             </div>
           </Pin>
-          <PillP x={320} y={1210} bg={S.mint} size={32} anim={slap(at(b, 1), 30, -2)}>
+          <PillP x={300} y={1235} bg={S.mint} size={32} anim={slap(at(b, 1), 30, -2)}>
             VM 本地算
           </PillP>
-          <Pin x={740} y={1210} r={24} anim={slap(at(b, 1), 40, 2)}>
+          <Pin x={720} y={1235} r={24} anim={slap(at(b, 1), 40, 2)}>
             <NoBox p={ease(at(b, 1), 50, 62)} size={30}>
-              云端接口
+              云端向量接口
             </NoBox>
           </Pin>
         </>
       )}
       {/* beat 2: an English reranker */}
       {span(b, 2, 3) && (
-        <CardP x={540} y={1090} w={760} h={250} bg={S.white} r={30} anim={slap(at(b, 2), 0, 1)}>
-          <div style={{padding: '14px 24px'}}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+        <CardP x={540} y={1120} w={760} h={250} bg={S.white} r={30} anim={slap(at(b, 2), 0, 1)}>
+          <div style={{position: 'absolute', inset: 0, padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 22}}>
+            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
               <Tx size={36}>重排</Tx>
-              <Pill bg={S.peach} size={26}>
+              <Pill bg={S.peach} size={28}>
                 英文模型
               </Pill>
             </div>
-            {[
-              ['1', 'morning run', '✓'],
-              ['2', '早上跑步', '?'],
-            ].map(([n, t, m], i) => (
-              <div key={n} style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 10, ...grow(at(b, 2), 12 + i * 10, 0.3)}}>
-                <Tx size={30} style={{fontFamily: FONT_MONO}}>
-                  {n}
-                </Tx>
-                <div style={{flex: 1, background: i ? '#FFE9E6' : '#E9FBF2', border: `4px solid ${S.ink}`, borderRadius: 14, padding: '2px 14px'}}>
-                  <Tx size={30}>{t}</Tx>
-                </div>
-                <Tx size={40} color={i ? S.tomato : S.green}>
-                  {m}
-                </Tx>
-              </div>
-            ))}
+            <Tx size={44}>→</Tx>
+            <div style={{display: 'flex', flexDirection: 'column', gap: 10, ...grow(at(b, 2), 12, 0.3)}}>
+              <Tx size={30}>中文记忆</Tx>
+              {[0, 1].map((i) => (
+                <div key={i} style={{width: 200, height: 30, borderRadius: 10, background: '#F1EEF8', border: `4px solid ${S.ink}`}} />
+              ))}
+            </div>
+            <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', ...grow(at(b, 2), 24, 0.3)}}>
+              <Tx size={80} color={S.tomato}>
+                ?
+              </Tx>
+              <Tx size={28}>排序可能受影响</Tx>
+            </div>
           </div>
         </CardP>
       )}
       {/* beat 3: wipe it, rebuild it */}
       {span(b, 3, 4) && (
         <>
-          <TagP x={700} y={985} bg={S.yellow} size={34} anim={slap(at(b, 3), 30, -2)}>
+          <TagP x={700} y={1025} bg={S.yellow} size={34} anim={slap(at(b, 3), 30, -2)}>
             删了也能重建
           </TagP>
-          <TagP x={540} y={1170} bg={S.white} size={40} anim={slap(at(b, 3), 50, 1)}>
+          <TagP x={540} y={1180} bg={S.white} size={40} anim={slap(at(b, 3), 50, 1)}>
             文件才是源头
           </TagP>
         </>
@@ -375,7 +383,7 @@ export const MemIndex: React.FC = () => {
         <>
           {CLAIMS.map((c, i) => (
             <Pin key={c} x={430 + (i % 2) * 40} y={660 + i * 120} r={24} anim={slap(at(b, 4), 4 + i * 10, i % 2 ? 1.5 : -1.5)}>
-              <div style={{width: 560, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', padding: '10px 18px', display: 'flex', alignItems: 'center', gap: 14}}>
+              <div style={{width: 520, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', padding: '10px 18px', display: 'flex', alignItems: 'center', gap: 14}}>
                 <Tx size={48} color={S.purple}>
                   “
                 </Tx>
@@ -386,7 +394,7 @@ export const MemIndex: React.FC = () => {
               </div>
             </Pin>
           ))}
-          <PillP x={160} y={600} bg={S.white} size={22} anim={slap(at(b, 4), 30, -6)}>
+          <PillP x={170} y={590} bg={S.white} size={26} anim={slap(at(b, 4), 30, -6)}>
             示意
           </PillP>
           <Pin x={850} y={790} r={32} anim={slap(at(b, 4), 34, 4)}>
@@ -429,9 +437,9 @@ export const MemIndex: React.FC = () => {
 };
 
 // ------------------------------------------------------------------ memgaps
-const CX = [310, 770];
+const CX = [315, 765];
 const CY = [700, 1080];
-const CW = 420;
+const CW = 390;
 const CH = 330;
 const GapCard: React.FC<{i: number; on: boolean; f: number; title: string; bg: string; children?: React.ReactNode}> = ({i, on, f, title, bg, children}) => (
   <CardP x={CX[i % 2]} y={CY[Math.floor(i / 2)]} w={CW} h={CH} bg={on ? bg : '#fff'} r={32} anim={on ? slap(f, 0, [-2, 2, 2, -2][i]) : {opacity: 0.6}}>
@@ -515,7 +523,7 @@ export const MemGaps: React.FC = () => {
           <div key={k as string} style={{marginBottom: 10}}>
             <Tx size={24}>{k as string}</Tx>
             <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
-              <div style={{width: Math.max(12, 250 * (w as number) * ease(at(b, 5), 8 + j * 18, 24 + j * 18)), height: 36, background: j ? S.green : S.peach, border: `4px solid ${S.ink}`, borderRadius: 8}} />
+              <div style={{width: Math.max(12, 220 * (w as number) * ease(at(b, 5), 8 + j * 18, 24 + j * 18)), height: 36, background: j ? S.green : S.peach, border: `4px solid ${S.ink}`, borderRadius: 8}} />
               <Tx size={26} style={{fontFamily: FONT_MONO}}>
                 {fmt(v as number)}
               </Tx>
@@ -531,7 +539,7 @@ export const MemGaps: React.FC = () => {
       {span(b, 2, 3) && (
         <>
           <Pin x={540} y={1010} r={30} anim={slap(at(b, 2), 0, 1)}>
-            <div style={{width: 880, background: S.lemon, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 18}}>
+            <div style={{width: 840, background: S.lemon, border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 18}}>
               <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                 {['爱喝咖啡', '戒咖啡了'].map((t, i) => (
                   <div key={t} style={{background: '#fff', border: `4px solid ${S.ink}`, borderRadius: 16, padding: '2px 16px', ...grow(at(b, 2), 8 + i * 10, 0.3)}}>
@@ -541,12 +549,13 @@ export const MemGaps: React.FC = () => {
               </div>
               <Tx size={44}>→</Tx>
               <MuseAvatar s={110} />
-              <Tx size={36} style={{whiteSpace: 'normal', width: 300}}>
-                一起拿出来，当场判断
-              </Tx>
+              <div style={{display: 'flex', flexDirection: 'column'}}>
+                <Tx size={34}>一起拿出来</Tx>
+                <Tx size={34}>当场判断</Tx>
+              </div>
             </div>
           </Pin>
-          <PillP x={150} y={880} bg={S.white} size={22} anim={slap(at(b, 2), 20, -6)}>
+          <PillP x={880} y={935} bg={S.white} size={26} anim={slap(at(b, 2), 20, 6)}>
             示意
           </PillP>
         </>

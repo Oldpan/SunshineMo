@@ -70,9 +70,14 @@ export const Hook: React.FC = () => {
         </CardP>
       )}
       {span(b, 1, 2) && (
-        <TagP x={700} y={1030} bg={S.yellow} size={40} anim={slap(at(b, 1), 18, -2)}>
-          用了三个月的一台 Muse
-        </TagP>
+        <>
+          <TagP x={700} y={1030} bg={S.yellow} size={40} anim={slap(at(b, 1), 18, -2)}>
+            用了三个月的一台 Muse
+          </TagP>
+          <PillP x={860} y={580} bg={S.white} size={26} anim={slap(at(b, 1), 24, 6)}>
+            示意
+          </PillP>
+        </>
       )}
 
       {/* beat 2: the count */}
@@ -120,7 +125,7 @@ export const Hook: React.FC = () => {
       )}
       {span(b, 4, 5) && (
         <TagP x={640} y={1215} bg={S.lemon} size={40} anim={slap(at(b, 4), 30, 2)}>
-          剩下的，全是它自己在忙
+          剩下的，几乎全是它自己在忙
         </TagP>
       )}
 
@@ -183,8 +188,8 @@ export const Brain: React.FC = () => {
             </div>
           </Pin>
           {at(b, 1) >= 22 && (
-            <Pin x={540} y={760} anim={slap(at(b, 1), 22, 0)}>
-              <Cross s={150} />
+            <Pin x={740} y={760} anim={slap(at(b, 1), 22, 0)}>
+              <Cross s={100} />
             </Pin>
           )}
         </>
@@ -194,7 +199,7 @@ export const Brain: React.FC = () => {
       {span(b, 2) && (
         <>
           <At x={540} y={640} anim={grow(at(b, 2), 0, 0.3)}>
-            <VMBox w={560} label="云端 Linux VM" sub="每人一台 · 一直开着" glow={0.5 + 0.5 * Math.sin(f / 12)}>
+            <VMBox w={560} label="云端 Linux VM" sub="每人一台 · 常驻" glow={0.5 + 0.5 * Math.sin(f / 12)}>
               <Rack s={80} f={f} />
             </VMBox>
           </At>
@@ -206,7 +211,7 @@ export const Brain: React.FC = () => {
 
       {/* beat 3: no model weights in the client */}
       {span(b, 3, 5) && (
-        <Pin x={540} y={880} r={28} anim={slap(at(b, 3), 4, -2)}>
+        <Pin x={540} y={850} r={28} anim={slap(at(b, 3), 4, -2)}>
           <NoBox p={ease(at(b, 3), 18, 32)} size={40}>
             Mac 端的大模型权重
           </NoBox>
@@ -220,10 +225,10 @@ export const Brain: React.FC = () => {
             屏幕识字 · 系统自带
           </PillP>
           <PillP x={780} y={1262} bg={S.mint} size={28} anim={slap(at(b, 4), 16, 2)}>
-            通话降噪 · 小模型
+            通话降噪 · 另有模型
           </PillP>
-          <TagP x={540} y={975} bg={S.white} size={30} anim={slap(at(b, 4), 30, 0)}>
-            都和对话无关
+          <TagP x={540} y={932} bg={S.white} size={30} anim={slap(at(b, 4), 30, 0)}>
+            都和对话大模型无关
           </TagP>
         </>
       )}
@@ -371,25 +376,24 @@ export const Channels: React.FC = () => {
       )}
       {span(b, 4, 5) && (
         <>
-          <Pin x={250} y={1110} r={28} anim={slap(at(b, 4), 0, -3)}>
-            <div style={{background: S.ink, border: `5px solid ${S.ink}`, borderRadius: 28, padding: '8px 20px', display: 'flex', alignItems: 'center', gap: 12}}>
-              <Eye s={70} />
-              <Tx size={30} color="#fff">
+          <Pin x={225} y={1100} r={24} anim={slap(at(b, 4), 0, -3)}>
+            <div style={{background: S.ink, border: `5px solid ${S.ink}`, borderRadius: 24, padding: '6px 16px', display: 'flex', alignItems: 'center', gap: 10}}>
+              <Eye s={52} />
+              <Tx size={26} color="#fff">
                 Meta 控制面
               </Tx>
             </div>
           </Pin>
-          <Pin x={790} y={1110} r={20} anim={slap(at(b, 4), 16, 3)}>
-            <div style={{background: S.white, border: `5px solid ${S.ink}`, borderRadius: 20, padding: '6px 18px'}}>
-              <Tx size={34} style={{fontFamily: FONT_MONO}}>
+          <Pin x={225} y={1205} r={20} anim={slap(at(b, 4), 16, 2)}>
+            <div style={{background: S.lemon, border: `5px solid ${S.ink}`, borderRadius: 20, padding: '4px 16px', textAlign: 'center'}}>
+              <Tx size={28} style={{fontFamily: FONT_MONO, display: 'block'}}>
                 {'x9#Qe@7…'}
+              </Tx>
+              <Tx size={24} style={{display: 'block'}}>
+                只看得到密文
               </Tx>
             </div>
           </Pin>
-          <Arr x1={420} y1={1110} x2={640} y2={1110} p={ease(at(b, 4), 8, 22)} color={S.ink} w={6} dash head={false} />
-          <TagP x={790} y={1190} bg={S.lemon} size={30} anim={slap(at(b, 4), 26, -2)}>
-            只看得到密文
-          </TagP>
         </>
       )}
 
@@ -401,7 +405,7 @@ export const Channels: React.FC = () => {
           </PillP>
         ))}
       {span(b, 5, 6) && (
-        <TagP x={165} y={900} bg={S.white} size={28} anim={slap(at(b, 5), 30, -3)}>
+        <TagP x={880} y={1060} bg={S.white} size={28} anim={slap(at(b, 5), 30, -3)}>
           单独一条
         </TagP>
       )}
@@ -425,15 +429,10 @@ export const Channels: React.FC = () => {
               </div>
             ))}
             <Tx size={30} color={S.greyDk} style={{textAlign: 'center'}}>
-              单次响应上限
+              单次响应上限 · <span style={{color: S.ink}}>大文件不堵聊天</span>
             </Tx>
           </div>
         </CardP>
-      )}
-      {span(b, 6) && (
-        <TagP x={790} y={1060} bg={S.lemon} size={34} anim={slap(at(b, 6), 40, 3)}>
-          大文件不堵聊天
-        </TagP>
       )}
     </Stage>
   );

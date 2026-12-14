@@ -5,6 +5,8 @@
 //   brand/muse-wave.png    the plush Muse waving (bust)          ai.meta.com/muse "Chatting with Muse via mobile or Mac" (cut out)
 //   brand/muse-bust.png    head + shoulders, cropped from muse-travel
 //   brand/ui-*.jpg         official product shots from ai.meta.com/muse and /muse/download
+//   MuseIcon (below)       the official "m" on a white rounded tile, matching the app icon shown on ai.meta.com/muse
+//                          (nav / blog thumbnail) and in the Dock of the official Mac screenshot
 // Everything else here (VM box, laptop, pipes, files, charts) is drawn by us.
 import React from 'react';
 import {Img} from 'remotion';

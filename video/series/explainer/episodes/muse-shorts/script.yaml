@@ -16,21 +16,21 @@ meta:
   # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list).
   sfx:
     - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "hook:85", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:160", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hook:161", sound: build/sfx/thud.wav, db: -20}
-    - {at: "hook:248", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "hook:261", sound: build/sfx/ding.wav, db: -22}
-    - {at: "hook:390", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:453", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:94", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:169", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:170", sound: build/sfx/thud.wav, db: -20}
+    - {at: "hook:257", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:270", sound: build/sfx/ding.wav, db: -22}
+    - {at: "hook:399", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:475", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "brain:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "brain:149", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "brain:166", sound: build/sfx/thud.wav, db: -20}
     - {at: "brain:201", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "brain:348", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "brain:361", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "brain:424", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "brain:634", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "brain:427", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "brain:612", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "channels:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "channels:99", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "channels:265", sound: build/sfx/slap_c.wav, db: -24}
@@ -54,18 +54,18 @@ meta:
     - {at: "memfiles:694", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "memindex:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "memindex:184", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "memindex:320", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "memindex:452", sound: build/sfx/thud.wav, db: -20}
-    - {at: "memindex:457", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "memindex:478", sound: build/sfx/ding.wav, db: -22}
-    - {at: "memindex:550", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "memindex:731", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memindex:333", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memindex:465", sound: build/sfx/thud.wav, db: -20}
+    - {at: "memindex:470", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memindex:491", sound: build/sfx/ding.wav, db: -22}
+    - {at: "memindex:563", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memindex:744", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "memgaps:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "memgaps:106", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "memgaps:293", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "memgaps:414", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "memgaps:603", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "memgaps:735", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memgaps:278", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memgaps:399", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memgaps:588", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memgaps:752", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "background:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "background:82", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "background:230", sound: build/sfx/slap_c.wav, db: -24}
@@ -80,31 +80,31 @@ meta:
     - {at: "selfimprove:411", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "selfimprove:559", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "selfimprove:732", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "selfimprove:803", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "selfimprove:832", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "selfimprove:805", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "selfimprove:834", sound: build/sfx/wood_b.wav, db: -20}
     - {at: "feed:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "feed:108", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feed:231", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "feed:353", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "feed:475", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feed:581", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "feed:582", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "feed:591", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "feed:601", sound: build/sfx/wood_c.wav, db: -20}
-    - {at: "feed:649", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "feed:120", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "feed:262", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:384", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "feed:506", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "feed:612", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "feed:613", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:622", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "feed:632", sound: build/sfx/wood_c.wav, db: -20}
+    - {at: "feed:680", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "ideas:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "ideas:67", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "ideas:197", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "ideas:327", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "ideas:332", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ideas:424", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "ideas:334", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "ideas:339", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "ideas:431", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "proactive:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "proactive:133", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "proactive:148", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "proactive:278", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "proactive:434", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "proactive:588", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "proactive:760", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:117", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:132", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "proactive:262", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:418", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "proactive:613", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:767", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "hands:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "hands:129", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "hands:299", sound: build/sfx/slap_a.wav, db: -24}
@@ -117,22 +117,22 @@ meta:
     - {at: "hands:1027", sound: build/sfx/thud.wav, db: -20}
     - {at: "security:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "security:56", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "security:195", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "security:220", sound: build/sfx/ding.wav, db: -22}
-    - {at: "security:378", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "security:465", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "security:565", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "security:566", sound: build/sfx/ding.wav, db: -20}
-    - {at: "security:704", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "security:191", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "security:216", sound: build/sfx/ding.wav, db: -22}
+    - {at: "security:374", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "security:461", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "security:561", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "security:562", sound: build/sfx/ding.wav, db: -20}
+    - {at: "security:700", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "outro:64", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "outro:182", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "outro:267", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "outro:418", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "outro:533", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "outro:662", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "outro:671", sound: build/sfx/ding.wav, db: -22}
-    - {at: "outro:673", sound: build/sfx/confetti.wav, db: -22}
+    - {at: "outro:325", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:476", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:591", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:726", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:735", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:737", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
   重排: chóng

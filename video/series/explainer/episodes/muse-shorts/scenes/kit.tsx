@@ -36,6 +36,8 @@ export const at = (b: number[], i: number) => (b[i] === undefined ? -99999 : b[i
 /** beat i has started and beat j has not */
 export const span = (b: number[], i: number, j?: number) => at(b, i) >= 0 && (j === undefined || at(b, j) < 0);
 export const clamp = (x: number) => Math.max(0, Math.min(1, x));
+/** an entrance style with its opacity scaled by k (keeps the entrance's own fade-in) */
+export const fade = (a: React.CSSProperties, k: number): React.CSSProperties => ({...a, opacity: ((a.opacity as number) ?? 1) * k});
 export const bob = (f: number, amp = 8, period = 40, ph = 0) => Math.sin(((f + ph) / period) * Math.PI * 2) * amp;
 
 // ------------------------------------------------------------------ Muse brand

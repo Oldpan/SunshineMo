@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
 import {
   Approval, Arr, At, CardP, Check, Confetti, Cross, Eye, FONT_MONO, Laptop, Lock, MUSE_BLUE, MuseAvatar, MuseChar, MuseIcon, MuseLogo, Num, Packet, Pencil, Phone, Pill, PillP, Pin,
-  Rack, S, Shield, Stage, TagP, Title, Tx, VMBox, at, bob, clamp, ease, grow, lerp, peel, slap, span,
+  Rack, S, Shield, Stage, TagP, Title, Tx, VMBox, at, bob, clamp, ease, fade, grow, lerp, peel, slap, span,
 } from './kit';
 
 // ------------------------------------------------------------------ proactive
@@ -34,7 +34,7 @@ export const Proactive: React.FC = () => {
         ].map(([t, c], i) => {
           const on = span(b, i + 1);
           return (
-            <CardP key={i} x={540} y={600 + i * 220} w={840} h={190} bg={on ? (c as string) : S.white} r={32} anim={{...slap(at(b, 0), 6 + i * 14, i % 2 ? 1 : -1, 1.15), opacity: span(b, 1) && !on ? 0.55 : 1}}>
+            <CardP key={i} x={540} y={600 + i * 220} w={840} h={190} bg={on ? (c as string) : S.white} r={32} anim={fade(slap(at(b, 0), 6 + i * 14, i % 2 ? 1 : -1, 1.15), span(b, 1) && !on ? 0.55 : 1)}>
               <div style={{position: 'absolute', inset: 0, padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 18}}>
                 <Num n={i + 1} s={60} />
                 <Vol n={i + 1} s={70} />
@@ -598,10 +598,10 @@ export const Outro: React.FC = () => {
           <TagP x={540} y={1180} bg={S.yellow} size={60} anim={slap(at(b, 6), 14, -2)}>
             我是老潘，下期再见
           </TagP>
-          <div style={{position: 'absolute', left: -390, top: 380, width: 1080, height: 1920}}>
+          <div style={{position: 'absolute', left: -430, top: 520, width: 1080, height: 1920}}>
             <Confetti f={at(b, 6) - 14} n={14} seed={8} />
           </div>
-          <div style={{position: 'absolute', left: 390, top: 380, width: 1080, height: 1920}}>
+          <div style={{position: 'absolute', left: 430, top: 520, width: 1080, height: 1920}}>
             <Confetti f={at(b, 6) - 18} n={14} seed={12} />
           </div>
         </>

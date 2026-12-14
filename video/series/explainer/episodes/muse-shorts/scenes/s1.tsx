@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
 import {
   Arr, At, BigNum, CardP, Cross, Eye, FONT_MONO, Hand, Laptop, Lock, MUSE_BLUE, Magnifier, MuseChar, MuseIcon, MuseLogo, NoBox, Num, Packet, Phone, Pill, PillP, Pin, Question,
-  Rack, S, Stage, TagP, Title, Tx, VMBox, at, bob, clamp, count, ease, fmt, grow, lerp, peel, slap, span,
+  Rack, S, Stage, TagP, Title, Tx, VMBox, at, bob, clamp, count, ease, fade, fmt, grow, lerp, peel, slap, span,
 } from './kit';
 
 // ------------------------------------------------------------------ hook
@@ -306,7 +306,7 @@ export const Channels: React.FC = () => {
         );
       })}
       {LANES.map((l, i) => (
-        <At key={i} x={l.x} y={LY0 + 50} anim={{...grow(at(b, 0), 30 + i * 6, 0.3), opacity: focus < 0 || focus === i ? 1 : 0.35}}>
+        <At key={i} x={l.x} y={LY0 + 50} anim={fade(grow(at(b, 0), 30 + i * 6, 0.3), focus < 0 || focus === i ? 1 : 0.35)}>
           <Num n={i + 1} s={58} bg={S.white} color={S.ink} />
         </At>
       ))}

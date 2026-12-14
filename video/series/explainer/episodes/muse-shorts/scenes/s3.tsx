@@ -4,7 +4,7 @@ import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
 import {
   Arr, At, BarRow, BigNum, CardP, Check, Clock, Cross, Eye, FONT_MONO, Magnifier, MuseAvatar, NoBox, Pencil, Phone, Pill, PillP, Pin, S, Shot, Stage, TagP, Title, Tx,
-  at, bob, clamp, count, ease, fmt, grow, lerp, peel, slap, span,
+  at, bob, clamp, count, ease, fade, fmt, grow, lerp, peel, slap, span,
 } from './kit';
 
 // ------------------------------------------------------------------ background
@@ -134,7 +134,7 @@ export const SelfImprove: React.FC = () => {
         const lit = hi.includes(i);
         const dim = hi.length > 0 && !lit;
         return (
-          <Pin key={n} x={x} y={y} r={24} anim={{...slap(at(b, 0), 4 + i * 9, [-2, 1, 2, -1, 2, -2, 1, -1, 2][i], 1.2), opacity: dim ? 0.35 : 1}}>
+          <Pin key={n} x={x} y={y} r={24} anim={fade(slap(at(b, 0), 4 + i * 9, [-2, 1, 2, -1, 2, -2, 1, -1, 2][i], 1.2), dim ? 0.35 : 1)}>
             <div style={{width: 250, height: 96, background: lit ? S.yellow : S.white, border: `${lit ? 7 : 5}px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
               <Tx size={36}>{n}</Tx>
               {sch && (
@@ -472,7 +472,7 @@ const Slot: React.FC<{f: number; s?: number}> = ({f, s = 420}) => (
 export const Ideas: React.FC = () => {
   const b = useBeats();
   const f = useCurrentFrame();
-  const mv = ease(at(b, 1), 0, 16);
+  const mv = ease(at(b, 1), 0, 10);
   return (
     <Stage>
       <Title y={400} size={72} anim={slap(at(b, 0), 0, -1.5)}>
@@ -495,7 +495,7 @@ export const Ideas: React.FC = () => {
         <>
           <div style={{position: 'absolute', left: 120, top: 560, width: 560, height: 560}}>
             {Array.from({length: 169}, (_, i) => (
-              <div key={i} style={{position: 'absolute', left: (i % 13) * 42, top: Math.floor(i / 13) * 42, width: 34, height: 34, borderRadius: 8, background: i < 142 ? S.yellow : S.sky, border: `3px solid ${S.ink}`, ...grow(at(b, 1), 4 + Math.floor(i / 13) * 2, 0.2)}} />
+              <div key={i} style={{position: 'absolute', left: (i % 13) * 42, top: Math.floor(i / 13) * 42, width: 34, height: 34, borderRadius: 8, background: i < 142 ? S.yellow : S.sky, border: `3px solid ${S.ink}`, ...grow(at(b, 1), 12 + Math.floor(i / 13) * 2, 0.2)}} />
             ))}
           </div>
           <Pin x={830} y={930} r={30} anim={slap(at(b, 1), 30, 3)}>

@@ -84,14 +84,14 @@ meta:
     - {at: "selfimprove:834", sound: build/sfx/wood_b.wav, db: -20}
     - {at: "feed:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "feed:120", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feed:262", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "feed:384", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "feed:506", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feed:612", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "feed:613", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "feed:622", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "feed:632", sound: build/sfx/wood_c.wav, db: -20}
-    - {at: "feed:680", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "feed:270", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:392", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "feed:514", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "feed:620", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "feed:621", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:630", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "feed:640", sound: build/sfx/wood_c.wav, db: -20}
+    - {at: "feed:688", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "ideas:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "ideas:67", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "ideas:197", sound: build/sfx/slap_b.wav, db: -24}
@@ -99,12 +99,12 @@ meta:
     - {at: "ideas:339", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "ideas:431", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "proactive:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "proactive:117", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "proactive:132", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "proactive:262", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "proactive:418", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "proactive:613", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "proactive:767", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:129", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:144", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "proactive:274", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:430", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "proactive:625", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:779", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "hands:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "hands:129", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "hands:299", sound: build/sfx/slap_a.wav, db: -24}

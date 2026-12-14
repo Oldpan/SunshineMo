@@ -396,7 +396,7 @@ export const Security: React.FC = () => {
         </Pin>
       )}
       {span(b, 1, 4) && (
-        <PillP x={220} y={805} bg={S.white} size={26} anim={slap(at(b, 1), 40, -6)}>
+        <PillP x={880} y={765} bg={S.white} size={26} anim={slap(at(b, 1), 40, 6)}>
           示意
         </PillP>
       )}
@@ -431,8 +431,8 @@ export const Security: React.FC = () => {
       {/* beat 4–5: standard vs confidential VM */}
       {hw &&
         [
-          ['标准虚拟机', '客户端不验证硬件', S.grey, false],
-          ['机密虚拟机', '客户端本地校验硬件证明', S.mint, true],
+          ['标准虚拟机', '客户端|不验证硬件', S.grey, false],
+          ['机密虚拟机', '客户端本地|校验硬件证明', S.mint, true],
         ].map(([t, d, c, ok], i) => {
           const on = i === 0 || span(b, 5);
           return (
@@ -452,9 +452,13 @@ export const Security: React.FC = () => {
                     </div>
                   </div>
                   <div style={{marginTop: 6}}>{ok ? <Check s={110} /> : <div style={{width: 110, height: 110, borderRadius: 55, background: '#fff', border: `5px solid ${S.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={64}>?</Tx></div>}</div>
-                  <Tx size={30} style={{whiteSpace: 'normal', textAlign: 'center'}}>
-                    {d as string}
-                  </Tx>
+                  <div style={{textAlign: 'center'}}>
+                    {(d as string).split('|').map((l) => (
+                      <Tx key={l} size={30} style={{display: 'block'}}>
+                        {l}
+                      </Tx>
+                    ))}
+                  </div>
                 </div>
               )}
             </CardP>

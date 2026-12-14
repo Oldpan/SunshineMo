@@ -285,12 +285,12 @@ export const Channels: React.FC = () => {
           <Rack s={56} f={f} />
         </VMBox>
       </At>
-      <Pin x={500} y={1170} r={16} anim={grow(at(b, 0), 6, 0.3)}>
+      <Pin x={570} y={1170} r={16} anim={grow(at(b, 0), 6, 0.3)}>
         <Laptop w={260}>
           <MuseLogo s={70} />
         </Laptop>
       </Pin>
-      <Pin x={760} y={1190} r={14} anim={grow(at(b, 0), 10, 0.3)}>
+      <Pin x={830} y={1190} r={14} anim={grow(at(b, 0), 10, 0.3)}>
         <Phone w={70}>
           <MuseLogo s={40} />
         </Phone>
@@ -376,7 +376,7 @@ export const Channels: React.FC = () => {
       )}
       {span(b, 4, 5) && (
         <>
-          <Pin x={225} y={1100} r={24} anim={slap(at(b, 4), 0, -3)}>
+          <Pin x={240} y={1100} r={24} anim={slap(at(b, 4), 0, -3)}>
             <div style={{background: S.ink, border: `5px solid ${S.ink}`, borderRadius: 24, padding: '6px 16px', display: 'flex', alignItems: 'center', gap: 10}}>
               <Eye s={52} />
               <Tx size={26} color="#fff">
@@ -384,7 +384,7 @@ export const Channels: React.FC = () => {
               </Tx>
             </div>
           </Pin>
-          <Pin x={225} y={1205} r={20} anim={slap(at(b, 4), 16, 2)}>
+          <Pin x={240} y={1205} r={20} anim={slap(at(b, 4), 16, 2)}>
             <div style={{background: S.lemon, border: `5px solid ${S.ink}`, borderRadius: 20, padding: '4px 16px', textAlign: 'center'}}>
               <Tx size={28} style={{fontFamily: FONT_MONO, display: 'block'}}>
                 {'x9#Qe@7…'}

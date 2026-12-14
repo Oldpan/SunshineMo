@@ -78,7 +78,7 @@ export const Services: React.FC = () => {
               </div>
             </Block>
           </Pin>
-          <Arr x1={940} y1={705} x2={1040} y2={640} p={ease(at(b, 2), 12, 26)} color={S.yellow} w={8} under="#1E1736" />
+          <Arr x1={905} y1={600} x2={955} y2={545} p={ease(at(b, 2), 12, 26)} color={S.yellow} w={8} under="#1E1736" />
           {span(b, 2, 3) &&
             ['联网', '发消息', '买东西'].map((t, i) => (
               <PillP key={t} x={[300, 470, 640][i]} y={1100} bg={S.mint} size={30} anim={slap(at(b, 2), 18 + i * 8, i - 1)}>
@@ -448,7 +448,7 @@ const GapCard: React.FC<{i: number; on: boolean; f: number; title: string; bg: s
     </div>
     {on && (
       <div style={{position: 'absolute', left: 84, top: 18, right: 12}}>
-        <Tx size={36}>{title}</Tx>
+        <Tx size={32}>{title}</Tx>
       </div>
     )}
     <div style={{position: 'absolute', left: 18, right: 18, top: 92, bottom: 16}}>{on && children}</div>
@@ -463,7 +463,7 @@ export const MemGaps: React.FC = () => {
         和想象不一样的四处
       </Title>
       {/* 1: append-only */}
-      <GapCard i={0} on={span(b, 1)} f={at(b, 1)} title="断言只增不改" bg="#EFE8FF">
+      <GapCard i={0} on={span(b, 1)} f={at(b, 1)} title="断言几乎只增不改" bg="#EFE8FF">
         {[
           ['被替换', 0],
           ['被强化', 0],
@@ -511,7 +511,7 @@ export const MemGaps: React.FC = () => {
           </div>
         </div>
         <Tx size={26} color={S.greyDk} style={{display: 'block', marginTop: 8}}>
-          才整合进记忆
+          才进结构化记忆
         </Tx>
       </GapCard>
       {/* 4: compaction */}

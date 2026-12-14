@@ -14,24 +14,129 @@ meta:
   gap: 0.12
   scene_tail: 0.35
   # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list).
-  sfx: []
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:85", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:160", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:161", sound: build/sfx/thud.wav, db: -20}
+    - {at: "hook:248", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:261", sound: build/sfx/ding.wav, db: -22}
+    - {at: "hook:390", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:453", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "brain:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "brain:149", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "brain:166", sound: build/sfx/thud.wav, db: -20}
+    - {at: "brain:201", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "brain:348", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "brain:361", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "brain:424", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "brain:634", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "channels:99", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "channels:265", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:374", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "channels:415", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "channels:523", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "channels:623", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "channels:761", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "services:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "services:104", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "services:288", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "services:295", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "services:460", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "services:611", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memfiles:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "memfiles:121", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memfiles:308", sound: build/sfx/thud.wav, db: -20}
+    - {at: "memfiles:309", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memfiles:364", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memfiles:528", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memfiles:694", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memindex:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "memindex:184", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memindex:320", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memindex:452", sound: build/sfx/thud.wav, db: -20}
+    - {at: "memindex:457", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memindex:478", sound: build/sfx/ding.wav, db: -22}
+    - {at: "memindex:550", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memindex:731", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memgaps:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "memgaps:106", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memgaps:293", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memgaps:414", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memgaps:603", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memgaps:735", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "background:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "background:82", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "background:230", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "background:370", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "background:375", sound: build/sfx/ding.wav, db: -22}
+    - {at: "background:460", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "background:566", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "selfimprove:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "selfimprove:174", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "selfimprove:248", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "selfimprove:273", sound: build/sfx/thud.wav, db: -20}
+    - {at: "selfimprove:411", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "selfimprove:559", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "selfimprove:732", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "selfimprove:803", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "selfimprove:832", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "feed:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "feed:108", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "feed:231", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:353", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "feed:475", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "feed:581", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "feed:582", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "feed:591", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "feed:601", sound: build/sfx/wood_c.wav, db: -20}
+    - {at: "feed:649", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "ideas:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "ideas:67", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "ideas:197", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "ideas:327", sound: build/sfx/wood_b.wav, db: -20}
+    - {at: "ideas:332", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "ideas:424", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "proactive:133", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:148", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "proactive:278", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "proactive:434", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "proactive:588", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "proactive:760", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hands:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "hands:129", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hands:299", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hands:391", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hands:535", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hands:558", sound: build/sfx/ding.wav, db: -22}
+    - {at: "hands:688", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hands:863", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hands:1026", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hands:1027", sound: build/sfx/thud.wav, db: -20}
+    - {at: "security:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "security:56", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "security:195", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "security:220", sound: build/sfx/ding.wav, db: -22}
+    - {at: "security:378", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "security:465", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "security:565", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "security:566", sound: build/sfx/ding.wav, db: -20}
+    - {at: "security:704", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "outro:64", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:182", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:267", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:418", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:533", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:662", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:671", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:673", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
   重排: chóng
   重建: chóng
-  权重: zhòng
-  降噪: jiàng
-  响应: yìng
-  向量: liàng
-  不调: diào
-  调用: diào
-  还要: hái
-  对应: yìng
-  最重: zhòng
-  将近: jiāng
-  传上: chuán
-  果传: chuán
-  上传: chuán
   校验: jiào
 
 lexicon:
@@ -95,7 +200,7 @@ scenes:
       - 第一层是文件。MEMORY.md 只有五十一行，每轮对话都整份塞进上下文。
       - 所以这份文件故意写得很短。
       - 另外每天一份日记，记下当天的对话和事件，这台机器上攒了五十三份。
-      - 身份和规则也是文件：USER、SOUL、IDENTITY、AGENTS。
+      - {text: 身份和规则也是文件：USER、SOUL、IDENTITY、AGENTS。, say: 身份和规则也是文件，有 user 和 soul，还有 identity 和 agents。}
       - 这些文件大多每轮都会注入，改文件就是直接改它的行为。
 
   # ------------------------------------------------------------------ 5 memory layers 2 + 3: index and claims (dark)
@@ -135,7 +240,7 @@ scenes:
   - id: selfimprove
     theme: sticker
     beats:
-      - 自我改进有九个目标，文档里写着每小时或每天跑一次。
+      - 自我改进有九个目标，文档里给其中六个写了每小时、每晚或每天跑。
       - 但这只是上限，到点了也不一定跑。
       - 购物目标每小时都想跑，九成一在门口就被每日限额拦下，一秒多就结束。
       - 记忆和人际关系，有新对话才成对触发，一天一两次。
@@ -199,7 +304,7 @@ scenes:
       - 发邮件的卡，还能先改正文，再放行。
       - 默认的标准虚拟机，客户端不验证云端的硬件。
       - 开通资格后换成机密虚拟机，客户端会在本地校验硬件证明。
-      - 恢复密钥用 PIN 托管，PIN 不出你的设备，服务器也没法离线猜，最多试十次。
+      - {text: 恢复密钥用 PIN 托管，PIN 不出你的设备，服务器也没法离线猜，最多试十次。, say: 恢复密钥用 PIN 码托管，PIN 码不出你的设备，服务器也没法离线猜，最多试十次。}
 
   # ------------------------------------------------------------------ 14 tips + sign-off (light)
   - id: outro
@@ -210,6 +315,6 @@ scenes:
       - 重要的偏好，直接让它写进 MEMORY.md，别等它慢慢记。
       - 想让 Feed 和点子推得更准，就多给点反馈。
       - 连接器先开只读，发邮件、发消息、跑命令，保留逐次审批。
-      - 在意隐私，就换机密虚拟机，再设好恢复 PIN。
+      - {text: 在意隐私，就换机密虚拟机，再设好恢复 PIN。, say: 在意隐私，就换机密虚拟机，再设好恢复 PIN 码。}
       - Muse 是一台全天在线的云端机器，模型只是其中一环。
       - 我是老潘，下期再见。

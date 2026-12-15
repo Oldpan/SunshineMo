@@ -70,7 +70,7 @@ export const GraphIntro: React.FC = () => {
 const StepsApart: React.FC<{t0: number; f: number}> = ({t0, f}) => {
   const P = [
     {x: 250, y: 640, t: '修 Bug', who: 'clawd'},
-    {x: 830, y: 640, t: '查邀请邮件', who: 'felipe'},
+    {x: 800, y: 640, t: '查邀请邮件', who: 'felipe'},
     {x: 540, y: 1120, t: '更新文档', who: 'todd'},
   ];
   return (
@@ -88,8 +88,11 @@ const StepsApart: React.FC<{t0: number; f: number}> = ({t0, f}) => {
           </PillP>
         </React.Fragment>
       ))}
-      <Arr x1={360} y1={720} x2={470} y2={840} p={ease(t0, 30, 42)} w={7} />
-      <Arr x1={610} y1={840} x2={720} y2={720} p={ease(t0, 36, 48)} w={7} />
+      <Arr x1={470} y1={840} x2={360} y2={720} p={ease(t0, 30, 42)} w={7} />
+      <Arr x1={610} y1={840} x2={690} y2={720} p={ease(t0, 36, 48)} w={7} />
+      <TagP x={700} y={915} bg={S.white} size={26} anim={slap(t0, 40, 2)}>
+        分诊
+      </TagP>
       <Arr x1={540} y1={960} x2={540} y2={1000} p={ease(t0, 42, 52)} w={7} />
       <Pin x={540} y={880} anim={slap(t0, 24, 0)}>
         <Diamond s={160}>
@@ -380,12 +383,12 @@ const FanIn: React.FC<{t0: number; f: number}> = ({t0, f}) => {
   const who = ['felipe', 'alfred', 'iggy'] as const;
   return (
     <>
-      <Pin x={150} y={800} r={22} anim={slap(t0, 0, -2)}>
+      <Pin x={170} y={800} r={22} anim={slap(t0, 0, -2)}>
         <Node label="分发" w={130} h={80} size={30} />
       </Pin>
       {who.map((w, i) => (
         <React.Fragment key={w}>
-          <Arr x1={220} y1={800} x2={360} y2={600 + i * 200} p={ease(t0, 6 + i * 4, 18 + i * 4)} w={6} />
+          <Arr x1={240} y1={800} x2={360} y2={600 + i * 200} p={ease(t0, 6 + i * 4, 18 + i * 4)} w={6} />
           <Pin x={440} y={600 + i * 200 + bob(f, 4, 30, i * 9)} anim={slap(t0, 10 + i * 6, [-3, 2, -2][i])}>
             <div style={{position: 'relative'}}>
               <Dot who={w} w={140} />
@@ -748,8 +751,8 @@ export const Outro: React.FC = () => {
       {span(b, 2, 3) && (
         <>
           <ClawdAt x={160} y={700} s={170} pose={{arms: 'up'}} hop anim={slap(at(b, 2), 0, -3)} />
-          <TagP x={400} y={1310} bg={S.tomato} color="#fff" size={34} anim={slap(at(b, 2), 20, -2)}>
-            做到这一步，已经强过大多数人
+          <TagP x={420} y={1290} bg={S.tomato} color="#fff" size={32} anim={slap(at(b, 2), 20, -2)}>
+            做到这一步，已经强过大多数人的做法
           </TagP>
         </>
       )}

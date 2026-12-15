@@ -249,9 +249,11 @@ export const Ladder: React.FC = () => {
         </>
       )}
       {span(b, 3, 4) && (
-        <Pin x={805} y={700} r={30} anim={slap(at(b, 3), 10, -1)}>
-          <Bubble w={300} size={30} tail="bl">
-            完成条件的每一条，都满足了吗？
+        <Pin x={795} y={700} r={30} anim={slap(at(b, 3), 10, -1)}>
+          <Bubble w={320} size={28} tail="bl">
+            完成条件的每一条，
+            <br />
+            都满足了吗？
           </Bubble>
         </Pin>
       )}
@@ -417,9 +419,9 @@ export const Exits: React.FC = () => {
       {span(b, 0, 1) && <Leak t0={at(b, 0)} f={f} />}
       {span(b, 1, 3) && (
         <>
-          <Door x={230} y={850} t0={at(b, 1)} bg={S.mint} name="成功退出" sub={"证据确认\n做完了"} dim={span(b, 2)} />
+          <Door x={235} y={850} t0={at(b, 1)} bg={S.mint} name="成功退出" sub={"证据确认\n做完了"} dim={span(b, 2)} />
           <Door x={540} y={850} t0={at(b, 1) - 50} bg={S.lemon} name="预算耗尽" sub={"轮次 · Token\n费用 · 时间"} dim={span(b, 2)} />
-          {at(b, 2) >= 0 && <Door x={850} y={850} t0={at(b, 2)} bg={S.peach} name="停滞退出" sub={"连续两次\n结果相同"} hi />}
+          {at(b, 2) >= 0 && <Door x={845} y={850} t0={at(b, 2)} bg={S.peach} name="停滞退出" sub={"连续两次\n结果相同"} hi />}
           {span(b, 1, 2) && (
             <TagP x={540} y={1250} bg={S.white} size={32} anim={slap(at(b, 1), 70, 1)}>
               比如：最多 3 次，或 1 美元
@@ -483,7 +485,7 @@ const Leak: React.FC<{t0: number; f: number}> = ({t0, f}) => (
 );
 const Door: React.FC<{x: number; y: number; t0: number; bg: string; name: string; sub: string; dim?: boolean; hi?: boolean}> = ({x, y, t0, bg, name, sub, dim, hi}) => (
   <Pin x={x} y={y} r={30} anim={fade(slap(t0, 0, 0), dim ? 0.55 : 1)}>
-    <div style={{width: 230, height: 520, background: bg, border: `7px solid ${S.ink}`, borderRadius: '130px 130px 24px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 18, outline: hi ? `9px solid ${S.yellow}` : undefined}}>
+    <div style={{width: 220, height: 520, background: bg, border: `7px solid ${S.ink}`, borderRadius: '130px 130px 24px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 18, outline: hi ? `9px solid ${S.yellow}` : undefined}}>
       <Tx size={40}>{name}</Tx>
       <Tx size={26} w={800} style={{whiteSpace: 'pre-line', textAlign: 'center'}}>
         {sub}
@@ -597,7 +599,7 @@ export const Hacking: React.FC = () => {
           <TagP x={240} y={1020} bg={S.white} size={30} anim={slap(at(b, 3), 6, -2)}>
             干活的
           </TagP>
-          <At x={500} y={lerp(560, 860, ease(at(b, 3), 14, 26))}>
+          <At x={500} y={lerp(660, 860, ease(at(b, 3), 14, 26))}>
             <Wall w={110} h={420} />
           </At>
           <Pin x={790} y={760} anim={slap(at(b, 3), 30, 3)}>

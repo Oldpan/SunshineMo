@@ -484,7 +484,7 @@ export const Walls: React.FC = () => {
             </div>
           </Pin>
           {at(b, 1) >= 0 && (
-            <At x={590} y={lerp(560, 860, wallDrop)}>
+            <At x={590} y={lerp(660, 860, wallDrop)}>
               <Wall w={110} h={380} />
             </At>
           )}

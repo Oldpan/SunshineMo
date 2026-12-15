@@ -69,7 +69,7 @@ export const Hook: React.FC = () => {
               <Pill bg={S.grey} size={38} style={{opacity: 0.6}}>
                 模型 A
               </Pill>
-              <Tx size={50}>→</Tx>
+              <Tx size={50} color="#fff">→</Tx>
               <Pill bg={S.lemon} size={38}>
                 模型 B
               </Pill>

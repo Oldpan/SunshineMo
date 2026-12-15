@@ -1,0 +1,13 @@
+# Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） — see `sm --help` for the fields
+title: Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏）
+engine: narrated
+style: sticker  # shared/stickerv.tsx: portrait die-cut stickers on light / dark sheets; guest cast Clawd / Grok Bot / dots / Muse from official material; 1080×1920
+source: https://app.notion.com/p/0b21081a28be8341b3d7018104973dd4
+deliver:
+  drive: video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏）
+  files:
+  - {from: out/harness-loop-graph-shorts.mp4, as: Harness、Loop 和 Graph_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: Harness、Loop 和 Graph_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Harness、Loop 和 Graph_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Harness、Loop 和 Graph_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

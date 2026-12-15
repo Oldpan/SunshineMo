@@ -86,13 +86,13 @@ export const LoopCore: React.FC = () => {
       {ev && (
         <>
           {EVID.map((e, i) => {
-            const show = i === 0 ? at(b, 4) : at(b, 5) - 0 - (i - 1) * -12;
+            const show = i === 0 ? at(b, 4) : at(b, 5) - [0, 0, 20, 70][i];
             if (show < 0) return null;
             const y = 1150 - i * 170;
             const w = 480 + i * 70;
             const weak = span(b, 6) && i === 0;
             return (
-              <CardP key={e.k} x={540} y={y} w={w} h={140} bg={e.c} r={26} anim={slap(show, i === 0 ? 0 : (i - 1) * 12, [-1, 1, -0.6, 0.6][i])} style={{outline: weak ? `8px solid ${S.yellow}` : undefined}}>
+              <CardP key={e.k} x={560} y={y} w={w} h={140} bg={e.c} r={26} anim={slap(show, 0, [-1, 1, -0.6, 0.6][i])} style={{outline: weak ? `8px solid ${S.yellow}` : undefined}}>
                 <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', padding: '0 24px'}}>
                   <Tx size={40} style={{display: 'block'}}>{e.k}</Tx>
                   <Tx size={26} w={800} style={{display: 'block', marginTop: 4}}>
@@ -104,10 +104,10 @@ export const LoopCore: React.FC = () => {
           })}
           {at(b, 5) >= 0 && (
             <>
-              <TagP x={130} y={640} bg={S.green} color="#fff" size={30} anim={slap(at(b, 5), 40, -6)}>
+              <TagP x={150} y={640} bg={S.green} color="#fff" size={30} anim={slap(at(b, 5), 40, -6)}>
                 最强
               </TagP>
-              <TagP x={130} y={1150} bg={S.tomato} color="#fff" size={30} anim={slap(at(b, 5), 44, -6)}>
+              <TagP x={150} y={1150} bg={S.tomato} color="#fff" size={30} anim={slap(at(b, 5), 44, -6)}>
                 最弱
               </TagP>
             </>
@@ -218,17 +218,12 @@ export const Ladder: React.FC = () => {
           </CardP>
         );
       })}
-      {span(b, 0, 1) && (
-        <TagP x={540} y={1345} bg={S.yellow} size={34} anim={slap(at(b, 0), 50, 1)}>
-          下面一层没跑稳，别急着往上爬
-        </TagP>
-      )}
       {/* L0: stops when the model stops calling tools */}
       {span(b, 1, 2) && (
         <>
           <ClawdAt x={800} y={1170} s={200} pose={{arms: 'up'}} hop anim={slap(at(b, 1), 0, 3)} />
           <Pin x={800} y={1000} r={30} anim={slap(at(b, 1), 16, -2)}>
-            <Bubble size={34} tail="bl">
+            <Bubble w={240} size={34} tail="bl">
               修好了！
             </Bubble>
           </Pin>
@@ -246,7 +241,7 @@ export const Ladder: React.FC = () => {
             <Tests w={300} size={26} title="检查" rows={[{n: 'tests', s: 'pass'}, {n: 'build', s: 'pass'}, {n: 'types', s: 'pass'}]} />
           </Pin>}
           <Pin x={800} y={span(b, 3) ? 960 : 840} anim={slap(at(b, 2), 34, -3)}>
-            <GrokBot shape="circle" s={span(b, 3) ? 190 : 150} look={[span(b, 3) ? -8 : 0, 0]} ring={span(b, 3)} />
+            <GrokBot shape="circle" s={span(b, 3) ? 190 : 150} look={[span(b, 3) ? -8 : 0, 0]} />
           </Pin>
           <TagP x={800} y={span(b, 3) ? 1110 : 950} bg={S.white} size={28} anim={slap(at(b, 2), 44, 2)}>
             独立上下文的评判者
@@ -254,8 +249,8 @@ export const Ladder: React.FC = () => {
         </>
       )}
       {span(b, 3, 4) && (
-        <Pin x={790} y={700} r={30} anim={slap(at(b, 3), 10, -1)}>
-          <Bubble w={400} size={34} tail="bl">
+        <Pin x={805} y={700} r={30} anim={slap(at(b, 3), 10, -1)}>
+          <Bubble w={300} size={30} tail="bl">
             完成条件的每一条，都满足了吗？
           </Bubble>
         </Pin>
@@ -332,9 +327,13 @@ export const Feedback: React.FC = () => {
       {span(b, 1, 2) && (
         <>
           <Pin x={540} y={1120} r={20} anim={slap(at(b, 1), 0, -1)}>
-            <NoBox p={ease(at(b, 1), 24, 38)} size={36}>
-              改之前就绿的测试，什么都证明不了
-            </NoBox>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 26, padding: '8px 22px'}}>
+              <Mark ok s={50} />
+              <Tx size={34}>改之前就绿的测试</Tx>
+              <Tx size={34} color={S.tomato}>
+                → 什么都证明不了
+              </Tx>
+            </div>
           </Pin>
           <TagP x={540} y={1260} bg={S.white} size={32} anim={slap(at(b, 1), 50, 1)}>
             写不出验证条件 = 任务还没想清楚
@@ -348,7 +347,7 @@ export const Feedback: React.FC = () => {
               <RedLight on={Math.floor(f / 10) % 2 === 0} />
             </Pin>
           )}
-          <Pin x={span(b, 3) ? 540 : 590} y={span(b, 3) ? 640 : 800} r={26} anim={slap(at(b, 2), 10, 1)}>
+          <Pin x={span(b, 3) ? 540 : 590} y={span(b, 3) ? 640 : 800} r={26} anim={slap(at(b, 2), 10, 1, 1.3)}>
             <Rows
               w={span(b, 3) ? 860 : 740}
               size={span(b, 3) ? 28 : 32}
@@ -418,9 +417,9 @@ export const Exits: React.FC = () => {
       {span(b, 0, 1) && <Leak t0={at(b, 0)} f={f} />}
       {span(b, 1, 3) && (
         <>
-          <Door x={225} y={850} t0={at(b, 1)} bg={S.mint} name="成功退出" sub="证据确认做完了" dim={span(b, 2)} />
-          <Door x={540} y={850} t0={at(b, 1) - 50} bg={S.lemon} name="预算耗尽" sub="轮次 · Token · 费用 · 时间" dim={span(b, 2)} />
-          {at(b, 2) >= 0 && <Door x={855} y={850} t0={at(b, 2)} bg={S.peach} name="停滞退出" sub="连续两次结果相同" hi />}
+          <Door x={230} y={850} t0={at(b, 1)} bg={S.mint} name="成功退出" sub={"证据确认\n做完了"} dim={span(b, 2)} />
+          <Door x={540} y={850} t0={at(b, 1) - 50} bg={S.lemon} name="预算耗尽" sub={"轮次 · Token\n费用 · 时间"} dim={span(b, 2)} />
+          {at(b, 2) >= 0 && <Door x={850} y={850} t0={at(b, 2)} bg={S.peach} name="停滞退出" sub={"连续两次\n结果相同"} hi />}
           {span(b, 1, 2) && (
             <TagP x={540} y={1250} bg={S.white} size={32} anim={slap(at(b, 1), 70, 1)}>
               比如：最多 3 次，或 1 美元
@@ -484,9 +483,9 @@ const Leak: React.FC<{t0: number; f: number}> = ({t0, f}) => (
 );
 const Door: React.FC<{x: number; y: number; t0: number; bg: string; name: string; sub: string; dim?: boolean; hi?: boolean}> = ({x, y, t0, bg, name, sub, dim, hi}) => (
   <Pin x={x} y={y} r={30} anim={fade(slap(t0, 0, 0), dim ? 0.55 : 1)}>
-    <div style={{width: 240, height: 520, background: bg, border: `7px solid ${S.ink}`, borderRadius: '130px 130px 24px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 18, outline: hi ? `9px solid ${S.yellow}` : undefined}}>
+    <div style={{width: 230, height: 520, background: bg, border: `7px solid ${S.ink}`, borderRadius: '130px 130px 24px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 18, outline: hi ? `9px solid ${S.yellow}` : undefined}}>
       <Tx size={40}>{name}</Tx>
-      <Tx size={26} w={800} style={{whiteSpace: 'normal', textAlign: 'center'}}>
+      <Tx size={26} w={800} style={{whiteSpace: 'pre-line', textAlign: 'center'}}>
         {sub}
       </Tx>
       <div style={{width: 22, height: 22, borderRadius: 22, background: S.ink, alignSelf: 'flex-end', marginTop: 30}} />
@@ -497,7 +496,7 @@ const Chart: React.FC<{x: number; y: number; pts: number[]; max: number; t0: num
   const W = 840;
   const H = small ? 300 : 420;
   const PX = 80;
-  const PY = 100;
+  const PY = small ? 130 : 150;
   const gx = (i: number) => PX + (i * (W - PX - 60)) / 4;
   const gy = (v: number) => H - 40 - (v / max) * (H - PY - 40);
   const shown = clamp((t0 - 6) / 70) * (pts.length - 1);
@@ -583,8 +582,8 @@ export const Hacking: React.FC = () => {
           <TagP x={500} y={1040} bg={S.yellow} size={32} anim={slap(at(b, 2), 20, -1)}>
             改测试：最短路径
           </TagP>
-          <Arr x1={240} y1={1180} x2={760} y2={1180} p={ease(at(b, 2), 30, 60)} color="#fff" w={7} bend={0.35} dash />
-          <TagP x={500} y={1345} bg={S.white} size={30} anim={slap(at(b, 2), 40, 1)}>
+          <Arr x1={240} y1={1180} x2={760} y2={1180} p={ease(at(b, 2), 30, 60)} color="#fff" w={7} bend={0.2} dash />
+          <TagP x={500} y={1290} bg={S.white} size={30} anim={slap(at(b, 2), 40, 1)}>
             改代码：要绕远路
           </TagP>
           <TagP x={860} y={1100} bg={S.white} size={30} anim={slap(at(b, 2), 60, 3)}>
@@ -598,7 +597,7 @@ export const Hacking: React.FC = () => {
           <TagP x={240} y={1020} bg={S.white} size={30} anim={slap(at(b, 3), 6, -2)}>
             干活的
           </TagP>
-          <At x={500} y={lerp(420, 860, ease(at(b, 3), 14, 26))}>
+          <At x={500} y={lerp(560, 860, ease(at(b, 3), 14, 26))}>
             <Wall w={110} h={420} />
           </At>
           <Pin x={790} y={760} anim={slap(at(b, 3), 30, 3)}>

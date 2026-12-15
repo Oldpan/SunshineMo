@@ -150,7 +150,10 @@ const LoopIsNode: React.FC<{t0: number; f: number}> = ({t0, f}) => {
           const y = lerp(800, 880, many);
           const p = ease(t0, 10, 30);
           return (
-            <path d={`M${x + 60} ${y - 45} C ${x + 160} ${y - 200}, ${x - 160} ${y - 200}, ${x - 60} ${y - 52}`} fill="none" stroke={S.ink} strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+            <g>
+              <path d={`M${x + 60} ${y - 45} C ${x + 160} ${y - 200}, ${x - 160} ${y - 200}, ${x - 60} ${y - 52}`} fill="none" stroke={S.ink} strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+              {p > 0.95 && <polygon points={`${x - 60},${y - 46} ${x - 88},${y - 84} ${x - 50},${y - 88}`} fill={S.ink} stroke={S.ink} strokeWidth="3" strokeLinejoin="round" />}
+            </g>
           );
         })()}
       </svg>
@@ -248,8 +251,8 @@ const MiniShape: React.FC<{kind: number}> = ({kind}) => {
 const FourShapes: React.FC<{t0: number; f: number}> = ({t0}) => {
   const items = [
     ['串行链', '复现 → 修复 → 验证'],
-    ['路由器', '分诊：缺陷去复现，咨询去查文档'],
-    ['并行分发再汇聚', '验证：单测、E2E、Lint、类型检查'],
+    ['路由器', '分诊：缺陷去复现\n咨询去查文档'],
+    ['并行分发再汇聚', '验证同时跑：单测、E2E\nLint、类型检查'],
     ['循环回路', '修复 ⇄ 验证，最多 3 次'],
   ];
   return (
@@ -259,7 +262,7 @@ const FourShapes: React.FC<{t0: number; f: number}> = ({t0}) => {
           <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '18px 16px', gap: 8}}>
             <Tx size={38}>{k}</Tx>
             <MiniShape kind={i} />
-            <Tx size={26} w={800} style={{whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.3}}>
+            <Tx size={25} w={800} style={{whiteSpace: 'pre-line', textAlign: 'center', lineHeight: 1.3}}>
               {v}
             </Tx>
           </div>
@@ -278,16 +281,16 @@ const EarlyStart: React.FC<{b: number[]}> = ({b}) => {
   return (
     <>
       <Pin x={260} y={720} r={22} anim={slap(t1, 0, -2)}>
-        <Node label="修复" w={200} h={90} bg={L.loop} />
+        <Node label="A · 修复" w={210} h={90} bg={L.loop} />
       </Pin>
-      <Pin x={820} y={600} r={22} anim={slap(t1, 8, 2)}>
-        <Node label="查邀请邮件" w={250} h={90} />
+      <Pin x={800} y={600} r={22} anim={slap(t1, 8, 2)}>
+        <Node label="B · 查邀请邮件" w={280} h={90} />
       </Pin>
-      <Pin x={820} y={860} r={22} anim={slap(t1, 14, -1)}>
-        <Node label="开 PR" w={200} h={90} />
+      <Pin x={800} y={860} r={22} anim={slap(t1, 14, -1)}>
+        <Node label="B · 开 PR" w={220} h={90} />
       </Pin>
-      <Arr x1={365} y1={700} x2={690} y2={610} p={ease(t1, 18, 30)} w={8} op={1 - cutA} />
-      <Arr x1={365} y1={745} x2={715} y2={850} p={ease(t1, 22, 34)} w={8} color={t2 >= 0 ? S.green : S.ink} />
+      <Arr x1={365} y1={700} x2={650} y2={610} p={ease(t1, 18, 30)} w={8} op={1 - cutA} />
+      <Arr x1={365} y1={745} x2={685} y2={850} p={ease(t1, 22, 34)} w={8} color={t2 >= 0 ? S.green : S.ink} />
       {span(b, 1, 2) && (
         <Pin x={540} y={1100} r={30} anim={slap(t1, 30, -1)}>
           <Bubble w={820} size={38} tail="bl">
@@ -304,13 +307,12 @@ const EarlyStart: React.FC<{b: number[]}> = ({b}) => {
               </Tx>
             </div>
           </At>
-          <TagP x={820} y={480} bg={S.white} size={28} anim={slap(t2, 24, 2)}>
+          <TagP x={800} y={505} bg={S.white} size={28} anim={slap(t2, 24, 2)}>
             不会坏 → 改成并行
           </TagP>
           <TagP x={540} y={1000} bg={S.green} color="#fff" size={30} anim={slap(t2, 40, -2)}>
             真依赖：开 PR 要等修复完成
           </TagP>
-          <Packet x1={380} y1={1150} x2={780} y2={1150} t={((at(b, 2) - 50) % 60) / 60} color={S.yellow} s={60} />
           <TagP x={540} y={1260} bg={S.white} size={30} anim={slap(t2, 50, 1)}>
             大多数箭头只是画图的习惯
           </TagP>
@@ -621,7 +623,7 @@ const Tiers: React.FC<{b: number[]}> = ({b}) => {
 // ------------------------------------------------------------------ which layer broke
 const SYM: {s: string; k: 'harness' | 'loop' | 'graph'; fix: string; beat: number}[] = [
   {s: '在聊天框和终端之间复制粘贴', k: 'harness', fix: '补工具', beat: 1},
-  {s: '老重试走过的路', k: 'harness', fix: '补记忆', beat: 1},
+  {s: '老在重试走不通的路', k: 'harness', fix: '补记忆', beat: 1},
   {s: '说「已完成」却得你亲自查', k: 'loop', fix: '加验收', beat: 2},
   {s: '在同一个报错上烧预算', k: 'loop', fix: '设退出条件', beat: 2},
   {s: '每步都对，整体很慢', k: 'graph', fix: '调形态', beat: 3},
@@ -668,11 +670,6 @@ export const Which: React.FC = () => {
             </CardP>
           );
         })}
-      {span(b, 3, 4) && (
-        <TagP x={540} y={1340} bg={S.yellow} size={32} anim={slap(at(b, 3), 60, -1)}>
-          把教训写进真正负责的那一层
-        </TagP>
-      )}
       {end && (
         <>
           <Pin x={540} y={620} r={20} anim={slap(at(b, 4), 0, -2)}>
@@ -726,7 +723,7 @@ export const Outro: React.FC = () => {
       )}
       {steps &&
         STAIRS.map((s, i) => {
-          const show = i < 2 ? at(b, 0) - i * 30 + 0 : at(b, 1) - (i - 2) * 30;
+          const show = i === 0 ? at(b, 0) : i === 1 ? at(b, 0) - 125 : at(b, 1) - (i - 2) * 30;
           if (show < 0) return null;
           return (
             <CardP key={s.n} x={420 + i * 70} y={1180 - i * 170} w={640} h={140} bg={L[s.k]} r={26} anim={slap(show, 0, [-1, 1, -1, 1][i])} style={{outline: span(b, 2) && i === 1 ? `9px solid ${S.tomato}` : undefined}}>
@@ -783,14 +780,14 @@ export const Outro: React.FC = () => {
           <Pin x={790} y={860} anim={slap(at(b, 4), 26, -2)}>
             <Dot who="felipe" w={170} />
           </Pin>
-          <Pin x={540} y={1150} anim={slap(at(b, 4), 34, 0)}>
+          <Pin x={580} y={1150} anim={slap(at(b, 4), 34, 0)}>
             <div style={{display: 'flex', gap: 16}}>
               {(['harness', 'loop', 'graph'] as const).map((k) => (
                 <LayerChip key={k} k={k} size={40} />
               ))}
             </div>
           </Pin>
-          <Pin x={170} y={1130} anim={slap(at(b, 4), 40, 3)}>
+          <Pin x={190} y={1130} anim={slap(at(b, 4), 40, 3)}>
             <MuseChar pose="bust" w={180} />
           </Pin>
         </>

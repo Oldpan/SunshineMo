@@ -62,7 +62,7 @@ export const Harness: React.FC = () => {
       {/* beat 2: chat box vs repo */}
       {span(b, 2, 3) && (
         <>
-          <CardP x={290} y={820} w={400} h={540} bg={S.white} r={30} anim={slap(at(b, 2), 0, -2)}>
+          <CardP x={290} y={820} w={400} h={540} bg={S.white} r={30} anim={slap(at(b, 2), 0, -2, 1.3)}>
             <div style={{padding: 22}}>
               <Tx size={36} style={{display: 'block'}}>
                 聊天框
@@ -79,7 +79,7 @@ export const Harness: React.FC = () => {
               </div>
             </div>
           </CardP>
-          <CardP x={790} y={820} w={400} h={540} bg={L.harness} r={30} anim={slap(at(b, 2), 30, 2)}>
+          <CardP x={790} y={820} w={400} h={540} bg={L.harness} r={30} anim={slap(at(b, 2), 30, 2, 1.3)}>
             <div style={{padding: 22}}>
               <Tx size={36} style={{display: 'block'}}>
                 代码仓库
@@ -136,7 +136,7 @@ const CONTRACT: [string, string][] = [
   ['输入', '问题单、代码仓库、邮件日志'],
   ['输出', '可供审阅的 PR'],
   ['约束', '不改表结构，只动 auth/ 和 mail/'],
-  ['完成条件', '见下面三条'],
+  ['完成条件', '三条，见下'],
 ];
 const DONE = ['新测试在现有代码上复现问题', '修复后，同一条测试通过', '全量测试套件全部通过'];
 export const Contract: React.FC = () => {
@@ -182,7 +182,7 @@ export const Contract: React.FC = () => {
               最关键的一栏：完成条件
             </TagP>
           )}
-          {span(b, 2, 4) && (
+          {span(b, 2, 3) && (
             <CardP x={540} y={1060} w={860} h={330} bg={S.lemon} r={30} anim={slap(at(b, 2), 0, 1)}>
               <div style={{padding: '18px 26px'}}>
                 <Tx size={34} style={{display: 'block', marginBottom: 6}}>
@@ -205,14 +205,14 @@ export const Contract: React.FC = () => {
           )}
           {span(b, 3, 4) && (
             <>
-              <ClawdAt x={230} y={1140} s={200} pose={{arms: 'one-up', eyes: 'right'}} anim={slap(at(b, 3), 0, -4)} />
-              <Pin x={640} y={1160} r={20} anim={slap(at(b, 3), 16, 3)}>
+              <ClawdAt x={230} y={1000} s={200} pose={{arms: 'one-up', eyes: 'right'}} anim={slap(at(b, 3), 0, -4)} />
+              <Pin x={640} y={1000} r={20} anim={slap(at(b, 3), 16, 3)}>
                 <div style={{position: 'relative', background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 20, padding: '10px 22px'}}>
                   <Tx size={36}>简单版本 → 已完成</Tx>
                   <Strike p={ease(at(b, 3), 40, 54)} w={9} />
                 </div>
               </Pin>
-              <TagP x={640} y={1280} bg={S.tomato} color="#fff" size={32} anim={slap(at(b, 3), 50, -2)}>
+              <TagP x={640} y={1150} bg={S.tomato} color="#fff" size={32} anim={slap(at(b, 3), 50, -2)}>
                 没有完成条件，就会这样糊弄
               </TagP>
             </>
@@ -354,8 +354,11 @@ export const Tools: React.FC = () => {
               hiBg={S.peach}
             />
           </Pin>
-          <TagP x={540} y={1240} bg={S.white} size={28} anim={slap(at(b, 1), 30, 1)}>
-            每个工具：清楚的输入输出 · 明确的失败状态 · 权限级别
+          <TagP x={540} y={1180} bg={S.white} size={32} anim={slap(at(b, 1), 30, 1)}>
+            每个工具：清楚的输入输出
+          </TagP>
+          <TagP x={540} y={1265} bg={S.white} size={32} anim={slap(at(b, 1), 38, -1)}>
+            明确的失败状态 · 权限级别
           </TagP>
         </>
       )}
@@ -409,9 +412,14 @@ export const Tools: React.FC = () => {
             <MuseChar pose="wave" w={300} />
           </Pin>
           <Pin x={720} y={1010} r={30} anim={slap(at(b, 4), 34, 2)}>
-            <Bubble w={420} size={32} tail="l">
-              我接着干：下一步查 reset.py:44
-            </Bubble>
+            <div style={{background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 24, padding: '10px 20px'}}>
+              <Tx size={28} style={{display: 'block'}}>
+                新会话：读 PROGRESS.md
+              </Tx>
+              <Tx size={28} style={{display: 'block', marginTop: 4}}>
+                → 下一步查 reset.py:44
+              </Tx>
+            </div>
           </Pin>
           <Pin x={720} y={1230} r={20} anim={slap(at(b, 4), 54, -2)}>
             <NoBox p={ease(at(b, 4), 66, 80)} size={32}>
@@ -476,7 +484,7 @@ export const Walls: React.FC = () => {
             </div>
           </Pin>
           {at(b, 1) >= 0 && (
-            <At x={590} y={lerp(380, 860, wallDrop)}>
+            <At x={590} y={lerp(560, 860, wallDrop)}>
               <Wall w={110} h={380} />
             </At>
           )}
@@ -501,7 +509,7 @@ export const Walls: React.FC = () => {
           ))}
           <ClawdAt x={540} y={1090} s={220} pose={{arms: 'up', eyes: 'open'}} anim={slap(at(b, 2), 24, 0)} />
           <At x={540} y={830}>
-            <div style={{opacity: ease(at(b, 2), 50, 56)}}>
+            <div style={{opacity: 0.8 * ease(at(b, 2), 50, 56)}}>
               <svg width={560} height={480} viewBox="0 0 560 480">
                 <line x1="40" y1="40" x2="520" y2="440" stroke={S.tomato} strokeWidth="18" strokeLinecap="round" />
                 <line x1="520" y1="40" x2="40" y2="440" stroke={S.tomato} strokeWidth="18" strokeLinecap="round" />
@@ -515,10 +523,10 @@ export const Walls: React.FC = () => {
       )}
       {trace && (
         <>
-          <Pin x={span(b, 4) ? 350 : 540} y={span(b, 4) ? 780 : 820} r={26} anim={slap(at(b, 3), 0, -1)}>
+          <Pin x={span(b, 4) ? 380 : 540} y={span(b, 4) ? 780 : 820} r={26} anim={slap(at(b, 3), 0, -1)}>
             <CodeCard
               name="trace · run #42（示意）"
-              w={span(b, 4) ? 560 : 820}
+              w={span(b, 4) ? 540 : 820}
               size={span(b, 4) ? 24 : 32}
               lines={[
                 'context  AGENTS.md, docs/auth.md',

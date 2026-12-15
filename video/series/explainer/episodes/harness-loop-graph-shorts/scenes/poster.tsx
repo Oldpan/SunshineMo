@@ -3,11 +3,13 @@
 // Everything sits in a 1080×1260 band centred vertically (the 6:7 area is common to all three).
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
+import {useFonts} from '@atv/lib/Video';
 import {Clawd, Dot, GrokBot, LayerChip, MuseChar, Pin, S, Tag, Tx} from './kit';
 
 const DOTS = 'rgba(43,33,64,0.09)';
 
 export const poster: React.FC<{w: number; h: number}> = ({w, h}) => {
+  useFonts();
   const top = (h - 1260) / 2;
   const y = (v: number) => top + v;
   return (

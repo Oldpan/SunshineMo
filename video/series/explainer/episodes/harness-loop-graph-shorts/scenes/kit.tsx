@@ -94,9 +94,7 @@ export const At: React.FC<{x: number; y: number; anim?: React.CSSProperties; sty
 );
 /** Strike-through that draws itself over its parent (parent position: relative). */
 export const Strike: React.FC<{p: number; color?: string; w?: number}> = ({p, color = S.tomato, w = 7}) => (
-  <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-    <line x1="3" y1="54" x2="97" y2="46" stroke={color} strokeWidth={w} vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp01(p)} strokeLinecap="round" />
-  </svg>
+  <div style={{position: 'absolute', left: '3%', top: '50%', height: w, width: `${94 * clamp01(p)}%`, background: color, borderRadius: w, transform: 'translateY(-50%) rotate(-2deg)', transformOrigin: 'left center', pointerEvents: 'none'}} />
 );
 /** A white box with a struck-through word. */
 export const NoBox: React.FC<{p: number; size?: number; bg?: string; children: React.ReactNode}> = ({p, size = 40, bg = S.white, children}) => (
@@ -263,8 +261,14 @@ export const CodeCard: React.FC<{name?: string; w: number; lines: CodeLine[]; si
           const o = typeof ln === 'string' ? {t: ln} : ln;
           return (
             <div key={i} style={{position: 'relative', fontFamily: FONT_MONO, fontWeight: 700, fontSize: size, lineHeight: 1.5, color: o.c ?? ink, whiteSpace: 'pre', background: i === hi ? hiColor ?? (dark ? 'rgba(255,214,10,0.25)' : 'rgba(255,214,10,0.55)') : o.b, borderRadius: 8, margin: '0 -8px', padding: '0 8px'}}>
-              {o.t}
-              {o.s && <Strike p={1} />}
+              {o.s ? (
+                <span style={{position: 'relative', display: 'inline-block'}}>
+                  {o.t}
+                  <Strike p={1} />
+                </span>
+              ) : (
+                o.t
+              )}
             </div>
           );
         })}
@@ -284,9 +288,14 @@ export const Ticket: React.FC<{w?: number; f?: number; compact?: boolean}> = ({w
     </div>
     <div style={{padding: compact ? '12px 22px' : '18px 24px', display: 'flex', gap: 18, alignItems: 'center'}}>
       <Mail s={w * 0.15} />
-      <Tx size={w * 0.05} style={{whiteSpace: 'normal', lineHeight: 1.3}}>
-        用 Google 账号注册的用户，收不到密码重置邮件
-      </Tx>
+      <div>
+        <Tx size={w * 0.05} style={{display: 'block'}}>
+          用 Google 账号注册的用户，
+        </Tx>
+        <Tx size={w * 0.05} style={{display: 'block', marginTop: 4}}>
+          收不到密码重置邮件
+        </Tx>
+      </div>
     </div>
   </div>
 );

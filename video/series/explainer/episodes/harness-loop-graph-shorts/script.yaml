@@ -15,129 +15,7 @@ meta:
   gap: 0.12
   scene_tail: 0.35
   # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list).
-  sfx:
-    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "hook:112", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:234", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hook:311", sound: build/sfx/thud.wav, db: -20}
-    - {at: "hook:333", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "hook:338", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "hook:355", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "hook:367", sound: build/sfx/wood_c.wav, db: -20}
-    - {at: "hook:435", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:518", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "layers:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "layers:168", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "layers:185", sound: build/sfx/thud.wav, db: -20}
-    - {at: "layers:254", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "layers:376", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "layers:467", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "layers:560", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ask:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "ask:137", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "ask:251", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "ask:252", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ask:265", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "ask:399", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "harness:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "harness:66", sound: build/sfx/thud.wav, db: -20}
-    - {at: "harness:137", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "harness:319", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "harness:497", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "contract:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "contract:155", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "contract:276", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "contract:459", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "contract:498", sound: build/sfx/thud.wav, db: -20}
-    - {at: "contract:586", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "contract:748", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tools:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "tools:160", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "tools:300", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tools:458", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "tools:601", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "walls:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "walls:168", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "walls:173", sound: build/sfx/thud.wav, db: -20}
-    - {at: "walls:185", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "walls:314", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "walls:442", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "walls:592", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "twice:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "twice:202", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "twice:239", sound: build/sfx/thud.wav, db: -20}
-    - {at: "twice:354", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "twice:514", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "twice:640", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "loopcore:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "loopcore:158", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "loopcore:293", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "loopcore:466", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "loopcore:491", sound: build/sfx/thud.wav, db: -20}
-    - {at: "loopcore:598", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "loopcore:734", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "loopcore:909", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ladder:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "ladder:154", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "ladder:201", sound: build/sfx/thud.wav, db: -20}
-    - {at: "ladder:295", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ladder:438", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "ladder:563", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "ladder:719", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feedback:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "feedback:163", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "feedback:332", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "feedback:557", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "exits:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "exits:145", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "exits:322", sound: build/sfx/ding.wav, db: -22}
-    - {at: "exits:323", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "exits:483", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "exits:560", sound: build/sfx/wood_b.wav, db: -20}
-    - {at: "exits:697", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "exits:851", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "hacking:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "hacking:126", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hacking:173", sound: build/sfx/ding.wav, db: -22}
-    - {at: "hacking:244", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "hacking:365", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hacking:382", sound: build/sfx/thud.wav, db: -20}
-    - {at: "graphintro:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "graphintro:214", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "graphintro:351", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "graphintro:523", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "graphintro:659", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "graphintro:837", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "graphrules:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "graphrules:223", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "graphrules:345", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "graphrules:526", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "graphrules:693", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "graphrules:720", sound: build/sfx/thud.wav, db: -20}
-    - {at: "graphrules:827", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "graphrules:1011", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "graphrules:1078", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "graphrules:1082", sound: build/sfx/wood_c.wav, db: -20}
-    - {at: "gates:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "gates:197", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "gates:339", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "gates:499", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gates:676", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "gates:723", sound: build/sfx/thud.wav, db: -20}
-    - {at: "which:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "which:158", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "which:335", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "which:524", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "which:709", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "which:726", sound: build/sfx/thud.wav, db: -20}
-    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "outro:206", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "outro:348", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "outro:462", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "outro:617", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "outro:744", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "outro:749", sound: build/sfx/ding.wav, db: -22}
-    - {at: "outro:751", sound: build/sfx/confetti.wav, db: -22}
+  sfx: []
 
 readings:
   校验: jiào
@@ -166,9 +44,9 @@ scenes:
       - "你的 Agent 汇报：已修复，测试全部通过。"
       - "测试确实全绿，可一小时后，用户说问题还在。"
       - "你重写 Prompt，换了模型，最后加上全大写的「重要」。"
-      - "它照样失败，换了模型也一样，只是败得更快。"
+      - "它照样失败，失败方式还一模一样，只是更快。"
       - "毛病根本不在模型，在它外围的一切。"
-      - "这层外围，可以拆成三层来讲。"
+      - "外围这一圈，可以拆成三层来讲。"
 
   # ------------------------------------------------------------------ 2 three layers (light)
   - id: layers
@@ -194,7 +72,7 @@ scenes:
   - id: harness
     theme: sticker
     beats:
-      - "先说 Harness。判断法很简单：把模型从架构图里删掉。"
+      - "先说 Harness。把模型从架构图里删掉，看还剩什么。"
       - "剩下的 Prompt、工具、文件、记忆、权限、沙盒和日志，都是 Harness。"
       - "同一个模型，在聊天框里只能出主意，进了配齐测试和权限的仓库，就能交付修复。"
       - "模型权重一点没变，变的只是 Harness。"
@@ -244,7 +122,7 @@ scenes:
   - id: loopcore
     theme: stickerdark
     beats:
-      - {text: "有了 Harness，Clawd 干了一小时，汇报：测试应该都能过了。", say: "有了 Harness 以后，Clawd 干了一小时，汇报说，测试应该都能过了。"}
+      - {text: "有了 Harness，Agent 干了一小时，汇报：测试应该都能过了。", say: "有了 Harness 以后，Agent 干了一小时，汇报说，测试应该都能过了。"}
       - "注意「应该」两个字。Harness 让它能干活，却没保证它做对。"
       - "Agent 都自带小循环，Loop 工程是有意识地设计它：目标、证据、停止条件。"
       - "核心规则一句话：别按模型的自信循环，要按证据循环。"
@@ -313,7 +191,7 @@ scenes:
       - "边就是契约：别传自由文本，传带类型的对象，在代码里校验。"
       - "契约缺了完成条件，这条边直接报错，一个 Token 都不浪费。"
       - "并行分发前，先定好怎么汇聚：全票通过、任一胜出、多数仲裁，还是全量汇总。"
-      - "副作用放在暂停之后。恢复时那一步会重跑，先开 PR 再等批准，就会开出两个。"
+      - "副作用放在暂停之后。恢复时那一步通常会重跑，先开 PR 再等批准，就会开出两个。"
 
   # ------------------------------------------------------------------ 16 splitting + gates (light)
   - id: gates
@@ -330,7 +208,7 @@ scenes:
     theme: stickerdark
     beats:
       - "回到开头：到底坏在哪一层？从上往下，找最早的症状。"
-      - "还在聊天框和终端之间复制粘贴，是 Harness 缺工具。老重试走过的路，是缺记忆。"
+      - "还在聊天框和终端之间复制粘贴，是 Harness 缺工具。老在重试走不通的路，是缺记忆。"
       - "说已完成却得你亲自查，是 Loop 缺验收。在同一个报错上烧预算，是缺退出条件。"
       - "每步都对但整体很慢，是 Graph 形态不对。一处失败全线重跑，是没冻结通过的节点。"
       - "表里没有 Prompt。下个季度的模型会换种方式理解它，但测试永远按同一种方式执行。"
@@ -342,7 +220,7 @@ scenes:
     beats:
       - "搭起来分四步：先一个 Agent、一份契约、一张地图，再加失败测试和三个出口。"
       - "再补隔离墙、状态文件和轨迹，等轨迹证明需要了，才拆成 Graph。"
-      - "哪怕只做到第二步，你的 Agent 也已经强过大多数人。"
+      - "哪怕只做到第二步，也已经强过大多数人的做法。"
       - "Harness 让它能干活，Loop 让它靠证据交卷，Graph 让流程有条理。"
       - "下次 Agent 再说「已完成」，先问一句：这是哪一层给的结论？"
       - "我是老潘，下期再见。"

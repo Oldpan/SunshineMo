@@ -24,8 +24,8 @@ export const Hook: React.FC = () => {
         <>
           <ClawdAt x={290} y={760 + bob(f, 5, 46)} s={300} pose={{arms: 'up'}} anim={fade(slap(at(b, 0), 0, -3), out(b, 2))} />
           <Pin x={640} y={560} r={34} anim={fade(slap(at(b, 0), 12, 2), out(b, 2))}>
-            <Bubble w={560} size={40} tail="bl">
-              已修复，所有测试全部通过 ✓
+            <Bubble w={600} size={40} tail="bl">
+              已修复，测试全部通过 ✓
             </Bubble>
           </Pin>
           <Pin x={700} y={930} r={24} anim={fade(slap(at(b, 0), 26, 3), out(b, 2))}>
@@ -86,7 +86,7 @@ export const Hook: React.FC = () => {
         [0, 1, 2].map((i) => {
           const d = [0, 22, 34][i];
           return (
-            <Pin key={i} x={260 + i * 280} y={1060 - (i % 2) * 30} anim={slap(at(b, 3), d, [-10, 6, -4][i])}>
+            <Pin key={i} x={260 + i * 280} y={1060 - (i % 2) * 30} anim={fade(slap(at(b, 3), d, [-10, 6, -4][i]), 0.85)}>
               <Cross s={140 - i * 6} />
             </Pin>
           );
@@ -315,7 +315,7 @@ export const Ask: React.FC = () => {
       </Title>
       {!ticket &&
         QS.map((q, i) => {
-          const s0 = i === 0 ? at(b, 0) : at(b, 1) - (i === 1 ? 0 : -50);
+          const s0 = i === 0 ? at(b, 0) : at(b, 1) - (i === 1 ? 0 : 55);
           if (s0 < 0) return null;
           const ans = i === 0 ? '是' : i === 1 ? '否' : '';
           return (
@@ -338,10 +338,10 @@ export const Ask: React.FC = () => {
         })}
       {span(b, 2, 3) && (
         <>
-          <TagP x={560} y={1100} bg={S.tomato} color="#fff" size={40} anim={slap(at(b, 2), 30, -2)}>
+          <TagP x={560} y={1125} bg={S.tomato} color="#fff" size={40} anim={slap(at(b, 2), 30, -2)}>
             第一个「否」= 下一步该修的层
           </TagP>
-          <TagP x={560} y={1230} bg={S.white} size={34} anim={slap(at(b, 2), 70, 1.5)}>
+          <TagP x={560} y={1245} bg={S.white} size={34} anim={slap(at(b, 2), 70, 1.5)}>
             改错了层：白耗一整周
           </TagP>
         </>
@@ -360,7 +360,7 @@ export const Ask: React.FC = () => {
           <Pin x={640} y={1040} anim={slap(at(b, 3), 52, 0)}>
             <Cross s={80} />
           </Pin>
-          <TagP x={800} y={1220} bg={S.white} size={30} anim={slap(at(b, 3), 60, 2)}>
+          <TagP x={540} y={1240} bg={S.white} size={30} anim={slap(at(b, 3), 60, 1)}>
             一个团队 · 一个仓库 · 一个 Agent
           </TagP>
         </>

@@ -66,7 +66,7 @@ scenes:
       - "Harness 是空间：Agent 能看到、能碰、能记住什么。"
       - "Loop 是时间：它怎么一直试，直到拿出证据。"
       - "Graph 是路径：下一步跑什么，由谁来跑。"
-      - "模型跑在 Loop 里，Loop 是 Graph 的一个节点，Graph 又跑在 Harness 里。"
+      - "模型跑在 Loop 里。Loop 是 Graph 上的一个节点，Graph 又跑在 Harness 里。"
 
   # ------------------------------------------------------------------ 3 three questions + the ticket (dark)
   - id: ask
@@ -143,7 +143,7 @@ scenes:
   - id: ladder
     theme: sticker
     beats:
-      - "Loop 也有一道阶梯，从 L0 到 L5，下面没跑稳别往上爬。"
+      - "从 L0 到 L5，Loop 也有一道阶梯。下面没跑稳，别往上爬。"
       - "L0 是自带的循环，模型不调工具就停，所以总爱过早说「修好了」。"
       - "L1 加一道模型控制不了的检查，L2 再加一个独立上下文的评判者。"
       - "评判者只答一个窄问题：完成条件每一条都满足了吗？"

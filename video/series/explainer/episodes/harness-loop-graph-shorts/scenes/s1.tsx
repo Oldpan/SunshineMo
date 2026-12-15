@@ -1,4 +1,4 @@
-// hook · cast · layers · ask — the "已完成" that wasn't, the guest cast, the three layers and the three questions.
+// hook · layers · ask — the "已完成" that wasn't, the three layers and the three questions.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useBeats} from '@atv/lib/timing';
@@ -14,7 +14,7 @@ export const Hook: React.FC = () => {
   const title = span(b, 5) ? '拆成三层' : span(b, 4) ? '问题不在模型' : span(b, 2) ? '改 Prompt，换模型' : '「已完成」？';
   const tkey = span(b, 5) ? 5 : span(b, 4) ? 4 : span(b, 2) ? 2 : 0;
   return (
-    <Stage>
+    <Stage dark>
       <Title y={405} size={76} anim={slap(at(b, tkey), 0, -1.5)}>
         {title}
       </Title>
@@ -122,7 +122,7 @@ export const Hook: React.FC = () => {
         </>
       )}
 
-      {/* beat 5: three layers, after Mori's long post */}
+      {/* beat 5: three layers */}
       {span(b, 5) && (
         <>
           {(['harness', 'loop', 'graph'] as const).map((k, i) => (
@@ -130,95 +130,11 @@ export const Hook: React.FC = () => {
               <LayerChip k={k} size={64} sub={['空间', '时间', '路径'][i]} />
             </Pin>
           ))}
-          <TagP x={540} y={1240} bg={S.white} size={34} anim={slap(at(b, 5), 44, 1)}>
-            据 Mori（@0xjmori）的长文
-          </TagP>
         </>
       )}
     </Stage>
   );
 };
-
-// ------------------------------------------------------------------ cast
-const CastCard: React.FC<{name: string; org: string; role: string; bg: string; children: React.ReactNode}> = ({name, org, role, bg, children}) => (
-  <div style={{width: 400, height: 400, background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 34, boxSizing: 'border-box', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
-    <div style={{flex: 1, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', borderBottom: `5px solid ${S.ink}`}}>{children}</div>
-    <div style={{padding: '10px 18px 14px', textAlign: 'center'}}>
-      <Tx size={40} style={{display: 'block'}}>
-        {name}
-        <span style={{fontSize: 24, fontWeight: 800, marginLeft: 10, opacity: 0.6}}>{org}</span>
-      </Tx>
-      <Tx size={30} color={S.tomato} style={{display: 'block', marginTop: 2}}>
-        {role}
-      </Tx>
-    </div>
-  </div>
-);
-
-export const Cast: React.FC = () => {
-  const b = useBeats();
-  const f = useCurrentFrame();
-  const P = [
-    [295, 700],
-    [785, 700],
-    [295, 1130],
-    [785, 1130],
-  ];
-  return (
-    <Stage dark>
-      <Title y={405} size={76} anim={slap(at(b, 0), 0, -1.5)}>
-        这期的客串演员
-      </Title>
-      <Pin x={P[0][0]} y={P[0][1]} r={34} anim={slap(at(b, 0), 30, -3)}>
-        <CastCard name="Clawd" org="Claude Code" role="干活的 Agent" bg="#FCE3D8">
-          <div style={{transform: `translateY(${bob(f, 4, 40)}px)`}}>
-            <ClawdInline s={230} />
-          </div>
-        </CastCard>
-      </Pin>
-      <Pin x={P[1][0]} y={P[1][1]} r={34} anim={slap(at(b, 1), 0, 3)}>
-        <CastCard name="Grok Bot" org="xAI" role="评判者 · 路由器" bg="#EEF0F2">
-          <div style={{display: 'flex', gap: 10, alignItems: 'flex-end'}}>
-            <GrokBot shape="hexagon" s={110} seed={1} />
-            <div style={{transform: `translateY(${bob(f, 6, 34)}px)`}}>
-              <GrokBot shape="circle" s={130} seed={2} />
-            </div>
-            <GrokBot shape="triangle" s={100} seed={3} />
-          </div>
-        </CastCard>
-      </Pin>
-      <Pin x={P[2][0]} y={P[2][1]} r={34} anim={slap(at(b, 2), 0, 2)}>
-        <CastCard name="dots" org="OpenAI" role="并行的分支" bg="#E9F4FF">
-          <div style={{position: 'relative', width: 360, height: 200}}>
-            <Dot who="felipe" w={120} style={{position: 'absolute', left: 0, top: 30}} />
-            <Dot who="todd" w={120} style={{position: 'absolute', left: 82, top: 64}} />
-            <Dot who="alfred" w={115} style={{position: 'absolute', left: 168, top: 34}} />
-            <Dot who="iggy" w={110} style={{position: 'absolute', left: 248, top: 72}} />
-          </div>
-        </CastCard>
-      </Pin>
-      <Pin x={P[3][0]} y={P[3][1]} r={34} anim={slap(at(b, 2), 26, -2)}>
-        <CastCard name="Muse" org="Meta" role="接班的下一个会话" bg="#F3EEE6">
-          <MuseChar pose="wave" w={250} style={{marginTop: 30}} />
-        </CastCard>
-      </Pin>
-      {span(b, 3) && (
-        <>
-          <At x={540} y={870}>
-            <Stamp f={at(b, 3)} size={64} rot={-7} color={S.tomato}>
-              客串 · 只演角色
-            </Stamp>
-          </At>
-          <TagP x={540} y={985} bg={S.white} size={34} anim={slap(at(b, 3), 18, 0)}>
-            不代表各家产品真是这么工作的
-          </TagP>
-        </>
-      )}
-    </Stage>
-  );
-};
-/** Clawd without the die-cut, for inside cards. */
-const ClawdInline: React.FC<{s: number}> = ({s}) => <Clawd size={s} pose={{arms: 'up'}} hop />;
 
 // ------------------------------------------------------------------ layers
 const WORDS = ['Agent', '子 Agent', 'Prompt', 'Context', '记忆', '运行模式', '权限', '工具', '插件', 'Skill', 'Hook', 'MCP', 'LSP', '斜杠命令', '工作流', 'IDE 集成'];
@@ -242,11 +158,6 @@ export const Layers: React.FC = () => {
       <Title y={405} size={76} anim={slap(at(b, tkey), 0, -1.5)}>
         {title}
       </Title>
-      {span(b, 0, 1) && (
-        <TagP x={540} y={1300} bg={S.white} size={32} anim={slap(at(b, 0), 50, 1)}>
-          Karpathy 去年年底的一条帖子
-        </TagP>
-      )}
       {!gone &&
         WORDS.map((w, i) => {
           const [x, y, rot] = pos[i];

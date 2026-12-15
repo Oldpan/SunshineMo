@@ -12,7 +12,7 @@ const STEPS = ['修 Bug', '查注册和邀请邮件是否共用一个函数', '�
 export const GraphIntro: React.FC = () => {
   const b = useBeats();
   const f = useCurrentFrame();
-  const title = span(b, 5) ? 'Loop = 单节点 + 自环' : span(b, 4) ? 'Graph 的五个部件' : span(b, 3) ? 'Loop，还是 Graph？' : span(b, 1) ? '一个上下文串到底' : '问题单不止一步';
+  const title = span(b, 5) ? 'Loop = 单节点 + 自环' : span(b, 4) ? 'Graph 的五个部件' : span(b, 3) ? '轮到 Graph' : span(b, 1) ? '一个上下文串到底' : '问题单不止一步';
   const tkey = span(b, 5) ? 5 : span(b, 4) ? 4 : span(b, 3) ? 3 : span(b, 1) ? 1 : 0;
   return (
     <Stage>
@@ -60,37 +60,46 @@ export const GraphIntro: React.FC = () => {
           )}
         </>
       )}
-      {span(b, 3, 4) && (
-        <>
-          <CardP x={540} y={780} w={860} h={420} r={34} anim={slap(at(b, 3), 0, -1)}>
-            <div style={{padding: '28px 34px'}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-                <div style={{width: 84, height: 84, borderRadius: 84, background: S.grey, border: `5px solid ${S.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                  <Tx size={36}>PS</Tx>
-                </div>
-                <div>
-                  <Tx size={36} style={{display: 'block'}}>
-                    Peter Steinberger
-                  </Tx>
-                  <span style={{fontFamily: FONT_MONO, fontWeight: 700, fontSize: 26, color: S.greyDk}}>@steipete · 今年 7 月</span>
-                </div>
-              </div>
-              <Tx size={46} style={{display: 'block', whiteSpace: 'normal', marginTop: 26, lineHeight: 1.35}}>
-                我们现在还在聊 Loop，还是已经转向 Graph 了？
-              </Tx>
-            </div>
-          </CardP>
-          <TagP x={540} y={1100} bg={S.yellow} size={38} anim={slap(at(b, 3), 40, -2)}>
-            310 万浏览
-          </TagP>
-          <Pin x={850} y={1150} anim={slap(at(b, 3), 50, 4)}>
-            <GrokBot shape="circle" s={120} look={[-6, -4]} />
-          </Pin>
-        </>
-      )}
+      {span(b, 3, 4) && <StepsApart t0={at(b, 3)} f={f} />}
       {span(b, 4, 5) && <FiveParts t0={at(b, 4)} f={f} />}
       {span(b, 5) && <LoopIsNode t0={at(b, 5)} f={f} />}
     </Stage>
+  );
+};
+/** beat 3: the same three steps, each in its own context bubble, wired through a router (Grok Bot). */
+const StepsApart: React.FC<{t0: number; f: number}> = ({t0, f}) => {
+  const P = [
+    {x: 250, y: 640, t: '修 Bug', who: 'clawd'},
+    {x: 830, y: 640, t: '查邀请邮件', who: 'felipe'},
+    {x: 540, y: 1120, t: '更新文档', who: 'todd'},
+  ];
+  return (
+    <>
+      {P.map((p, i) => (
+        <React.Fragment key={p.t}>
+          <At x={p.x} y={p.y} anim={grow(t0, i * 8, 0.6)}>
+            <div style={{width: 300, height: 250, borderRadius: 120, background: '#FCE3D8', border: `6px dashed ${S.ink}`}} />
+          </At>
+          <Pin x={p.x} y={p.y - 30 + bob(f, 4, 34, i * 11)} anim={slap(t0, 6 + i * 8, [-3, 3, -2][i])}>
+            {p.who === 'clawd' ? <Clawd size={130} pose={{arms: 'up'}} /> : <Dot who={p.who as 'felipe' | 'todd'} w={120} />}
+          </Pin>
+          <PillP x={p.x} y={p.y + 80} bg="#fff" size={28} anim={slap(t0, 12 + i * 8, 0)}>
+            {p.t}
+          </PillP>
+        </React.Fragment>
+      ))}
+      <Arr x1={360} y1={720} x2={470} y2={840} p={ease(t0, 30, 42)} w={7} />
+      <Arr x1={610} y1={840} x2={720} y2={720} p={ease(t0, 36, 48)} w={7} />
+      <Arr x1={540} y1={960} x2={540} y2={1000} p={ease(t0, 42, 52)} w={7} />
+      <Pin x={540} y={880} anim={slap(t0, 24, 0)}>
+        <Diamond s={160}>
+          <GrokBot shape="circle" s={70} look={[0, -4]} />
+        </Diamond>
+      </Pin>
+      <TagP x={540} y={1290} bg={L.graph} size={34} anim={slap(t0, 56, -1)}>
+        Graph：管步骤和步骤之间
+      </TagP>
+    </>
   );
 };
 const FiveParts: React.FC<{t0: number; f: number}> = ({t0, f}) => (

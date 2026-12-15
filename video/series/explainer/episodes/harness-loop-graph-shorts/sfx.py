@@ -147,7 +147,6 @@ def build() -> dict[str, np.ndarray]:
 EXTRA = [
     ("hook", 2, 82, "thud", -16),
     ("hook", 3, 0, "wood_a", -18), ("hook", 3, 22, "wood_b", -18), ("hook", 3, 34, "wood_c", -18),
-    ("cast", 3, 2, "thud", -16),
     ("layers", 1, 22, "thud", -18),
     ("ask", 2, 4, "wood_a", -18), ("ask", 2, 18, "wood_b", -18),
     ("harness", 0, 56, "thud", -18),

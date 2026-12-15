@@ -2,7 +2,7 @@
 // '@atv/lib/...'; kit.tsx re-exports the portrait sticker kit (registers themes `sticker` and `stickerdark`).
 import type {NavGroup} from '@atv/lib/chrome';
 import {defaultTipOf, SceneComponent} from '@atv/lib/Video';
-import {Ask, Cast, Hook, Layers} from './s1';
+import {Ask, Hook, Layers} from './s1';
 import {Contract, Harness, Tools, Twice, Walls} from './s2';
 import {Exits, Feedback, Hacking, Ladder, LoopCore} from './s3';
 import {Gates, GraphIntro, GraphRules, Outro, Which} from './s4';
@@ -16,7 +16,6 @@ export const tipOf = defaultTipOf;
 
 export const registry: Record<string, SceneComponent> = {
   hook: Hook,
-  cast: Cast,
   layers: Layers,
   ask: Ask,
   harness: Harness,

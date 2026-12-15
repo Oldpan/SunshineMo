@@ -1,30 +1,17 @@
 // Parts for harness-loop-graph-shorts on top of the portrait sticker kit (shared/stickerv.tsx).
-// Guest cast — every look comes from the official product material, never redrawn by eye:
-//   Clawd      Claude Code's mascot. `Mascot` / `Clawd` from @atv/lib/brand/claude: the glyph rows of the Claude Code CLI.
-//   Grok Bot   avatar shapes from xAI's "Designing Grok Bot for a world of persistent agents" (x.ai/news/designing-grok-bot,
-//              3 Sept 2026): head path + two eye strokes copied from the page's inline SVG (brand/grokbot.ts).
-//   dots       OpenAI's dots characters Alfred / Felipe / Iggy / Todd: the transparent poster images on
-//              openai.com/index/introducing-dots (images.ctfassets.net/8su2tbn87fck/…/poster-*.webp, converted to PNG).
-//   Muse       Meta Muse's plush default character, the cut-outs made for muse-shorts from about.fb.com / ai.meta.com images.
+// Guest cast: Clawd, Grok Bot, OpenAI dots and Meta Muse, from the repo's asset library via shared/mascots.tsx
+// (official material only; sources in video/assets/README.md).
 // They only play roles in the explainer (the narration says so); nothing here claims the products work this way.
 // Everything else (tickets, cards, ladders, graphs) is drawn by us.
 import React from 'react';
-import {Img, useCurrentFrame} from 'remotion';
+import {useCurrentFrame} from 'remotion';
 import {FONT_MONO} from '@atv/lib/theme';
-import {Clawd, ClawdPose} from '@atv/lib/brand/claude';
 import {Card, Pin, S, Tag, Tx, clamp01, ease, FONT_ST, cut} from '../../../shared/stickerv';
-import {GROK_EYE, GROK_SHAPES} from './brand/grokbot';
-import alfredPng from './brand/dots-alfred.png';
-import felipePng from './brand/dots-felipe.png';
-import iggyPng from './brand/dots-iggy.png';
-import toddPng from './brand/dots-todd.png';
-import musWave from './brand/muse-wave.png';
-import musTravel from './brand/muse-travel.png';
-import musBust from './brand/muse-bust.png';
+import {Clawd, ClawdPose} from '../../../shared/mascots';
 
 export * from '../../../shared/stickerv';
-export {FONT_MONO, Clawd};
-export type {ClawdPose};
+export * from '../../../shared/mascots';
+export {FONT_MONO};
 
 // layer colours used everywhere
 export const L = {harness: S.sky, loop: S.lemon, graph: S.lilac};
@@ -43,59 +30,6 @@ export const bob = (f: number, amp = 8, period = 40, ph = 0) => Math.sin(((f + p
 export const out = (b: number[], j: number) => 1 - clamp((at(b, j) + 1) / 10);
 
 // ------------------------------------------------------------------ the guest cast
-/** Grok Bot avatar (official vector). `s` = width. look: eye shift in px; blink closes the eyes; ring = "working" spinner. */
-export const GrokBot: React.FC<{shape?: keyof typeof GROK_SHAPES | string; s?: number; look?: [number, number]; blink?: boolean; ring?: boolean; seed?: number; style?: React.CSSProperties}> = ({shape = 'circle', s = 160, look = [0, 0], blink = true, ring = false, seed = 0, style}) => {
-  const f = useCurrentFrame();
-  const g = GROK_SHAPES[shape] ?? GROK_SHAPES.circle;
-  const id = `gk-${shape}-${seed}`;
-  const closed = blink && (f + seed * 41) % 110 < 5;
-  const ex = look[0] * (259 / s);
-  const ey = look[1] * (259 / s);
-  return (
-    <svg width={s} height={s} viewBox="-15 -15 259 259" style={{display: 'block', overflow: 'visible', ...style}}>
-      <defs>
-        <clipPath id={id}>
-          <path d={g.head} />
-        </clipPath>
-      </defs>
-      {ring && <circle cx="114.27" cy="114.27" r="138" fill="none" stroke={g.color} strokeWidth="14" strokeDasharray="60 40" transform={`rotate(${f * 6} 114.27 114.27)`} />}
-      <path d={g.head} fill={g.color} />
-      <g clipPath={`url(#${id})`}>
-        <g transform={`translate(${ex} ${ey}) ${closed ? 'translate(0 120) scale(1 0.15) translate(0 -120)' : ''}`}>
-          {g.eyes.map((e, i) => (
-            <path key={i} d={e.d} fill={GROK_EYE} transform={`matrix(${e.m})`} />
-          ))}
-        </g>
-      </g>
-    </svg>
-  );
-};
-export const GROK_ORDER = ['circle', 'blob', 'squircle', 'pill', 'triangle', 'hexagon', 'cloud', 'drop'];
-export const grokColor = (shape: string) => (GROK_SHAPES[shape] ?? GROK_SHAPES.circle).color;
-
-const DOTS = {
-  alfred: {src: alfredPng, ratio: 238 / 253},
-  felipe: {src: felipePng, ratio: 236 / 225},
-  iggy: {src: iggyPng, ratio: 246 / 265},
-  todd: {src: toddPng, ratio: 238 / 276},
-};
-export type DotName = keyof typeof DOTS;
-/** One of OpenAI's dots (official transparent poster image). w = width. */
-export const Dot: React.FC<{who: DotName; w?: number; style?: React.CSSProperties}> = ({who, w = 200, style}) => (
-  <Img src={DOTS[who].src} style={{width: w, height: w * DOTS[who].ratio, display: 'block', ...style}} />
-);
-
-type MusePose = 'wave' | 'travel' | 'bust';
-const MUSE: Record<MusePose, {src: string; ratio: number}> = {
-  wave: {src: musWave, ratio: 399 / 450},
-  travel: {src: musTravel, ratio: 1174 / 1300},
-  bust: {src: musBust, ratio: 653 / 700},
-};
-/** Meta Muse's plush character (official cut-out). */
-export const MuseChar: React.FC<{pose?: MusePose; w?: number; style?: React.CSSProperties}> = ({pose = 'wave', w = 260, style}) => (
-  <Img src={MUSE[pose].src} style={{width: w, height: w * MUSE[pose].ratio, display: 'block', ...style}} />
-);
-
 /** Clawd placed by centre with the die-cut (Mascot without the import dance). */
 export const ClawdAt: React.FC<{x: number; y: number; s?: number; pose?: ClawdPose; anim?: React.CSSProperties; hop?: boolean; wave?: number; flip?: boolean; seed?: number}> = ({x, y, s = 240, pose, anim, hop, wave, flip, seed = 1}) => (
   <Pin x={x} y={y} anim={anim} o={Math.max(5, s * 0.03)}>

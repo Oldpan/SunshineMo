@@ -35,7 +35,6 @@ lexicon:
   "L3": "L 三"
   "L4": "L 四"
   "L5": "L 五"
-  "CI": "C I"
 
 scenes:
   # ------------------------------------------------------------------ 0 hook (light)
@@ -62,7 +61,7 @@ scenes:
   - id: layers
     theme: sticker
     beats:
-      - Karpathy 去年年底列过一长串新名词：子 Agent、Context、权限、Skill、Hook、MCP……
+      - {text: "Karpathy 去年年底列过一长串新名词：子 Agent、Context、权限、Skill、Hook、MCP……", say: "Karpathy 去年年底列过一长串新名词，有子 Agent 和 Context，有权限，有 Skill 和 Hook，还有 MCP。"}
       - 这串词，其实是把三个层级揉进了一句话。
       - Harness 是空间：Agent 能看到什么、能碰什么、能记住什么。
       - Loop 是时间：它怎么一直试下去，直到拿出验证的证据。
@@ -132,7 +131,7 @@ scenes:
   - id: loopcore
     theme: stickerdark
     beats:
-      - 有了 Harness，Clawd 独自干了一小时，汇报：所有测试应该都能过了。
+      - {text: "有了 Harness，Clawd 独自干了一小时，汇报：所有测试应该都能过了。", say: "有了 Harness 以后，Clawd 独自干了一小时，汇报说，所有测试应该都能过了。"}
       - 注意「应该」两个字。Harness 让它能干活，可还没有硬条件保证它真做对了。
       - 每个 Agent 都自带一个小循环。Loop 工程是有意识地设计它，定好目标、证据和停止条件。
       - 核心规则就一句：别按模型的自信循环，要按证据循环。
@@ -144,11 +143,11 @@ scenes:
   - id: ladder
     theme: sticker
     beats:
-      - Loop 也有阶梯，从 L0 到 L5。下面一层没跑稳，别急着往上爬。
+      - Loop 也有一道阶梯，从 L0 到 L5。下面一层没跑稳，别急着往上爬。
       - L0 是 Agent 自带的循环，模型不再调工具就停，所以它总爱过早宣布「修好了」。
       - L1 加一道模型控制不了的检查。L2 再加一个有独立上下文的评判者。
       - 评判者只回答一个窄问题：完成条件的每一条，都满足了吗？
-      - L3 跨会话：新会话带着同一个目标，读 PROGRESS.md 接着干。
+      - L3 跨会话：新会话带着同样的目标，读 PROGRESS.md 接着干。
       - L4 由事件拉起，比如新问题单或早上的定时任务。L5 把反复出现的失败变成新的检查。
 
   # ------------------------------------------------------------------ 11 check first + feedback (dark)

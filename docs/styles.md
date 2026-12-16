@@ -47,6 +47,7 @@
 | `popflat` | 电光蓝扁平动态图形（竖屏） | 竖版、冲击感 | claude-code-diet-shorts |
 | `particles` | 数字粒子（竖屏） | 竖版、非技术向 | weight-space-programming-shorts |
 | `vstyles` | 竖屏分场五套：展厅画廊、胶片暗房、杂志编辑排版、数据叙事、蓝图（共用 popflat 动效） | 竖版分场换风格 | minimax-h3-image-shorts |
+| `sticker` | 贴纸炸弹（竖屏）：带白边的模切贴纸拍在点阵贴纸板上，Clawd 吉祥物 | 竖版、观点 / 方法类、需要「啪」一下的节奏 | agent-critical-thinking-shorts |
 | `comicpop` | 美漫波普：半调圆点、星爆、气泡 | 痛点、吐槽、产品突然出现 | always-on-primitives |
 | `notebook`（新） | 螺旋笔记本；黑板粉笔 | 引用原文数据；从零推导概念 | 未用 |
 | `glass` | 渐变玻璃卡 | 产品功能、模型对比、档位 | always-on-primitives |

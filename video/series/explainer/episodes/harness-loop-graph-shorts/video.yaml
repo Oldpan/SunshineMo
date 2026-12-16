@@ -1,0 +1,22 @@
+# Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） — see `sm --help` for the fields
+title: Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏）
+engine: narrated
+style: sticker  # shared/stickerv.tsx: portrait die-cut stickers on light / dark sheets; guest cast Clawd / Grok Bot / dots / Muse from official material; 1080×1920
+source: https://app.notion.com/p/0b21081a28be8341b3d7018104973dd4
+deliver:
+  drive: video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏）
+  files:
+  - {from: out/harness-loop-graph-shorts.mp4, as: Harness、Loop 和 Graph_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: Harness、Loop 和 Graph_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Harness、Loop 和 Graph_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Harness、Loop 和 Graph_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏）
+  url: https://drive.google.com/drive/folders/1oNfOFwBnCsAp1e6M9qDz2T1UY2bocpmy
+  files:
+  - {name: Harness、Loop 和 Graph_竖屏.mp4, id: 1w97WW0h8g7hkM8L5kTXWZaD-xVhTozh5, bytes: 150250445}
+  - {name: Harness、Loop 和 Graph_竖屏_封面_9x16.png, id: 1T-9hC5IxIWjYv2n1qh_lEI9jjCBEj9GG, bytes: 529064}
+  - {name: Harness、Loop 和 Graph_竖屏_封面_3x4.png, id: 1xSi4Rqo8IU3PhOLkgw1_QZ_jZSkXdm0T, bytes: 504738}
+  - {name: Harness、Loop 和 Graph_竖屏_封面_6x7.png, id: 17z7TF_spgNUopAqB5lDdFaGdKsx_hDop, bytes: 496108}
+  - {name: 介绍和文案.md, id: 1I4v2bPFrM6fafBGyI0_oqCZJAhxnYQsZ, bytes: 2842}

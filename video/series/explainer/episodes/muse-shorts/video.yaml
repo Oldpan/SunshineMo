@@ -1,0 +1,22 @@
+# Muse 个人助理是怎么运转的：云端大脑、三层记忆和 Mac 手眼（竖屏） — see `sm --help` for the fields
+title: Muse 个人助理是怎么运转的：云端大脑、三层记忆和 Mac 手眼（竖屏）
+engine: narrated
+style: sticker  # shared/stickerv.tsx: portrait die-cut stickers on light / dark sheets; Muse's official plush character and logo; 1080×1920
+source: https://app.notion.com/p/4351081a28be811ab635c3b1beabfab5
+deliver:
+  drive: video_from_opus/Muse 个人助理是怎么运转的：云端大脑、三层记忆和 Mac 手眼（竖屏）
+  files:
+  - {from: out/muse-shorts.mp4, as: Muse 个人助理是怎么运转的_竖屏.mp4}
+  - {from: out/封面_9x16.png, as: Muse 个人助理是怎么运转的_竖屏_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Muse 个人助理是怎么运转的_竖屏_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Muse 个人助理是怎么运转的_竖屏_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/Muse 个人助理是怎么运转的：云端大脑、三层记忆和 Mac 手眼（竖屏）
+  url: https://drive.google.com/drive/folders/1YZlAe3Q9Qb-6dMrMhmloA9P0wFBHWFvK
+  files:
+  - {name: Muse 个人助理是怎么运转的_竖屏.mp4, id: 1WkNtEKePN6KfavkaUUFXAtOzEBNOSb8u, bytes: 125687529}
+  - {name: Muse 个人助理是怎么运转的_竖屏_封面_9x16.png, id: 1fqDhgtAPpfWRD7gyi17b1m-gPeOcFgue, bytes: 898415}
+  - {name: Muse 个人助理是怎么运转的_竖屏_封面_3x4.png, id: 1qTgQDiClG4Ov8heRRvdb7H3tQnOkOjp0, bytes: 871691}
+  - {name: Muse 个人助理是怎么运转的_竖屏_封面_6x7.png, id: 1Z59kX4UsetfPDImn8aGHA_PZrsHOUhY6, bytes: 859635}
+  - {name: 介绍和文案.md, id: 1RLvNqgG3CZL-W5mLZ_12uyYw-2QCcszX, bytes: 2831}

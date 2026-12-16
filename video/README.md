@@ -17,6 +17,7 @@ video/
     pipeline.py         抽帧 / 片段预览 / 整片渲染，管道送进 ffmpeg
     cover.py            封面通用件：字距拉开的英文标题、存 PNG（可加颗粒）
     paths.py            脚本定位：从 template/ 或 episodes/<片名>/ 都能找到 core 和本系列的 style.py
+  assets/               素材库：跨集、跨系列复用的官方素材（AI 吉祥物 Clawd / Grok Bot / dots / Muse），出处见 assets/README.md
   tools/                开发辅助
     sheet.py            把多张抽帧拼成总览图
     glyphs.py           缺字检查：脚本里的中文字体能不能画出来

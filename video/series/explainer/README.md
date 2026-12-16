@@ -50,12 +50,20 @@ source env.sh
 | weight-space-programming-shorts | （竖屏 · 非技术向）AI 给 AI 动手术：只改 0.016% 的数字，千问数学答对率 7.9% 涨到 48.1% | Drive video_from_opus/权重空间编程（竖屏） |
 | agent-manager | Claude Code 团队的 Addy Osmani：天天用 AI 写代码，你已经是个经理了 | Drive video_from_opus/AI 让你成了经理 |
 | minimax-h3-image-shorts | （竖屏 · 非技术向）MiniMax 开源生图模型：一张 4K 图十来秒 | Drive video_from_opus/MiniMax H3-Image（竖屏） |
+| agent-critical-thinking-shorts | （竖屏）当 agent 替你干活时，别交出判断：Addy Osmani 谈 agent 时代的批判性思维（贴纸炸弹 + Clawd，约 68 秒） | 待上传 Drive video_from_opus/当 agent 替你干活时，别交出判断（竖屏） |
+| multi-agent-frameworks | （横版）T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选（贴纸炸弹 16:9，浅色 / 深色场景交替，官方 Logo 和界面截图，约 5 分钟） | Drive video_from_opus/T3 Code、Orca、Paseo、herdr：四个多 agent 框架怎么选 |
+| antigravity-swarm-shorts | （竖屏）Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（贴纸炸弹竖版，浅色 / 深色场景交替，原创小蜜蜂 + 便利贴 + 门铃，约 7 分钟） | 待上传 Drive video_from_opus/Antigravity Swarm 没有中心调度器：一块消息板，协调一群 agent（竖屏） |
+| harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
 ## 共用场景套件
+
+`shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
+
+`shared/mascots.tsx`：AI 吉祥物客串组件（`Clawd`、`GrokBot`、`Dot`、`MuseChar`、`MuseLogo`），素材在仓库素材库 `video/assets/mascots/`，全部取自官方素材，出处见 `video/assets/README.md`；harness-loop-graph-shorts 首用。用它们演角色时要在画面或旁白里说明不代表各家产品真这么工作。
 
 `shared/claudeblog.tsx`：Claude 博客风（象牙底 + 陶土色）的版式和小组件，fold-subagents 和 managed-agents 都从这里取，每期的 `scenes/common.tsx` 只做 re-export 再加本期专用的零件。
 
@@ -180,3 +188,17 @@ source env.sh
    - 字幕 `text:`（可带空格便于阅读）与 `say:` / `lexicon:` 分离；句中 `say:` 写 `二十七B` 或 `二十七亿`，不在数字与单位字母之间留空格，不在同短句重复同一个数字缩写。
    - **严禁仅凭 ASR 文本猜测放行 `cer > 0.05` / `<-- CHECK` 或异常停顿告警**：必须用 `read_file` 直接打开原始 `.wav` 听审。
    - 重配任何句子后，必须**同时用 `read_file` 听审新原始 `.wav` 与最终混音 MP4 抽出的对应片段**，确认既不卡顿也不含糊才能交付。
+
+`shared/sticker.tsx` + `shared/ailogos.tsx`：贴纸炸弹（竖屏），agent-critical-thinking-shorts 首用。画面里的一切都是带白边的模切贴纸（`Pin` + `cut()`：8 个方向的 drop-shadow 描白边，再加一层软投影），拍在奶油 / 粉彩的点阵「贴纸板」（`Stage`，点阵缓移 + 整场推镜 1.4%，没有静帧）上。动作词汇：`slap`（放大、带几度旋转拍上去再回弹）、`grow`、`peel`、`squash`、`shakeAt`（命中后抖屏）、`Pow` 火花、`Confetti`。吉祥物 `Mascot` 就是 Clawd（也做成贴纸）。`Agents` 是三个 agent 图标：OpenAI、Gemini 取 Simple Icons 的路径，Grok Bot 用引擎自带的 app 图标，不重画。
+
+- 贴纸要在旁白说到那个词时拍下来：配音出来后，用「静音分段 + 按字数摊时间」估每个分句在拍内的帧数，再排 `slap` 的延迟。按 `--dry` 估的时长排的动画会在拍尾来不及：outro 的第二个 ✓ 排在节拍结束之后，永远不出现，只有出每一拍结尾的静帧才发现。
+- 音效不用引擎自带的 `pop`（短促的正弦「噗」，听着廉价，连排更像机关枪）。本期的 `sfx.py` 用代码合成一套：贴纸「啪」（低频闷响 + 带通噪声 + 点击声，三种音高轮用）、绿勾的上行木琴音、重物「咚」、木块「笃」、彩带拉炮，按 `TABLE` 里的「拍内偏移」写进 `meta.sfx`（`sound: build/sfx/*.wav`）。顺序：`python3 sfx.py`（先生成 wav）→ synth → build_timeline → `python3 sfx.py`（按新时间轴改帧数）→ build_timeline。改旁白会改拍长，必须重跑这两步。
+- 只换音效不用重渲画面：重跑 build_timeline 得到新的 `build/public/narration.wav`，再 `ffmpeg -i out/x.mp4 -i build/public/narration.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/y.mp4`（wav 比视频长 1 秒，要加 `-shortest`）。渲染进行中不要跑 build_timeline：它会重建 `build/public`，而且和渲染抢 CPU 时，背景音闪避里的 `np.convolve` 会慢到几十分钟。
+- 白边按像素透明度描：两张贴纸重叠时，上面那张的白边会盖住下面那张的字（封面里「判断」盖住「别交出」的下半截）。标题贴纸之间要留出间距，出放大帧看。
+- 封面没有 `useScene`，`Stage` 用不了：`poster.tsx` 自己画点阵底。
+- 画面里自编的界面（任务进度板、检查覆盖格）都盖「示意」角标。
+- 旁白比原文更满的地方，审稿时再对一遍原文：原文是「如果写测试时犯了跟写功能时一样的错」，旁白曾写成定论；原文是「大部分审查」，旁白曾漏掉「大部分」。
+- 英文人名在云端 TTS 里读法不稳（Addy Osmani 同一句两次分别听成 Eddie Ossmani、Eddie O'shaughnessy）：配音用 `say:` 写中文译名（阿迪·奥斯马尼），字幕保留英文；转写差异本身判不了读没读对，仍要人听。
+- check_tts 的 SLOW_CPS 多半是冒号 / 逗号处的停顿拉的（实听确认过）。引擎没有单句语速，别动全局 `tempo`（整片都变）：去掉冒号、少一个逗号、「第一层，外包：」写成「第一层外包，」、「还有个」写成「还有一个」，单句能短 8–15%（4.58 → 3.80 秒），告警清零。云端 TTS 同一文本每次合成的时长也会浮动 ±5%，重配后要重新测各分句帧数、重排动画。
+- 结尾直接收在最后一句：引擎已经在整片末尾多留 1 秒，再给最后一个场景加 `hold` 会拖得很长，0.4 秒够彩带落完。
+- `lexicon: "AI": "A I"` 会触发 check_tts 的 SPACED_LEXICON_VALUE（逐字母停顿）：不加词表，`say:` 里直接写 `AI`，与中文之间不留空格。

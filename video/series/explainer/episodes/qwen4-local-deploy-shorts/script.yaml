@@ -57,17 +57,17 @@ meta:
     - {at: "gb8_12:578", sound: build/sfx/tick2.wav, db: -23}
     - {at: "gb8_12:633", sound: build/sfx/tick4.wav, db: -23}
     - {at: "gb16:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb16:257", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "gb16:314", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb16:541", sound: build/sfx/thud.wav, db: -20}
-    - {at: "gb16:542", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb16:261", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb16:320", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb16:547", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb16:548", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "gb24:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "gb24:345", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb24:621", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "gb24:622", sound: build/sfx/ding.wav, db: -22}
+    - {at: "gb24:630", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb24:631", sound: build/sfx/ding.wav, db: -22}
     - {at: "gb32:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb32:296", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb32:473", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb32:341", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb32:518", sound: build/sfx/wood_a.wav, db: -21}
     - {at: "mac:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "mac:281", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "mac:538", sound: build/sfx/slap_a.wav, db: -24}
@@ -88,7 +88,8 @@ meta:
 
 readings:
   降到: jiàng
-  差得最多: chà
+  差得很远: chà
+  混合量化: liàng
   差出: chà
   长输入: cháng
   长文: cháng
@@ -105,7 +106,7 @@ lexicon:
   "KV": "K V"
   "CPU": "C P U"
   "GPU": "G P U"
-  "GiB": "G B"
+  "GiB": "G I B"
   "RTX": "R T X"
   "3050": "三零五零"
   "2060": "二零六零"
@@ -224,7 +225,7 @@ scenes:
     theme: q_cream
     data: {tier: 7}
     beats:
-      - 第七档，16GB，这一档差得最多。英特尔 Arc B50 每秒 30 个，5060 Ti 换上新引擎报到 300 多个，不过还没人独立复现。
+      - 第七档，16GB，不同方案差得很远。英特尔 Arc Pro B50 每秒 30 个，5060 Ti 换上新引擎报到 300 多个，不过目前没人独立复现。
       - 4070 Ti SUPER 读 22 万 token，用 Strata 引擎 45 秒出首字，LM Studio 要 108 秒。
       - 同一张卡，换个引擎就差出一倍多。
 
@@ -234,7 +235,7 @@ scenes:
     data: {tier: 8}
     beats:
       - 第八档，24GB 的 4090。同样是 4-bit 版，IQ4_XS 能把专家全放进显卡，12 万 token 每秒读 7100 个，生成 126 个。
-      - Q4_K_XL 主文件约 23 GiB，全放进去只剩 1 GiB 左右，部分专家得挪到内存，读入掉到每秒 1800 多个。
+      - Q4_K_XL 主文件约 23 GiB，全放进去只剩 1 GiB 左右，部分专家得挪到内存，这套配置每秒只读 1800 多个。
       - 所以 24GB 的卡，先选 IQ4_XS 这一版。
 
   # ---------------------------------------------------------------- 14. 32GB + 双卡 ← 原镜 17
@@ -242,7 +243,7 @@ scenes:
     theme: q_dark
     data: {tier: 9}
     beats:
-      - 第九档，32GB 和双卡。5090 开投机每秒 689 个，关掉也有 493 个，不过这个引擎的核心代码没有开源。
+      - 第九档，32GB 和双卡。5090 用低于 4-bit 的混合量化，开投机每秒 689 个，关掉也有 493 个，不过这个引擎的核心代码没有开源。
       - 两张 3090 写代码每秒 289 个。引擎升级后单路快了，两路一起跑，总速度反而从 261 掉到 233，原因还没查清。
 
   # ---------------------------------------------------------------- 15. Mac ← 原镜 18、19（改：38.1 靠 40 层全交给 GPU）

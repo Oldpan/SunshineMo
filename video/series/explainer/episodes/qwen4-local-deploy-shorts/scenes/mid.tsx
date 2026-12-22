@@ -12,7 +12,7 @@ export const Gb812: React.FC = () => {
   const long = ease(sub(0, 2), 0, 20);
   const pull = ease(sub(1, 1), 0, 22);
   const lay = sub(1, 3);
-  const T = [{t: '普通解码', v: 69, c: S.sky, g: sub(2, 1)}, {t: '开投机', v: 149, c: S.yellow, g: sub(2, 2)}, {t: '写代码峰值', v: 195, c: S.tomato, g: sub(2, 3)}];
+  const T = [{t: '普通解码', v: 69, c: S.sky, g: sub(2, 1)}, {t: '开投机', v: 149, c: S.yellow, g: sub(2, 2)}, {t: '好猜的代码', v: 195, c: S.tomato, g: sub(2, 3)}];
   return (
     <Sheet id="dark">
       <TierHead tier={tw ? 6 : 5} f={tw ? b[2] : f} />
@@ -52,6 +52,7 @@ export const Gb812: React.FC = () => {
               <React.Fragment key={d.t}>
                 {p > 0 && <div style={{position: 'absolute', left: x, top: 1150 - h, width: 256, height: h, background: d.c, border: `6px solid ${S.ink}`, borderRadius: 24, boxSizing: 'border-box', boxShadow: '0 0 0 4px #fff'}} />}
                 {p > 0 && <B x={x} y={1150 - h + (i === 0 ? 14 : 24)} w={256} style={{textAlign: 'center'}}><Mo size={106} color={i === 2 ? '#fff' : S.ink}>{Math.round(d.v * p)}</Mo></B>}
+                {i === 2 && p > 0.9 && <PillP x={x + 128} y={934} size={30} bg={S.yellow} anim={slap(d.g, 18, 2)}>投机 · 峰值</PillP>}
                 <PillP x={x + 128} y={1190} size={36} bg="#fff" anim={slap(d.g, 4, i - 1)}>{d.t}</PillP>
               </React.Fragment>
             );
@@ -89,7 +90,7 @@ export const Gb16: React.FC = () => {
       <CardP x={100} y={496} w={414} h={360} anim={slap(f, 10, -1.5, 1.3)}>
         <B x={24} y={96}><At g={sub(0, 2)}><Speed v="30" size={110} /></At></B>
         <B x={24} y={96} style={{opacity: 1 - ease(sub(0, 2), -4, 0)}}><Tx size={110} color={S.greyDk}>？</Tx></B>
-        <B x={24} y={218}><Pill bg={S.sky}>Arc B50 · 4-bit</Pill></B>
+        <B x={24} y={218}><Pill bg={S.sky}>Arc Pro B50 · 4-bit</Pill></B>
         <B x={22} y={268}><Stream w={360} h={70} rate={30} f={sub(0, 2)} cell={16} color={S.blue} /></B>
       </CardP>
       <Pin x={400} y={536 + bob(f, 4)} anim={slap(f, 18, 6)}><Gpu w={190} bg={S.sky} mood="ok" f={f} /></Pin>
@@ -97,6 +98,7 @@ export const Gb16: React.FC = () => {
         <B x={24} y={96}><At g={sub(0, 3)}><Speed v="300+" size={110} color={S.tomato} /></At></B>
         <B x={24} y={96} style={{opacity: 1 - ease(sub(0, 3), -4, 0)}}><Tx size={110} color={S.greyDk}>？</Tx></B>
         <B x={24} y={218}><Row><Pill bg={S.lemon}>RTX 5060 Ti</Pill><Pill>4-bit</Pill></Row></B>
+        <B x={24} y={22} style={{opacity: ease(sub(0, 3), 24, 32)}}><Tx size={25} w={800} style={{display: 'block'}}>262K 上下文</Tx><Tx size={25} w={800}>约 215</Tx></B>
         <B x={22} y={268}><Stream w={360} h={70} rate={307} f={sub(0, 3)} cell={16} /></B>
       </CardP>
       <Pin x={846} y={536 + bob(f, 4, 50, 25)} anim={slap(f, 24, -6)}><Gpu w={190} bg={S.lemon} mood={sub(0, 4) >= 0 ? 'wow' : 'cool'} f={f} spin={f * 30} /></Pin>
@@ -104,7 +106,7 @@ export const Gb16: React.FC = () => {
       </Lift>
       {b[1] >= 0 && (
         <CardP x={100} y={934} w={860} h={236} anim={slap(b[1], 8, 0.6, 1.2)}>
-          <B x={28} y={16}><Tx size={34}>4070 Ti SUPER 读 22 万 token，等首字</Tx></B>
+          <B x={28} y={16}><Row gap={12}><Tx size={34}>4070 Ti SUPER 读 22.6 万 token，等首字</Tx><Pill>3-bit</Pill></Row></B>
           <Lane y={74} t="Strata" sec={45} c={S.mint} />
           <Lane y={150} t="LM Studio" sec={108} c={S.peach} />
         </CardP>
@@ -143,8 +145,9 @@ export const Gb24: React.FC = () => {
       <Tank x={100} name="IQ4_XS" gib={19} left="4.9" read="7,101" gen="126" c={S.green} note="专家全在显卡里" ok f={sub(0, 2)} fr={sub(0, 3)} fg={sub(0, 4)} rot={-1} />
       {b[1] >= 0 && <Tank x={542} name="Q4_K_XL" gib={23} left="1.0" read="1,853" gen="89" c={S.peach} note="部分专家挪到内存" ok={false} f={b[1]} fr={sub(1, 3)} fg={sub(1, 3) - 10} fl={sub(1, 1)} fn={sub(1, 2)} rot={1} />}
       {b[1] < 0 && <Pin x={540 + 212 * ease(sub(0, 2), -12, 2)} y={740 + bob(f, 5)} anim={slap(sub(0, 0), 10, 5)}><Gpu w={330} bg={S.sky} mood="happy" f={f} tag="4090" /></Pin>}
-      {b[2] >= 0 && <TagP x={540} y={1180} size={58} bg={S.yellow} anim={slap(b[2], 0, -2, 1.8)}>24GB 的卡，先选 IQ4_XS</TagP>}
-      <Pow x={540} y={1180} f={b[2] - 3} r0={330} r1={480} n={12} />
+      {b[2] >= 0 && <TagP x={540} y={1200} size={52} bg={S.yellow} anim={slap(b[2], 0, -2, 1.8)}>24GB 的卡，先选 IQ4_XS</TagP>}
+      <Pow x={540} y={1200} f={b[2] - 3} r0={330} r1={480} n={12} />
+      {b[1] >= 0 && <PillP x={540} y={1126} size={28} anim={slap(sub(1, 3), 6, 0)}>两套配置整体对比：KV 精度、微批大小也不同</PillP>}
       <PillP x={842} y={1274} size={24}>桶 = 24 GiB 显存</PillP>
     </Sheet>
   );
@@ -160,15 +163,17 @@ export const Gb32: React.FC = () => {
       <TierHead tier={9} f={f} />
       <Lift p={ease(b[1], 0, 16)}>
       <CardP x={100} y={488} w={860} h={372} anim={slap(sub(0, 0), 8, -0.8, 1.25)}>
-        <B x={300} y={14} style={{opacity: ease(sub(0, 1), 0, 6)}}><Mo size={132} color={S.tomato}>{count(sub(0, 1), 22, 689)}</Mo></B>
-        <B x={304} y={164} style={{opacity: ease(sub(0, 1), 0, 6)}}><Pill bg={S.yellow} size={30}>开投机</Pill></B>
-        <B x={590} y={42} style={{opacity: ease(sub(0, 2), 0, 6)}}><Mo size={104}>{count(sub(0, 2), 18, 493)}</Mo></B>
-        <B x={594} y={164} style={{opacity: ease(sub(0, 2), 0, 6)}}><Pill size={30}>关掉投机</Pill></B>
-        <B x={26} y={234}><Stream w={796} h={104} rate={689} f={sub(0, 1)} cell={14} /></B>
+        <B x={300} y={14} style={{opacity: ease(sub(0, 2), 0, 6)}}><Mo size={132} color={S.tomato}>{count(sub(0, 2), 22, 689)}</Mo></B>
+        <B x={304} y={164} style={{opacity: ease(sub(0, 2), 0, 6)}}><Pill bg={S.yellow} size={30}>开投机</Pill></B>
+        <B x={26} y={186} style={slap(sub(0, 1), 0, -2)}><Pill bg={S.lemon} size={30}>低于 4-bit</Pill></B>
+        <B x={590} y={42} style={{opacity: ease(sub(0, 3), 0, 6)}}><Mo size={104}>{count(sub(0, 3), 18, 493)}</Mo></B>
+        <B x={594} y={164} style={{opacity: ease(sub(0, 3), 0, 6)}}><Pill size={30}>关掉投机</Pill></B>
+        <B x={300} y={40} style={{opacity: ease(sub(0, 1), 0, 6) * (1 - ease(sub(0, 2), -4, 0))}}><Tx size={64}>混合量化</Tx></B>
+        <B x={26} y={234}><Stream w={796} h={104} rate={689} f={sub(0, 2)} cell={14} /></B>
       </CardP>
       <Pin x={238} y={580 + bob(f, 4)} anim={slap(sub(0, 0), 14, -6)}><Gpu w={236} bg={S.lilac} mood="cool" f={f} spin={f * 34} tag="5090" /></Pin>
-      {sub(0, 3) >= 0 && (
-        <Pin x={742} y={870} r={26} anim={slap(sub(0, 3), 0, 2)}>
+      {sub(0, 4) >= 0 && (
+        <Pin x={742} y={870} r={26} anim={slap(sub(0, 4), 0, 2)}>
           <div style={{background: '#FFE1DE', border: `5px solid ${S.ink}`, borderRadius: 26, padding: '6px 22px', display: 'flex', alignItems: 'center', gap: 14}}><LockI s={44} /><Tx size={34}>核心代码没开源</Tx></div>
         </Pin>
       )}
@@ -176,8 +181,9 @@ export const Gb32: React.FC = () => {
       {b[1] >= 0 && (
         <CardP x={100} y={922} w={860} h={310} bg="#F3EEFF" anim={slap(b[1], 8, 0.8, 1.25)}>
           <B x={404} y={12}><Speed v={count(b[1], 20, 289)} size={104} /></B>
-          <B x={404} y={136}><Row><Pill bg={S.lilac}>两张 3090</Pill><Pill>写代码</Pill><Spec /></Row></B>
-          <B x={28} y={212} style={{opacity: ease(sub(1, 2), 0, 8)}}><Row gap={16}><Tx size={36}>升级后两路总速度</Tx><Mo size={72} color={S.greyDk}>261</Mo><Arrow w={56} c={S.tomato} /><span style={{opacity: ease(sub(1, 3), 0, 8)}}><Mo size={72} color={S.tomato}>233</Mo></span></Row></B>
+          <B x={404} y={136}><Row gap={8}><Pill bg={S.lilac} size={24}>两张 3090</Pill><Pill size={24}>4-bit</Pill><Pill size={24}>写代码</Pill><Spec size={24} /></Row></B>
+          <B x={28} y={212} style={{opacity: ease(sub(1, 2), 0, 8)}}><Row gap={14}><Tx size={32}>两路总速度 升级前</Tx><Mo size={64} color={S.greyDk}>261</Mo><Arrow w={56} c={S.tomato} /><span style={{opacity: ease(sub(1, 3), 0, 8)}}><Tx size={32}>升级后 </Tx><Mo size={64} color={S.tomato}>233</Mo></span></Row></B>
+          <B x={640} y={36} w={186} style={{textAlign: 'right', opacity: ease(sub(1, 1), 0, 8)}}><Tx size={26} w={800} style={{display: 'block'}}>单路升级前</Tx><Mo size={44} color={S.greyDk}>275</Mo></B>
         </CardP>
       )}
       {b[1] >= 0 && (

@@ -16,15 +16,19 @@
 
 来源：老潘《24 GB 显卡跑 Qwen4-35B-A3B，4-bit GGUF 怎么选？》https://app.notion.com/p/4301081a28be8137bfebf151d906680a （引自 Qwen 官方模型卡与 Hugging Face 架构解读）；参数精确值见老潘的 Qwen4 架构长文。
 
+常用专家放显存、其余放内存甚至 SSD，是几乎所有低配方案的共同思路（老潘脚本原稿的归纳；4GB、12GB、16GB 几组的原文都这样写）。
+
 ## 2 各档位数据
 
+共二十多组：下面 20 条，4090 有两套配置。
+
 ### 第 1 档 纯 CPU
-- AMD EPYC 9V74 云机，9 vCPU，9.73 GiB 内存，无 GPU；自研 lamq v11，下载约 20.3 GB，MTP 深度 2（投机）。画 SVG 三档 5.70–6.19 tok/s；推理进程峰值 3.25–3.68 GiB。32,768 token 输入，首 token 1,092 秒（约 18 分钟）。另一道 33 token 输入的画图题，xhigh 思考档等了 29 分 30 秒才出正文。建议输入控制在 16K 以内。（老潘实测，2026-12-20）
+- AMD EPYC 9V74 云机，9 vCPU，9.73 GiB 内存，无 GPU；自研 lamq v11，下载约 20.3 GB，MTP 深度 2（投机）。画 SVG 三档 5.70–6.19 tok/s；推理进程峰值 3.25–3.68 GiB。32,768 token 输入，首 token 1,092 秒（约 18 分钟）。另一道 33 token 输入的画图题，xhigh 思考档等了 29 分 30 秒才出正文。建议输入控制在 16K 以内。（老潘实测，2026-12-20）老潘在脚本原稿里写的体验：日常对话能用，长输入很难等；简单任务先关思考。云服务器说的「9 核」就是 9 vCPU。
 - 8 核 Xeon，16 GB 内存，无 GPU；llama.cpp + OpenCode，UD-IQ2_XXS（2-bit），平均 8.3 tok/s，未开投机；17 项代码测试全过，用时 11 分 57 秒。https://app.notion.com/p/4391081a28be81f4b802df449f10fb6e
 
 ### 第 2 档 手机
 - 骁龙 8 Elite Gen 6，16 GB 内存；MobiInfer v0.5.9，Q2_K（2-bit），128K 上下文配置，64.9 tok/s（投机）。128K 是窗口配置，不是实际输入长度。https://app.notion.com/p/43d1081a28be815db570fb5bccd7394e
-- Adreno 850；llama.cpp OpenCL（PR #34622），UD-IQ1_M（1-bit），6.23 → 21.73 tok/s，短序列基准。https://app.notion.com/p/43d1081a28be81b7940aef973f3645b9
+- Adreno 850；llama.cpp OpenCL（PR #34622），UD-IQ1_M（1-bit），6.23 → 21.73 tok/s，短序列基准。12 月 21 日已合并进 llama.cpp 主分支。https://app.notion.com/p/43d1081a28be81b7940aef973f3645b9
 
 ### 第 3 档 4GB 显卡
 - RTX 3050 笔记本 4 GB + 16 GB 内存；FerrousLLM v0.3.1，UD-Q6_K（6-bit，约 51 GB），5.23 tok/s，上下文 1024。专家分显存、内存、SSD 三级存放。https://app.notion.com/p/43d1081a28be818da89bfd3041ed7c50
@@ -36,11 +40,11 @@
 - RTX 5070 8 GB（笔记本）+ 外接 RTX 2060 Super 8 GB，64 GB 内存；LM Studio，UD-IQ3_XXS（3-bit）。多样编码题中位 47 tok/s，实际输入 101k token 时约 30 tok/s。GPU offload 滑块拉满时，日志显示 41 层里只有 8 层上了 GPU。https://app.notion.com/p/4341081a28be819799abc2911eb35909
 
 ### 第 6 档 12GB 显卡
-- RTX 3060 12 GB + 16 GB 内存；Betelgeuse，普通解码 69.12 tok/s，DFlash2 投机 149.08，可预测代码峰值 195.33。https://app.notion.com/p/4351081a28be8129bfc6fdf02090c857
+- RTX 3060 12 GB + 16 GB 内存；Betelgeuse，普通解码 69.12 tok/s，DFlash2 投机 149.08，可预测代码峰值 195.33。原文没写量化档。常用专家缓存在显存，其余从内存调入。https://app.notion.com/p/4351081a28be8129bfc6fdf02090c857
 - RTX 3060 12 GB + 32 GB 内存；Magnitude 0.3.37，NVFP4，写代码 105 tok/s（投机，4K 输入），21.8 GB 的查找表可以放 SSD。https://app.notion.com/p/43a1081a28be81718053e7b2b993e6ba
 
 ### 第 7 档 16GB 显卡
-- RTX 5060 Ti 16 GB + 64 GB 内存；RadiSalt-MMAScout v0.1.0，NVFP4（4-bit），307–355 tok/s，尚无独立复现；262K 上下文配置下约 215 tok/s。https://app.notion.com/p/43d1081a28be818b9b71ecd62e20d7b5
+- RTX 5060 Ti 16 GB + 64 GB 内存；RadiSalt-MMAScout v0.1.0，NVFP4（4-bit），307–355 tok/s，尚无独立复现；262K 上下文配置下约 215 tok/s。原文没说这组开没开投机。常用专家放显存，较少用的放内存，冷专家从 SSD 读。https://app.notion.com/p/43d1081a28be818b9b71ecd62e20d7b5
 - Xeon Gold 6150 + Intel Arc Pro B50 16 GB；llama.cpp SYCL，UD-Q4_K_M（4-bit），真实技术写作 30.2 tok/s。https://app.notion.com/p/43d1081a28be8104a191daf73944bd59
 - RTX 4070 Ti SUPER 16 GB + 94 GB 内存；UD-IQ3_XXS（3-bit），256K 窗口填到约 226K token，首 token：Strata 45 秒，LM Studio 108 秒。https://app.notion.com/p/43b1081a28be81d59f5dfa80ffccd4b3
 

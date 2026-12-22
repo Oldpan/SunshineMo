@@ -18,7 +18,7 @@ export const Mac: React.FC = () => {
       <Lift p={ease(b[2], 0, 16)} dy={b[1] >= 0 ? 90 : 90 + 60 * (1 - ease(b[1], 0, 12))}>
       <CardP x={100} y={484} w={860} h={264 + 120 * ease(b[1], 0, 12)} anim={slap(sub(0, 0), 10, -0.6, 1.25)}>
         <B x={186} y={84} style={{opacity: 1 - ease(sub(0, 1), -5, 0)}}><Tx size={72}>先看统一内存</Tx></B>
-        <Bar x={176} y={14} w={420} v={27.3} max={203} p={ease(sub(0, 1), 0, 20)} show="27" label="M4 Pro · 24GB" color={S.mint} h={46} />
+        <Bar x={176} y={14} w={420} v={27.3} max={203} p={ease(sub(0, 1), 0, 20)} show="27" label="M4 Pro · 24GB" tags={<><Pill size={24}>短提示</Pill><Pill size={24}>没开投机</Pill></>} color={S.mint} h={46} />
         <Bar x={176} y={134} w={420} v={203} max={203} p={ease(sub(0, 2), 0, 30)} label="M5 Max · 128GB" tags={<><Pill size={24}>写代码</Pill><Spec size={24} /></>} color={S.tomato} h={46} />
         {b[1] >= 0 && <Bar x={176} y={254} w={420} v={gpu ? 10.7 + 27.4 * ease(sub(1, 2), 0, 24) : 10.7} max={203} dec={1} p={ease(sub(1, 1), 0, 16)} label="M1 Max · 32GB" tags={<Pill size={24} bg={gpu ? S.mint : S.peach}>{gpu ? '专家全交给 GPU' : '专家放 CPU'}</Pill>} color={gpu ? S.sky : S.peach} h={46} />}
       </CardP>
@@ -30,6 +30,7 @@ export const Mac: React.FC = () => {
       {long && (
         <CardP x={100} y={904} w={860} h={330} bg="#FFF6E3" anim={slap(b[2], 8, 0.8, 1.25)}>
           <B x={32} y={18}><Tx size={42}>24GB 那台喂进 25.8 万 token</Tx></B>
+          <B x={640} y={34} w={188} style={{textAlign: 'right', opacity: ease(sub(2, 1), 4, 12)}}><Tx size={24} w={800} color={S.greyDk}>标记位置为示意</Tx></B>
           <div style={{position: 'absolute', left: 32, top: 142, width: W, height: 42, boxSizing: 'border-box', borderRadius: 21, border: `5px solid ${S.ink}`, background: '#fff'}} />
           <div style={{position: 'absolute', left: 32, top: 142, width: Math.max(42, W * p), height: 42, boxSizing: 'border-box', borderRadius: 21, border: `5px solid ${S.ink}`, background: S.sky}} />
           {[0.22, 0.52, 0.82].map((q, i) => (
@@ -42,7 +43,7 @@ export const Mac: React.FC = () => {
           <B x={440} y={250} style={slap(sub(2, 3), 10, 0)}><Pill bg={S.tomato} color="#fff" size={38}>3 个标记，找到 0 个</Pill></B>
         </CardP>
       )}
-      <PillP x={828} y={1274} size={24}>GB = 统一内存</PillP>
+      <PillP x={796} y={1270} size={24}>GB = 统一内存 · 都是 4-bit</PillP>
     </Sheet>
   );
 };
@@ -75,21 +76,21 @@ export const SparkScene: React.FC = () => {
         <CardP x={100} y={790} w={860} h={446} bg="#FFF8E6" anim={slap(b[1], 0, 0.5, 1.25)}>
           <B x={30} y={12}><Row gap={16}><Tx size={40}>48 路合计</Tx><At g={sub(1, 1)}><Speed v={count(sub(1, 1), 26, 595)} size={92} color={S.tomato} /></At></Row></B>
           <B x={690} y={42} w={134} style={{textAlign: 'right', opacity: ease(sub(1, 1), 10, 18)}}><Spec size={30} /></B>
-          {Array.from({length: 64}, (_, i) => {
+          {Array.from({length: 48}, (_, i) => {
             const on = i < 27;
             const k = on && run >= 0 ? ease(run, i * 0.6, i * 0.6 + 8) : 0;
             return (
-              <svg key={i} width={46} height={46} viewBox="0 0 60 60" style={{position: 'absolute', left: 30 + (i % 16) * 50, top: 128 + Math.floor(i / 16) * 54, overflow: 'visible', opacity: ease(b[1], 8 + i * 0.4, 16 + i * 0.4), transform: k > 0.5 ? `translateY(${Math.sin(f / 5 + i) * 2}px)` : undefined}} strokeLinecap="round">
+              <svg key={i} width={50} height={50} viewBox="0 0 60 60" style={{position: 'absolute', left: 32 + (i % 12) * 67.5, top: 122 + Math.floor(i / 12) * 57, overflow: 'visible', opacity: ease(b[1], 8 + i * 0.4, 16 + i * 0.4), transform: k > 0.5 ? `translateY(${Math.sin(f / 5 + i) * 2}px)` : undefined}} strokeLinecap="round">
                 <rect x="3" y="3" width="54" height="54" rx="14" fill={k > 0.5 ? GOLD : '#E4DFEE'} stroke={S.ink} strokeWidth="5" />
                 {k > 0.5 ? <><circle cx="21" cy="26" r="4.6" fill={S.ink} /><circle cx="39" cy="26" r="4.6" fill={S.ink} /><path d="M20 37Q30 48 40 37" fill="none" stroke={S.ink} strokeWidth="5" /></> : <path d="M14 29Q20 34 26 29M34 29Q40 34 46 29" fill="none" stroke={S.greyDk} strokeWidth="4.5" />}
               </svg>
             );
           })}
-          <B x={30} y={356}><Row gap={14}><span style={slap(run, 6, -1)}><Pill bg={GOLD} size={40}>同时最多跑 27 路</Pill></span><span style={slap(sub(1, 4), 0, 1)}><Pill size={40}>其余排队</Pill></span></Row></B>
+          <B x={30} y={356}><Row gap={14}><span style={slap(run, 6, -1)}><Pill bg={GOLD} size={32}>同时最多跑 27 路</Pill></span><span style={slap(sub(1, 4), 0, 1)}><Pill size={32}>其余 21 路排队</Pill></span></Row></B>
           <B x={660} y={372} w={166} style={{textAlign: 'right', opacity: ease(sub(1, 2), 0, 8)}}><Tx size={30} w={800} color={S.greyDk}>配了 64 路</Tx></B>
         </CardP>
       )}
-      <PillP x={900} y={1274} size={24}>tok/s</PillP>
+      <PillP x={836} y={1274} size={24}>tok/s · 都是 4-bit</PillP>
     </Sheet>
   );
 };
@@ -141,8 +142,8 @@ export const TipsOne: React.FC = () => {
               const t = bad ? ease(sub(1, 3), i - 85, i - 75) : 0;
               return <div key={i} style={{position: 'absolute', left: 28 + (i % 20) * 23, top: 26 + Math.floor(i / 20) * 36, width: 18, height: 30, boxSizing: 'border-box', border: `3px solid ${S.ink}`, borderRadius: 5, background: t > 0.5 ? S.tomato : S.mint, opacity: ease(sub(1, 2), i * 0.25, i * 0.25 + 8), transform: t > 0.5 ? 'rotate(14deg)' : undefined}} />;
             })}
-            <B x={518} y={18} style={{opacity: ease(sub(1, 3), 0, 8)}}><Mo size={116}>85</Mo><Mo size={66}>%</Mo></B>
-            <B x={520} y={140} style={{opacity: ease(sub(1, 2), 0, 8)}}><Tx size={30} w={800} style={{display: 'block'}}>2-bit 对 8-bit</Tx><Tx size={36} style={{display: 'block'}}>首选词一样的比例</Tx></B>
+            <B x={518} y={2} style={{opacity: ease(sub(1, 3), 0, 8)}}><Mo size={108}>85</Mo><Mo size={62}>%</Mo></B>
+            <B x={520} y={112} style={{opacity: ease(sub(1, 2), 0, 8)}}><Tx size={30} w={800} style={{display: 'block'}}>2-bit 对 8-bit</Tx><Tx size={36} style={{display: 'block'}}>首选词一样的比例</Tx><Tx size={23} w={700} color={S.greyDk}>UD-IQ2_M · WikiText-2</Tx></B>
           </CardP>
         </>
       )}

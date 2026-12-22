@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {
-  B, bob, CardP, clamp01, count, Cross, ease, FONT_ST, Gpu, Head, Illus, Lift, Magnifier, Mo, pick, Pill, PillP, Pin, Pow, QwenTile, Ram, S, shakeAt, Sheet, slap, Ssd, TagP, Tx, useBeats, useSub,
+  B, bob, CardP, clamp01, count, Cross, ease, FONT_ST, Gpu, Head, Illus, Lift, Magnifier, Mo, pick, Pill, PillP, Pin, Pow, QwenTile, Ram, S, shakeAt, Sheet, slap, Slot, Ssd, TagP, Tx, useBeats, useSub,
 } from './kit';
 
 /** A parameter block: asleep unless it is picked for the current word. */
@@ -62,7 +62,9 @@ export const Experts: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const g = sub(0, 3);
-  const on = g >= 0 ? pick(31 + Math.floor(g / 22) * 5, 8, 256) : new Set<number>();
+  // while sorting into tiers, most of the picked experts are the common ones on the GPU ring, as the narration says
+  const step = 31 + Math.floor(Math.max(0, g) / 22) * 5;
+  const on = g < 0 ? new Set<number>() : b[1] >= 0 ? new Set([...pick(step, 6, 40), ...[...pick(step + 1, 2, 216)].map((i) => 40 + i)]) : pick(step, 8, 256);
   const cx = 540;
   const cy = 822;
   const z = ease(b[1], 0, 14);
@@ -115,7 +117,7 @@ export const TableKv: React.FC = () => {
   const kv = b[1] >= 0;
   return (
     <Sheet id="shelf">
-      <Head f={kv ? b[1] : f} size={74}>{kv ? '只有 10 层要存 KV' : '查找表不占显存'}</Head>
+      <Head f={kv ? b[1] : sub(0, 3) >= 0 ? sub(0, 3) : f} size={74}>{kv ? '只有 10 层要存 KV' : sub(0, 3) >= 0 ? '查找表不占显存' : '还有一张查找表'}</Head>
       <Lift p={ease(b[1], 0, 16)} dy={150}>
       <CardP x={100} y={472} w={520} h={382} bg={S.lemon} anim={slap(f, 4, -1.2, 1.25)}>
         <B x={26} y={16}><Tx size={40}>查找表 </Tx><Tx size={34} w={800}>约 200 亿参数</Tx></B>
@@ -128,6 +130,8 @@ export const TableKv: React.FC = () => {
         <B x={26} y={306} style={{opacity: ease(sub(0, 1), 0, 10)}}><Tx size={36} color={S.tomato}>每个词只读 16 行</Tx></B>
       </CardP>
       <Pin x={[430, 250, 520, 330][seek % 4]} y={[600, 690, 730, 640][seek % 4] + bob(f, 5, 30)} anim={slap(sub(0, 1), 0, 0)}><Magnifier s={110} /></Pin>
+      <Slot x={654} y={472} w={306} h={218} f={f - 14} gone={sub(0, 2)} />
+      <Slot x={654} y={712} w={306} h={142} f={f - 20} gone={sub(0, 3)} />
       <CardP x={654} y={472} w={306} h={218} bg={S.mint} anim={slap(sub(0, 2), 0, 2)}>
         <B x={20} y={18}><Ram w={128} /></B><B x={150} y={36}><Ssd w={128} /></B>
         <B x={0} y={112} w={294} style={{textAlign: 'center'}}><Tx size={36} style={{display: 'block'}}>内存、硬盘</Tx><Tx size={30} w={800}>放这里就行</Tx></B>

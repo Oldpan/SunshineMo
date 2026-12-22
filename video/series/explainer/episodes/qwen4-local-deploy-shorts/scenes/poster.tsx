@@ -37,7 +37,7 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
           </React.Fragment>
         );
       })}
-      <Pin x={540} y={y(1180)} r={26} anim={rot(-1)}><Tag bg={S.yellow} size={50}>Qwen4 本地部署 · 11 档硬件速度</Tag></Pin>
+      <Pin x={540} y={y(1180)} r={26} anim={rot(-1)}><Tag bg={S.yellow} size={50}>Qwen4 本地部署 · 11 档硬件实测</Tag></Pin>
     </AbsoluteFill>
   );
 };

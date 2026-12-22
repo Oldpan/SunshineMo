@@ -6,7 +6,7 @@ import React from 'react';
 import {AbsoluteFill, Img, useCurrentFrame} from 'remotion';
 import {FONT_MONO, THEMES} from '@atv/lib/theme';
 import {useScene} from '@atv/lib/timing';
-import {Card, clamp01, ease, FONT_ST, Pin, S, slap, Tag, Title, Tx} from '../../../shared/stickerv';
+import {Card, clamp01, ease, FONT_ST, Pin, S, slap, Tag, Tx} from '../../../shared/stickerv';
 import logo from './brand/qwen-logo.svg';
 
 export * from '../../../shared/stickerv';
@@ -14,6 +14,16 @@ export {useSub} from '../../../shared/popflat';
 export {useBeats} from '@atv/lib/timing';
 export {FONT_MONO};
 
+/** Same die-cut headline as the shared kit, with the white edge stroked instead of stacked drop-shadows: the stack steps visibly at cover size. */
+export const Title: React.FC<{x?: number; y: number; size?: number; color?: string; anim?: React.CSSProperties; children: React.ReactNode}> = ({x = 540, y, size = 84, color = S.ink, anim, children}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0}}>
+    <div style={{position: 'absolute', left: 0, top: 0, transform: 'translate(-50%, -50%)'}}>
+      <div style={anim}>
+        <Tx size={size} color={color} style={{display: 'block', padding: `${size * 0.08}px ${size * 0.12}px`, WebkitTextStroke: `${size * 0.2}px #fff`, paintOrder: 'stroke fill', strokeLinejoin: 'round', filter: 'drop-shadow(0 7px 6px rgba(43,33,64,0.30))'}}>{children}</Tx>
+      </div>
+    </div>
+  </div>
+);
 export const QWEN = '#082DFF';
 export const GOLD = '#E8B93C';
 export const ASOF = '数据截至 2026 年 12 月';

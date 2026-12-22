@@ -11,8 +11,80 @@ meta:
   height: 1920
   gap: 0.08
   scene_tail: 0.55
-  bgm: build/music/music.wav
-  bgm_db: -11
+  # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list). No music.
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:79", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:137", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "hook:160", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "hook:230", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:342", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "active:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "active:240", sound: build/sfx/thud.wav, db: -20}
+    - {at: "active:241", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "experts:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "experts:146", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "experts:237", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "table_kv:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "table_kv:206", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "table_kv:226", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "three:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "three:65", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "three:113", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "three:166", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "ladder:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "ladder:264", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "ladder:291", sound: build/sfx/thud.wav, db: -20}
+    - {at: "cpu:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "cpu:236", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "cpu:378", sound: build/sfx/ding.wav, db: -23}
+    - {at: "cpu_wait:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "cpu_wait:208", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "cpu_wait:353", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "phone:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "phone:200", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "phone:305", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "phone:357", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb4_6:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "gb4_6:271", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb4_6:306", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb4_6:548", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb8_12:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "gb8_12:218", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb8_12:328", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb8_12:423", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb8_12:487", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "gb8_12:546", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "gb8_12:595", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "gb16:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "gb16:246", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb16:301", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb16:524", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb16:525", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb24:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "gb24:320", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb24:574", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb24:575", sound: build/sfx/ding.wav, db: -22}
+    - {at: "gb32:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "gb32:287", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb32:460", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "mac:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "mac:273", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "mac:560", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "mac:735", sound: build/sfx/thud.wav, db: -20}
+    - {at: "spark:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "spark:255", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "tips_a:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "tips_a:146", sound: build/sfx/ding.wav, db: -23}
+    - {at: "tips_a:182", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "tips_b:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "tips_b:192", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "tips_b:229", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "tips_b:288", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "tips_b:347", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "tips_b:398", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "tips_b:536", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "tips_b:539", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
   尽量: liàng
@@ -29,7 +101,7 @@ readings:
 
 lexicon:
   "DGX Spark": "D G X Spark"
-  "Qwen4": "Qwen 四"
+  "Qwen4": "千问四"  # 字幕写 Qwen，一律读「千问」（用户指定）
   "A3B": "A 三B"
   "35B": "三十五B"
   "MoE": "M O E"
@@ -68,7 +140,7 @@ scenes:
   - id: hook
     theme: q_cream
     beats:
-      - 350 亿参数的千问 Qwen4，没有显卡的服务器能跑，手机能跑，4GB 的笔记本显卡也能跑。
+      - 350 亿参数的 Qwen4，没有显卡的服务器能跑，手机能跑，4GB 的笔记本显卡也能跑。
       - 再往上到 DGX Spark，每一档都有人跑起来了。
       - 这期先讲它为什么这么省，再一档一档看速度和体验，最后给四条建议。
 

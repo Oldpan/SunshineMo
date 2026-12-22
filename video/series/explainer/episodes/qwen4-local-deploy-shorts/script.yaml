@@ -14,80 +14,79 @@ meta:
   # Sticker sounds, synthesized by ./sfx.py into build/sfx/ (run it before build_timeline; it rewrites this list). No music.
   sfx:
     - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "hook:79", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "hook:137", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "hook:160", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "hook:230", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:342", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:68", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:126", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "hook:149", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "hook:220", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:314", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "active:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "active:240", sound: build/sfx/thud.wav, db: -20}
-    - {at: "active:241", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "active:257", sound: build/sfx/thud.wav, db: -20}
+    - {at: "active:258", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "experts:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "experts:146", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "experts:237", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "experts:156", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "experts:254", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "table_kv:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "table_kv:206", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "table_kv:226", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "table_kv:209", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "table_kv:229", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "three:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "three:65", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "three:113", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "three:166", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "three:69", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "three:120", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "three:177", sound: build/sfx/wood_c.wav, db: -22}
     - {at: "ladder:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "ladder:264", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "ladder:291", sound: build/sfx/thud.wav, db: -20}
+    - {at: "ladder:272", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "ladder:296", sound: build/sfx/thud.wav, db: -20}
     - {at: "cpu:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "cpu:236", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "cpu:378", sound: build/sfx/ding.wav, db: -23}
+    - {at: "cpu:230", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "cpu:393", sound: build/sfx/ding.wav, db: -23}
     - {at: "cpu_wait:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "cpu_wait:208", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "cpu_wait:353", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "cpu_wait:209", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "cpu_wait:362", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "phone:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "phone:200", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "phone:305", sound: build/sfx/wood_c.wav, db: -22}
-    - {at: "phone:357", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "phone:242", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "phone:348", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "phone:400", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "gb4_6:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb4_6:271", sound: build/sfx/thud.wav, db: -20}
-    - {at: "gb4_6:306", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb4_6:548", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb4_6:265", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb4_6:299", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb4_6:553", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "gb8_12:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb8_12:218", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb8_12:328", sound: build/sfx/thud.wav, db: -20}
-    - {at: "gb8_12:423", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "gb8_12:487", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "gb8_12:546", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "gb8_12:595", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "gb8_12:226", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb8_12:335", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb8_12:441", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb8_12:513", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "gb8_12:578", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "gb8_12:633", sound: build/sfx/tick4.wav, db: -23}
     - {at: "gb16:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb16:246", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "gb16:301", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb16:524", sound: build/sfx/thud.wav, db: -20}
-    - {at: "gb16:525", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb16:257", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb16:314", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb16:541", sound: build/sfx/thud.wav, db: -20}
+    - {at: "gb16:542", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "gb24:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb24:320", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb24:574", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "gb24:575", sound: build/sfx/ding.wav, db: -22}
+    - {at: "gb24:345", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb24:621", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "gb24:622", sound: build/sfx/ding.wav, db: -22}
     - {at: "gb32:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb32:287", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb32:460", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb32:296", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb32:473", sound: build/sfx/wood_a.wav, db: -21}
     - {at: "mac:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "mac:273", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "mac:560", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "mac:735", sound: build/sfx/thud.wav, db: -20}
+    - {at: "mac:281", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "mac:538", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "mac:690", sound: build/sfx/thud.wav, db: -20}
     - {at: "spark:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "spark:255", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "spark:294", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "tips_a:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "tips_a:146", sound: build/sfx/ding.wav, db: -23}
-    - {at: "tips_a:182", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "tips_a:181", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "tips_b:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "tips_b:192", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "tips_b:229", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "tips_b:288", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "tips_b:347", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "tips_b:398", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tips_b:536", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "tips_b:539", sound: build/sfx/confetti.wav, db: -22}
+    - {at: "tips_b:194", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "tips_b:232", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "tips_b:294", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "tips_b:366", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "tips_b:425", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "tips_b:555", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "tips_b:558", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
-  尽量: liàng
   降到: jiàng
   差得最多: chà
   差出: chà
@@ -96,11 +95,9 @@ readings:
   拉长: cháng
   这么省: shěng
   还没: hái
-  还有: hái
   16 行: háng
 
 lexicon:
-  "DGX Spark": "D G X Spark"
   "Qwen4": "千问四"  # 字幕写 Qwen，一律读「千问」（用户指定）
   "A3B": "A 三B"
   "35B": "三十五B"
@@ -118,9 +115,9 @@ lexicon:
   "4090": "四零九零"
   "5090": "五零九零"
   "3090": "三零九零"
-  "llama.cpp": "llama 点 C P P"
+  "llama.cpp": "拉玛点 C P P"
   "LM Studio": "L M Studio"
-  "IQ4_XS": "I Q 四 X S"
+  "IQ4_XS": "IQ四 XS"
   "Q4_K_XL": "Q 四 K X L"
   "JSON": "Jason"
   "64K": "六十四K"
@@ -175,7 +172,7 @@ scenes:
   - id: ladder
     theme: q_dark
     beats:
-      - 我把二十多组数据按硬件分成 11 档：纯 CPU、手机，4GB 到 32GB 的显卡，再到 Mac 和 DGX Spark。
+      - 我把二十多组数据按硬件分成 11 档：纯 CPU、手机，4GB 到 32GB 的显卡，最后是 Mac 和 DGX Spark 小主机。
       - 先提醒一句，每组的测法都不一样，别拿来直接比快慢。
 
   # ---------------------------------------------------------------- 7. 纯 CPU ← 原镜 8
@@ -193,7 +190,7 @@ scenes:
     beats:
       - 日常聊天能用，长输入很难等。我喂进去 3.2 万 token，等了 18 分钟才出第一个字。
       - 换一道画图题，开 xhigh 思考档，也等了 29 分半才出正文。
-      - 没有显卡，输入尽量控制在 1.6 万以内，简单任务先关掉思考。
+      - 没有显卡的话，输入最好控制在 1.6 万以内，简单任务先关掉思考。
 
   # ---------------------------------------------------------------- 9. 手机 ← 原镜 10
   - id: phone
@@ -219,7 +216,7 @@ scenes:
     data: {tier: 5}
     beats:
       - 第五档，两张 8GB 拼起来，跑 3-bit，每秒 47 个，输入到 10 万 token 时降到约 30 个。
-      - 这里有个坑：LM Studio 的 GPU 滑块已经拉满，日志里 41 层却只有 8 层真在显卡上。
+      - 这里有个坑：LM Studio 的 GPU 滑块已经拉满，日志里 41 层，真正放在显卡上的只有 8 层。
       - 第六档，12GB 的 3060。普通解码每秒 69 个，开投机到 149 个，写代码峰值 195 个。
 
   # ---------------------------------------------------------------- 12. 16GB ← 原镜 15
@@ -228,7 +225,7 @@ scenes:
     data: {tier: 7}
     beats:
       - 第七档，16GB，这一档差得最多。英特尔 Arc B50 每秒 30 个，5060 Ti 换上新引擎报到 300 多个，不过还没人独立复现。
-      - 4070 Ti SUPER 读 22 万 token，Strata 引擎 45 秒出首字，LM Studio 要 108 秒。
+      - 4070 Ti SUPER 读 22 万 token，用 Strata 引擎 45 秒出首字，LM Studio 要 108 秒。
       - 同一张卡，换个引擎就差出一倍多。
 
   # ---------------------------------------------------------------- 13. 24GB ← 原镜 16
@@ -236,9 +233,9 @@ scenes:
     theme: q_mint
     data: {tier: 8}
     beats:
-      - 第八档，24GB 的 4090。同样是 4-bit，IQ4_XS 能把专家全放进显卡，12 万 token 每秒读 7100 个，生成 126 个。
+      - 第八档，24GB 的 4090。同样是 4-bit 版，IQ4_XS 能把专家全放进显卡，12 万 token 每秒读 7100 个，生成 126 个。
       - Q4_K_XL 主文件约 23 GiB，全放进去只剩 1 GiB 左右，部分专家得挪到内存，读入掉到每秒 1800 多个。
-      - 所以 24GB 的卡，先选 IQ4_XS。
+      - 所以 24GB 的卡，先选 IQ4_XS 这一版。
 
   # ---------------------------------------------------------------- 14. 32GB + 双卡 ← 原镜 17
   - id: gb32
@@ -277,6 +274,6 @@ scenes:
     theme: q_cream
     beats:
       - 第三，看到很高的速度，先问开没开投机，测的是不是代码。平时聊天会慢不少。
-      - 第四，装好以后，拿你最长的输入真跑一遍，看日志确认专家在显卡上，后台没有程序抢内存。
-      - 这些数据来自老潘实测和网络实测。找到你那一档，先跑起来。
+      - 第四，装好以后，拿你最长的输入真跑一遍，看看日志里专家在不在显卡上，后台有没有程序抢内存。
+      - 这些数据来自老潘实测和网络实测。找到自己那一档，先跑起来。
       - 我是老潘，我们下期见。

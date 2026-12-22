@@ -56,6 +56,7 @@ source env.sh
 | harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
+| qwen4-local-deploy-shorts | （竖屏）Qwen4-35B 本地部署：从没有显卡到 DGX Spark，11 档硬件的速度和体验（贴纸竖版，底色和底纹跟着每镜内容换，带表情的硬件贴纸，约 5 分钟） | 待上传 Drive video_from_opus/Qwen4-35B-A3B 本地部署（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 

@@ -13,7 +13,7 @@ export const Gb812: React.FC = () => {
   const tw = b[2] >= 0;
   const long = ease(sub(0, 2), 0, 20);
   const pull = ease(sub(1, 1), 0, 22);
-  const lay = sub(1, 2);
+  const lay = sub(1, 3);
   const T = [{t: '普通解码', v: 69, c: S.sky, g: sub(2, 1)}, {t: '开投机', v: 149, c: S.yellow, g: sub(2, 2)}, {t: '写代码峰值', v: 195, c: S.tomato, g: sub(2, 3)}];
   return (
     <Sheet id="dark">

@@ -163,7 +163,7 @@ export const TipsTwo: React.FC = () => {
     const cast = [<Server w={158} mood="happy" f={f} />, <Phone w={112} mood="happy" f={f + 20} />, <Laptop w={216} mood="happy" f={f + 9} />, <Gpu w={226} mood="happy" f={f} />, <MacBox w={184} mood="happy" f={f + 30} />, <Spark w={226} mood="cool" f={f} />];
     return (
       <Sheet id="cream" shake={shakeAt(f, [f - b[3] + 4], bye ? 7 : 0)}>
-        <Head f={go >= 0 ? go : b[2]} size={78}>{go >= 0 ? '找到你那一档' : '数据从哪来'}</Head>
+        <Head f={go >= 0 ? go : b[2]} size={78}>{go >= 0 ? '找到自己那一档' : '数据从哪来'}</Head>
         <Pin x={540} y={644} r={56} anim={bye ? {transform: `rotate(${Math.sin(f / 9) * 4}deg)`} : grow(b[2], 4, 0.4)}><QwenTile s={250} /></Pin>
         {cast.map((I, i) => <Pin key={i} x={[214, 236, 390, 860, 846, 690][i]} y={[600, 850, 1000, 590, 842, 1010][i] - Math.abs(Math.sin((f + i * 9) / 11)) * 14} anim={slap(b[2], 8 + i * 5, i % 2 ? 4 : -4)}>{I}</Pin>)}
         <TagP x={540} y={1142} size={bye ? 60 : 50} bg={bye ? S.yellow : '#fff'} anim={slap(bye ? b[3] : b[2], bye ? 0 : 30, -1.5)}>{bye ? '我是老潘，下期见' : go >= 0 ? '先跑起来' : '老潘实测和网络实测'}</TagP>

@@ -176,10 +176,10 @@ export const Gb46: React.FC = () => {
       )}
       {six && <Pin x={242} y={924 + bob(f, 4, 50, 20)} anim={slap(sub(1, 1), 6, 5)}><Laptop w={210} mood={b[2] >= 0 ? 'sad' : 'happy'} bg={S.mint} f={f + 30} /></Pin>}
       {b[2] >= 0 && (
-        <CardP x={100} y={1100} w={860} h={142} bg="#FFE1DE" anim={slap(sub(2, 0), 28, -0.8, 1.25)}>
+        <CardP x={100} y={1100} w={860} h={142} bg="#FFE1DE" anim={slap(sub(2, 0), 4, -0.8, 1.25)}>
           <B x={28} y={14}><Tx size={36}>好的，<span style={{color: S.tomato}}>{'好的，'.repeat(Math.max(1, Math.min(4, Math.floor((sub(2, 0) - 34) / 6))))}</span></Tx></B>
           <B x={28} y={76} style={{opacity: ease(sub(2, 1), 0, 8)}}><Mo size={38}>{'{"ok": true'}<span style={{color: S.tomato}}>,,</span></Mo></B>
-          <B x={530} y={42} w={294} style={{textAlign: 'right'}}><Row gap={12} style={{justifyContent: 'flex-end'}}><Pill bg={S.tomato} color="#fff" size={34}>复读</Pill><span style={{opacity: ease(sub(2, 1), 0, 8)}}><Pill bg={S.tomato} color="#fff" size={34}>写错</Pill></span></Row></B>
+          <B x={530} y={42} w={294} style={{textAlign: 'right'}}><Row gap={12} style={{justifyContent: 'flex-end'}}><At g={sub(2, 0) - 34}><Pill bg={S.tomato} color="#fff" size={34}>复读</Pill></At><span style={{opacity: ease(sub(2, 1), 0, 8)}}><Pill bg={S.tomato} color="#fff" size={34}>写错</Pill></span></Row></B>
         </CardP>
       )}
       <Illus />

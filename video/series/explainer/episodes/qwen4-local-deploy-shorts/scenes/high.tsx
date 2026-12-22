@@ -20,7 +20,7 @@ export const Mac: React.FC = () => {
         <B x={186} y={84} style={{opacity: 1 - ease(sub(0, 1), -5, 0)}}><Tx size={72}>先看统一内存</Tx></B>
         <Bar x={176} y={14} w={420} v={27.3} max={203} p={ease(sub(0, 1), 0, 20)} show="27" label="M4 Pro · 24GB" tags={<><Pill size={24}>短提示</Pill><Pill size={24}>没开投机</Pill></>} color={S.mint} h={46} />
         <Bar x={176} y={134} w={420} v={203} max={203} p={ease(sub(0, 2), 0, 30)} label="M5 Max · 128GB" tags={<><Pill size={24}>写代码</Pill><Spec size={24} /></>} color={S.tomato} h={46} />
-        {b[1] >= 0 && <Bar x={176} y={254} w={420} v={gpu ? 10.7 + 27.4 * ease(sub(1, 2), 0, 24) : 10.7} max={203} dec={1} p={ease(sub(1, 1), 0, 16)} label="M1 Max · 32GB" tags={<Pill size={24} bg={gpu ? S.mint : S.peach}>{gpu ? '专家全交给 GPU' : '专家放 CPU'}</Pill>} color={gpu ? S.sky : S.peach} h={46} />}
+        {b[1] >= 0 && <Bar x={176} y={254} w={420} v={gpu ? 10.7 + 27.4 * ease(sub(1, 2), 0, 24) : 10.7} max={203} dec={1} p={ease(sub(1, 1), 0, 16)} label="M1 Max · 32GB" tags={<><Pill size={24} bg={gpu ? S.mint : S.peach}>{gpu ? '专家全交给 GPU' : '专家放 CPU'}</Pill><Pill size={24}>没开投机</Pill></>} color={gpu ? S.sky : S.peach} h={46} />}
       </CardP>
       <Pin x={184} y={552} anim={slap(f, 16, -5)}><MacBox w={116} mood={long ? 'sad' : 'ok'} f={f} /></Pin>
       <Pin x={184} y={672} anim={slap(f, 22, 5)}><Laptop w={134} mood="cool" bg={S.lilac} f={f} /></Pin>

@@ -106,7 +106,7 @@ export const Gb16: React.FC = () => {
       </Lift>
       {b[1] >= 0 && (
         <CardP x={100} y={934} w={860} h={236} anim={slap(b[1], 8, 0.6, 1.2)}>
-          <B x={28} y={16}><Row gap={12}><Tx size={34}>4070 Ti SUPER 读 22.6 万 token，等首字</Tx><Pill>3-bit</Pill></Row></B>
+          <B x={28} y={16}><Row gap={12}><Tx size={34}>4070 Ti SUPER 读 22 万多 token，等首字</Tx><Pill>3-bit</Pill></Row></B>
           <Lane y={74} t="Strata" sec={45} c={S.mint} />
           <Lane y={150} t="LM Studio" sec={108} c={S.peach} />
         </CardP>
@@ -145,9 +145,9 @@ export const Gb24: React.FC = () => {
       <Tank x={100} name="IQ4_XS" gib={19} left="4.9" read="7,101" gen="126" c={S.green} note="专家全在显卡里" ok f={sub(0, 2)} fr={sub(0, 3)} fg={sub(0, 4)} rot={-1} />
       {b[1] >= 0 && <Tank x={542} name="Q4_K_XL" gib={23} left="1.0" read="1,853" gen="89" c={S.peach} note="部分专家挪到内存" ok={false} f={b[1]} fr={sub(1, 3)} fg={sub(1, 3) - 10} fl={sub(1, 1)} fn={sub(1, 2)} rot={1} />}
       {b[1] < 0 && <Pin x={540 + 212 * ease(sub(0, 2), -12, 2)} y={740 + bob(f, 5)} anim={slap(sub(0, 0), 10, 5)}><Gpu w={330} bg={S.sky} mood="happy" f={f} tag="4090" /></Pin>}
-      {b[2] >= 0 && <TagP x={540} y={1200} size={52} bg={S.yellow} anim={slap(b[2], 0, -2, 1.8)}>24GB 的卡，先选 IQ4_XS</TagP>}
+      {b[2] >= 0 && <TagP x={540} y={1204} size={50} bg={S.yellow} anim={slap(b[2], 0, -2, 1.8)}>24GB 的卡，先选 IQ4_XS</TagP>}
       <Pow x={540} y={1200} f={b[2] - 3} r0={330} r1={480} n={12} />
-      {b[1] >= 0 && <PillP x={540} y={1126} size={28} anim={slap(sub(1, 3), 6, 0)}>两套配置整体对比：KV 精度、微批大小也不同</PillP>}
+      {b[1] >= 0 && <PillP x={540} y={1120} size={26} anim={slap(sub(1, 3), 6, 0)}>两套配置整体对比：KV 精度、微批大小也不同</PillP>}
       <PillP x={842} y={1274} size={24}>桶 = 24 GiB 显存</PillP>
     </Sheet>
   );

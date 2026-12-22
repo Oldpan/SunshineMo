@@ -78,6 +78,14 @@ export const SheetPattern: React.FC<{id: SheetId; ox?: number; oy?: number; w: n
 
 // ------------------------------------------------------------------ helpers
 /** Opening beat of a two-part scene: the first card sits lower (nearer the middle) and slides up when `p` goes 0→1. */
+/** Empty dashed slot shown until the real card lands, so an opening line never plays over a bare sheet. */
+export const Slot: React.FC<{x: number; y: number; w: number; h: number; r?: number; f: number; gone: number; dark?: boolean; children?: React.ReactNode}> = ({x, y, w, h, r = 30, f, gone, dark, children}) => {
+  const o = ease(f, 0, 8) * (1 - ease(gone, 0, 5));
+  if (o <= 0) return null;
+  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: r, boxSizing: 'border-box', border: `5px dashed ${dark ? '#8E86A8' : 'rgba(43,33,64,0.42)'}`, background: dark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.4)', opacity: o}}>{children}</div>;
+};
+/** Fades in at `g`, for a number that must wait for its spoken line. */
+export const At: React.FC<{g: number; children: React.ReactNode}> = ({g, children}) => <span style={{opacity: ease(g, 0, 6)}}>{children}</span>;
 export const Lift: React.FC<{p: number; dy?: number; children: React.ReactNode}> = ({p, dy = 140, children}) => <div style={{position: 'absolute', inset: 0, transform: `translateY(${dy * (1 - p)}px)`}}>{children}</div>;
 export const Zs: React.FC<{size?: number; f: number}> = ({size = 62, f}) => (
   <div style={{position: 'relative', width: size * 2, height: size * 2}}>

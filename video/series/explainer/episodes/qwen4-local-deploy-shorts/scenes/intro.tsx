@@ -1,9 +1,7 @@
 // 1 开场 · 5 三件事 · 6 阶梯总览
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {
-  B, bob, CardP, clamp01, ease, Gpu, grow, Head, Laptop, MacBox, Mo, Num, Phone, Pin, Pow, QwenTile, Ram, S, Server, shakeAt, Sheet, slap, Spark, TagP, TickI, TIER_C, TIERS, Tx, useBeats, useSub, Clock,
-} from './kit';
+import {B, bob, CardP, clamp01, Clock, ease, Gpu, grow, Head, Laptop, MacBox, Mo, Num, Phone, Pin, Pow, QwenTile, Ram, S, Server, shakeAt, Sheet, slap, Slot, Spark, TagP, TickI, TIER_C, TIERS, Tx, useBeats, useSub} from './kit';
 
 // ------------------------------------------------------------------ 1
 const STEP_W = 164;
@@ -35,6 +33,7 @@ export const Hook: React.FC = () => {
         const h = d.h * up;
         return (
           <React.Fragment key={d.t}>
+            <Slot x={x - STEP_W / 2} y={BASE - d.h} w={STEP_W} h={d.h} r={18} f={f - 14 - i * 4} gone={d.g - 4} />
             {up > 0 && (
               <div style={{position: 'absolute', left: x - STEP_W / 2, top: BASE - h, width: STEP_W, height: h, background: d.c, border: `6px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', boxShadow: '0 0 0 4px #fff, 0 9px 10px rgba(43,33,64,0.28)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 12, overflow: 'hidden'}}>
                 <Tx size={27}>{d.t}</Tx>
@@ -67,6 +66,7 @@ export const Three: React.FC = () => {
         const g = sub(0, i + 1);
         return (
           <React.Fragment key={d.k}>
+            <Slot x={110} y={484 + i * 258} w={860} h={226} r={36} f={f - 10 - i * 6} gone={g}><B x={28} y={26}><Num n={i + 1} s={72} /></B></Slot>
             <CardP x={110} y={484 + i * 258} w={860} h={226} bg={d.c} r={36} anim={slap(g, 0, i % 2 ? 1.2 : -1.2, 1.3)}>
               <B x={28} y={26}><Num n={i + 1} s={72} /></B>
               <B x={124} y={24}><Tx size={76}>{d.k}</Tx></B>
@@ -99,13 +99,16 @@ export const Ladder: React.FC = () => {
         const w = 860 - i * 36;
         const s = clamp01(g / 6);
         return (
-          <div key={t} style={{position: 'absolute', left: x, top: 1178 - i * 71, width: w, height: 62, ...grow(g, 0, 0.7), opacity: s, transformOrigin: 'left center'}}>
+          <React.Fragment key={t}>
+          <Slot x={x} y={1178 - i * 71} w={w} h={62} r={20} f={f - 10 - i * 4} gone={g} dark />
+          <div style={{position: 'absolute', left: x, top: 1178 - i * 71, width: w, height: 62, ...grow(g, 0, 0.7), opacity: s, transformOrigin: 'left center'}}>
             <div style={{position: 'absolute', inset: 0, background: TIER_C[i], border: `5px solid ${S.ink}`, borderRadius: 20, boxSizing: 'border-box', boxShadow: '0 0 0 4px #fff', display: 'flex', alignItems: 'center', gap: 16, paddingLeft: 14}}>
               <Num n={i + 1} s={42} />
               <Tx size={36}>{t}</Tx>
             </div>
             {icon[i] && <div style={{position: 'absolute', right: 66, top: 31, width: 0, height: 0}}><div style={{position: 'absolute', transform: 'translate(-50%,-50%)'}}>{icon[i]}</div></div>}
           </div>
+          </React.Fragment>
         );
       })}
       {warn >= 0 && <TagP x={540} y={820} size={66} bg={S.tomato} color="#fff" anim={slap(warn, 0, -4, 1.9)}>测法不同，别直接比快慢</TagP>}

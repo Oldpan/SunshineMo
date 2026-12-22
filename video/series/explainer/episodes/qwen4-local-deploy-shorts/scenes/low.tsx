@@ -1,9 +1,7 @@
 // 7 纯 CPU · 8 长输入 · 9 手机 · 10 4GB 和 6GB
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {
-  Arrow, B, Bar, bob, CardP, Clock, count, CrossI, ease, Illus, Laptop, Mo, Phone, Pill, PillP, Pin, Row, S, Server, Sheet, slap, Spec, Speed, Stream, TagP, TickI, TierHead, Tx, useBeats, useSub, Zs, Lift,
-} from './kit';
+import {Arrow, At, B, Bar, bob, CardP, Clock, count, CrossI, ease, Illus, Laptop, Lift, Mo, Phone, Pill, PillP, Pin, Row, S, Server, Sheet, slap, Spec, Speed, Stream, TagP, TickI, TierHead, Tx, useBeats, useSub, Zs} from './kit';
 
 // ------------------------------------------------------------------ 7
 export const Cpu: React.FC = () => {
@@ -16,17 +14,19 @@ export const Cpu: React.FC = () => {
     <Sheet id="board">
       <TierHead tier={1} f={f} />
       <Lift p={ease(b[1], 0, 16)}>
-      <CardP x={100} y={484} w={860} h={356} anim={slap(sub(0, 1), 0, -0.8, 1.25)}>
-        <B x={262} y={18}><Speed v="5.7–6.2" size={116} /></B>
-        <B x={262} y={156}><Row><Pill bg={S.mint}>9 vCPU 云服务器</Pill><Pill bg={S.lemon}>内存不到 10GB</Pill><Spec /></Row></B>
+      <CardP x={100} y={484} w={860} h={356} anim={slap(f, 10, -0.8, 1.25)}>
+        <B x={262} y={18}><At g={g0}><Speed v="5.7–6.2" size={116} /></At></B>
+        <B x={262} y={36} style={{opacity: ease(f, 14, 20) * (1 - ease(g0, -4, 0))}}><Tx size={84}>没有显卡</Tx></B>
+        <B x={262} y={156}><Row><At g={sub(0, 1)}><Pill bg={S.mint}>9 vCPU 云服务器</Pill></At><At g={sub(0, 2)}><Pill bg={S.lemon}>内存不到 10GB</Pill></At><At g={g0}><Spec /></At></Row></B>
         <B x={26} y={228}><Stream w={796} h={96} rate={5.9} f={g0} cell={28} /></B>
       </CardP>
-      <Pin x={224} y={582 + bob(f, 4)} anim={slap(sub(0, 1), 6, -5)}><Server w={170} mood="sweat" f={f} /></Pin>
+      <Pin x={224} y={582 + bob(f, 4)} anim={slap(f, 16, -5)}><Server w={170} mood="sweat" f={f} /></Pin>
       </Lift>
       {b[1] >= 0 && (
         <CardP x={100} y={872} w={860} h={336} bg="#F4FFFA" anim={slap(b[1], 8, 0.8, 1.25)}>
-          <B x={28} y={14}><Speed v="8.3" size={116} /></B>
-          <B x={390} y={40}><Row><Pill bg={S.mint}>8 核至强</Pill><Pill bg={S.lemon}>16GB 内存</Pill><Pill>2-bit</Pill></Row></B>
+          <B x={28} y={14}><At g={g1}><Speed v="8.3" size={116} /></At></B>
+          {g1 < 0 && <B x={28} y={14}><Tx size={110} color={S.greyDk}>？</Tx></B>}
+          <B x={390} y={40}><Row><Pill bg={S.mint}>8 核至强</Pill><Pill bg={S.lemon}>16GB 内存</Pill><At g={g1}><Pill>2-bit</Pill></At></Row></B>
           <B x={390} y={96} style={{opacity: ease(sub(1, 3), 0, 8)}}><Tx size={38}>17 项代码测试全过</Tx></B>
           <Row gap={10} style={{position: 'absolute', left: 30, top: 162}}>{Array.from({length: 17}, (_, i) => <TickI key={i} s={37} p={ease(sub(1, 3), i * 1.6, i * 1.6 + 8)} />)}</Row>
           <B x={26} y={216}><Stream w={796} h={90} rate={8.3} f={g1} cell={28} color={S.green} /></B>
@@ -44,12 +44,12 @@ export const CpuWait: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const w0 = ease(sub(0, 1), 0, Math.max(30, sub(0, 1) - sub(0, 2)));
-  const w1 = ease(sub(1, 0), 8, 56);
+  const w1 = ease(sub(1, 1), 0, Math.max(30, sub(1, 1) - sub(1, 2)) + 6);
   const Wait: React.FC<{sec: number; full: number; a: string; c: string}> = ({sec, full, a, c}) => (
     <>
       <B x={26} y={22}><Clock s={170} t={(sec / 60) % 60 / 60 + 0.0001} hand={c} /></B>
       <B x={212} y={34}><Mo size={78} color={sec >= full ? c : S.ink}>{mmss(sec)}</Mo></B>
-      <B x={216} y={128}><Tx size={32}>{a}</Tx></B>
+      <B x={216} y={128}><Tx size={32}>{sec >= full ? a : '还在等…'}</Tx></B>
     </>
   );
   return (
@@ -88,7 +88,7 @@ export const PhoneScene: React.FC = () => {
     <Sheet id="phone">
       <TierHead tier={2} f={f} />
       <Lift p={ease(b[1], 0, 16)} dy={110}>
-      <Pin x={246} y={742 + bob(f, 4, 60)} r={52} anim={slap(sub(0, 1), 0, -3)}>
+      <Pin x={246} y={742 + bob(f, 4, 60)} r={52} anim={slap(f, 10, -3)}>
         <div style={{width: 276, height: 520, background: S.ink, borderRadius: 52, padding: 16, boxSizing: 'border-box'}}>
           <div style={{width: '100%', height: '100%', background: '#fff', borderRadius: 38, overflow: 'hidden', position: 'relative'}}>
             <div style={{position: 'absolute', left: 80, top: 12, width: 84, height: 18, borderRadius: 9, background: S.ink}} />
@@ -99,10 +99,10 @@ export const PhoneScene: React.FC = () => {
           </div>
         </div>
       </Pin>
-      <Pin x={682} y={578} r={36} anim={slap(g, 0, 1.5)}>
+      <Pin x={682} y={578} r={36} anim={slap(sub(0, 1), 0, 1.5)}>
         <div style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 36, padding: '8px 30px 20px'}}>
-          <Speed v={g >= 0 ? count(g, 20, 64.9, 1) : '0'} size={132} />
-          <Row><Pill bg={S.pink}>16GB 骁龙旗舰</Pill><Pill>2-bit</Pill><Spec /></Row>
+          {g < 0 && <Tx size={110} color={S.greyDk} style={{position: 'absolute', left: 30, top: 20}}>？</Tx>}<At g={g}><Speed v={g >= 0 ? count(g, 20, 64.9, 1) : '64.9'} size={132} /></At>
+          <Row><Pill bg={S.pink}>16GB 骁龙旗舰</Pill><At g={sub(0, 2)}><Pill>2-bit</Pill></At><At g={sub(0, 2) - 14}><Spec /></At></Row>
         </div>
       </Pin>
       </Lift>
@@ -148,22 +148,23 @@ export const Gb46: React.FC = () => {
     <Sheet id="laptop">
       <TierHead tier={six ? 4 : 3} f={six ? b[1] : f} />
       <Lift p={ease(b[1], 0, 14)} dy={70}>
-      <CardP x={100} y={480} w={860} h={six ? 288 : 420} anim={slap(sub(0, 1), 0, -0.8, 1.25)}>
-        <B x={284} y={14}><Speed v="5.2" size={112} /></B>
-        <B x={284} y={148}><Row><Pill bg={S.sky}>RTX 3050 笔记本</Pill><Pill>6-bit</Pill><span style={{opacity: ease(sub(0, 3), 0, 8)}}><Pill bg={S.tomato} color="#fff">上下文 1024</Pill></span></Row></B>
-        {!six && <B x={28} y={222}><Tx size={34}>51GB 的模型，分三级放</Tx></B>}
+      <CardP x={100} y={480} w={860} h={six ? 288 : 420} anim={slap(f, 10, -0.8, 1.25)}>
+        <B x={284} y={14}><At g={sub(0, 2)}><Speed v="5.2" size={112} /></At></B>
+        <B x={284} y={32} style={{opacity: ease(f, 14, 20) * (1 - ease(sub(0, 2), -4, 0))}}><Tx size={84}>4GB 显存</Tx></B>
+        <B x={284} y={148}><Row><At g={lv}><Pill bg={S.sky}>RTX 3050 笔记本</Pill></At><At g={lv - 20}><Pill>6-bit</Pill></At><span style={{opacity: ease(sub(0, 3), 0, 8)}}><Pill bg={S.tomato} color="#fff">上下文 1024</Pill></span></Row></B>
+        {!six && <B x={28} y={222} style={{opacity: ease(lv, 0, 8)}}><Tx size={34}>51GB 的模型，分三级放</Tx></B>}
         {LV.map((d, i) => {
           const x = 28 + acc * 796;
           acc += d.w;
           return (
             <React.Fragment key={d.t}>
-              <div style={{position: 'absolute', left: x, top: six ? 214 : 278, width: d.w * 796 * ease(lv, 6 + i * 8, 20 + i * 8), height: 52, background: d.c, border: `4px solid ${S.ink}`, borderRadius: 10, boxSizing: 'border-box'}} />
+              <div style={{position: 'absolute', left: x, top: six ? 214 : 278, width: d.w * 796 * ease(lv, 6 + i * 8, 20 + i * 8), opacity: lv > 6 + i * 8 ? 1 : 0, height: 52, background: d.c, border: `4px solid ${S.ink}`, borderRadius: 10, boxSizing: 'border-box'}} />
               {!six && <B x={x + (i === 0 ? -2 : 6)} y={340} style={{opacity: ease(lv, 14 + i * 8, 24 + i * 8)}}><Tx size={30} w={800}>{d.t}</Tx></B>}
             </React.Fragment>
           );
         })}
       </CardP>
-      <Pin x={242} y={574 + bob(f, 4)} anim={slap(sub(0, 1), 6, -5)}><Laptop w={210} mood="sweat" bg={S.lemon} f={f} /></Pin>
+      <Pin x={242} y={574 + bob(f, 4)} anim={slap(f, 16, -5)}><Laptop w={210} mood="sweat" bg={S.lemon} f={f} /></Pin>
       </Lift>
       {!six && <TagP x={540} y={1070} size={56} bg={S.yellow} anim={slap(sub(0, 4), 0, -2)}>只能算能跑</TagP>}
       {six && (

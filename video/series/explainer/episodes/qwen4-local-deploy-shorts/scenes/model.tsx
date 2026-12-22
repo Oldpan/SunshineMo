@@ -74,11 +74,11 @@ export const Experts: React.FC = () => {
   }));
   return (
     <Sheet id="dark">
-      <Head f={f} size={68}>{b[1] >= 0 ? '专家不用全放显存' : <>256 个专家，每个词挑 8 个</>}</Head>
+      <Head f={b[1] >= 0 ? b[1] : sub(0, 2) >= 0 ? sub(0, 2) : f} size={68}>{b[1] >= 0 ? '专家不用全放显存' : sub(0, 2) >= 0 ? '256 个专家，每个词挑 8 个' : 'MoE，专家混合'}</Head>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         {pts.map((q) => {
           const hot = on.has(q.i);
-          const p = ease(sub(0, 2), q.ri * 8, q.ri * 8 + 10);
+          const p = ease(f, 8 + q.ri * 14, 22 + q.ri * 14);
           return (
             <g key={q.i} opacity={p}>
               {hot && z < 0.5 && <line x1={cx} y1={cy} x2={q.x} y2={q.y} stroke={S.yellow} strokeWidth={5} />}
@@ -87,6 +87,7 @@ export const Experts: React.FC = () => {
           );
         })}
       </svg>
+      {sub(0, 4) < 0 && <TagP x={cx} y={cy} size={64} bg={S.yellow} anim={slap(f, 12, -3)}>MoE</TagP>}
       <Pin x={cx} y={cy} anim={slap(sub(0, 4), 0, 0)}>
         <svg width={156} height={156} viewBox="0 0 120 120" style={{display: 'block', overflow: 'visible'}} strokeLinecap="round">
           <circle cx="60" cy="60" r="54" fill={S.mint} stroke={S.ink} strokeWidth="6" />

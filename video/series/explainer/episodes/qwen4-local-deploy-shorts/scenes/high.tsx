@@ -1,9 +1,7 @@
 // 15 Mac · 16 DGX Spark · 17 建议一、二 · 18 建议三、四和收尾
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {
-  Arrow, B, Bar, bob, CardP, Check, clamp01, Confetti, count, CrossI, ease, Flag, Gpu, grow, Head, Laptop, Lift, MacBox, Mo, Num, Phone, Pill, PillP, Pin, pick, Pow, QwenTile, Ram, Row, S, Server, shakeAt, Sheet, slap, Spark, Spec, Speed, Stream, TagP, TIER_C, TIERS, TierHead, Tx, useBeats, useSub, Clock, GOLD,
-} from './kit';
+import {Arrow, At, B, Bar, bob, CardP, Check, clamp01, Clock, Confetti, count, CrossI, ease, Flag, GOLD, Gpu, grow, Head, Laptop, Lift, MacBox, Mo, Num, Phone, pick, Pill, PillP, Pin, Pow, QwenTile, Ram, Row, S, Server, shakeAt, Sheet, slap, Spark, Spec, Speed, Stream, TagP, TIER_C, TierHead, TIERS, Tx, useBeats, useSub} from './kit';
 
 // ------------------------------------------------------------------ 15
 export const Mac: React.FC = () => {
@@ -19,12 +17,13 @@ export const Mac: React.FC = () => {
       <TierHead tier={10} f={f} />
       <Lift p={ease(b[2], 0, 16)} dy={b[1] >= 0 ? 90 : 90 + 60 * (1 - ease(b[1], 0, 12))}>
       <CardP x={100} y={484} w={860} h={264 + 120 * ease(b[1], 0, 12)} anim={slap(sub(0, 0), 10, -0.6, 1.25)}>
+        <B x={186} y={84} style={{opacity: 1 - ease(sub(0, 1), -5, 0)}}><Tx size={72}>先看统一内存</Tx></B>
         <Bar x={176} y={14} w={420} v={27.3} max={203} p={ease(sub(0, 1), 0, 20)} show="27" label="M4 Pro · 24GB" color={S.mint} h={46} />
         <Bar x={176} y={134} w={420} v={203} max={203} p={ease(sub(0, 2), 0, 30)} label="M5 Max · 128GB" tags={<><Pill size={24}>写代码</Pill><Spec size={24} /></>} color={S.tomato} h={46} />
         {b[1] >= 0 && <Bar x={176} y={254} w={420} v={gpu ? 10.7 + 27.4 * ease(sub(1, 2), 0, 24) : 10.7} max={203} dec={1} p={ease(sub(1, 1), 0, 16)} label="M1 Max · 32GB" tags={<Pill size={24} bg={gpu ? S.mint : S.peach}>{gpu ? '专家全交给 GPU' : '专家放 CPU'}</Pill>} color={gpu ? S.sky : S.peach} h={46} />}
       </CardP>
-      <Pin x={184} y={552} anim={slap(sub(0, 1), 0, -5)}><MacBox w={116} mood={long ? 'sad' : 'ok'} f={f} /></Pin>
-      <Pin x={184} y={672} anim={slap(sub(0, 2), 0, 5)}><Laptop w={134} mood="cool" bg={S.lilac} f={f} /></Pin>
+      <Pin x={184} y={552} anim={slap(f, 16, -5)}><MacBox w={116} mood={long ? 'sad' : 'ok'} f={f} /></Pin>
+      <Pin x={184} y={672} anim={slap(f, 22, 5)}><Laptop w={134} mood="cool" bg={S.lilac} f={f} /></Pin>
       <Pin x={184} y={794} anim={slap(sub(1, 0), 0, -4)}><Laptop w={134} mood={gpu ? 'happy' : 'sweat'} bg={S.sky} f={f} /></Pin>
       </Lift>
       {b[1] >= 0 && !long && <TagP x={540} y={1060} size={48} bg={S.yellow} anim={slap(sub(1, 3), 0, -1.5)}>先关掉占 22GB 的后台 Ollama</TagP>}
@@ -74,13 +73,13 @@ export const SparkScene: React.FC = () => {
       {!many && <Pin x={842} y={560} r={22} anim={slap(sub(0, 1), 14, 5)}><Spec size={36} /></Pin>}
       {many && (
         <CardP x={100} y={790} w={860} h={446} bg="#FFF8E6" anim={slap(b[1], 0, 0.5, 1.25)}>
-          <B x={30} y={12} style={{opacity: ease(sub(1, 1), 0, 6)}}><Row gap={16}><Tx size={40}>48 路合计</Tx><Speed v={count(sub(1, 1), 26, 595)} size={92} color={S.tomato} /></Row></B>
+          <B x={30} y={12}><Row gap={16}><Tx size={40}>48 路合计</Tx><At g={sub(1, 1)}><Speed v={count(sub(1, 1), 26, 595)} size={92} color={S.tomato} /></At></Row></B>
           <B x={690} y={42} w={134} style={{textAlign: 'right', opacity: ease(sub(1, 1), 10, 18)}}><Spec size={30} /></B>
           {Array.from({length: 64}, (_, i) => {
             const on = i < 27;
             const k = on && run >= 0 ? ease(run, i * 0.6, i * 0.6 + 8) : 0;
             return (
-              <svg key={i} width={46} height={46} viewBox="0 0 60 60" style={{position: 'absolute', left: 30 + (i % 16) * 50, top: 128 + Math.floor(i / 16) * 54, overflow: 'visible', opacity: ease(sub(1, 2), i * 0.4, i * 0.4 + 8), transform: k > 0.5 ? `translateY(${Math.sin(f / 5 + i) * 2}px)` : undefined}} strokeLinecap="round">
+              <svg key={i} width={46} height={46} viewBox="0 0 60 60" style={{position: 'absolute', left: 30 + (i % 16) * 50, top: 128 + Math.floor(i / 16) * 54, overflow: 'visible', opacity: ease(b[1], 8 + i * 0.4, 16 + i * 0.4), transform: k > 0.5 ? `translateY(${Math.sin(f / 5 + i) * 2}px)` : undefined}} strokeLinecap="round">
                 <rect x="3" y="3" width="54" height="54" rx="14" fill={k > 0.5 ? GOLD : '#E4DFEE'} stroke={S.ink} strokeWidth="5" />
                 {k > 0.5 ? <><circle cx="21" cy="26" r="4.6" fill={S.ink} /><circle cx="39" cy="26" r="4.6" fill={S.ink} /><path d="M20 37Q30 48 40 37" fill="none" stroke={S.ink} strokeWidth="5" /></> : <path d="M14 29Q20 34 26 29M34 29Q40 34 46 29" fill="none" stroke={S.greyDk} strokeWidth="4.5" />}
               </svg>
@@ -178,7 +177,7 @@ export const TipsTwo: React.FC = () => {
       <Lift p={ease(b[1], 0, 16)}>
       <CardP x={100} y={482} w={860} h={344} anim={slap(sub(0, 0), 8, -0.6, 1.25)}>
         <B x={28} y={20}><Row gap={14}><span style={slap(sub(0, 1), 0, -1)}><Pill bg={S.yellow} size={36}>开没开投机？</Pill></span><span style={slap(sub(0, 2), 0, 1)}><Pill bg={S.sky} size={36}>测的是不是代码？</Pill></span></Row></B>
-        {[{t: '写代码', v: 90, c: S.tomato, g: sub(0, 2)}, {t: '写散文', v: 42, c: S.sky, g: sub(0, 3)}].map((d, i) => (
+        {[{t: '写代码', v: 90, c: S.tomato, g: sub(0, 0) - 14}, {t: '写散文', v: 42, c: S.sky, g: sub(0, 3)}].map((d, i) => (
           <React.Fragment key={d.t}>
             <B x={28} y={114 + i * 86} style={{opacity: ease(d.g, 0, 6)}}><Tx size={38}>{d.t}</Tx></B>
             <Bar x={160} y={106 + i * 86} w={490} v={d.v} max={90} p={ease(d.g, 0, 20)} color={d.c} h={64} size={60} unit="" />

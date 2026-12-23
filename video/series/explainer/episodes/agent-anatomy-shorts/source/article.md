@@ -120,6 +120,14 @@
 - The system（architecture design etc.）；The data（training examples, demonstrations, context）；The evals（+ the metric）。
 - 55 分口述：choosing the wrong metric can make a weak agent look nice；agent 表现不好时，a good first question to ask is which layer the problem may occur。
 
+## 画面小字必须带的限定（旁白没念）
+
+- errors 总分那句：「HotpotQA；结合 = ReAct + 多次推理投票（CoT-SC），只比提示方法」。画整张表时，67.5 要标「监督学习」。
+- hard 的 36%：「示意计算，假设各步互相独立」。
+- lost：「当事人自述，媒体未能独立核实」，从第 0 句留到第 2 句。
+- hard 的普林斯顿结论：「HAL 官网，2026 年 12 月查阅」，不写成发布日期。
+- workflow 的 85%：「Codeforces，技术报告估算」。
+
 ## 没讲的内容和去处
 
 | 讲义内容 | 处理 |

@@ -14,7 +14,7 @@ export const Why: React.FC = () => {
   const y3 = 716 + 262 * open;
   const warn = b[4];
   return (
-    <Sheet id="sauce" foot="做菜的例子出自讲义第 34 页">
+    <Sheet id="sauce" foot="例子出自斯坦福 CS329Z 第 1 讲讲义第 34 页">
       <Head f={warn >= 0 ? warn : b[2] >= 0 ? b[2] : f} size={80}>{warn >= 0 ? '留个心眼' : b[2] >= 0 ? '补上想法，就看懂了' : '动手前，为什么要先想？'}</Head>
       <Lift p={open} dy={150}>
       {b[1] < 12 && <>
@@ -55,7 +55,7 @@ export const Why: React.FC = () => {
         </>
       )}
       {warn >= 0 && (
-        <TagP x={530} y={1196} size={42} bg={S.tomato} color="#fff" anim={slap(sub(4, 1), 0, -1.2)}>写出来的理由{sub(4, 2) >= 0 ? ' ≠ 真实的思考过程' : ' = ？'}</TagP>
+        <TagP x={530} y={1196} size={42} bg={S.tomato} color="#fff" anim={slap(sub(4, 1), 0, -1.2)}>写出来的理由{sub(4, 2) >= 0 ? '，未必是真实想法' : '……'}</TagP>
       )}
     </Sheet>
   );
@@ -73,7 +73,7 @@ export const RemoteS: React.FC = () => {
     </Row>
   );
   return (
-    <Sheet id="remote" foot="题目和答案出自 ReAct 论文图 1，译文有删减">
+    <Sheet id="remote" foot="ReAct 论文图 1，模型是 PaLM-540B，译文有删减；角色只负责演示">
       <Head f={b[6] >= 0 ? b[6] : f} size={82}>{b[6] >= 0 ? 'ReAct：边想边查' : '光想，够不够？'}</Head>
       <CardP x={100} y={472} w={860} h={204} r={34} bg="#fff" anim={slap(f, 4, -0.6, 1.2)}>
         <B x={30} y={22}><Pill bg={S.yellow} size={30}>一道题</Pill></B>
@@ -175,7 +175,7 @@ export const Errors: React.FC = () => {
           );
         })}
       </CardP>
-      <Note g={end >= 0 ? -1 : b[4]} dark>结合 = ReAct + 多次推理投票；只比论文里的提示方法</Note>
+      <Note g={end >= 0 ? end : b[4]} dark>{end >= 0 ? '百分比：在各自答错的题里占多少' : '结合 = ReAct + 多次推理投票；只比论文里的提示方法'}</Note>
       {end >= 0 && (
         <>
           <TagP x={530} y={1056} size={56} bg={S.mint} anim={slap(end, 10, -1.5, 1.7)}>能用新信息纠正自己</TagP>
@@ -194,14 +194,14 @@ export const Reflect: React.FC = () => {
   const sub = useSub();
   const end = b[2];
   return (
-    <Sheet id="note" shake={shakeAt(f, [f - sub(1, 1) + 4], 7)} foot="平底锅的例子出自 Reflexion 论文图 1">
+    <Sheet id="note" shake={shakeAt(f, [f - sub(1, 1) + 4], 7)} foot={end >= 0 ? '出自 Reflexion 论文图 1、图 3；成功率是多轮累计、读图约数' : '平底锅的例子出自 Reflexion 论文图 1'}>
       <Head f={end >= 0 ? end : f} size={82}>{end >= 0 ? '改的是文字，不是模型' : '做错了？让它复盘'}</Head>
       {/* first try */}
       <Slot x={100} y={478} w={418} h={270} r={34} f={f} gone={b[1]} />
       <CardP x={100} y={478} w={418} h={270} r={34} bg="#fff" anim={slap(b[1], 0, -1.4, 1.25)}><B x={24} y={18}><Tx size={36}>第一次</Tx></B></CardP>
       <Pin x={282} y={656} anim={slap(b[1], 6, 0)}><Stove w={196} n="1 号" /></Pin>
       <Pin x={446} y={536} anim={slap(sub(1, 1), 0, 6)}><CrossI s={70} p={ease(sub(1, 1), 2, 14)} /></Pin>
-      <PillP x={302} y={588} size={30} bg={S.peach} anim={slap(sub(1, 1), 4, -4)}>空的</PillP>
+      <PillP x={302} y={588} size={30} bg={S.peach} anim={slap(sub(1, 1), 4, -4)}>锅不在</PillP>
       {/* second try */}
       <Slot x={542} y={478} w={418} h={270} r={34} f={f - 4} gone={sub(1, 2)} />
       <CardP x={542} y={478} w={418} h={270} r={34} bg={S.mint} anim={slap(sub(1, 2), 0, 1.4, 1.25)}><B x={24} y={18}><Tx size={36}>第二次</Tx></B></CardP>

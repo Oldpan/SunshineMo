@@ -9,12 +9,39 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {FONT_MONO, THEMES} from '@atv/lib/theme';
 import {useScene} from '@atv/lib/timing';
-import {Card, clamp01, ease, FONT_ST, Pin, S, slap, Tag, Tx} from './stickerv';
+import {Card, clamp01, ease, FONT_ST, Pin as PinV, S, slap, Tag, Tx} from './stickerv';
 
 export * from './stickerv';
 export {useSub} from './popflat';
 export {useBeats} from '@atv/lib/timing';
 export {FONT_MONO};
+
+// ------------------------------------------------------------------ die-cut
+/** Odd shapes (mascots, props) get their white edge from ONE svg filter: dilate, round off, tint, shadow. sticker.tsx chains
+ * nine drop-shadows for the same look, which is most of a frame's cost when a dozen stickers are up. The filters live in
+ * SheetPattern, so a page using Pin needs a Sheet or a SheetPattern on it. */
+const CUTS = [3, 4, 5, 6];
+const CutDefs: React.FC = () => (
+  <>
+    {CUTS.flatMap((o) => [true, false].map((sh) => (
+      <filter key={`${o}${sh}`} id={`cut${o}${sh ? '' : 'n'}`} x="-25%" y="-25%" width="150%" height="160%" colorInterpolationFilters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius={o * 1.5} />
+        <feGaussianBlur stdDeviation={o * 0.45} />
+        <feComponentTransfer result="edge"><feFuncR type="linear" slope="0" intercept="1" /><feFuncG type="linear" slope="0" intercept="1" /><feFuncB type="linear" slope="0" intercept="1" /><feFuncA type="linear" slope="4" intercept="-1.5" /></feComponentTransfer>
+        {sh && <><feGaussianBlur in="edge" stdDeviation="6" /><feOffset dy="9" /><feColorMatrix type="matrix" values="0 0 0 0 0.169  0 0 0 0 0.129  0 0 0 0 0.251  0 0 0 0.3 0" result="shade" /></>}
+        <feMerge>{sh && <feMergeNode in="shade" />}<feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    )))}
+  </>
+);
+export const Pin: typeof PinV = ({x, y, anim, o = 4, shadow = true, r, style, children}) =>
+  r !== undefined || !CUTS.includes(o) ? <PinV x={x} y={y} anim={anim} o={o} shadow={shadow} r={r} style={style}>{children}</PinV> : (
+    <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0, ...style}}>
+      <div style={{position: 'absolute', left: 0, top: 0, transform: 'translate(-50%, -50%)'}}>
+        <div style={{...anim, filter: `url(#cut${o}${shadow ? '' : 'n'})`, display: 'block'}}>{children}</div>
+      </div>
+    </div>
+  );
 
 // ------------------------------------------------------------------ sheets
 export type SheetDef = {bg: string; line: string; pat: (c: string) => React.ReactNode; dark?: boolean; tile?: number};
@@ -26,6 +53,7 @@ export const makeSheets = <K extends string>(prefix: string, defs: Record<K, She
     return (
       <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
         <defs>
+          <CutDefs />
           <pattern id={`sp-${prefix}${id}`} width={t} height={t} patternUnits="userSpaceOnUse" patternTransform={`translate(${ox % t} ${oy % t})`}>{d.pat(d.line)}</pattern>
         </defs>
         <rect width={w} height={h} fill={`url(#sp-${prefix}${id})`} />

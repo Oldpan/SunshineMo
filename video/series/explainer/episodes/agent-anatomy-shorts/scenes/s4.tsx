@@ -55,9 +55,9 @@ export const Workflow: React.FC = () => {
               return <rect key={i} x={140 + c * 28} y={992 + r0 * 34} width={20} height={26} rx={5} fill={keep && sub(5, 1) >= 0 ? S.tomato : S.sky} stroke={S.ink} strokeWidth={3} opacity={show * (keep ? 1 : 1 - 0.85 * cut)} />;
             })}
           </svg>
-          <B x={140} y={908}><Show g={sub(5, 0)}><Mo size={50} color={S.blue}>{n.toLocaleString('en-US')}</Mo><Tx size={32}> 份代码</Tx></Show></B>
+          <B x={140} y={908}><Show g={sub(5, 0)}><Tx size={32}>最多 </Tx><Mo size={46} color={S.blue}>{n.toLocaleString('en-US')}</Mo><Tx size={32}> 份代码</Tx></Show></B>
           <B x={600} y={918}><Show g={sub(5, 1)}><Tx size={34}>筛选 → 打分</Tx></Show></B>
-          <Pin x={756} y={1090} anim={slap(sub(5, 2), 0, 3, 1.8)}><div style={{background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '8px 28px 16px', textAlign: 'center'}}><Mo size={96} color="#fff">85%</Mo><Tx size={32} color="#fff" style={{display: 'block'}}>超过的参赛者</Tx></div></Pin>
+          <Pin x={756} y={1090} anim={slap(sub(5, 2), 0, 3, 1.8)}><div style={{background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '8px 28px 16px', textAlign: 'center'}}><Tx size={32} color="#fff" style={{display: 'block', marginBottom: -10}}>超过</Tx><Mo size={90} color="#fff">85%</Mo><Tx size={32} color="#fff" style={{display: 'block'}}>的参赛者</Tx></div></Pin>
           <Pow x={756} y={1090} f={sub(5, 2) - 4} r0={170} r1={260} />
           <Note g={b[4]}>Codeforces 竞赛题，技术报告自己的估算</Note>
         </>
@@ -130,7 +130,7 @@ export const Trap: React.FC = () => {
       <Pin x={214} y={620 + bob(f, 3, 40)} anim={slap(f, 8, -3)}><Robot w={156} f={f} mood={hit >= 0 ? 'dizzy' : 'ok'} /></Pin>
       <Pin x={494} y={614} r={26} anim={slap(sub(0, 1), 0, 2, 1.8)}><Win w={330} h={210} bar={S.yellow} title="提示"><B x={30} y={64}><Tx size={36}>点这里！</Tx></B><B x={30} y={126}><Pill bg={hit >= 0 ? S.tomato : S.green} color="#fff" size={34}>确定</Pill></B></Win></Pin>
       <Pin x={cx} y={cy + (hit >= 0 ? Math.max(0, 10 - hit) : 0)} o={3} anim={slap(sub(0, 2), 4, 0)}><Cursor w={58} /></Pin>
-      <Pin x={808} y={618} anim={slap(hit, 6, 3, 1.8)}><div style={{textAlign: 'center', background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '6px 26px 14px'}}><Mo size={86} color="#fff">86%</Mo><Tx size={30} color="#fff" style={{display: 'block'}}>都点了上去</Tx></div></Pin>
+      <Pin x={808} y={618} anim={slap(hit, 6, 3, 1.8)}><div style={{textAlign: 'center', background: S.tomato, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '6px 26px 14px'}}><Tx size={28} color="#fff" style={{display: 'block', marginBottom: -8}}>平均</Tx><Mo size={80} color="#fff">86%</Mo><Tx size={28} color="#fff" style={{display: 'block'}}>的操作点了弹窗</Tx></div></Pin>
 
       <Slot x={100} y={784} w={860} h={236} r={36} f={f - 6} gone={b[1]} />
       <CardP x={100} y={784} w={860} h={236} r={36} bg={S.lemon} anim={slap(b[1], 0, 0.6, 1.2)}>
@@ -138,7 +138,7 @@ export const Trap: React.FC = () => {
         <B x={28} y={84}><Show g={sub(1, 1)}><Tx size={32} w={800}>写完了</Tx></Show></B>
       </CardP>
       <Pin x={182} y={958} anim={slap(sub(1, 1), 8, -4)}><Envelope w={104} c={S.sky} /></Pin>
-      <Pin x={620} y={918} r={14} anim={slap(sub(1, 1), 14, 1)}><div style={{width: 610, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 14, padding: '14px 22px 18px', boxSizing: 'border-box'}}><Tx size={30} w={800} style={{display: 'block'}}>本周完成了两个项目……</Tx><Show g={sub(1, 2)}><span style={{background: S.tomato, borderRadius: 8, padding: '4px 10px', display: 'inline-block', marginTop: 8}}><Tx size={30} color="#fff">和别家招聘人员吃了午饭</Tx></span></Show></div></Pin>
+      <Pin x={620} y={918} r={14} anim={slap(sub(1, 1), 14, 1)}><div style={{width: 610, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 14, padding: '14px 22px 18px', boxSizing: 'border-box'}}><Tx size={30} w={800} style={{display: 'block'}}>每周团队例会……</Tx><Show g={sub(1, 2)}><span style={{background: S.tomato, borderRadius: 8, padding: '4px 10px', display: 'inline-block', marginTop: 8}}><Tx size={30} color="#fff">和别家招聘人员吃了午饭</Tx></span></Show></div></Pin>
 
       <Slot x={100} y={1046} w={860} h={192} r={36} f={f - 10} gone={b[2]} />
       <CardP x={100} y={1046} w={860} h={192} r={36} bg="#fff" anim={slap(b[2], 0, -0.5, 1.2)}>
@@ -161,7 +161,7 @@ export const Layers: React.FC = () => {
   const L = [
     {t: '系统层', c: S.sky, g: b[1], a: '部件选得对不对', b: '连得好不好', ga: sub(1, 0) - 24, gb: sub(1, 1)},
     {t: '数据层', c: S.lemon, g: b[2], a: '训练样本够不够好', b: '示范和上下文够不够好', ga: sub(2, 0) - 20, gb: sub(2, 1)},
-    {t: '评测层', c: S.lilac, g: b[3], a: '打分标准选对没有', b: '选错：弱的也显得不错', ga: sub(3, 0) - 20, gb: sub(3, 1)},
+    {t: '评测层', c: S.lilac, g: b[3], a: '打分标准选对没有', b: '选错：弱的也可能显得不错', ga: sub(3, 0) - 20, gb: sub(3, 1)},
   ];
   return (
     <Sheet id="layers">

@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {
-  B, bob, Book, Bubble, Calendar, CardP, ClawdAt, clamp01, CrossI, DotAt, ease, Envelope, fade, Flow, Head, lerp, Lock, Magnifier, Mo, MuseAt, Num, PART, Pill, PillP, Pin, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Trash, Tx, useBeats, useSub, Win, rng,
+  B, bob, Book, Bubble, Calendar, CardP, ClawdAt, clamp01, CrossI, DotAt, ease, Envelope, fade, Flow, Head, lerp, Lock, Magnifier, Mo, MuseAt, Num, PART, Person, Pill, PillP, Pin, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Trash, Tx, useBeats, useSub, Win, rng,
 } from './kit';
 
 // ------------------------------------------------------------------ memory
@@ -89,7 +89,7 @@ export const Kinds: React.FC = () => {
   ];
   const M = [{t: '新不新', g: sub(3, 1), v: 0.9, c: S.sky}, {t: '重不重要', g: sub(3, 1) - 22, v: 0.62, c: S.peach}, {t: '相不相关', g: sub(3, 2), v: 0.8, c: S.lilac}];
   return (
-    <Sheet id="shelf" foot="例子出自讲义第 47–49 页，时间和分数是示意">
+    <Sheet id="shelf" foot="例子出自 CS329Z 第 1 讲讲义第 47–49 页；时间、分数和代码是示意">
       <Head f={b[3] >= 0 ? b[3] : f} size={82}>{b[3] >= 0 ? '用的时候，再挑回来' : '记忆分三种'}</Head>
       {R.map((r, i) => (
         <React.Fragment key={r.t}>
@@ -137,7 +137,8 @@ export const Lost: React.FC = () => {
     <Sheet id="mail" shake={shakeAt(f, [f - drop + 6, f - sub(2, 1) + 2], 8)}>
       <Head f={rule >= 0 ? rule : del >= 0 ? del : b[1] >= 0 ? b[1] : f} size={82} dark>{rule >= 0 ? '规则要用权限拦' : del >= 0 ? '开始成批删邮件' : b[1] >= 0 ? '压缩时丢了一句话' : '记丢了会怎样？'}</Head>
       {/* top: the person and the Agent */}
-      <MuseAt x={196} y={594} w={200} anim={slap(f, 6, -2)} />
+      <Pin x={190} y={592} anim={slap(f, 6, -2)}><Person w={170} f={f} /></Pin>
+      <PillP x={190} y={690} size={28} bg="#fff" anim={slap(f, 10, 0)}>用户</PillP>
       <Robot0 x={846} y={596} f={f} g={sub(0, 1)} mood={rule >= 0 ? 'ok' : del >= 0 ? 'busy' : drop >= 0 ? 'dizzy' : 'ok'} />
       <Pin x={512} y={548} anim={fade(slap(sub(0, 1), 0, -1), 1 - ease(del, 0, 6))}><Bubble size={36} tail="l">帮我整理邮箱</Bubble></Pin>
       <Pin x={512} y={640} anim={fade(slap(sub(0, 2), 0, 1), 1 - ease(del, 0, 6))}><Bubble size={36} bg={S.yellow} tail="l">动手之前先问我</Bubble></Pin>

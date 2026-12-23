@@ -2,7 +2,8 @@
 // and paper that changes with what each scene is about).
 // Cast, one role each for the whole episode: Clawd plays the Agent, Muse the person giving the task, the dots the helpers
 // (Alfred checks, Todd keeps the memory, Felipe is "the program outside"). They only play roles. The two scenes about a real
-// incident and an attack paper (lost, trap) use the unbranded Robot below instead, so no product is shown at fault.
+// incident and an attack paper (lost, trap) use the unbranded Robot and Person below instead, so no product is shown at fault
+// (the person in the mail incident works at Meta, so Muse must not play them).
 import React from 'react';
 import {Clawd, ClawdPose, Dot, DotName, MuseChar} from '../../../shared/mascots';
 import {B, bob, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, Pin, S, SheetDef, Tx} from '../../../shared/stickersheet';
@@ -65,6 +66,14 @@ export const Robot: React.FC<D & {mood?: 'ok' | 'busy' | 'dizzy'; c?: string}> =
     : [52, 88].map((x) => <rect key={x} x={x - 6} y={f % 96 > 91 ? 57 : 49} width="12" height={f % 96 > 91 ? 4 : 18} rx="5" fill={mood === 'busy' ? S.yellow : '#7DF0FF'} />)}
   <rect x="38" y="100" width="64" height="38" rx="12" fill={c} {...L} />
   <path d={`M38 112Q20 ${112 + bob(f, 6, 22)} 14 ${126 + bob(f, 6, 22)}M102 112Q120 ${112 - bob(f, 6, 22)} 126 ${126 - bob(f, 6, 22)}`} fill="none" {...L} strokeWidth={8} />
+</>);
+/** Unbranded person, the other half of that pair. */
+export const Person: React.FC<D> = ({w = 170, f = 0}) => box(w, 140, 150, <>
+  <path d="M16 146Q16 98 70 98Q124 98 124 146Z" fill={S.mint} {...L} />
+  <path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.ink} strokeWidth={22} strokeLinecap="round" /><path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.mint} strokeWidth={11} strokeLinecap="round" />
+  <circle cx="70" cy="58" r="40" fill={S.peach} {...L} />
+  <path d="M30 56Q26 12 70 12Q114 12 110 56Q98 36 78 34Q50 40 30 56Z" fill={S.ink} {...L} />
+  <circle cx="56" cy="62" r="5" fill={S.ink} /><circle cx="84" cy="62" r="5" fill={S.ink} /><path d="M60 78Q70 84 80 78" fill="none" {...L} strokeWidth={5} />
 </>);
 
 // ------------------------------------------------------------------ props

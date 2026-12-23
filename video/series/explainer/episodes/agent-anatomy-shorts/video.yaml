@@ -1,0 +1,13 @@
+# Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） — see `sm --help` for the fields
+title: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+engine: narrated
+style: flat
+source: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+deliver:
+  drive: video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+  files:
+  - {from: out/agent-anatomy-shorts.mp4, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

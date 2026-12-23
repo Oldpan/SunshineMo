@@ -149,9 +149,10 @@ EXTRA = [
     ("gb24", 2, 0, 6, "ding", -22),
     ("gb32", 1, 3, 4, "wood_a", -21),
     ("mac", 2, 3, 4, "thud", -20),
-    ("tips_a", 0, 2, 14, "ding", -23),
-    ("tips_b", 1, 1, 4, "tick1", -24), ("tips_b", 1, 2, 4, "tick2", -24), ("tips_b", 1, 3, 4, "tick3", -24),
-    ("tips_b", 3, 0, 8, "confetti", -22),
+    ("fit", 0, 1, 2, "wood_a", -22), ("fit", 0, 1, 44, "wood_b", -22), ("fit", 0, 2, 2, "wood_c", -22), ("fit", 1, 4, 18, "ding", -23),
+    ("choose", 0, 3, 4, "tick1", -23), ("choose", 1, 1, 4, "tick2", -23), ("choose", 2, 2, 4, "ding", -23),
+    ("tips", 0, 3, 4, "thud", -21), ("tips", 2, 2, 6, "wood_b", -22),
+    ("bye", 1, 0, 8, "confetti", -22),
 ]
 CYC = ["slap_a", "slap_b", "slap_c"]
 

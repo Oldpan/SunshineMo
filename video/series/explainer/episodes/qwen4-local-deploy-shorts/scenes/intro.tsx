@@ -43,7 +43,7 @@ export const Hook: React.FC = () => {
           </React.Fragment>
         );
       })}
-      {b[2] >= 0 && ['为什么这么省', '11 档速度', '四条建议'].map((t, i) => (
+      {b[2] >= 0 && ['为什么这么省', '11 档速度', '对号入座'].map((t, i) => (
         <TagP key={t} x={[250, 552, 826][i]} y={1210} size={36} bg={[S.sky, S.yellow, S.lilac][i]} anim={slap(sub(2, i), 0, i % 2 ? 2 : -2)}>{t}</TagP>
       ))}
     </Sheet>

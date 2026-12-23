@@ -168,7 +168,7 @@ export const Gb32: React.FC = () => {
         <B x={26} y={186} style={slap(sub(0, 1), 0, -2)}><Pill bg={S.lemon} size={30}>低于 4-bit</Pill></B>
         <B x={590} y={42} style={{opacity: ease(sub(0, 3), 0, 6)}}><Mo size={104}>{count(sub(0, 3), 18, 493)}</Mo></B>
         <B x={594} y={164} style={{opacity: ease(sub(0, 3), 0, 6)}}><Pill size={30}>关掉投机</Pill></B>
-        <B x={300} y={40} style={{opacity: ease(sub(0, 1), 0, 6) * (1 - ease(sub(0, 2), -4, 0))}}><Tx size={64}>混合量化</Tx></B>
+        <B x={300} y={40} style={{opacity: ease(sub(0, 1), 0, 6) * (1 - ease(sub(0, 2), -4, 0))}}><Tx size={64}>量化后 24GB</Tx></B>
         <B x={26} y={234}><Stream w={796} h={104} rate={689} f={sub(0, 2)} cell={14} /></B>
       </CardP>
       <Pin x={238} y={580 + bob(f, 4)} anim={slap(sub(0, 0), 14, -6)}><Gpu w={236} bg={S.lilac} mood="cool" f={f} spin={f * 34} tag="5090" /></Pin>

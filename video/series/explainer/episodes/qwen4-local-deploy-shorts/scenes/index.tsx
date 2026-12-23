@@ -26,8 +26,10 @@ export const registry: Record<string, SceneComponent> = {
   gb32: mid.Gb32,
   mac: high.Mac,
   spark: high.SparkScene,
-  tips_a: high.TipsOne,
-  tips_b: high.TipsTwo,
+  fit: high.Fit,
+  choose: high.Choose,
+  tips: high.Tips,
+  bye: high.Bye,
 };
 export {poster} from './poster';
 export * from './kit';

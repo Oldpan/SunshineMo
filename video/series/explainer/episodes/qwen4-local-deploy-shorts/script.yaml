@@ -23,8 +23,8 @@ meta:
     - {at: "active:257", sound: build/sfx/thud.wav, db: -20}
     - {at: "active:258", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "experts:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "experts:156", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "experts:254", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "experts:149", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "experts:242", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "table_kv:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "table_kv:209", sound: build/sfx/wood_b.wav, db: -22}
     - {at: "table_kv:229", sound: build/sfx/slap_c.wav, db: -24}
@@ -66,39 +66,50 @@ meta:
     - {at: "gb24:630", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "gb24:631", sound: build/sfx/ding.wav, db: -22}
     - {at: "gb32:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "gb32:341", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "gb32:518", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "gb32:338", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "gb32:515", sound: build/sfx/wood_a.wav, db: -21}
     - {at: "mac:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "mac:281", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "mac:538", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "mac:690", sound: build/sfx/thud.wav, db: -20}
+    - {at: "mac:466", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "mac:618", sound: build/sfx/thud.wav, db: -20}
     - {at: "spark:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "spark:294", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "tips_a:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "tips_a:146", sound: build/sfx/ding.wav, db: -23}
-    - {at: "tips_a:181", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tips_b:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "tips_b:194", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "tips_b:232", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "tips_b:294", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "tips_b:366", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "tips_b:425", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tips_b:555", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "tips_b:558", sound: build/sfx/confetti.wav, db: -22}
+    - {at: "fit:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "fit:93", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "fit:135", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "fit:174", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "fit:272", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "fit:483", sound: build/sfx/ding.wav, db: -23}
+    - {at: "choose:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "choose:199", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "choose:229", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "choose:259", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "choose:473", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "choose:563", sound: build/sfx/ding.wav, db: -23}
+    - {at: "tips:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "tips:168", sound: build/sfx/thud.wav, db: -21}
+    - {at: "tips:206", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "tips:355", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "tips:439", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "bye:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "bye:145", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "bye:148", sound: build/sfx/confetti.wav, db: -22}
 
 readings:
   降到: jiàng
   差得很远: chà
-  混合量化: liàng
+  的量化: liàng
   差出: chà
   长输入: cháng
   长文: cháng
   拉长: cháng
   这么省: shěng
+  省心: shěng
   还没: hái
   16 行: háng
 
 lexicon:
+  "混合": "hǔn合"  # 老潘指定「混」读三声；配音接口认带声调的拼音，直接写进文本就行
   "Qwen4": "千问四"  # 字幕写 Qwen，一律读「千问」（用户指定）
   "A3B": "A 三B"
   "35B": "三十五B"
@@ -140,7 +151,7 @@ scenes:
     beats:
       - 350 亿参数的 Qwen4，没有显卡的服务器能跑，手机能跑，4GB 的笔记本显卡也能跑。
       - 再往上到 DGX Spark，每一档都有人跑起来了。
-      - 这期先讲它为什么这么省，再一档一档看速度和体验，最后给四条建议。
+      - 这期先讲它为什么这么省，再一档一档看速度和体验，最后帮你对号入座。
 
   # ---------------------------------------------------------------- 2. 35B 和 3B ← 原镜 2（改：35B 是主模型，不是总参数）
   - id: active
@@ -243,7 +254,7 @@ scenes:
     theme: q_dark
     data: {tier: 9}
     beats:
-      - 第九档，32GB 和双卡。5090 用低于 4-bit 的混合量化，开投机每秒 689 个，关掉也有 493 个，不过这个引擎的核心代码没有开源。
+      - 第九档，32GB 和双卡。5090 用低于 4-bit 的量化，开投机每秒 689 个，关掉也有 493 个，不过这个引擎的核心代码没有开源。
       - 两张 3090 写代码每秒 289 个。引擎升级后单路快了，两路一起跑，总速度反而从 261 掉到 233，原因还没查清。
 
   # ---------------------------------------------------------------- 15. Mac ← 原镜 18、19（改：38.1 靠 40 层全交给 GPU）
@@ -252,7 +263,7 @@ scenes:
     data: {tier: 10}
     beats:
       - 第十档，Mac，看统一内存。24GB 的 M4 Pro 每秒 27 个，128GB 的 M5 Max 写代码能过 200 个。
-      - 32GB 的 M1 Max，专家放 CPU 只有 10.7，全交给 GPU 有 38.1，前提是先关掉后台占了 22GB 的 Ollama。
+      - 32GB 的 M1 Max，专家放 CPU 只有 10.7，全交给 GPU 有 38.1。
       - 但能读长文不等于能用。24GB 那台喂进 25.8 万 token，读了 14 分多钟，要找的 3 个标记一个都没找到。
 
   # ---------------------------------------------------------------- 16. DGX Spark ← 原镜 20、21（删 sm_121 编译坑）
@@ -263,18 +274,32 @@ scenes:
       - 第十一档，DGX Spark。关掉思考，写代码每秒 90 个，写散文 42 个；换个引擎开思考，大约 76 个。
       - 48 路一起写代码，合计每秒 595 个。不过我配了 64 路，实际同时最多跑 27 路，再多就排队。
 
-  # ---------------------------------------------------------------- 17. 建议一、二 ← 原镜 22、23
-  - id: tips_a
+  # ---------------------------------------------------------------- 17. 为什么能跑、怎么算账（第二版：按发布大集合里各家的分配方式归纳）
+  - id: fit
+    theme: q_shelf
+    beats:
+      - 最后对号入座。先说为什么能跑：查找表留硬盘，常用专家放显存，剩下的放内存，不用一张大显卡全装下。
+      - 所以要看显存加内存。主模型 2-bit 约 13GB，3-bit 17GB，4-bit 20GB 出头，加起来比它多几 GB，就能跑。
+
+  # ---------------------------------------------------------------- 18. 三种配置怎么选
+  - id: choose
     theme: q_ask
     beats:
-      - 最后四条建议。第一，按显存、内存、最长输入这三步，先找到自己那一档。
-      - 第二，能上 3-bit、4-bit，就别用 2-bit。它和 8-bit 的首选词，只有 85% 一样。
+      - 内存只有 16GB，没显卡，或者显卡在 6GB 以内，选 2-bit，每秒 8 到 30 个，先做短任务。
+      - 内存有 32GB，选 3-bit 或 4-bit。笔记本没有独显，也有二十多个，配上 8 到 16GB 的显卡，30 个起步。
+      - 24GB 的显卡，或者 32GB 以上的 Mac，直接上 4-bit，专家全放得下，最省心。
 
-  # ---------------------------------------------------------------- 18. 建议三、四 + 收尾 ← 原镜 24、25、26
-  - id: tips_b
+  # ---------------------------------------------------------------- 19. 再记三句 ← 原镜 23、24、25
+  - id: tips
+    theme: q_mint
+    beats:
+      - 再记三句。能上 3-bit、4-bit，就别用 2-bit，它和 8-bit 的首选词，只有 85% 一样。
+      - 看到很高的速度，先问开没开投机，测的是不是代码，平时聊天会慢不少。
+      - 装好以后，拿你最长的输入真跑一遍，上下文开得越大，留给专家的显存往往越少。
+
+  # ---------------------------------------------------------------- 20. 收尾 ← 原镜 26
+  - id: bye
     theme: q_cream
     beats:
-      - 第三，看到很高的速度，先问开没开投机，测的是不是代码。平时聊天会慢不少。
-      - 第四，装好以后，拿你最长的输入真跑一遍，看看日志里专家在不在显卡上，后台有没有程序抢内存。
       - 这些数据来自老潘实测和网络实测。找到自己那一档，先跑起来。
       - 我是老潘，我们下期见。

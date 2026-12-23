@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {
-  B, bob, Book, Bubble, Calendar, CardP, ClawdAt, clamp01, CrossI, DotAt, ease, Envelope, fade, Flow, Head, lerp, Lock, Magnifier, Mo, MuseAt, Num, PART, Person, Pill, PillP, Pin, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Trash, Tx, useBeats, useSub, Win, rng,
+  B, bob, Book, Bubble, Calendar, CardP, ClawdAt, clamp01, CrossI, DEEP, DotAt, ease, Envelope, fade, Flow, Head, lerp, Lock, Magnifier, Mo, MuseAt, Num, PART, Person, Pill, PillP, Pin, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Trash, Tx, useBeats, useSub, Win, rng,
 } from './kit';
 
 // ------------------------------------------------------------------ memory
@@ -14,11 +14,12 @@ export const Memory: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const g = Math.max(0, sub(1, 0));
-  const flow = g * 1.5; // px the log has scrolled
   const RH = 62;
-  const first = Math.floor(Math.max(0, flow - 430) / RH);
+  const g1 = sub(2, 1) >= 0 ? g - sub(2, 1) : g; // the log stands still while the magnifier searches it
+  const n = g1 < 56 ? g1 / 7 : 8 + (g1 - 56) / 13; // rows written so far: 8 fill the window, then the oldest are pushed out
+  const over = Math.max(0, n - 8);
   const end = b[3];
-  const fill = clamp01(flow / 430);
+  const fill = clamp01(n / 8);
   return (
     <Sheet id="window">
       <Head f={end >= 0 ? end : b[2] >= 0 ? b[2] : b[1] >= 0 ? b[1] : f} size={80}>{end >= 0 ? '另外存一份' : b[2] >= 0 ? '窗口再大，也装不下' : b[1] >= 0 ? '上下文窗口有上限' : '教训，存在哪儿？'}</Head>
@@ -26,31 +27,31 @@ export const Memory: React.FC = () => {
       <Pin x={400} y={778} r={26} anim={slap(b[1], 0, -0.6, 1.15)}>
         <Win w={600} h={600} title={sub(1, 1) >= 0 ? '上下文窗口' : '模型一次能读的内容'}>
           <div style={{position: 'absolute', left: 0, right: 0, top: 50, bottom: 0, overflow: 'hidden'}}>
-            {Array.from({length: 11}, (_, k) => {
-              const i = first + k;
-              const y = 470 - flow + i * RH + 40;
-              if (y > 560) return null;
+            {Array.from({length: 10}, (_, k) => {
+              const i = Math.floor(over) + k;
+              const y = 22 + (i - over) * RH;
+              if (i >= n) return null;
               const hot = b[2] >= 0 && sub(2, 1) >= 0 && i % 9 === 4;
               return (
-                <div key={i} style={{position: 'absolute', left: 24, top: y, display: 'flex', alignItems: 'center', gap: 16}}>
+                <div key={i} style={{position: 'absolute', left: 24, top: y, display: 'flex', alignItems: 'center', gap: 16, opacity: clamp01((n - i) * 3)}}>
                   <div style={{width: 48, height: 48, borderRadius: 14, background: LC[i % 3], border: `4px solid ${S.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={26}>{LOG[i % 3]}</Tx></div>
                   <div style={{width: LINES[i % 9], height: 20, borderRadius: 10, background: hot ? S.tomato : S.grey}} />
                 </div>
               );
             })}
-            <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 60, background: 'linear-gradient(#fff, rgba(255,255,255,0))'}} />
+            <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 60, background: 'linear-gradient(#fff, rgba(255,255,255,0))', opacity: clamp01(over)}} />
           </div>
         </Win>
       </Pin>
       {/* rows pushed out of the window */}
-      {b[2] >= 0 && [0, 1, 2, 3].map((k) => {
+      {b[2] >= 0 && sub(2, 1) < 10 && [0, 1, 2, 3].map((k) => {
         const t = ((b[2] + k * 22) % 88) / 88;
         if (b[2] < (3 - k) * 22) return null;
-        return <Pin key={k} x={lerp(660, 880, t)} y={520 + 520 * t * t} r={14} anim={{opacity: Math.sin(Math.min(1, t * 1.15) * Math.PI), transform: `rotate(${20 + t * 60}deg)`}}><div style={{width: 130, height: 44, borderRadius: 14, background: LC[k % 3], border: `5px solid ${S.ink}`, boxSizing: 'border-box'}} /></Pin>;
+        return <Pin key={k} x={lerp(660, 880, t)} y={520 + 520 * t * t} r={14} anim={{opacity: Math.sin(Math.min(1, t * 1.15) * Math.PI) * (1 - ease(sub(2, 1), 0, 9)), transform: `rotate(${20 + t * 60}deg)`}}><div style={{width: 130, height: 44, borderRadius: 14, background: LC[k % 3], border: `5px solid ${S.ink}`, boxSizing: 'border-box'}} /></Pin>;
       })}
       <DotAt who="todd" x={836} y={b[1] >= 0 ? 990 : 760} w={210} f={f} anim={slap(f, 6, 4)} />
       {b[1] < 0 && <>
-        <Pin x={400} y={776} r={12} anim={slap(f, 10, -3)}><div style={{width: 470, background: S.lemon, border: `6px solid ${S.ink}`, borderRadius: 12, padding: '16px 24px 22px', boxSizing: 'border-box'}}><Tx size={32} color={S.tomato} style={{display: 'block'}}>教训</Tx><Tx size={42} style={{display: 'block', marginTop: 8}}>平底锅不在 1 号灶台</Tx></div></Pin>
+        <Pin x={400} y={776} r={12} anim={slap(f, 10, -3)}><div style={{width: 470, background: S.lemon, border: `6px solid ${S.ink}`, borderRadius: 12, padding: '16px 24px 22px', boxSizing: 'border-box'}}><Tx size={32} color={DEEP} style={{display: 'block'}}>教训</Tx><Tx size={42} style={{display: 'block', marginTop: 8}}>平底锅不在 1 号灶台</Tx></div></Pin>
         <Pin x={838} y={600} anim={slap(f, 26, 2)}><Bubble size={38} tail="bl">我来保管</Bubble></Pin>
       </>}
       {b[1] >= 0 && b[2] < 0 && <Pin x={832} y={680} r={26} anim={slap(b[1], 10, 2)}>
@@ -61,7 +62,7 @@ export const Memory: React.FC = () => {
       </Pin>}
       {sub(2, 1) >= 0 && end < 0 && <>
         <Pin x={400 + Math.sin(sub(2, 1) / 13) * 170} y={800 + Math.cos(sub(2, 1) / 17) * 150} anim={slap(sub(2, 1), 0, 0)}><Magnifier s={150} /></Pin>
-        <TagP x={400} y={1050} size={42} bg={S.peach} anim={slap(sub(2, 2), 0, -2)}>关键的是哪条？</TagP>
+        <TagP x={400} y={990} size={46} bg={S.peach} anim={slap(sub(2, 2), 0, -2)}>关键的是哪条？</TagP>
       </>}
       {[['情景', S.sky], ['语义', S.lemon], ['程序性', S.mint]].map(([t, c], i) => (
         <React.Fragment key={t}>
@@ -109,7 +110,8 @@ export const Kinds: React.FC = () => {
       <Pin x={430} y={746} anim={slap(sub(1, 1), 0, 0)}><svg width={96} height={76} viewBox="0 0 96 76" fill="none" stroke={S.ink} strokeLinecap="round" strokeWidth={8}><path d="M8 12L48 38M8 38H48M8 64L48 38M48 38H84M70 24L86 38L70 52" strokeLinejoin="round" /></svg></Pin>
       <TagP x={722} y={746} size={42} bg={S.lemon} anim={slap(sub(1, 2), 0, -1.5)}>这个人热衷研究</TagP>
       <Pin x={594} y={934} r={18} anim={slap(sub(2, 1), 0, -1)}><div style={{background: '#221B33', border: `5px solid ${S.ink}`, borderRadius: 18, padding: '14px 22px'}}><Mo size={30} color="#8DEFC3">def </Mo><Mo size={30} color="#fff">造石剑():</Mo><br /><Mo size={30} color="#B9AEDB">  挖石头 → 合成</Mo></div></Pin>
-      <Pin x={860} y={934} anim={slap(sub(2, 2), 0, 6)}><Sword w={112} /></Pin>
+      <Pin x={864} y={912} anim={slap(sub(2, 2), 0, 6)}><Sword w={92} /></Pin>
+      <B x={764} y={968} w={200} style={{textAlign: 'center'}}><Show g={sub(2, 2)}><Tx size={26} w={800} color={S.greyDk}>《我的世界》</Tx></Show></B>
       <Slot x={100} y={1040} w={860} h={200} r={32} f={f - 16} gone={b[3]} />
       <CardP x={100} y={1040} w={860} h={200} r={32} bg="#fff" anim={slap(b[3], 0, 0.5, 1.2)}>
         {M.map((m, i) => (
@@ -137,7 +139,7 @@ export const Lost: React.FC = () => {
     <Sheet id="mail" shake={shakeAt(f, [f - drop + 6, f - sub(2, 1) + 2], 8)}>
       <Head f={rule >= 0 ? rule : del >= 0 ? del : b[1] >= 0 ? b[1] : f} size={82} dark>{rule >= 0 ? '规则要用权限拦' : del >= 0 ? '开始成批删邮件' : b[1] >= 0 ? '压缩时丢了一句话' : '记丢了会怎样？'}</Head>
       {/* top: the person and the Agent */}
-      <Pin x={190} y={592} anim={slap(f, 6, -2)}><Person w={170} f={f} /></Pin>
+      <Pin x={190} y={592} anim={slap(f, 6, -2)}><Person w={170} f={f} alarm={del >= 0 && rule < 0} /></Pin>
       <PillP x={190} y={690} size={28} bg="#fff" anim={slap(f, 10, 0)}>用户</PillP>
       <Robot0 x={846} y={596} f={f} g={sub(0, 1)} mood={rule >= 0 ? 'ok' : del >= 0 ? 'busy' : drop >= 0 ? 'dizzy' : 'ok'} />
       <Pin x={512} y={548} anim={fade(slap(sub(0, 1), 0, -1), 1 - ease(del, 0, 6))}><Bubble size={36} tail="l">帮我整理邮箱</Bubble></Pin>
@@ -173,7 +175,7 @@ export const Lost: React.FC = () => {
   );
 };
 const Robot0: React.FC<{x: number; y: number; f: number; g: number; mood: 'ok' | 'busy' | 'dizzy'}> = ({x, y, f, g, mood}) => (
-  <><Pin x={x} y={y + bob(f, 3, 44)} anim={slap(g, 0, 3)}><Robot w={176} f={f} mood={mood} /></Pin><PillP x={x} y={y + 98} size={28} bg="#fff" anim={slap(g, 6, 0)}>Agent</PillP></>
+  <><Pin x={x} y={y + bob(f, 3, 44)} anim={slap(g, 0, 3)}><Robot w={176} f={f} mood={mood} /></Pin><PillP x={x} y={y + 98} size={28} bg="#fff" anim={slap(g, 6, 0)}>另一个 Agent</PillP></>
 );
 
 // ------------------------------------------------------------------ tools
@@ -221,14 +223,15 @@ export const Call: React.FC = () => {
   const T = ['选工具', '填参数', '检查', '执行'];
   const C = [PART.tool.c, S.sky, S.lemon, S.mint];
   const body = [
-    <Row gap={12} key="0">{['search', 'read_file', 'run'].map((n, i) => { const on = i === 1 && sub(1, 1) >= 20; return <div key={n} style={{transform: `scale(${on ? 1.08 : 1})`}}><Pill mono bg={on ? S.yellow : '#fff'} size={29} style={{opacity: i === 1 || sub(1, 1) < 20 ? 1 : 0.4}}>{n}</Pill></div>; })}</Row>,
+    <Row gap={8} key="0">{['search', 'read_file', 'run'].map((n, i) => { const on = i === 1 && sub(1, 1) >= 20; return <div key={n} style={{transform: `scale(${on ? 1.08 : 1})`}}><Pill mono bg={on ? S.yellow : '#fff'} size={27} style={{opacity: i === 1 || sub(1, 1) < 20 ? 1 : 0.4}}>{n}</Pill></div>; })}</Row>,
     <Show key="1" g={sub(2, 1)}><Mo size={38}>{'{"path": '}<span style={{color: S.tomato}}>"test.py"</span>{'}'}</Mo></Show>,
-    <Show key="2" g={sub(3, 1)}><Row gap={18}><Mo size={38}>path: string</Mo><TickI s={48} p={ease(sub(3, 1), 10, 24)} /></Row></Show>,
-    <Row key="3" gap={14}><Show g={sub(4, 1)}><div style={{border: `4px dashed ${S.ink}`, borderRadius: 16, padding: '6px 16px', background: '#F1EDFA'}}><Tx size={22} w={800} color={S.greyDk} style={{display: 'block'}}>沙盒</Tx><Mo size={29}>def add(a, b): …</Mo></div></Show></Row>,
+    <Show key="2" g={sub(3, 1)}><Row gap={18}><Mo size={36}>path</Mo><Tx size={34}>要填文字，填对了</Tx><TickI s={48} p={ease(sub(3, 1), 10, 24)} /></Row></Show>,
+    <Row key="3" gap={14}><Show g={sub(4, 1)}><div style={{border: `4px dashed ${S.ink}`, borderRadius: 16, padding: '6px 16px', background: '#F1EDFA'}}><Row gap={16}><Tx size={30} w={800}>沙盒</Tx><Mo size={29}>def add(a, b): …</Mo></Row></div></Show></Row>,
   ];
   return (
     <Sheet id="code">
       <Head f={b[5] >= 0 ? b[5] : f} size={82}>{b[5] >= 0 ? 'MCP：统一的接口' : '一次工具调用'}</Head>
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - 0.62 * ease(b[5], 0, 10)}}>
       <MuseAt x={186} y={516} w={140} anim={slap(f, 4, -2)} />
       <Pin x={576} y={516} anim={slap(sub(0, 0), 8, -0.8)}><Bubble size={42} tail="l"><Mo size={42}>test.py</Mo> 里写了什么？</Bubble></Pin>
       {T.map((t, i) => {
@@ -246,11 +249,14 @@ export const Call: React.FC = () => {
           </React.Fragment>
         );
       })}
+      <ClawdAt x={900} y={CY + 56} s={112} anim={slap(b[1], 8, 4)} />
       <ClawdAt x={900} y={CY + CH + 56} s={112} anim={slap(b[2], 8, 4)} />
       <DotAt who="alfred" x={896} y={CY + 2 * CH + 56} w={104} f={f} anim={slap(b[3], 6, 5)} />
       <DotAt who="felipe" x={896} y={CY + 3 * CH + 56} w={104} f={f + 20} anim={slap(b[4], 6, -5)} />
+      </div>
       {sub(4, 2) >= 0 && b[5] < 0 && <>
         <Flow d={`M72 ${CY + 3 * CH + 57}Q36 ${CY + 3 * CH + 57} 36 ${CY + 3 * CH + 10}V${CY + 90}Q36 ${CY + 57} 78 ${CY + 57}`} f={f} p={ease(sub(4, 2), 0, 8)} />
+        <svg width={40} height={44} viewBox="0 0 40 44" style={{position: 'absolute', left: 72, top: CY + 35, opacity: ease(sub(4, 2), 4, 10)}}><path d="M5 5L35 22L5 39Z" fill={S.tomato} stroke="#fff" strokeWidth={4} strokeLinejoin="round" /></svg>
         <TagP x={530} y={1172} size={44} bg={S.mint} anim={slap(sub(4, 2), 4, -1.5)}>内容送回给模型，继续循环</TagP>
       </>}
       {b[5] >= 0 && (

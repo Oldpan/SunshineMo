@@ -3,129 +3,128 @@
 meta:
   sfx:
     - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "hook:92", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hook:120", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "hook:136", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "hook:213", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hook:270", sound: build/sfx/thud.wav, db: -20}
-    - {at: "hook:308", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:91", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:119", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:135", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "hook:211", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:268", sound: build/sfx/thud.wav, db: -20}
+    - {at: "hook:305", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "origin:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "origin:88", sound: build/sfx/wood_a.wav, db: -23}
     - {at: "origin:116", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "origin:205", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "origin:365", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "origin:499", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "origin:612", sound: build/sfx/ding.wav, db: -23}
+    - {at: "origin:204", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "origin:363", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "origin:496", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "origin:609", sound: build/sfx/ding.wav, db: -23}
     - {at: "anatomy:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "anatomy:165", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "anatomy:254", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "anatomy:398", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "anatomy:507", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "anatomy:620", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "anatomy:663", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "anatomy:783", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "anatomy:786", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "anatomy:798", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "loop:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "loop:124", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "loop:166", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "loop:242", sound: build/sfx/tick4.wav, db: -23}
-    - {at: "loop:277", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "loop:351", sound: build/sfx/thud.wav, db: -20}
-    - {at: "loop:375", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "why:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "why:98", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "why:208", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "why:242", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "why:423", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "why:561", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "why:629", sound: build/sfx/thud.wav, db: -21}
-    - {at: "remote:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "remote:78", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "remote:155", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "remote:268", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "remote:317", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "remote:349", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "remote:452", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "remote:486", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "remote:573", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "remote:724", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "remote:755", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "remote:831", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "remote:862", sound: build/sfx/ding.wav, db: -22}
-    - {at: "errors:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "errors:131", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "errors:197", sound: build/sfx/thud.wav, db: -21}
-    - {at: "errors:294", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "errors:353", sound: build/sfx/ding.wav, db: -23}
-    - {at: "errors:410", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "errors:577", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "errors:745", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "errors:752", sound: build/sfx/tick3.wav, db: -23}
-    - {at: "reflect:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "reflect:124", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "reflect:180", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "reflect:267", sound: build/sfx/ding.wav, db: -23}
-    - {at: "reflect:288", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "memory:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "memory:85", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "memory:188", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "memory:351", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "memory:356", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "kinds:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "anatomy:164", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "anatomy:252", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "anatomy:395", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "anatomy:503", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "anatomy:626", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "anatomy:702", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "anatomy:780", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "anatomy:792", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "loop:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "loop:170", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "loop:212", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "loop:288", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "loop:322", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "loop:396", sound: build/sfx/thud.wav, db: -20}
+    - {at: "loop:419", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "why:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "why:97", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "why:207", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "why:240", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "why:420", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "why:568", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "why:633", sound: build/sfx/thud.wav, db: -21}
+    - {at: "remote:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "remote:77", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "remote:148", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:260", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "remote:309", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "remote:340", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "remote:443", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "remote:476", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:562", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "remote:712", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "remote:743", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "remote:818", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "remote:849", sound: build/sfx/ding.wav, db: -22}
+    - {at: "errors:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "errors:126", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "errors:192", sound: build/sfx/thud.wav, db: -21}
+    - {at: "errors:288", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "errors:347", sound: build/sfx/ding.wav, db: -23}
+    - {at: "errors:403", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "errors:569", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "errors:736", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "errors:743", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "reflect:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "reflect:123", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "reflect:179", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "reflect:266", sound: build/sfx/ding.wav, db: -23}
+    - {at: "reflect:286", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memory:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "memory:84", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "memory:186", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "memory:348", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "memory:353", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "kinds:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "kinds:52", sound: build/sfx/wood_a.wav, db: -23}
     - {at: "kinds:64", sound: build/sfx/wood_b.wav, db: -23}
     - {at: "kinds:76", sound: build/sfx/wood_c.wav, db: -23}
-    - {at: "kinds:155", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "kinds:289", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "kinds:437", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "lost:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "lost:211", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "lost:310", sound: build/sfx/thud.wav, db: -19}
-    - {at: "lost:354", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "lost:406", sound: build/sfx/wood_a.wav, db: -20}
-    - {at: "lost:457", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "lost:495", sound: build/sfx/ding.wav, db: -23}
-    - {at: "tools:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "tools:164", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "tools:266", sound: build/sfx/tick3.wav, db: -23}
-    - {at: "call:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "call:93", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "call:239", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "call:352", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "call:395", sound: build/sfx/tick3.wav, db: -23}
-    - {at: "call:457", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "call:564", sound: build/sfx/ding.wav, db: -23}
-    - {at: "call:642", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "workflow:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "workflow:100", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "workflow:273", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "workflow:329", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "workflow:457", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "workflow:559", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "workflow:677", sound: build/sfx/thud.wav, db: -20}
-    - {at: "workflow:730", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hard:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "hard:137", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "hard:291", sound: build/sfx/thud.wav, db: -19}
-    - {at: "hard:367", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "hard:374", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "hard:479", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "trap:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "kinds:154", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "kinds:287", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "kinds:434", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lost:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "lost:210", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "lost:309", sound: build/sfx/thud.wav, db: -19}
+    - {at: "lost:352", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "lost:404", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "lost:454", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "lost:492", sound: build/sfx/ding.wav, db: -23}
+    - {at: "tools:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "tools:163", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "tools:265", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "call:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "call:92", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "call:237", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "call:349", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "call:392", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "call:453", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "call:560", sound: build/sfx/ding.wav, db: -23}
+    - {at: "call:637", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "workflow:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "workflow:100", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "workflow:272", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "workflow:327", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "workflow:454", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "workflow:555", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "workflow:716", sound: build/sfx/thud.wav, db: -20}
+    - {at: "workflow:773", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hard:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "hard:136", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hard:290", sound: build/sfx/thud.wav, db: -19}
+    - {at: "hard:365", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hard:372", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "hard:476", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "trap:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "trap:170", sound: build/sfx/thud.wav, db: -20}
-    - {at: "trap:238", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "trap:362", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "trap:469", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "layers:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "layers:105", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "layers:207", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "layers:311", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "layers:380", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "outro:15", sound: build/sfx/slap_c.wav, db: -21}
-    - {at: "outro:143", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "outro:187", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "outro:252", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "outro:253", sound: build/sfx/confetti.wav, db: -22}
+    - {at: "trap:237", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "trap:354", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "trap:463", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "layers:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "layers:104", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "layers:205", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "layers:308", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "layers:377", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "outro:141", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "outro:204", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:268", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:269", sound: build/sfx/confetti.wav, db: -22}
   title: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
   topic: Agent 到底由什么组成（竖屏）
   source: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
@@ -133,8 +132,8 @@ meta:
   fps: 30
   width: 1080
   height: 1920
-  gap: 0.07
-  scene_tail: 0.3
+  gap: 0.04
+  scene_tail: 0.2
 
 lexicon:
   "ReAct": "React"
@@ -145,6 +144,7 @@ lexicon:
 scenes:
   - id: hook
     theme: a_chat
+    data: {join: both}
     beats:
       - 把大模型放进聊天框，它只能回答你。
       - 给它一个循环，再配上记忆和工具，它就能自己动手干活。
@@ -153,6 +153,7 @@ scenes:
 
   - id: origin
     theme: a_go
+    data: {join: both}
     beats:
       - 1995 年的经典教科书这样定义：能感知环境，还能对环境做出行动的，就是 Agent。
       - 强化学习早就在用这个循环。AlphaGo 很强，可它只为下棋训练。
@@ -161,37 +162,40 @@ scenes:
 
   - id: anatomy
     theme: a_kitchen
+    data: {join: both}
     beats:
       - 看论文里的一段运行记录：在文字游戏里找到胡椒瓶，放进抽屉。
       - 每一步都由大模型决定，它是第一个部件。
       - 第二个是推理。模型先想：胡椒瓶多半在柜子里，或者台面上。
       - 第三个是工具，靠它才能动手：去一号柜子看看。
-      - 第四个是环境，它给出反馈：柜子上有一个花瓶。胡椒瓶不在这儿。
+      - 第四个是环境，也就是外面的世界，它给出反馈：柜子上有花瓶，没有胡椒瓶。
       - 第五个是记忆：前面走过的每一步，都留在记录里。
-      - 五个部件，这就齐了。
 
   - id: loop
     theme: a_loop
+    data: {join: both}
     beats:
-      - 连起来，就是一个循环：想，做，看结果，再想。
+      - 连起来，就是一个完整的循环：想，做，看结果，再想。
       - 它接着换地方找，在三号台面上找到胡椒瓶，拿起来，放进抽屉。
       - 模型认为做完了，或者步数用完，循环才停。
       - 把厨房换成代码库、浏览器，还是这张图。
 
   - id: why
     theme: a_sauce
+    data: {join: both}
     beats:
       - 先看推理：动手之前，为什么要先想？
       - 假设 Agent 正在做菜，看到盐用完了，它却向右转，你肯定看不懂。
       - 补上中间的想法就清楚了：菜要有咸味，没盐可以换酱油，酱油在右边柜子里。
-      - 好处有两个：类似的场景还能用，人也看得懂它为什么这么做。
-      - 不过要留个心眼：它写出来的理由，未必是它真实的思考过程。
+      - 好处有两个：换一道菜，这个想法照样能用，人也看得懂它为什么这么做。
+      - 不过它写出来的理由只能参考，未必是真实的思考过程。
 
   - id: remote
     theme: a_remote
+    data: {join: both}
     beats:
       - 那光想够不够？看一道题。
-      - 苹果出过一款遥控器，叫 Apple Remote。
+      - 苹果有款遥控器，叫 Apple Remote。
       - 问：它最初要控制的那个程序，还有什么设备能控制？
       - 直接回答，模型说 iPod，错了。
       - 光想、不查资料，它以为要控制的是 Apple TV，第一步就错了。
@@ -202,16 +206,18 @@ scenes:
 
   - id: errors
     theme: a_dark
+    data: {join: both}
     beats:
-      - ReAct 的作者抽查了两种方法答错的题，看错在哪里。
+      - ReAct 的作者抽查了答错的题，看两种方法错在哪里。
       - 光想不查，答错的题里，56% 是因为幻觉，也就是编造事实。
       - 边想边查，答错的题里，没有一道是因为幻觉。
       - 代价是推理出错更多：占 47%，光想不查只占 16%。
       - 在这套题上算总分，边想边查还略低一点，两种办法结合才最高。
-      - 所以，循环能用新信息纠正自己，但不保证每一步都想对。
+      - 所以，循环能用新信息减少瞎编，但不保证每一步都想对。
 
   - id: reflect
     theme: a_note
+    data: {join: both}
     beats:
       - 做错了怎么办？让它复盘，写下教训，再试一次。
       - 比如去一号灶台拿平底锅，扑了空，就记下锅不在那儿，下次改去二号灶台。
@@ -219,14 +225,16 @@ scenes:
 
   - id: memory
     theme: a_window
+    data: {join: both}
     beats:
       - 教训要存下来，这就轮到记忆了。
       - 模型一次能读的内容有上限，这叫上下文窗口。
       - 窗口再大，也装不下全部经过。就算装得下，也可能找不准关键的那条。
-      - 所以要另外存，按内容分三种。
+      - 要长期记的，得另外存，按内容分三种。
 
   - id: kinds
     theme: a_shelf
+    data: {join: both}
     beats:
       - 情景记忆存经历：比如好几次看到，同一个人在读研究资料。
       - 语义记忆存知识：从这些经历里总结出，这个人热衷研究。
@@ -235,6 +243,7 @@ scenes:
 
   - id: lost
     theme: a_mail
+    data: {join: both}
     beats:
       - 记丢了会怎样？有位用户说，自己让 Agent 整理邮箱，交代过：动手之前先问我。
       - 可邮件太多，旧内容被压缩成摘要，这句话就在压缩时丢了。
@@ -243,12 +252,14 @@ scenes:
 
   - id: tools
     theme: a_wrench
+    data: {join: both}
     beats:
       - 接下来是工具。光靠模型，它不知道今天的事，算术也可能出错。
       - 可模型自己不执行任何东西，它只写一张请求单，动手的是外面的程序。
 
   - id: call
     theme: a_code
+    data: {join: both}
     beats:
       - 比如你问：test.py 里写了什么？
       - 第一步，选工具。模型从清单里选中 read_file，也就是读文件。
@@ -259,17 +270,19 @@ scenes:
 
   - id: workflow
     theme: a_path
+    data: {join: both}
     beats:
-      - 部件都齐了。那下一步做什么，由谁决定？
+      - 部件看完了。那下一步做什么，由谁决定？
       - 由代码决定，叫工作流。比如修 bug，固定先找文件，再写补丁，再跑测试。
       - 由模型决定，才是 Agent。
       - 同样修 bug，打开哪个文件、运行什么、什么时候结束，都由它选。
       - 工作流并不弱，比如编程竞赛里的 AlphaCode 2。
-      - 每道题最多生成一百万份代码，再筛选打分。自家估算，超过了 85% 的参赛者。
+      - 步骤是固定的：每道题最多生成一百万份代码，再筛选打分。自家估算，超过了 85% 的参赛者。
       - Agent 更灵活，可选得对不对，也更依赖模型。
 
   - id: hard
     theme: a_steps
+    data: {join: both}
     beats:
       - 最后说难点。Agent 要连着走很多步，错误会越积越多。
       - 假设每步成功率 95%，中间又没法纠错，连走 20 步，全部做对的概率只剩大约 36%。
@@ -278,13 +291,15 @@ scenes:
 
   - id: trap
     theme: a_popup
+    data: {join: both}
     beats:
       - 另外，Agent 很容易被带偏。有篇论文专门用弹窗攻击它，弹窗出现时，平均 86% 的操作都点了上去。
-      - 任务完成，也不代表做得妥当。测试里让它给经理写周报，它把你和别家招聘人员吃午饭的事，也写了进去。
-      - 训练也难：往往走完全程才知道成败，说不清哪一步走对了。
+      - 做完，也不代表做得妥当。测试里让它给经理写周报，它把你和别家招聘人员吃午饭的事，也写了进去。
+      - 想训练好它也难：往往走完全程才知道成败，说不清哪一步走对了。
 
   - id: layers
     theme: a_layers
+    data: {join: both}
     beats:
       - 那 Agent 出了问题，从哪里查起？分三层。
       - 系统层，看部件选得对不对，连得好不好。
@@ -293,8 +308,9 @@ scenes:
 
   - id: outro
     theme: a_cream
+    data: {join: both}
     beats:
-      - 回到这张图：模型在中间，推理、记忆、工具围着它，和环境连成循环。
+      - 记住这张图：模型在中间，带着推理、记忆和工具，跟外面的环境连成循环。
       - 下一期，先拆最中间的大模型。
       - 我是老潘，我们下期见。
 

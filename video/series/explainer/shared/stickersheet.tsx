@@ -60,16 +60,20 @@ export const makeSheets = <K extends string>(prefix: string, defs: Record<K, She
       </svg>
     );
   };
-  /** The sticker sheet: drifting pattern and a slow push-in. `foot`: one small line of sources or caveats at y 1262. */
+  /** The sticker sheet: drifting pattern and a slow push-in. `foot`: one small line of sources or caveats at y 1262.
+   * With `data: {join: both}` in script.yaml the engine leaves the scene alone and the paper changes on a clean cut: only
+   * the stickers fade out at the end. (The engine's own fade lifts the page 20 px, which shows a strip of the last paper along
+   * the top edge, and lets the stars behind dark themes through.) */
   const Sheet: React.FC<{id: K; shake?: {dx: number; dy: number}; foot?: React.ReactNode; children?: React.ReactNode}> = ({id, shake, foot, children}) => {
     const f = useCurrentFrame();
     const scene = useScene();
     const d = defs[id];
     const zoom = 1 + 0.014 * (f / Math.max(1, scene.duration));
+    const out = scene.data?.join === 'both' ? 1 - ease(f, scene.duration - 7, scene.duration - 1) : 1;
     return (
       <AbsoluteFill style={{background: d.bg, overflow: 'hidden'}}>
         <SheetPattern id={id} ox={f * 0.55} oy={f * 0.35} w={1080} h={1920} />
-        <AbsoluteFill style={{transform: `translate(${shake?.dx ?? 0}px, ${shake?.dy ?? 0}px) scale(${zoom})`, transformOrigin: '540px 800px'}}>
+        <AbsoluteFill style={{transform: `translate(${shake?.dx ?? 0}px, ${shake?.dy ?? 0}px) scale(${zoom})`, transformOrigin: '540px 800px', opacity: out}}>
           {children}
           {foot && <Tx size={26} w={700} color={d.dark ? 'rgba(255,255,255,0.72)' : 'rgba(43,33,64,0.72)'} style={{position: 'absolute', left: 100, top: 1262}}>{foot}</Tx>}
         </AbsoluteFill>

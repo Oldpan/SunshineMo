@@ -1,8 +1,8 @@
 // hook 开场 · origin 来历 · anatomy 五个部件 · loop 循环
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {interpolate, useCurrentFrame} from 'remotion';
 import {
-  Arr, Arrow, B, bob, Book, Bubble, Cabinet, CardP, ClawdAt, Counter, CrossI, ease, Flow, GoBoard, Head, Mo, MuseAt, Num, PART, Pill, PillP, Pin, Pow, Ring3, Row, S, Shaker, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Vase, Win, Brain, fade,
+  Arr, Arrow, B, bob, Book, Bubble, Cabinet, CardP, ClawdAt, Counter, CrossI, ease, EnvBox, Flow, GoBoard, Head, Mo, MuseAt, Num, PART, Pill, PillP, Pin, Pow, Ring3, Row, S, Shaker, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Vase, Win, Brain, fade,
 } from './kit';
 
 // ------------------------------------------------------------------ hook
@@ -57,7 +57,7 @@ export const Origin: React.FC = () => {
   const sub = useSub();
   const k = Math.max(0, sub(2, 1));
   const job = JOBS[Math.floor(k / 22) % 4];
-  const head = b[3] >= 0 ? 'ReAct：推理也进循环' : b[2] >= 0 ? '大模型：换句话就换活' : b[1] >= 0 ? 'AlphaGo：只会下棋' : '能感知，能行动';
+  const head = b[3] >= 0 ? 'ReAct：推理也进循环' : b[2] >= 0 ? '大模型：换句话就换活' : b[1] >= 0 ? 'AlphaGo：只会下棋' : '先看它从哪儿来';
   return (
     <Sheet id="go">
       <Head f={b[3] >= 0 ? b[3] : b[2] >= 0 ? b[2] : b[1] >= 0 ? b[1] : f} size={74}>{head}</Head>
@@ -111,13 +111,13 @@ export const Anatomy: React.FC = () => {
   const sub = useSub();
   const ids = ['model', 'think', 'tool', 'env', 'mem'] as const;
   const at = [sub(1, 0), sub(2, 0), sub(3, 0), sub(4, 0), sub(5, 0)];
-  const fin = b[6];
+  const fin = sub(5, 2) - 12;
   const sayAt = (i: number) => fin - 2 - i * 6;
   const body: React.ReactNode[] = [
     <Tx size={38} w={800}>每一步都由它决定</Tx>,
-    <div><Show g={sub(2, 1)}><Tx size={36} w={800}>胡椒瓶多半在</Tx><Tx size={36} color={S.blue}>柜子</Tx></Show><Show g={sub(2, 2)}><Tx size={36} w={800}>或</Tx><Tx size={36} color={S.blue}>台面</Tx></Show><br /><Mo size={23} color={S.greyDk}>Think[First I need to find…]</Mo></div>,
-    <div><Show g={sub(3, 1)}><Tx size={38} w={800}>去 1 号柜子</Tx><br /><Mo size={23} color={S.greyDk}>Go to cabinet 1</Mo></Show></div>,
-    <div><Show g={sub(4, 1)}><Tx size={36} w={800}>柜子上有一个花瓶</Tx><br /><Mo size={23} color={S.greyDk}>…you see a vase 2.</Mo></Show></div>,
+    <div><Tx size={36} w={800}>先想：</Tx><Show g={sub(2, 1)}><Tx size={36} w={800}>胡椒瓶多半在</Tx><Tx size={36} color={S.blue}>柜子</Tx></Show><Show g={sub(2, 2)}><Tx size={36} w={800}>或</Tx><Tx size={36} color={S.blue}>台面</Tx></Show><br /><Tx size={28} w={800} color={S.greyDk}>再决定怎么做</Tx></div>,
+    <div><Tx size={36} w={800}>动手：</Tx><Show g={sub(3, 1)}><Tx size={36} w={800}>去 1 号柜子</Tx></Show><br /><Tx size={28} w={800} color={S.greyDk}>能做的每个动作，都算工具</Tx></div>,
+    <div><Tx size={36} w={800}>反馈：</Tx><Show g={sub(4, 2)}><Tx size={36} w={800}>柜子上有花瓶</Tx></Show><br /><Show g={sub(4, 1)}><Tx size={28} w={800} color={sub(4, 2) >= 30 ? S.tomato : S.greyDk}>{sub(4, 2) >= 30 ? '没有胡椒瓶' : '来自外面的世界'}</Tx></Show></div>,
     <div><Show g={sub(5, 1)}><Tx size={36} w={800}>想 → 做 → 看，每一步</Tx></Show><br /><Show g={sub(5, 2)}><Tx size={30} w={800} color={S.greyDk}>都留在记录里</Tx></Show></div>,
   ];
   return (
@@ -127,8 +127,8 @@ export const Anatomy: React.FC = () => {
         <B x={30} y={20}><Tx size={28} w={800} color="#B9AEDB">文字游戏 · 任务</Tx></B>
         <B x={30} y={64}><Show g={sub(0, 1)}><Tx size={40} color="#fff">找到胡椒瓶，</Tx></Show><Show g={sub(0, 2)}><Tx size={40} color={S.yellow}>放进抽屉</Tx></Show></B>
       </CardP>
-      <Pin x={690} y={540} anim={slap(sub(0, 1), 0, -8)}><Shaker w={74} /></Pin>
-      <Pin x={856} y={538} anim={slap(sub(0, 2), 0, 5)}><Cabinet w={124} drawer={0.5 + 0.5 * Math.sin(f / 14)} c={S.peach} /></Pin>
+      <Pin x={690} y={540} anim={slap(f, 26, -8)}><Shaker w={74} /></Pin>
+      <Pin x={856} y={538} anim={slap(f, 34, 5)}><Cabinet w={124} drawer={0.5 + 0.5 * Math.sin(f / 14)} c={S.peach} /></Pin>
       {ids.map((id, i) => {
         const y = ROW_Y + i * ROW_H;
         const hot = fin >= 0 && sayAt(i) >= 0 ? 1 + 0.035 * Math.max(0, 1 - sayAt(i) / 14) : 1;
@@ -139,7 +139,7 @@ export const Anatomy: React.FC = () => {
               <CardP x={100} y={y} w={860} h={108} r={26} bg="#fff" anim={slap(at[i], 0, i % 2 ? 0.5 : -0.5, 1.2)}>
                 <B x={0} y={0} w={262} h={108} style={{background: PART[id].c, borderRight: `6px solid ${S.ink}`}} />
                 <B x={16} y={17}><Num n={i + 1} s={62} /></B>
-                <B x={96} y={16}><Tx size={56}>{PART[id].t}</Tx></B>
+                {id === 'env' ? <B x={96} y={3}><Tx size={46} style={{display: 'block'}}>环境</Tx><Tx size={25} w={800} style={{display: 'block', marginTop: -2}}>在 Agent 外</Tx></B> : <B x={96} y={16}><Tx size={56}>{PART[id].t}</Tx></B>}
                 <B x={286} y={0} h={96} style={{display: 'flex', alignItems: 'center'}}>{body[i]}</B>
               </CardP>
             </div>
@@ -147,8 +147,8 @@ export const Anatomy: React.FC = () => {
         );
       })}
       <ClawdAt x={866} y={ROW_Y + 54} s={124} anim={slap(at[0], 8, 4)} />
-      <Pin x={884} y={ROW_Y + 3 * ROW_H + 48} anim={slap(sub(4, 1), 4, 5)}><Vase w={68} /></Pin>
-      <Pin x={812} y={ROW_Y + 3 * ROW_H + 56} anim={slap(sub(4, 2), 0, -8)}><CrossI s={60} p={ease(sub(4, 2), 2, 16)} /></Pin>
+      <Pin x={884} y={ROW_Y + 3 * ROW_H + 48} anim={slap(sub(4, 2), 4, 5)}><Vase w={68} /></Pin>
+      <Pin x={812} y={ROW_Y + 3 * ROW_H + 56} anim={slap(sub(4, 2) - 30, 0, -8)}><CrossI s={60} p={ease(sub(4, 2) - 30, 2, 16)} /></Pin>
       <Pin x={884} y={ROW_Y + 2 * ROW_H + 54} anim={slap(sub(3, 1), 4, -3)}><Cabinet w={104} n="1" /></Pin>
       {sub(5, 1) >= 0 && <Pin x={880} y={ROW_Y + 4 * ROW_H + 54} r={10} anim={slap(sub(5, 1), 6, 3)}><div style={{width: 118, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 10, padding: 9, boxSizing: 'border-box'}}>{[0, 1, 2, 3].map((i) => <div key={i} style={{height: 9, marginTop: i ? 7 : 0, borderRadius: 5, width: `${[90, 60, 80, 50][i] * ease(sub(5, 1), 10 + i * 9, 22 + i * 9)}%`, background: [S.sky, S.lilac, S.peach, S.sky][i]}} />)}</div></Pin>}
     </Sheet>
@@ -162,16 +162,30 @@ export const LoopS: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const at = [sub(1, 0), sub(1, 1), sub(1, 2), sub(1, 2) - 20];
-  const place = b[3] < 0 ? 0 : sub(3, 1) >= 0 ? 1 + (Math.floor(sub(3, 1) / 30) % 2) : sub(3, 0) >= 52 ? 2 : sub(3, 0) >= 32 ? 1 : 0;
   const head = b[3] >= 0 ? '换个环境，还是这张图' : b[2] >= 0 ? '什么时候停？' : '一个循环';
+  // the token follows the words of the first line (想，做，看结果，再想), then keeps running
+  const w = sub(0, 1);
+  const turn = w < 0 ? 0 : w < 52 ? interpolate(w, [0, 14, 30, 52], [0, 1 / 3, 2 / 3, 1]) : 1 + (w - 52) / 84;
+  const stop = b[2] >= 0 && b[3] < 0 && sub(2, 1) >= 0;
   return (
     <Sheet id="loop">
       <Head f={b[3] >= 0 ? b[3] : b[2] >= 0 ? b[2] : f} size={82}>{head}</Head>
-      <Ring3 cx={540} cy={740} R={206} p={ease(f, 2, 26)} t={b[2] >= 0 && b[3] < 0 && sub(2, 1) >= 0 ? 0 : f / 84} size={136} labels={['想', '做', '看']} />
-      <Pin x={540} y={748} anim={slap(place ? sub(3, 0) - (place === 2 ? 52 : 32) : f, place ? 0 : 10, 0, 1.2)}>
-        {place === 0 ? <Counter w={196} n="3" /> : place === 1 ? <Win w={214} h={150} title="代码库"><B x={18} y={62}><Mo size={26} color={S.blue}>def add():</Mo></B><B x={18} y={98}><Mo size={26}>  …</Mo></B></Win> : <Win w={214} h={150} title="浏览器" bar={S.sky}><B x={18} y={64} w={160} h={26} style={{background: S.grey, borderRadius: 13}} /><B x={18} y={102} w={110} h={14} style={{background: S.grey, borderRadius: 7}} /></Win>}
-      </Pin>
-      {place === 0 && <Pin x={540} y={672} anim={fade(slap(sub(1, 1), 4, -6), 1 - ease(sub(1, 2), 0, 8))}><Shaker w={64} /></Pin>}
+      <EnvBox x={64} y={690} w={196} h={290} g={f - 8} />
+      <Ring3 cx={560} cy={740} R={206} p={ease(f, 2, 26)} t={stop ? 0 : turn} size={136} labels={['想', '做', '看']} />
+      <ClawdAt x={560} y={752} s={200} anim={slap(f, 6, 0)} hop={b[1] >= 0 && !stop} />
+      <PillP x={162} y={690} size={34} bg={PART.env.c} anim={slap(f, 12, -2)}>环境</PillP>
+      {b[3] < 32 ? (
+        <>
+          <Pin x={162} y={880} anim={slap(f, 14, 0)}><Counter w={158} n="3" /></Pin>
+          <Pin x={162} y={806} anim={fade(slap(sub(1, 1), 4, -6), 1 - ease(sub(1, 2), 0, 8))}><Shaker w={56} /></Pin>
+        </>
+      ) : (
+        <>
+          <Pin x={162} y={788} anim={slap(b[3], 32, -1)}><div style={{width: 158, height: 104, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', textAlign: 'center', paddingTop: 10}}><Tx size={32} style={{display: 'block'}}>代码库</Tx><Mo size={21} color={S.blue}>def add():</Mo></div></Pin>
+          <Pin x={162} y={906} anim={slap(b[3], 52, 1)}><div style={{width: 158, height: 104, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', textAlign: 'center', paddingTop: 10}}><Tx size={32} style={{display: 'block'}}>浏览器</Tx><div style={{width: 112, height: 20, borderRadius: 10, background: S.sky, border: `3px solid ${S.ink}`, boxSizing: 'border-box', margin: '9px auto 0'}} /></div></Pin>
+        </>
+      )}
+      <Flow d="M268 842H300" f={f} w={8} p={ease(f, 20, 28)} />
       {b[2] < 0 && STORY.map((t, i) => (
         <React.Fragment key={t}>
           <Slot x={100 + i * 219} y={1052} w={203} h={176} r={26} f={f - 14 - i * 4} gone={at[i]} />
@@ -193,7 +207,6 @@ export const LoopS: React.FC = () => {
           {(['model', 'think', 'tool', 'env', 'mem'] as const).map((id, i) => <PillP key={id} x={164 + i * 188} y={1130} size={46} bg={PART[id].c} anim={slap(b[3], 6 + i * 6, i % 2 ? 3 : -3)}>{PART[id].t}</PillP>)}
         </>
       )}
-      <ClawdAt x={170} y={560} s={150} anim={slap(f, 14, -6)} hop={b[1] >= 0} />
     </Sheet>
   );
 };

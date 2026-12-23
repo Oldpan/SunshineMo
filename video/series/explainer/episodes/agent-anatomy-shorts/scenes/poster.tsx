@@ -9,6 +9,7 @@ const rot = (r: number) => ({transform: `rotate(${r}deg)`});
 export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w, h, variant = 'A'}) => {
   useFonts();
   const id: SheetId = variant === 'B' ? 'kitchen' : 'loop';
+  const k = h < 1300 ? 0.93 : 1; // 6:7 is as tall as the band: leave air at the edges
   const y = (v: number) => (h - 1260) / 2 + v;
   const cx = 540, cy = y(800), rx = 330, ry = 236;
   const P = [
@@ -20,6 +21,7 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
   return (
     <AbsoluteFill style={{background: SHEETS[id].bg, overflow: 'hidden'}}>
       <SheetPattern id={id} w={w} h={h} />
+      <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: `${w / 2}px ${h / 2}px`}}>
       <Pin x={540} y={y(142)} r={60} anim={rot(-2)}><div style={{background: S.tomato, border: `9px solid ${S.ink}`, borderRadius: 60, padding: '0 56px 34px'}}><Tx size={180} color="#fff">Agent</Tx></div></Pin>
       <Title x={540} y={y(366)} size={136} anim={rot(-1.5)}>由什么组成？</Title>
       <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}} fill="none">
@@ -32,6 +34,7 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
       <Pin x={150} y={y(1064)} o={5}><MuseChar pose="wave" w={190} /></Pin>
       <Pin x={922} y={y(1062)} o={5}><Dot who="alfred" w={176} /></Pin>
       <Pin x={540} y={y(1192)} r={26} anim={rot(-1)}><Tag bg="#fff" size={54}>五个部件 · 一个循环</Tag></Pin>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

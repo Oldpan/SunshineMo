@@ -6,7 +6,7 @@
 // (the person in the mail incident works at Meta, so Muse must not play them).
 import React from 'react';
 import {Clawd, ClawdPose, Dot, DotName, MuseChar} from '../../../shared/mascots';
-import {B, bob, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, Pin, S, SheetDef, Tx} from '../../../shared/stickersheet';
+import {B, bob, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, Pin, PillP, S, SheetDef, slap, Tx} from '../../../shared/stickersheet';
 
 export * from '../../../shared/stickersheet';
 export {Clawd, Dot, MuseChar};
@@ -68,12 +68,12 @@ export const Robot: React.FC<D & {mood?: 'ok' | 'busy' | 'dizzy'; c?: string}> =
   <path d={`M38 112Q20 ${112 + bob(f, 6, 22)} 14 ${126 + bob(f, 6, 22)}M102 112Q120 ${112 - bob(f, 6, 22)} 126 ${126 - bob(f, 6, 22)}`} fill="none" {...L} strokeWidth={8} />
 </>);
 /** Unbranded person, the other half of that pair. */
-export const Person: React.FC<D> = ({w = 170, f = 0}) => box(w, 140, 150, <>
+export const Person: React.FC<D & {alarm?: boolean}> = ({w = 170, f = 0, alarm}) => box(w, 140, 150, <>
   <path d="M16 146Q16 98 70 98Q124 98 124 146Z" fill={S.mint} {...L} />
   <path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.ink} strokeWidth={22} strokeLinecap="round" /><path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.mint} strokeWidth={11} strokeLinecap="round" />
   <circle cx="70" cy="58" r="40" fill={S.peach} {...L} />
   <path d="M30 56Q26 12 70 12Q114 12 110 56Q98 36 78 34Q50 40 30 56Z" fill={S.ink} {...L} />
-  <circle cx="56" cy="62" r="5" fill={S.ink} /><circle cx="84" cy="62" r="5" fill={S.ink} /><path d="M60 78Q70 84 80 78" fill="none" {...L} strokeWidth={5} />
+  <circle cx="56" cy="62" r="5" fill={S.ink} /><circle cx="84" cy="62" r="5" fill={S.ink} />{alarm ? <><ellipse cx="70" cy="81" rx="8" ry="9" fill={S.ink} /><path d="M46 48L62 53M94 48L78 53" fill="none" {...L} strokeWidth={5} /></> : <path d="M60 78Q70 84 80 78" fill="none" {...L} strokeWidth={5} />}
 </>);
 
 // ------------------------------------------------------------------ props
@@ -160,4 +160,12 @@ export const Ring3: React.FC<{cx: number; cy: number; R: number; p: number; t: n
   );
 };
 export const Note: React.FC<{children: React.ReactNode; dark?: boolean; g: number; y?: number}> = ({children, dark, g, y = 1262}) => <Tx size={26} w={700} color={dark ? 'rgba(255,255,255,0.8)' : 'rgba(43,33,64,0.75)'} style={{position: 'absolute', left: 100, top: y, opacity: ease(g, 0, 8)}}>{children}</Tx>;
+/** Red words on a coloured card: the tomato of the kit is too light there. */
+export const DEEP = '#A5150F';
+/** Which of the five difficulties the scene is on. */
+export const Kick: React.FC<{n: number; f: number}> = ({n, f}) => <PillP x={540} y={308} size={32} bg="#fff" anim={slap(f, 2, 1)}>难点 {n}</PillP>;
+/** The environment is always drawn as this dashed box: it is outside the Agent. */
+export const EnvBox: React.FC<{x: number; y: number; w: number; h: number; g: number; children?: React.ReactNode}> = ({x, y, w, h, g, children}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', border: `6px dashed ${S.ink}`, borderRadius: 30, background: 'rgba(255,180,138,0.5)', opacity: ease(g, 0, 8)}}>{children}</div>
+);
 void B; void Mo; void FONT_MONO;

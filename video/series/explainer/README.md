@@ -56,12 +56,15 @@ source env.sh
 | harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
+| agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（CS329Z 第 1 讲，系列第 1 期；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | 待上传 Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
 ## 共用场景套件
 
 `shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
+
+`shared/stickersheet.tsx`：贴纸竖版的“按主题换底纸”层，从 qwen4-local-deploy-shorts 提取，agent-anatomy-shorts 首用。`makeSheets(前缀, 定义)` 一次注册全集的底纸（颜色 + 缓慢漂移的小图案 + 对应主题），另有虚线占位 `Slot`、跟随旁白出现的 `Show`、标题 `Head`（深色底用 `dark`）等零件。配套音效在 `shared/stickersfx.py`，剧集的 `sfx.py` 只写自己的重音表。
 
 `shared/mascots.tsx`：AI 吉祥物客串组件（`Clawd`、`GrokBot`、`Dot`、`MuseChar`、`MuseLogo`），素材在仓库素材库 `video/assets/mascots/`，全部取自官方素材，出处见 `video/assets/README.md`；harness-loop-graph-shorts 首用。用它们演角色时要在画面或旁白里说明不代表各家产品真这么工作。
 

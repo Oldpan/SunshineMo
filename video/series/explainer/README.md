@@ -56,13 +56,17 @@ source env.sh
 | harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
-| qwen4-local-deploy-shorts | （竖屏）Qwen4-35B 本地部署：从没有显卡到 DGX Spark，11 档硬件的速度和体验（贴纸竖版，底色和底纹跟着每镜内容换，带表情的硬件贴纸，约 5 分钟） | 待上传 Drive video_from_opus/Qwen4-35B-A3B 本地部署（竖屏） |
+| qwen4-local-deploy-shorts | （竖屏）Qwen4-35B 本地部署：从没有显卡到 DGX Spark，11 档硬件的速度和体验（贴纸竖版，底色和底纹跟着每镜内容换，带表情的硬件贴纸，约 5 分钟） | Drive video_from_opus/Qwen4-35B-A3B 本地部署（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
 ## 共用场景套件
 
 `shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
+
+- 长片可以按场景分段渲染：同一套编码参数各出一段，再 `ffmpeg -f concat -c copy` 无损拼接，音轨整条单独渲（qwen4-local-deploy-shorts）。切点放在场景开始后 24 帧，让转场完整留在前一段里。复核后只改画面的场景只重渲那一段，不用整片重来；改到场景前 24 帧时，前一段也要重渲。拼完核对总帧数和时间戳间隔。
+- 旁白里的「还没」配音会读成「孩儿没」，改写成「目前没人…」这类说法。
+- 数字、标签用 `sub(拍, 段)` 等旁白念到再出；改了口播，字幕分段会变，这些序号要跟着核一遍。
 
 `shared/mascots.tsx`：AI 吉祥物客串组件（`Clawd`、`GrokBot`、`Dot`、`MuseChar`、`MuseLogo`），素材在仓库素材库 `video/assets/mascots/`，全部取自官方素材，出处见 `video/assets/README.md`；harness-loop-graph-shorts 首用。用它们演角色时要在画面或旁白里说明不代表各家产品真这么工作。
 

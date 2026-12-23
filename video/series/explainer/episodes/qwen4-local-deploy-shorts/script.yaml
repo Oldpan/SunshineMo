@@ -1,5 +1,5 @@
 # Qwen4-35B-A3B 本地部署 · 竖屏版（1080×1920 @ 30fps）
-# 事实唯一来源：source/article.md（逐条对过 Notion 原文）。18 场，对应 Claude Doc 脚本的 26 镜。
+# 事实唯一来源：source/article.md（逐条对过 Notion 原文）。20 场，对应 Claude Doc 脚本的 26 镜。
 # 出处不逐条标，只在结尾说一句「老潘实测和网络实测」；投机解码、量化档是测试条件，画面上保留角标。
 meta:
   title: Qwen4-35B 本地部署：从没有显卡到 DGX Spark，11 档硬件的速度和体验

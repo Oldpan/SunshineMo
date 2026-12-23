@@ -112,7 +112,7 @@ const Experts: React.FC<{n: number; g: number; c: string; hot?: number}> = ({n, 
   <Row gap={8}>{Array.from({length: n}, (_, i) => <div key={i} style={{width: 34, height: 34, borderRadius: 34, boxSizing: 'border-box', border: `4px solid ${S.ink}`, background: i < hot ? S.yellow : c, ...slap(g, 4 + i * 2, 0, 1.6)}} />)}</Row>
 );
 // main weights without the lookup table, GB: UD-IQ2_XS 13.0, UD-IQ3_XXS 17.2, UD-IQ4_XS 20.5
-const NEED = [{t: '2-bit', v: 13, s: '13', c: S.lemon}, {t: '3-bit', v: 17.2, s: '17', c: S.peach}, {t: '4-bit', v: 20.5, s: '20 出头', c: S.sky}];
+const NEED = [{t: '2-bit', q: 'IQ2_XS', v: 13, s: '13', c: S.lemon}, {t: '3-bit', q: 'IQ3_XXS', v: 17.2, s: '17', c: S.peach}, {t: '4-bit', q: 'IQ4_XS', v: 20.5, s: '20 出头', c: S.sky}];
 export const Fit: React.FC = () => {
   const f = useCurrentFrame();
   const b = useBeats();
@@ -130,12 +130,13 @@ export const Fit: React.FC = () => {
         <Slot x={100} y={732} w={860} h={400} f={g - 8} gone={sub(1, 1) - 4}><B x={28} y={16}><Tx size={34} style={{opacity: 0.45}}>主模型多大？</Tx></B></Slot>
         <CardP x={100} y={732} w={860} h={400} bg="#FFF6E3" anim={slap(sub(1, 1), -4, 0.6, 1.25)}>
           <B x={28} y={16}><Tx size={34}>主模型多大，单位 GB</Tx></B>
+          <B x={420} y={22} w={400} style={{textAlign: 'right'}}><Tx size={26} w={800} color={S.greyDk}>不算查找表</Tx></B>
           {NEED.map((d, i) => {
             const p = ease(sub(1, i + 1), 6, 22);
             const w = d.v * 21 * p;
             return (
               <React.Fragment key={d.t}>
-                <B x={28} y={86 + i * 98} style={{opacity: ease(sub(1, i + 1), 0, 6)}}><Mo size={46}>{d.t}</Mo></B>
+                <B x={28} y={72 + i * 98} style={{opacity: ease(sub(1, i + 1), 0, 6)}}><Mo size={46} style={{display: 'block'}}>{d.t}</Mo><Tx size={23} w={800} color={S.greyDk} style={{display: 'block', marginTop: 2}}>{d.q}</Tx></B>
                 {p > 0 && <div style={{position: 'absolute', left: 184, top: 76 + i * 98, width: w, height: 74, boxSizing: 'border-box', border: `5px solid ${S.ink}`, borderRadius: 16, background: d.c, overflow: 'hidden'}}><B x={18} y={2}><Mo size={52}>{d.s.split(' ')[0]}</Mo><Tx size={32} style={{marginLeft: 8}}>{d.s.split(' ')[1]}</Tx></B></div>}
                 {add >= 0 && <div style={{position: 'absolute', left: 184 + w - 5, top: 76 + i * 98, width: 168 * ease(add, i * 3, 12 + i * 3), height: 74, boxSizing: 'border-box', border: `5px dashed ${S.ink}`, borderRadius: 16, background: 'rgba(255,255,255,0.7)', overflow: 'hidden'}}><Center w={158} h={64}><Tx size={30}>+ 几 GB</Tx></Center></div>}
               </React.Fragment>
@@ -143,7 +144,7 @@ export const Fit: React.FC = () => {
           })}
         </CardP>
         <TagP x={540} y={1184} size={52} bg={S.green} anim={slap(add, 16, -1.5)}>加起来够，就能跑</TagP>
-        <PillP x={762} y={1266} size={24}>不算查找表 · Mac 只看统一内存</PillP>
+        <PillP x={704} y={1266} size={24}>不够要从硬盘读，会很慢 · Mac 只看统一内存</PillP>
       </Sheet>
     );
   }
@@ -183,7 +184,7 @@ export const Choose: React.FC = () => {
     {a: '内存 32GB', c: '没独显，或 8–16GB 显卡', bg: S.mint, bit: '3、4-bit', g: b[1], gc: sub(1, 2), gb: sub(1, 1), I: <Laptop w={100} mood="happy" f={f + 9} />,
       r: <><Tx size={30}>没独显 </Tx><Mo size={44}>20+</Mo><At g={sub(1, 3)}><Tx size={30} style={{marginLeft: 16}}>有卡 </Tx></At><At g={sub(1, 4)}><Mo size={44}>30+</Mo></At></>, gr: sub(1, 2) - 20, tag: '日常够用', gt: sub(1, 4) - 10},
     {a: '24GB 显卡', c: '或 32GB 以上的 Mac', bg: S.sky, bit: '4-bit', g: b[2], gc: sub(2, 1), gb: sub(2, 2), I: <Gpu w={134} mood="cool" f={f} />,
-      r: <Tx size={38}>专家全放得下</Tx>, gr: sub(2, 2) - 30, tag: '最省心', gt: sub(2, 2) - 62},
+      r: <Row gap={10}><Pill size={26}>IQ4_XS</Pill><Tx size={34}>专家全放得下</Tx></Row>, gr: sub(2, 2) - 30, tag: '最省心', gt: sub(2, 2) - 62},
   ];
   return (
     <Sheet id="ask">
@@ -205,7 +206,7 @@ export const Choose: React.FC = () => {
           </React.Fragment>
         );
       })}
-      <PillP x={816} y={1264} size={24}>数字是 tok/s，按实测归纳</PillP>
+      {b[1] < 0 ? <PillP x={906} y={1264} size={24}>tok/s</PillP> : <PillP x={716} y={1264} size={24} anim={slap(sub(1, 2), 0, 0)}>tok/s · 没独显那组是 780M 核显，开投机</PillP>}
     </Sheet>
   );
 };

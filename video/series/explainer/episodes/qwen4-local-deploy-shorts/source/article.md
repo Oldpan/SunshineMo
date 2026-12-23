@@ -87,7 +87,7 @@
 **三种配置**（归纳；每一条后面是支撑它的实测）：
 1. 内存 16GB，没显卡或显卡不超过 6GB：2-bit，8–30 tok/s。8 核 Xeon + 16GB 8.3；RTX 2060 6GB + 16GB 约 30（8K 上下文）。都没开投机。
 2. 内存 32GB：3-bit 或 4-bit。
-   - 没独显：Ryzen 7 7840HS + 780M 核显，32GB 内存，UD-IQ4_XS，输入 204K–580K 时 28–23.6 tok/s（投机）。https://app.notion.com/p/43f1081a28be81ec98a0ccc426585ed1
+   - 没独显的笔记本：联想 IdeaPad Pro 5，Ryzen 7 7840HS + 780M 核显，32GB 内存，UD-IQ4_XS，输入 204K–580K 时 28–23.6 tok/s（投机）。https://app.notion.com/p/43f1081a28be81ec98a0ccc426585ed1
    - 8–16GB 显卡，30 起步：单张 RTX 5070 8GB 3-bit 37；Arc Pro B50 16GB 4-bit 30.2；RTX 3060 12GB + 32GB 内存 4-bit 写代码 105（投机）。前两台的内存分别是 64GB 和 176GB，「32GB 内存够用」按主模型体积推算，32GB 内存实测的是 3060 那台。
 3. 24GB 显卡，或 32GB 以上的 Mac：4-bit，专家全放得下。RTX 4090 UD-IQ4_XS 专家驻留 GPU，126.1 tok/s（投机）；M1 Max 32GB 40 层全交给 GPU，38.1 tok/s，是专家放 CPU 时（10.7）的 3.6 倍。
 

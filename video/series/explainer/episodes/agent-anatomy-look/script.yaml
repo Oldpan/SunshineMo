@@ -1,0 +1,57 @@
+meta:
+  title: look
+  topic: look
+  source: x
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+scenes:
+  - id: loop_sticker
+    theme: sticker
+    beats: ["想一步，做一步，看看结果，再想下一步。"]
+    hold: 2
+  - id: trace_sticker
+    theme: stickerdark
+    beats: ["环境给出反馈：柜子上有一个花瓶。"]
+    hold: 2
+  - id: data_sticker
+    theme: sticker
+    beats: ["只推理的方法，56% 的错误来自幻觉。"]
+    hold: 2
+  - id: loop_blueprint
+    theme: blueprint
+    beats: ["想一步，做一步，看看结果，再想下一步。"]
+    hold: 2
+  - id: trace_blueprint
+    theme: blueprint
+    beats: ["环境给出反馈：柜子上有一个花瓶。"]
+    hold: 2
+  - id: data_blueprint
+    theme: blueprint
+    beats: ["只推理的方法，56% 的错误来自幻觉。"]
+    hold: 2
+  - id: loop_keynote
+    theme: keynote
+    beats: ["想一步，做一步，看看结果，再想下一步。"]
+    hold: 2
+  - id: trace_keynote
+    theme: keynote
+    beats: ["环境给出反馈：柜子上有一个花瓶。"]
+    hold: 2
+  - id: data_keynote
+    theme: keynote
+    beats: ["只推理的方法，56% 的错误来自幻觉。"]
+    hold: 2
+  - id: loop_pop
+    theme: pop
+    beats: ["想一步，做一步，看看结果，再想下一步。"]
+    hold: 2
+  - id: trace_pop
+    theme: pop
+    beats: ["环境给出反馈：柜子上有一个花瓶。"]
+    hold: 2
+  - id: data_pop
+    theme: pop
+    beats: ["只推理的方法，56% 的错误来自幻觉。"]
+    hold: 2

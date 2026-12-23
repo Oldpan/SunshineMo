@@ -26,7 +26,7 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
         <ellipse cx={cx} cy={cy} rx={rx} ry={ry} stroke="#fff" strokeWidth={40} /><ellipse cx={cx} cy={cy} rx={rx} ry={ry} stroke={S.ink} strokeWidth={20} />
         {[[1, -1, 32], [1, 1, 148], [-1, 1, 212], [-1, -1, 328]].map(([a, b, r]) => <path key={r} d="M-34 -28L26 0L-34 28Z" fill={S.ink} stroke="#fff" strokeWidth={7} strokeLinejoin="round" transform={`translate(${cx + a * rx * 0.72} ${cy + b * ry * 0.7}) rotate(${r})`} />)}
       </svg>
-      <Pin x={cx} y={cy - 36} o={6}><Clawd size={300} pose={{eyes: 'open'}} /></Pin>
+      <Pin x={cx} y={cy - 36} o={6}><Clawd size={300} blink={false} /></Pin>
       <Pin x={cx} y={cy + 98} r={24} anim={rot(-2)}><Tag bg={PART.model.c} size={56}>模型</Tag></Pin>
       {P.map((p) => <Pin key={p.t} x={p.x} y={p.y} r={26} anim={rot(p.r)}><Tag bg={p.c} size={82}>{p.t}</Tag></Pin>)}
       <Pin x={150} y={y(1064)} o={5}><MuseChar pose="wave" w={190} /></Pin>

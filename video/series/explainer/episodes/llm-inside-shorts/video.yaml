@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）
+  url: https://drive.google.com/drive/folders/1C636KyZducNz16RpJMn8S-60vr3mQuJM
+  files:
+  - {name: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）.mp4, id: 1NYsJPwUiLzj1bN58PyhHeKBCDAdAIAIG, bytes: 186620808}
+  - {name: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_9x16.png, id: 1e89_kgF20kZah5thF2OzrU8iWYMzfPKS, bytes: 538413}
+  - {name: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_3x4.png, id: 1683SjwVBxNVqoaZujcCAoJ0hvxxdxzcJ, bytes: 512124}
+  - {name: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_6x7.png, id: 1-jKIdsXt42Exku7LizxXexMYOHxS9IMi, bytes: 472538}
+  - {name: 介绍和文案.md, id: 1lmZPRYnWb5eyRil2GXllCKub41U4H-kF, bytes: 2710}

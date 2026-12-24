@@ -11,3 +11,11 @@ deliver:
   - {from: out/封面_3x4.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:  # the mp4 (195770023 bytes) is still to be uploaded: the connector takes about 7 MB a file, gdrive_upload.py needs a refresh token
+  folder: video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+  url: https://drive.google.com/drive/folders/1ogwVHI2xaSCtc2lEs5sx_3tqYIEUd7Av
+  files:
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_9x16.png, id: 14qbnMweOobS0sPlzyVuRw4g2s37V5ISJ, bytes: 560753}
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_3x4.png, id: 1gpsrOlQ4ycLa4MywbDG_6MwJyqPcNz07, bytes: 530608}
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_6x7.png, id: 11jRDBQtS_tsDvzOlP0lNoTaP9Wp4VwGa, bytes: 484484}
+  - {name: 介绍和文案.md, id: 1p3iPfIFo4hQJ-JROgQcqQn0Sqft7X6_L, bytes: 2794}

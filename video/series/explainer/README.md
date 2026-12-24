@@ -56,7 +56,7 @@ source env.sh
 | harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
-| agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（CS329Z 第 1 讲，系列第 1 期；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
+| agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（「从零搭 Agent」系列第 1 集，CS329Z 第 1 讲；标题写“从零搭 Agent 01｜…”，封面左上角贴“第 1 集”，后面各集照此编号；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 

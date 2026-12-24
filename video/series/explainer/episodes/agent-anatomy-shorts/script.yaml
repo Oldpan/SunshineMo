@@ -70,7 +70,7 @@ meta:
     - {at: "memory:84", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "memory:186", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "memory:348", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "memory:353", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "memory:404", sound: build/sfx/tick1.wav, db: -24}
     - {at: "kinds:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "kinds:52", sound: build/sfx/wood_a.wav, db: -23}
     - {at: "kinds:64", sound: build/sfx/wood_b.wav, db: -23}
@@ -87,7 +87,7 @@ meta:
     - {at: "lost:492", sound: build/sfx/ding.wav, db: -23}
     - {at: "tools:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "tools:163", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "tools:265", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "tools:267", sound: build/sfx/tick3.wav, db: -23}
     - {at: "call:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "call:92", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "call:237", sound: build/sfx/slap_a.wav, db: -24}
@@ -102,7 +102,7 @@ meta:
     - {at: "workflow:327", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "workflow:454", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "workflow:555", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "workflow:716", sound: build/sfx/thud.wav, db: -20}
+    - {at: "workflow:690", sound: build/sfx/thud.wav, db: -20}
     - {at: "workflow:773", sound: build/sfx/slap_b.wav, db: -24}
     - {at: "hard:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "hard:136", sound: build/sfx/slap_a.wav, db: -24}
@@ -254,8 +254,9 @@ scenes:
     theme: a_wrench
     data: {join: both}
     beats:
-      - 接下来是工具。光靠模型，它不知道今天的事，算术也可能出错。
-      - 可模型自己不执行任何东西，它只写一张请求单，动手的是外面的程序。
+      - text: 接下来是工具。光靠模型 它不知道今天的事，算术也可能出错。
+        say: 接下来是工具。光靠模型，它不知道今天的事，算术也可能出错。
+      - 可模型自己不执行任何东西，它只写一张请求单，动手的是另一段程序。
 
   - id: call
     theme: a_code
@@ -277,7 +278,8 @@ scenes:
       - 由模型决定，才是 Agent。
       - 同样修 bug，打开哪个文件、运行什么、什么时候结束，都由它选。
       - 工作流并不弱，比如编程竞赛里的 AlphaCode 2。
-      - 步骤是固定的：每道题最多生成一百万份代码，再筛选打分。自家估算，超过了 85% 的参赛者。
+      - text: 步骤是固定的：每道题最多生成一百万份代码，再筛选打分。自家估算 超过了 85% 的参赛者。
+        say: 步骤是固定的：每道题最多生成一百万份代码，再筛选打分。自家估算，超过了 85% 的参赛者。
       - Agent 更灵活，可选得对不对，也更依赖模型。
 
   - id: hard
@@ -286,7 +288,8 @@ scenes:
     beats:
       - 最后说难点。Agent 要连着走很多步，错误会越积越多。
       - 假设每步成功率 95%，中间又没法纠错，连走 20 步，全部做对的概率只剩大约 36%。
-      - 能力强也不等于可靠：这次做对，下次未必。
+      - text: 能力强也不等于可靠：这次做对 下次未必。
+        say: 能力强也不等于可靠：这次做对，下次未必。
       - 普林斯顿的评测里，准确率一路上涨，可靠性只涨了一点点。
 
   - id: trap

@@ -25,7 +25,7 @@ export const Memory: React.FC = () => {
       <Head f={end >= 0 ? end : b[2] >= 0 ? b[2] : b[1] >= 0 ? b[1] : f} size={80}>{end >= 0 ? '另外存一份' : b[2] >= 0 ? '窗口再大，也装不下' : b[1] >= 0 ? '上下文窗口有上限' : '教训，存在哪儿？'}</Head>
       <Slot x={100} y={478} w={600} h={600} r={26} f={f} gone={b[1]} />
       <Pin x={400} y={778} r={26} anim={slap(b[1], 0, -0.6, 1.15)}>
-        <Win w={600} h={600} title={sub(1, 1) >= 0 ? '上下文窗口' : '模型一次能读的内容'}>
+        <Win w={600} h={600} title={sub(1, 1) >= 0 ? '上下文窗口：眼前的记忆' : '模型一次能读的内容'}>
           <div style={{position: 'absolute', left: 0, right: 0, top: 50, bottom: 0, overflow: 'hidden'}}>
             {Array.from({length: 10}, (_, k) => {
               const i = Math.floor(over) + k;
@@ -66,8 +66,8 @@ export const Memory: React.FC = () => {
       </>}
       {[['情景', S.sky], ['语义', S.lemon], ['程序性', S.mint]].map(([t, c], i) => (
         <React.Fragment key={t}>
-          <Slot x={100 + i * 292} y={1112} w={276} h={124} r={26} f={f - 14 - i * 4} gone={end - 22 - i * 9} />
-          <CardP x={100 + i * 292} y={1112} w={276} h={124} r={26} bg={c} anim={slap(end - 22 - i * 9, 0, i % 2 ? 2 : -2, 1.4)}>
+          <Slot x={100 + i * 292} y={1112} w={276} h={124} r={26} f={f - 14 - i * 4} gone={sub(3, 1) - i * 6} />
+          <CardP x={100 + i * 292} y={1112} w={276} h={124} r={26} bg={c} anim={slap(sub(3, 1) - i * 6, 0, i % 2 ? 2 : -2, 1.4)}>
             <B x={0} y={14} w={264} style={{textAlign: 'center'}}><Tx size={46}>{t}</Tx></B>
             <div style={{position: 'absolute', left: 92, top: 86, width: 80, height: 14, borderRadius: 7, background: S.ink}} />
           </CardP>
@@ -91,7 +91,7 @@ export const Kinds: React.FC = () => {
   const M = [{t: '新不新', g: sub(3, 1), v: 0.9, c: S.sky}, {t: '重不重要', g: sub(3, 1) - 22, v: 0.62, c: S.peach}, {t: '相不相关', g: sub(3, 2), v: 0.8, c: S.lilac}];
   return (
     <Sheet id="shelf" foot="例子出自 CS329Z 第 1 讲讲义第 47–49 页；时间、分数和代码是示意">
-      <Head f={b[3] >= 0 ? b[3] : f} size={82}>{b[3] >= 0 ? '用的时候，再挑回来' : '记忆分三种'}</Head>
+      <Head f={b[3] >= 0 ? b[3] : f} size={82}>{b[3] >= 0 ? '用的时候，再挑回来' : '长期记忆分三种'}</Head>
       {R.map((r, i) => (
         <React.Fragment key={r.t}>
           <Slot x={100} y={r.y} w={860} h={172} r={32} f={f - i * 5} gone={r.g} />
@@ -198,7 +198,7 @@ export const Tools: React.FC = () => {
       <Slot x={100} y={830} w={860} h={402} r={36} f={f - 10} gone={b[1]} />
       <CardP x={100} y={830} w={860} h={402} r={36} bg={S.lilac} anim={slap(b[1], 0, 0.6, 1.2)}>
         <B x={36} y={24}><Tx size={36}>模型</Tx></B>
-        <B x={610} y={24} w={210} style={{textAlign: 'right', opacity: ease(sub(1, 2), 0, 8)}}><Tx size={36}>外面的程序</Tx></B>
+        <B x={610} y={24} w={210} style={{textAlign: 'right', opacity: ease(sub(1, 2), 0, 8)}}><Tx size={36}>执行的程序</Tx></B>
       </CardP>
       <ClawdAt x={234} y={1010} s={190} anim={slap(b[1], 6, 2)} />
       {b[1] >= 0 && sub(1, 1) < 0 && <Pin x={556} y={1010} anim={slap(b[1], 14, -2)}><Bubble size={40} tail="l">我自己动不了手</Bubble></Pin>}
@@ -207,7 +207,7 @@ export const Tools: React.FC = () => {
         <div style={{width: 232, background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 14, padding: '12px 18px 16px', boxSizing: 'border-box'}}><Tx size={34} color={S.tomato} style={{display: 'block'}}>请求单</Tx><Tx size={27} w={800} style={{display: 'block', marginTop: 6}}>用什么工具</Tx><Tx size={27} w={800} style={{display: 'block'}}>参数是什么</Tx></div>
       </Pin>
       <DotAt who="felipe" x={832} y={1012} w={176} f={f} anim={slap(sub(1, 2), 0, 5)} />
-      <TagP x={530} y={1184} size={38} bg="#fff" anim={slap(sub(1, 2), 16, -1)}>真正动手的是它 →</TagP>
+      <TagP x={734} y={1184} size={38} bg="#fff" anim={slap(sub(1, 2), 16, -1)}>真正动手的是它 ↑</TagP>
     </Sheet>
   );
 };

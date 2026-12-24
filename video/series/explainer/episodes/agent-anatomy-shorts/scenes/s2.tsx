@@ -110,15 +110,16 @@ export const RemoteS: React.FC = () => {
       )}
       <CardP x={100} y={944} w={860} h={298} r={28} bg="#fff" anim={slap(b[6], 0, 0.5, 1.2)}>
         <B x={24} y={14}><Show g={b[6] - 8}><Row gap={12}><Pill bg={S.sky} size={27}>想</Pill><Tx size={30}>先查它控制的是哪个程序</Tx></Row></Show></B>
-        <B x={24} y={70}><Step g={sub(6, 1)} q="Apple Remote" a={<Show g={sub(6, 2)}>Front Row</Show>} ok /></B>
-        <B x={24} y={126}><Step g={b[7]} q="Front Row" a={<Show g={b[7] - 34}>没找到</Show>} /></B>
-        <B x={424} y={126}><Show g={sub(7, 1)}><Row gap={12}><Pill bg={S.sky} size={27}>想</Pill><Tx size={30}>换个关键词</Tx></Row></Show></B>
-        <B x={24} y={182}><Step g={sub(7, 1) - 14} q="Front Row (software)" a={<Show g={sub(7, 1) - 36}>查到了</Show>} ok /></B>
-        <B x={24} y={238}><Show g={b[8]}><Row gap={12}><Pill bg={S.mint} size={27}>答</Pill><Tx size={36}>键盘上的功能键</Tx></Row></Show></B>
+        <B x={520} y={14}><Pill bg={S.mint} size={32}>边想边查</Pill></B>
+        <B x={24} y={66}><Step g={sub(6, 1)} q="Apple Remote" a={<Show g={sub(6, 2)}>Front Row</Show>} ok /></B>
+        <B x={24} y={118}><Step g={b[7]} q="Front Row" a={<Show g={b[7] - 34}>没找到</Show>} /></B>
+        <B x={424} y={118}><Show g={sub(7, 1)}><Row gap={12}><Pill bg={S.sky} size={27}>想</Pill><Tx size={30}>换个关键词</Tx></Row></Show></B>
+        <B x={24} y={170}><Step g={sub(7, 1) - 14} q="Front Row (software)" a={<Show g={sub(7, 1) - 36}>查到了</Show>} ok /></B>
+        <B x={24} y={222}><Show g={b[8]}><Row gap={12}><Pill bg={S.mint} size={27}>答</Pill><Tx size={36}>键盘上的功能键</Tx></Row></Show></B>
       </CardP>
       <Pin x={876} y={1030 + bob(f, 5, 34)} anim={slap(sub(6, 1), 4, 8)}><Magnifier s={104} /></Pin>
-      <Pin x={756} y={1204} anim={slap(b[8], 24, -3)}><Keyboard w={150} hot /></Pin>
-      <Pin x={896} y={1200} anim={slap(b[8], 34, 4)}><TickI s={72} p={ease(b[8], 36, 50)} /></Pin>
+      <Pin x={760} y={1188} anim={slap(b[8], 24, -3)}><Keyboard w={136} hot /></Pin>
+      <Pin x={896} y={1190} anim={slap(b[8], 34, 4)}><TickI s={72} p={ease(b[8], 36, 50)} /></Pin>
     </Sheet>
   );
 };
@@ -130,12 +131,18 @@ const PAIR = [
 ];
 const EBar: React.FC<{x: number; y: number; v: number; g: number; t: string; c: string; hot?: boolean; on?: boolean}> = ({x, y, v, g, t, c, hot, on}) => {
   const p = ease(g, 0, 22);
-  if (g < 0) return <B x={x} y={y + 5} style={{opacity: on ? 1 : 0.4}}><Pill bg={c} size={27}>{t}</Pill></B>;
+  if (g < 0) return ( // the empty track says a number is coming
+    <div style={{position: 'absolute', inset: 0, opacity: on ? 1 : 0.45}}>
+      <B x={x} y={y + 3}><Pill bg={c} size={30}>{t}</Pill></B>
+      <div style={{position: 'absolute', left: x + 178, top: y, width: 448, height: 58, background: '#EEF0F6', border: `4px dashed ${S.grey}`, borderRadius: 12, boxSizing: 'border-box'}} />
+      <B x={x + 196} y={y + 1}><Mo size={46} color={S.greyDk}>?%</Mo></B>
+    </div>
+  );
   return (
     <>
-      <B x={x} y={y + 5}><Pill bg={c} size={27}>{t}</Pill></B>
-      <div style={{position: 'absolute', left: x + 170, top: y, width: Math.max(8, v * 8 * p), height: 58, background: c, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} />
-      <B x={x + 186 + Math.max(8, v * 8 * p)} y={y - 2}><Mo size={56} color={hot ? S.tomato : S.ink}>{Math.round(v * p)}%</Mo></B>
+      <B x={x} y={y + 3}><Pill bg={c} size={30}>{t}</Pill></B>
+      <div style={{position: 'absolute', left: x + 178, top: y, width: Math.max(8, v * 8 * p), height: 58, background: c, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} />
+      <B x={x + 194 + Math.max(8, v * 8 * p)} y={y - 2}><Mo size={56} color={hot ? S.tomato : S.ink}>{Math.round(v * p)}%</Mo></B>
     </>
   );
 };
@@ -152,32 +159,36 @@ export const Errors: React.FC = () => {
   return (
     <Sheet id="dark">
       <Head f={end >= 0 ? end : f} size={80} dark>{end >= 0 ? '循环的好处和代价' : '答错的题，错在哪里？'}</Head>
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - 0.55 * ease(b[4], 0, 10) * (1 - ease(end, 0, 8))}}>
       <CardP x={100} y={470} w={860} h={236} r={34} anim={slap(f, 6, -0.6, 1.2)}>
+        <B x={586} y={22}><Tx size={28} w={800} color={S.greyDk}>占答错题的比例</Tx></B>
         <B x={28} y={16}><Tx size={42}>幻觉</Tx><Show g={sub(1, 2)}><Tx size={30} w={800} color={S.greyDk}>　编造事实</Tx></Show></B>
         <EBar x={28} y={84} v={56} g={sub(1, 1)} {...PAIR[0]} hot on />
         <EBar x={28} y={154} v={0} g={sub(2, 1)} {...PAIR[1]} on={b[2] >= 0 || b[1] < 0} />
       </CardP>
       <CardP x={100} y={728} w={860} h={236} r={34} anim={slap(f, 12, 0.6, 1.2)}>
         <B x={28} y={16}><Tx size={42}>推理出错</Tx></B>
+        <B x={446} y={22}><Tx size={28} w={800} color={S.greyDk}>占答错题的比例</Tx></B>
         <EBar x={28} y={84} v={16} g={sub(3, 1)} {...PAIR[0]} />
         <EBar x={28} y={154} v={47} g={sub(3, 0) - 56} {...PAIR[1]} hot />
       </CardP>
       <DotAt who="alfred" x={880} y={792} w={136} f={f} anim={slap(f, 16, 6)} />
-      <Slot x={100} y={986} w={860} h={256} r={34} f={f - 14} gone={b[4]} dark><B x={26} y={20}><Tx size={28} w={700} color="rgba(255,255,255,0.85)">百分比：在各自答错的题里占多少</Tx><br /><Tx size={28} w={700} color="rgba(255,255,255,0.85)">其余：没搜到有用资料，或答案没对上标准写法</Tx></B></Slot>
+      </div>
+      <Slot x={100} y={986} w={860} h={256} r={34} f={f - 14} gone={b[4]} dark><B x={26} y={20}><Tx size={28} w={700} color="rgba(255,255,255,0.85)">其余答错的题：</Tx><br /><Tx size={28} w={700} color="rgba(255,255,255,0.85)">没搜到有用资料，或答案没对上标准写法</Tx></B></Slot>
       <CardP x={100} y={986} w={860} h={256} r={34} anim={fade(slap(b[4], 0, -0.5, 1.2), 1 - ease(end, 0, 10))}>
-        <B x={28} y={14}><Tx size={36}>总分</Tx><Tx size={28} w={800} color={S.greyDk}>　这套题（HotpotQA）答对了百分之几</Tx></B>
+        <B x={28} y={14}><Tx size={36}>总分</Tx><Tx size={28} w={800} color={S.greyDk}>　整套题（HotpotQA）答对的比例</Tx></B>
         {S3.map((d, i) => {
           const p = ease(d.g, i === 0 ? 10 : 0, i === 0 ? 26 : 16);
           return (
             <React.Fragment key={d.t}>
               <B x={28 + i * 272} y={84}><Tx size={30}>{d.t}</Tx></B>
-              <B x={28 + i * 272} y={122} style={{opacity: clamp01(p * 3)}}><Mo size={62} color={i === 2 ? S.tomato : S.ink}>{(d.v * p).toFixed(1)}</Mo></B>
+              <B x={28 + i * 272} y={122} style={{opacity: clamp01(p * 3)}}><Mo size={56} color={i === 2 ? S.tomato : S.ink}>{(d.v * p).toFixed(1)}%</Mo></B>
               <div style={{position: 'absolute', left: 28 + i * 272, top: 194, width: d.v * 6.6 * p, height: 28, borderRadius: 9, background: d.c, border: `4px solid ${S.ink}`, boxSizing: 'border-box', opacity: clamp01(p * 3)}} />
             </React.Fragment>
           );
         })}
       </CardP>
-      <Note g={end >= 0 ? end : b[4]} dark>{end >= 0 ? '百分比：在各自答错的题里占多少' : '结合 = ReAct + 多次推理投票；只比论文里的提示方法'}</Note>
+      <Note g={end >= 0 ? end : b[4]} dark>{end >= 0 ? '数字出自 ReAct 论文表 1、表 2' : '结合 = ReAct + 多次推理投票；只比论文里的提示方法'}</Note>
       {end >= 0 && (
         <>
           <TagP x={530} y={1056} size={56} bg={S.mint} anim={slap(end, 10, -1.5, 1.7)}>用新信息减少瞎编</TagP>

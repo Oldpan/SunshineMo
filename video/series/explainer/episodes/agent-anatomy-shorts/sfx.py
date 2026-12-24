@@ -18,7 +18,7 @@ EXTRA = [
     ("remote", 3, 0, 54, "wood_a", -21), ("remote", 4, 2, 4, "wood_a", -21), ("remote", 7, 0, 36, "wood_b", -23), ("remote", 8, 0, 36, "ding", -22),
     ("errors", 1, 1, 4, "thud", -21), ("errors", 2, 1, 4, "ding", -23), ("errors", 5, 0, 12, "tick3", -23),
     ("reflect", 1, 1, 4, "wood_a", -21), ("reflect", 1, 2, 28, "ding", -23),
-    ("memory", 3, 0, 10, "tick1", -24),
+    ("memory", 3, 1, 2, "tick1", -24),
     ("kinds", 0, 1, 2, "wood_a", -23), ("kinds", 0, 1, 14, "wood_b", -23), ("kinds", 0, 1, 26, "wood_c", -23),
     ("lost", 1, 2, 22, "thud", -19), ("lost", 2, 1, 3, "wood_a", -20), ("lost", 3, 1, 6, "ding", -23),
     ("tools", 1, 2, 4, "tick3", -23),

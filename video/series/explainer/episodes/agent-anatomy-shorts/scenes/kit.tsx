@@ -168,4 +168,16 @@ export const Kick: React.FC<{n: number; f: number}> = ({n, f}) => <PillP x={540}
 export const EnvBox: React.FC<{x: number; y: number; w: number; h: number; g: number; children?: React.ReactNode}> = ({x, y, w, h, g, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', border: `6px dashed ${S.ink}`, borderRadius: 30, background: 'rgba(255,180,138,0.5)', opacity: ease(g, 0, 8)}}>{children}</div>
 );
+/** 做 → 环境 → 看: the acting half goes out to the environment, the feedback half comes back. (ax, ay) is under 做, ex/ey under
+ * the environment box, (bx, by) its right edge and lx the left edge of 看. */
+export const EnvLink: React.FC<{ax: number; ay: number; ex: number; ey: number; dip: number; bx: number; by: number; lx: number; f: number; g: number}> = ({ax, ay, ex, ey, dip, bx, by, lx, f, g}) => {
+  const tip = (x: number, y: number, r: number) => <path d="M-15 -14L13 0L-15 14Z" fill={S.tomato} stroke="#fff" strokeWidth={4} strokeLinejoin="round" transform={`translate(${x} ${y}) rotate(${r})`} />;
+  return (
+    <>
+      <Flow d={`M${ax} ${ay}C${ax} ${dip} ${ex} ${dip} ${ex} ${ey + 16}`} f={f} w={8} p={ease(g, 0, 10)} />
+      <Flow d={`M${bx + 4} ${by}H${lx - 14}`} f={f} w={8} p={ease(g, 4, 12)} />
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: ease(g, 6, 12)}}>{tip(ex, ey + 10, -90)}{tip(lx - 10, by, 0)}</svg>
+    </>
+  );
+};
 void B; void Mo; void FONT_MONO;

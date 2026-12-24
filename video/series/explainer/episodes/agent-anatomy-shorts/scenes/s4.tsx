@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {
-  B, bob, Brain, Bubble, CardP, ClawdAt, clamp01, Confetti, CrossI, Cursor, DEEP, DotAt, ease, Envelope, EnvBox, Kick, fade, Flag, Flow, Head, lerp, Mo, MuseAt, Note, Num, PART, Pill, PillP, Pin, Pow, Ring3, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Win,
+  B, bob, Brain, Bubble, CardP, ClawdAt, clamp01, Confetti, CrossI, Cursor, DEEP, DotAt, ease, Envelope, EnvBox, EnvLink, Kick, fade, Flag, Flow, Head, lerp, Mo, MuseAt, Note, Num, PART, Pill, PillP, Pin, Pow, Ring3, Robot, Row, S, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Win,
 } from './kit';
 
 // ------------------------------------------------------------------ workflow
@@ -76,6 +76,7 @@ export const Hard: React.FC = () => {
   const k = Math.min(20, Math.max(0, (sub(1, 1) - 6) / 2.4));
   const kk = Math.min(20, Math.max(0, sub(1, 1) >= 0 ? k : ease(b[1], 0, 10)));
   const RES = [1, 1, 0, 1, 0, 1];
+  const walk = (t: number) => lerp(180, 860, clamp01((t - 8) / (f - b[1] - 8))); // one trip across the card; the crosses pop up behind it
   const up = ease(sub(3, 1), 0, 30);
   const rel = ease(sub(3, 2), 0, 30);
   return (
@@ -91,10 +92,10 @@ export const Hard: React.FC = () => {
           return <div key={i} style={{position: 'absolute', left: 30 + i * 39.6, bottom: 24, width: 31, height: b[1] < 0 ? 12 : lerp(12, h, on), background: i === 19 && on >= 1 ? S.tomato : S.sky, border: `4px solid ${S.ink}`, borderRadius: 8, boxSizing: 'border-box', opacity: b[1] < 0 ? 0.35 : 1}} />;
         })}
       </CardP>
-      {b[1] < 0 && <ClawdAt x={lerp(170, 850, (f % 100) / 100)} y={744 - Math.abs(Math.sin(f / 7)) * 22} s={150} anim={slap(f, 8, 0)} />}
-      {b[1] < 0 && [0, 1, 2, 3].map((i) => <Pin key={i} x={300 + i * 170} y={636 - i * 14} anim={slap(sub(0, 2), i * 8, i % 2 ? 7 : -7)}><CrossI s={54 + i * 14} /></Pin>)}
-      <TagP x={776} y={620} size={62} bg={S.tomato} color="#fff" anim={slap(sub(1, 2), 14, 3, 1.8)}>只剩约 36%</TagP>
-      <Pow x={776} y={620} f={sub(1, 2) - 17} r0={210} r1={310} color="#fff" />
+      {b[1] < 0 && <ClawdAt x={walk(f)} y={744 - Math.abs(Math.sin(f / 7)) * 22} s={150} anim={slap(f, 8, 0)} />}
+      {b[1] < 0 && [0, 1, 2, 3].map((i) => <Pin key={i} x={300 + i * 170} y={636 - i * 14} anim={slap(Math.min(sub(0, 2) - i * 8, f - 8 - ((300 + i * 170 + 70 - 180) / 680) * (f - b[1] - 8)), 0, i % 2 ? 7 : -7)}><CrossI s={54 + i * 14} /></Pin>)}
+      <TagP x={752} y={620} size={54} bg={S.tomato} color="#fff" anim={slap(sub(1, 2), 14, 2, 1.8)}>全部做对：约 36%</TagP>
+      <Pow x={752} y={620} f={sub(1, 2) - 17} r0={210} r1={310} color="#fff" />
 
       <Slot x={100} y={882} w={860} h={356} r={36} f={f - 8} gone={b[2]} dark />
       <CardP x={100} y={882} w={860} h={356} r={36} bg="#fff" anim={slap(b[2], 0, 0.5, 1.2)}>
@@ -112,7 +113,7 @@ export const Hard: React.FC = () => {
         )}
       </CardP>
       {two && b[3] < 0 && RES.map((ok, i) => <Pin key={i} x={176 + i * 142} y={1074} anim={slap(b[2] - 10, i * 11, i % 2 ? 4 : -4)}>{ok ? <TickI s={104} /> : <CrossI s={104} />}</Pin>)}
-      <Note g={b[3] >= 0 ? b[3] : b[1]} dark>{b[3] >= 0 ? '曲线是示意；结论据 HAL 官网，2026 年 12 月查阅' : '示意计算，假设各步互相独立'}</Note>
+      <Note g={b[3] >= 0 ? b[3] : b[1]} dark>{b[3] >= 0 ? '曲线是示意；结论据 HAL 官网，2026 年 12 月查阅' : '柱子：走到这一步还全对的概率（示意，假设各步独立）'}</Note>
     </Sheet>
   );
 };
@@ -162,7 +163,7 @@ export const Layers: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const L = [
-    {t: '系统层', c: S.sky, g: b[1], a: '部件选得对不对', b: '，连得好不好', ga: sub(1, 0) - 24, gb: sub(1, 1), e: '删邮件之前，没设权限', ge: sub(1, 1) - 12},
+    {t: '系统层', c: S.sky, g: b[1], a: '部件选得对不对', b: '，连得好不好', ga: sub(1, 0) - 24, gb: sub(1, 1), e: '要查新闻，没配搜索工具', ge: sub(1, 1) - 12},
     {t: '数据层', c: S.lemon, g: b[2], a: '训练样本、', b: '示范、上下文', ga: sub(2, 0) - 20, gb: sub(2, 1), e: '那句交代，压缩时丢了', ge: sub(2, 1) - 26},
     {t: '评测层', c: S.lilac, g: b[3], a: '打分标准选对没有', b: '', ga: sub(3, 0) - 20, gb: sub(3, 1), e: '周报只看写没写完，就算过关', ge: sub(3, 1)},
   ];
@@ -213,10 +214,10 @@ export const Outro: React.FC = () => {
           <EnvBox x={64} y={790} w={196} h={180} g={f - 14}><Tx size={50} style={{position: 'absolute', left: 0, right: 0, top: 34, textAlign: 'center'}}>环境</Tx><Tx size={28} w={800} style={{position: 'absolute', left: 0, right: 0, top: 104, textAlign: 'center'}}>在外面</Tx></EnvBox>
         </div>
         <Ring3 cx={560} cy={776} R={212} p={ease(f, 2, 22)} t={f / 84} size={136} />
-        <Flow d="M268 882H296" f={f} w={8} p={ease(f, 20, 28)} />
+        <EnvLink ax={744} ay={966} ex={162} ey={974} dip={1112} bx={262} by={882} lx={308} f={f} g={f - 20} />
         {tag('think', 732, 540, 10)}
-        {tag('tool', 900, 882, 16)}
-        {tag('mem', 560, 1046, 22)}
+        {tag('tool', 914, 882, 16)}
+        {tag('mem', 268, 640, 22)}
       </div>}
       <Pin x={lerp(560, 540, zoom)} y={756 + bob(f, 4, 48)} anim={next >= 0 ? {transform: `scale(${1 + 0.6 * zoom})`} : slap(f, 6, 0, 1.4)}><Brain w={184} f={f} /></Pin>
       <TagP x={lerp(560, 540, zoom)} y={lerp(858, 930, zoom)} size={44} bg={S.yellow} anim={next >= 0 ? undefined : slap(f, 8, -2)}>{next >= 0 ? '大模型' : '模型'}</TagP>

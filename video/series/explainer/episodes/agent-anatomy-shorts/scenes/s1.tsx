@@ -2,7 +2,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {
-  Arr, Arrow, B, bob, Book, Bubble, Cabinet, CardP, ClawdAt, Counter, CrossI, ease, EnvBox, Flow, GoBoard, Head, Mo, MuseAt, Num, PART, Pill, PillP, Pin, Pow, Ring3, Row, S, Shaker, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Vase, Win, Brain, fade,
+  Arr, Arrow, B, bob, Book, Bubble, Cabinet, CardP, ClawdAt, Counter, CrossI, DEEP, ease, EnvBox, EnvLink, Flow, GoBoard, Head, Mo, MuseAt, Num, PART, Pill, PillP, Pin, Pow, Ring3, Row, S, Shaker, shakeAt, Sheet, Show, slap, Slot, TagP, TickI, Tx, useBeats, useSub, Vase, Win, Brain, fade,
 } from './kit';
 
 // ------------------------------------------------------------------ hook
@@ -117,7 +117,7 @@ export const Anatomy: React.FC = () => {
     <Tx size={38} w={800}>每一步都由它决定</Tx>,
     <div><Tx size={36} w={800}>先想：</Tx><Show g={sub(2, 1)}><Tx size={36} w={800}>胡椒瓶多半在</Tx><Tx size={36} color={S.blue}>柜子</Tx></Show><Show g={sub(2, 2)}><Tx size={36} w={800}>或</Tx><Tx size={36} color={S.blue}>台面</Tx></Show><br /><Tx size={28} w={800} color={S.greyDk}>再决定怎么做</Tx></div>,
     <div><Tx size={36} w={800}>动手：</Tx><Show g={sub(3, 1)}><Tx size={36} w={800}>去 1 号柜子</Tx></Show><br /><Tx size={28} w={800} color={S.greyDk}>能做的每个动作，都算工具</Tx></div>,
-    <div><Tx size={36} w={800}>反馈：</Tx><Show g={sub(4, 2)}><Tx size={36} w={800}>柜子上有花瓶</Tx></Show><br /><Show g={sub(4, 1)}><Tx size={28} w={800} color={sub(4, 2) >= 30 ? S.tomato : S.greyDk}>{sub(4, 2) >= 30 ? '没有胡椒瓶' : '来自外面的世界'}</Tx></Show></div>,
+    <div><Tx size={36} w={800}>反馈：</Tx><Show g={sub(4, 2)}><Tx size={36} w={800}>柜子上有花瓶</Tx></Show><br /><Show g={sub(4, 1)}><Tx size={30} w={800} color={sub(4, 2) >= 30 ? DEEP : S.greyDk}>{sub(4, 2) >= 30 ? '没有胡椒瓶' : '来自外面的世界'}</Tx></Show></div>,
     <div><Show g={sub(5, 1)}><Tx size={36} w={800}>想 → 做 → 看，每一步</Tx></Show><br /><Show g={sub(5, 2)}><Tx size={30} w={800} color={S.greyDk}>都留在记录里</Tx></Show></div>,
   ];
   return (
@@ -139,7 +139,7 @@ export const Anatomy: React.FC = () => {
               <CardP x={100} y={y} w={860} h={108} r={26} bg="#fff" anim={slap(at[i], 0, i % 2 ? 0.5 : -0.5, 1.2)}>
                 <B x={0} y={0} w={262} h={108} style={{background: PART[id].c, borderRight: `6px solid ${S.ink}`}} />
                 <B x={16} y={17}><Num n={i + 1} s={62} /></B>
-                {id === 'env' ? <B x={96} y={3}><Tx size={46} style={{display: 'block'}}>环境</Tx><Tx size={25} w={800} style={{display: 'block', marginTop: -2}}>在 Agent 外</Tx></B> : <B x={96} y={16}><Tx size={56}>{PART[id].t}</Tx></B>}
+                {id === 'env' ? <B x={96} y={3}><Tx size={46} style={{display: 'block'}}>环境</Tx><Tx size={27} w={800} style={{display: 'block', marginTop: -3, whiteSpace: 'nowrap'}}>在 Agent 外</Tx></B> : <B x={96} y={16}><Tx size={56}>{PART[id].t}</Tx></B>}
                 <B x={286} y={0} h={96} style={{display: 'flex', alignItems: 'center'}}>{body[i]}</B>
               </CardP>
             </div>
@@ -185,7 +185,7 @@ export const LoopS: React.FC = () => {
           <Pin x={162} y={906} anim={slap(b[3], 52, 1)}><div style={{width: 158, height: 104, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', textAlign: 'center', paddingTop: 10}}><Tx size={32} style={{display: 'block'}}>浏览器</Tx><div style={{width: 112, height: 20, borderRadius: 10, background: S.sky, border: `3px solid ${S.ink}`, boxSizing: 'border-box', margin: '9px auto 0'}} /></div></Pin>
         </>
       )}
-      <Flow d="M268 842H300" f={f} w={8} p={ease(f, 20, 28)} />
+      <EnvLink ax={738} ay={922} ex={162} ey={984} dip={1052} bx={262} by={842} lx={314} f={f} g={f - 24} />
       {b[2] < 0 && STORY.map((t, i) => (
         <React.Fragment key={t}>
           <Slot x={100 + i * 219} y={1052} w={203} h={176} r={26} f={f - 14 - i * 4} gone={at[i]} />
@@ -204,7 +204,7 @@ export const LoopS: React.FC = () => {
       )}
       {b[3] >= 0 && (
         <>
-          {(['model', 'think', 'tool', 'env', 'mem'] as const).map((id, i) => <PillP key={id} x={164 + i * 188} y={1130} size={46} bg={PART[id].c} anim={slap(b[3], 6 + i * 6, i % 2 ? 3 : -3)}>{PART[id].t}</PillP>)}
+          {(['model', 'think', 'tool', 'env', 'mem'] as const).map((id, i) => id === 'env' ? <EnvBox key={id} x={164 + i * 188 - 78} y={1092} w={156} h={78} g={b[3] - 24}><Tx size={46} style={{display: 'block', textAlign: 'center', marginTop: 4}}>环境</Tx></EnvBox> : <PillP key={id} x={164 + i * 188} y={1130} size={46} bg={PART[id].c} anim={slap(b[3], 6 + i * 6, i % 2 ? 3 : -3)}>{PART[id].t}</PillP>)}
         </>
       )}
     </Sheet>

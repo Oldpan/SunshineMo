@@ -1,0 +1,13 @@
+# 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏） — see `sm --help` for the fields
+title: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf
+deliver:
+  drive: video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）
+  files:
+  - {from: out/llm-inside-shorts.mp4, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

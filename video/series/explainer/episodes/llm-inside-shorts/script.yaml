@@ -1,0 +1,309 @@
+# 大模型到底怎么工作（竖屏，「从零搭 Agent」第 2 集，对应 CS329Z 第 2 讲）
+# 资料只认 source/article.md。原理课口吻，不介绍课程本身。1080×1920，关键画面放 y 330–1290，字幕由引擎放在底部。
+meta:
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:101", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:148", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:173", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "hook:271", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:353", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:443", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:492", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "next:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "next:141", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "next:183", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "next:221", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "next:259", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "next:352", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "next:446", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "next:553", sound: build/sfx/wood_c.wav, db: -24}
+    - {at: "next:666", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "next:667", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "next:742", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "sample:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "sample:81", sound: build/sfx/ding.wav, db: -24}
+    - {at: "sample:106", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "sample:144", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "sample:195", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "sample:217", sound: build/sfx/ding.wav, db: -22}
+    - {at: "sample:235", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "sample:307", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "sample:387", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "sample:443", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "sample:504", sound: build/sfx/tick4.wav, db: -24}
+    - {at: "sample:565", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "sample:585", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "sample:648", sound: build/sfx/tick4.wav, db: -24}
+    - {at: "train:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "train:112", sound: build/sfx/thud.wav, db: -22}
+    - {at: "train:166", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "train:197", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "train:378", sound: build/sfx/ding.wav, db: -23}
+    - {at: "train:421", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "train:438", sound: build/sfx/thud.wav, db: -21}
+    - {at: "train:550", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "post:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "post:80", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "post:153", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "post:252", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "post:259", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "post:411", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "post:469", sound: build/sfx/ding.wav, db: -23}
+    - {at: "post:536", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "post:611", sound: build/sfx/thud.wav, db: -22}
+    - {at: "post:671", sound: build/sfx/ding.wav, db: -23}
+    - {at: "attn:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "attn:208", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "attn:305", sound: build/sfx/ding.wav, db: -23}
+    - {at: "attn:353", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "attn:407", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "attn:450", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "attn:499", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "attn:544", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "attn:650", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "attn:697", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "attn:791", sound: build/sfx/thud.wav, db: -21}
+    - {at: "attn:863", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "attn:963", sound: build/sfx/thud.wav, db: -19}
+    - {at: "serve:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "serve:110", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "serve:194", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "serve:229", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "serve:243", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "serve:316", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "serve:353", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "serve:558", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "serve:581", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "serve:595", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "serve:609", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "serve:706", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "serve:770", sound: build/sfx/ding.wav, db: -23}
+    - {at: "serve:827", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "serve:1019", sound: build/sfx/thud.wav, db: -20}
+    - {at: "linear:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "linear:50", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "linear:197", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "linear:230", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "linear:367", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "think:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "think:176", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "think:234", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "think:264", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "think:336", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "think:419", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "think:536", sound: build/sfx/ding.wav, db: -22}
+    - {at: "think:567", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "think:690", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "think:704", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "think:750", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "think:827", sound: build/sfx/ding.wav, db: -23}
+    - {at: "think:898", sound: build/sfx/ding.wav, db: -23}
+    - {at: "format:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "format:146", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "format:184", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "format:374", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "format:433", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "format:530", sound: build/sfx/thud.wav, db: -20}
+    - {at: "format:614", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "format:733", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "format:777", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "format:839", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "context:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "context:116", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "context:150", sound: build/sfx/wood_a.wav, db: -24}
+    - {at: "context:214", sound: build/sfx/wood_b.wav, db: -24}
+    - {at: "context:283", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "context:481", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "context:528", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "context:584", sound: build/sfx/ding.wav, db: -23}
+    - {at: "context:647", sound: build/sfx/thud.wav, db: -19}
+    - {at: "context:700", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "rules:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "rules:218", sound: build/sfx/wood_a.wav, db: -24}
+    - {at: "rules:279", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "rules:327", sound: build/sfx/thud.wav, db: -21}
+    - {at: "rules:508", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "rules:679", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "rules:741", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "rules:863", sound: build/sfx/thud.wav, db: -21}
+    - {at: "rules:927", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "rules:1022", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "rules:1073", sound: build/sfx/ding.wav, db: -23}
+    - {at: "rules:1110", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "rules:1180", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "outro:85", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:143", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:212", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:285", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:324", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "outro:475", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:566", sound: build/sfx/ding.wav, db: -23}
+    - {at: "outro:626", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:738", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:739", sound: build/sfx/confetti.wav, db: -22}
+  title: 大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏）
+  topic: 大模型到底怎么工作（竖屏）
+  source: https://web.stanford.edu/class/cs329z/slides/lecture02.pdf
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.04
+  scene_tail: 0.2
+
+lexicon: {}
+
+scenes:
+  - id: hook
+    theme: b_chat
+    data: {join: both}
+    beats:
+      - 上一集说，Agent 的正中间是大模型。这一集就拆开它。
+      - 先留三个问题。同样一句话问它两遍，为什么答案不一样？
+      - 为什么聊得越长，它越慢，也越贵？
+      - 为什么资料塞得越多，它反而越容易答错？
+      - 弄懂它怎么写出一个词，这三个问题就都说得通了。
+
+  - id: next
+    theme: b_domino
+    data: {join: both}
+    beats:
+      - 大模型一直在做同一件事：看前面的文字，猜下一个 token。
+      - Token 是文字的小块，可能是一个词，也可能只是半个词。
+      - text: 比如这句 The class was about，后面接什么？
+        say: 比如这句，The class was about，后面接什么？
+      - text: 它给认识的每个 token 都算一个概率。to 最高，有 32%，连起来是“课正要……”。how 只有 1%，连起来是“课讲的是怎么……”。
+        say: 它给认识的每个 token 都算一个概率。to 最高，有 32%，连起来是，课正要。how 只有 1%，连起来是，课讲的是怎么。
+        subs: 它给认识的每个 token/都算一个概率 | to 最高，有 32% | 连起来是“课正要……” | how 只有 1% | 连起来是“课讲的是怎么……”
+      - 选一个接上去，再猜下一个。所有的回答，都是这样接出来的。
+
+  - id: sample
+    theme: b_dice
+    data: {join: both}
+    beats:
+      - 怎么选？可以每次都拿第一名，这叫贪心。
+      - 也可以按概率抽签。所以同样一句话问两遍，答案常常不一样。
+      - 抽签前，可以先把太冷门的去掉，top-k 和 top-p，管的就是留下多少。
+      - text: 还有个旋钮叫温度：调低，它更爱选第一名；调高，冷门的机会就变大。
+        subs: 还有个旋钮叫温度 | 调低，它更爱选第一名 | 调高，冷门的机会就变大
+      - text: 一般来说，写代码、算数学调低一点，写故事调高一点。
+        subs: 一般来说 | 写代码、算数学调低一点 | 写故事调高一点
+
+  - id: train
+    theme: b_sieve
+    data: {join: both}
+    beats:
+      - 这些概率是怎么学来的？拿一段真实的文字，盖住下一个词，让它猜。
+      - text: 还是刚才那句，原文接的是 how，它只给了 1%。那就调一调参数，也就是模型里那一大堆数字，让 how 下次高一点。
+        say: 还是刚才那句，原文接的是 how，它只给了 1%。那就调一调参数，也就是模型里那一大堆数字，让 how 下次高一点。
+      - 材料大多是网页，要先清洗和去重。练什么就擅长什么，所以后面还会多喂数学和代码。
+
+  - id: post
+    hold: 0.7
+    theme: b_medal
+    data: {join: both}
+    beats:
+      - 练到这里，它只会接着往下写，不太会听话办事，所以还有后训练。
+      - 先给它看大量的指令和回答，学会照着指令做。
+      - text: 再让人给几个回答排名次，学人的偏好。毛病是，它可能学会讨好人。
+        subs: 再让人给几个回答排名次 | 学人的偏好 | 毛病是，它可能学会讨好人
+      - 能检查的，就用结果打分，比如代码，测试通过才给分。
+      - 还有专门给 Agent 出的训练题：在真实的代码库里弄出 bug，让它去修。
+
+  - id: attn
+    theme: b_eyes
+    data: {join: both}
+    beats:
+      - 练好了，就能用了。每猜一个 token，它都要回头看前面，挑出有关的内容，这叫注意力。
+      - text: 比如“杯子掉在地上，它碎了”。读到这个“它”，就得回头找到“杯子”。
+        say: 比如，杯子掉在地上，它碎了。读到这个它，就得回头找到杯子。
+      - 怎么找？像去图书馆：Q 是你想找什么，K 是书脊上的标签，V 是书里的内容。
+      - text: “它”拿自己的 Q，去比前面每个 K，“杯子”最对得上，就多拿一些“杯子”的 V。
+        say: 它拿自己的 Q，去比前面每个 K，杯子最对得上，就多拿一些杯子的 V。
+      - 这样叠上很多层，最后给每个候选算出概率。这种结构，叫 Transformer。
+      - 代价是，每个都要看一遍前面。文字长一倍，注意力的计算量大约变成四倍。
+
+  - id: serve
+    theme: b_pages
+    data: {join: both}
+    beats:
+      - text: 这就能说清它为什么越聊越慢了。先记住：模型自己不记得上一句聊了什么。
+        say: 这就能说清，它为什么越聊越慢了。先记住：模型自己不记得上一句聊了什么。
+      - 所以你每问一句，前面的对话都得跟着新问题，一起再交给它。
+      - text: 它先读，后写。读，是把这些一次处理完。如果不开思考模式，你等第一个字，多半就是在等它读。
+        subs: 它先读，后写 | 读，是把这些一次处理完 | 如果不开思考模式 | 你等第一个字，多半就是在等它读
+      - 写，是一个一个往外出，每写一个，都要回头看一遍前面。
+      - 前面算好的 K 和 V 会存下来，不用重算，这叫 KV 缓存。
+      - text: 可存下来的，每次还得翻一遍。聊得越长，翻得越多，所以越来越慢。收费按 token 算，所以也越来越贵。
+        subs: 可存下来的，每次还得翻一遍 | 聊得越长，翻得越多 | 所以越来越慢 | 收费按 token 算 | 所以也越来越贵
+
+  - id: linear
+    theme: b_scroll
+    data: {join: both}
+    beats:
+      - 能不能省一点？有一种线性注意力，不翻原文，只带一份固定大小的笔记，边读边改。
+      - text: 又快又省内存，可文字一长，细节就容易丢。所以有些模型，两种混着用，比如 Kimi K3。
+        subs: 又快又省内存 | 可文字一长，细节就容易丢 | 所以有些模型，两种混着用 | 比如 Kimi K3
+
+  - id: think
+    theme: b_bulb
+    data: {join: both}
+    beats:
+      - 反过来，多花点算力，同一个模型也能答得更好。第一个办法，先想再答。
+      - 比如一件 80 块的外套，先涨价 25%，再降价 25%，现在多少钱？
+      - text: 一眼看过去，好像没变，还是 80。一步一步算：先涨到 100，再减掉 100 的 25%，剩 75。
+        subs: 一眼看过去 | 好像没变，还是 80 | 一步一步算：先涨到 100 | 再减掉 100 的 25%，剩 75
+      - 它只能看着前面接下一个，步骤写出来，后面才有依据。想得越久，花的 token 通常越多。
+      - text: 第二个办法，多答几遍。能检查的，挑出通过测试的。答案能互相比的，就选出现次数最多的。
+        subs: 第二个办法，多答几遍 | 能检查的，挑出通过测试的 | 答案能互相比的 | 就选出现次数最多的
+
+  - id: format
+    theme: b_form
+    data: {join: both}
+    beats:
+      - 回到 Agent。模型写出来的是文字，程序要的是固定格式，两边得先约好。
+      - text: 比如读一封邮件，要它填三格：名字，邮箱，还有来意。来意只能三选一：约见面，介绍，或者跟进。
+        subs: 比如读一封邮件，要它填三格 | 名字，邮箱，还有来意 | 来意只能三选一 | 约见面，介绍，或者跟进
+      - 怎么保证不乱填？写每个 token 的时候，不合格式的，概率直接清零，这叫约束解码。
+      - 工具调用也要先约好格式：模型写出工具名和参数，程序照着去执行。
+      - 不过格式对了，内容不一定对，还得检查。
+
+  - id: context
+    theme: b_window
+    data: {join: both}
+    beats:
+      - text: 最后说上下文，也就是模型这一次能看到的全部内容。
+        subs: 最后说上下文 | 也就是模型这一次/能看到的全部内容
+      - 对 Agent 来说，里面有系统提示、聊天记录、记忆、工具结果，还有文件。
+      - 全塞满，到底行不行？有人做过测试，让模型读完一堆文章再统计，比如八月和九月，哪个月讲经济的多。
+      - text: GPT-5 读八千 token，能拿 86 分。读到十二万八千，只剩 46 分。
+        subs: GPT-5 读八千 token | 能拿 86 分 | 读到十二万八千，只剩 46 分
+      - text: 这叫上下文腐烂。常见的解释是，内容越长，注意力越分散。训练时它也多半在读短的，长的练得少。
+        subs: 这叫上下文腐烂 | 常见的解释是 | 内容越长，注意力越分散 | 训练时它也多半在读短的 | 长的练得少
+
+  - id: rules
+    theme: b_stack
+    data: {join: both}
+    beats:
+      - text: 那该怎么放？第一，少放。工具的说明也占地方。有个编程 Agent 叫 Pi，工具只有四个：读、写、改、运行命令。
+        subs: 那该怎么放？第一，少放 | 工具的说明也占地方 | 有个编程 Agent 叫 Pi | 工具只有四个 | 读、写、改、运行命令
+      - 有的同类产品，一开场要读的内容是它的十倍多。同一批模型做编程测试，成功率差不多，平均花费却更高。
+      - 第二，只往后面加，别动前面。后面的 K 和 V，都是看着前面算的，开头改一个字，后面全部重算。
+      - text: 第三，快满了就压缩成摘要。留太多，很快又满。丢太多，关键的要求可能就没了。
+        subs: 第三，快满了就压缩成摘要 | 留太多，很快又满 | 丢太多，关键的要求可能就没了
+      - 还有个更彻底的办法：长文先不放进来，让模型写代码去翻，用到哪段读哪段。
+      - 哪种适合你？没有标准答案，拿自己的任务测一测。
+
+  - id: outro
+    theme: b_cream
+    data: {join: both}
+    beats:
+      - 回到开头的三个问题。答案不一样，主要因为它在按概率抽签。
+      - 越聊越慢越贵，是因为它不记事，每次都得把前面的带上，再看一遍。
+      - text: 塞多了反而答错，常见的解释是，内容一长，注意力就分散，关键的几句容易漏掉。
+        subs: 塞多了反而答错 | 常见的解释是 | 内容一长，注意力就分散 | 关键的几句容易漏掉
+      - 所以做 Agent，很多功夫都花在一件事上：每一步，该给模型看什么。
+      - 下一集就讲，怎么从一大堆资料里，只找出有用的那几段。
+      - 我是老潘，我们下集见。

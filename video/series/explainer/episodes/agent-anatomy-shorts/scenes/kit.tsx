@@ -5,11 +5,11 @@
 // incident and an attack paper (lost, trap) use the unbranded Robot and Person below instead, so no product is shown at fault
 // (the person in the mail incident works at Meta, so Muse must not play them).
 import React from 'react';
-import {Clawd, ClawdPose, Dot, DotName, MuseChar} from '../../../shared/mascots';
-import {B, bob, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, Pin, PillP, S, SheetDef, slap, Tx} from '../../../shared/stickersheet';
+import {box, D, Flow, L} from '../../../shared/stickercast';
+import {B, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, PillP, S, SheetDef, slap, Tx} from '../../../shared/stickersheet';
 
 export * from '../../../shared/stickersheet';
-export {Clawd, Dot, MuseChar};
+export * from '../../../shared/stickercast';
 
 // ------------------------------------------------------------------ the five parts keep one colour each
 export const PART = {
@@ -45,36 +45,6 @@ const DEFS = {
 } satisfies Record<string, SheetDef>;
 export type SheetId = keyof typeof DEFS;
 export const {Sheet, SheetPattern, SHEETS} = makeSheets<SheetId>('a_', DEFS);
-
-// ------------------------------------------------------------------ cast
-export const ClawdAt: React.FC<{x: number; y: number; s?: number; pose?: ClawdPose; anim?: React.CSSProperties; hop?: boolean; wave?: number; flip?: boolean; seed?: number}> = ({x, y, s = 200, pose, anim, hop, wave, flip, seed = 1}) => (
-  <Pin x={x} y={y} anim={anim} o={5}><div style={{transform: flip ? 'scaleX(-1)' : undefined}}><Clawd size={s} pose={pose} hop={hop} wave={wave} seed={seed} /></div></Pin>
-);
-export const DotAt: React.FC<{who: DotName; x: number; y: number; w?: number; anim?: React.CSSProperties; f?: number}> = ({who, x, y, w = 150, anim, f = 0}) => <Pin x={x} y={y + bob(f, 4, 58, w)} anim={anim} o={4}><Dot who={who} w={w} /></Pin>;
-/** Muse is a half figure: `y` is the centre; the flat bottom edge should sit on a card edge. */
-export const MuseAt: React.FC<{x: number; y: number; w?: number; anim?: React.CSSProperties; flip?: boolean}> = ({x, y, w = 190, anim, flip}) => <Pin x={x} y={y} anim={anim} o={4}><div style={{transform: flip ? 'scaleX(-1)' : undefined}}><MuseChar pose="wave" w={w} /></div></Pin>;
-
-type D = {w?: number; f?: number};
-const L = {stroke: S.ink, strokeWidth: 6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
-export const box = (w: number, vw: number, vh: number, kids: React.ReactNode) => <svg width={w} height={(w * vh) / vw} viewBox={`0 0 ${vw} ${vh}`} style={{display: 'block', overflow: 'visible'}}>{kids}</svg>;
-/** Unbranded robot, for real incidents and attack papers. */
-export const Robot: React.FC<D & {mood?: 'ok' | 'busy' | 'dizzy'; c?: string}> = ({w = 180, f = 0, mood = 'ok', c = '#B9C6DB'}) => box(w, 140, 150, <>
-  <path d="M70 22V8" {...L} /><circle cx="70" cy="8" r="7" fill={mood === 'ok' ? S.green : S.tomato} {...L} strokeWidth={4} />
-  <rect x="20" y="22" width="100" height="74" rx="22" fill={c} {...L} />
-  <rect x="32" y="36" width="76" height="44" rx="14" fill={S.ink} />
-  {mood === 'dizzy' ? [52, 88].map((x) => <path key={x} d={`M${x - 8} 50L${x + 8} 66M${x + 8} 50L${x - 8} 66`} stroke={S.yellow} strokeWidth="5" strokeLinecap="round" />)
-    : [52, 88].map((x) => <rect key={x} x={x - 6} y={f % 96 > 91 ? 57 : 49} width="12" height={f % 96 > 91 ? 4 : 18} rx="5" fill={mood === 'busy' ? S.yellow : '#7DF0FF'} />)}
-  <rect x="38" y="100" width="64" height="38" rx="12" fill={c} {...L} />
-  <path d={`M38 112Q20 ${112 + bob(f, 6, 22)} 14 ${126 + bob(f, 6, 22)}M102 112Q120 ${112 - bob(f, 6, 22)} 126 ${126 - bob(f, 6, 22)}`} fill="none" {...L} strokeWidth={8} />
-</>);
-/** Unbranded person, the other half of that pair. */
-export const Person: React.FC<D & {alarm?: boolean}> = ({w = 170, f = 0, alarm}) => box(w, 140, 150, <>
-  <path d="M16 146Q16 98 70 98Q124 98 124 146Z" fill={S.mint} {...L} />
-  <path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.ink} strokeWidth={22} strokeLinecap="round" /><path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.mint} strokeWidth={11} strokeLinecap="round" />
-  <circle cx="70" cy="58" r="40" fill={S.peach} {...L} />
-  <path d="M30 56Q26 12 70 12Q114 12 110 56Q98 36 78 34Q50 40 30 56Z" fill={S.ink} {...L} />
-  <circle cx="56" cy="62" r="5" fill={S.ink} /><circle cx="84" cy="62" r="5" fill={S.ink} />{alarm ? <><ellipse cx="70" cy="81" rx="8" ry="9" fill={S.ink} /><path d="M46 48L62 53M94 48L78 53" fill="none" {...L} strokeWidth={5} /></> : <path d="M60 78Q70 84 80 78" fill="none" {...L} strokeWidth={5} />}
-</>);
 
 // ------------------------------------------------------------------ props
 export const Brain: React.FC<D> = ({w = 150, f = 0}) => box(w, 140, 120, <>
@@ -113,21 +83,6 @@ export const Lock: React.FC<D & {bg?: string}> = ({w = 90, bg = S.yellow}) => bo
 export const Calendar: React.FC<D & {t?: string}> = ({w = 150, t = '？'}) => box(w, 120, 120, <><rect x="10" y="18" width="100" height="92" rx="12" fill="#fff" {...L} /><path d="M10 44V30Q10 18 22 18H98Q110 18 110 30V44Z" fill={S.tomato} {...L} /><path d="M36 10V26M84 10V26" {...L} strokeWidth={8} /><text x="60" y="94" textAnchor="middle" fontFamily={FONT_ST} fontWeight={900} fontSize="48" fill={S.ink}>{t}</text></>);
 export const Flag: React.FC<D & {bg?: string}> = ({w = 54, bg = S.tomato}) => box(w, 60, 80, <><path d="M12 6V76" {...L} /><path d="M12 8H52L42 22L52 36H12Z" fill={bg} {...L} strokeWidth={5} /></>);
 export const Cursor: React.FC<D> = ({w = 64}) => box(w, 60, 76, <path d="M8 6L52 40L32 43L44 66L33 71L22 48L8 62Z" fill="#fff" {...L} />);
-/** App window with a title bar. */
-export const Win: React.FC<{w: number; h: number; bar?: string; title?: React.ReactNode; bg?: string; children?: React.ReactNode}> = ({w, h, bar = S.grey, title, bg = '#fff', children}) => (
-  <div style={{position: 'relative', width: w, height: h, background: bg, border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', overflow: 'hidden'}}>
-    <div style={{height: 50, background: bar, borderBottom: `5px solid ${S.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 9, paddingLeft: 18}}>
-      {[S.tomato, S.yellow, S.green].map((c) => <div key={c} style={{width: 18, height: 18, borderRadius: 18, background: c, border: `3px solid ${S.ink}`, boxSizing: 'border-box'}} />)}
-      {title && <Tx size={26} style={{marginLeft: 10}}>{title}</Tx>}
-    </div>
-    {children}
-  </div>
-);
-/** Thin flow line of dashes that keeps moving, so a held picture never freezes. */
-export const Flow: React.FC<{d: string; f: number; c?: string; w?: number; p?: number}> = ({d, f, c = S.tomato, w = 9, p = 1}) => p <= 0 ? null : (
-  <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none', opacity: clamp01(p * 3)}} fill="none" strokeLinecap="round"><path d={d} stroke="#fff" strokeWidth={w + 9} /><path d={d} stroke={c} strokeWidth={w} strokeDasharray={`${w * 2.2} ${w * 2}`} strokeDashoffset={-f * 1.8} /></svg>
-);
-
 // ------------------------------------------------------------------ the ring that comes back all through the episode
 /** 想 → 做 → 看, clockwise. `t`: position of the running token in turns. */
 export const Ring3: React.FC<{cx: number; cy: number; R: number; p: number; t: number; size?: number; labels?: [string, string, string]}> = ({cx, cy, R, p, t, size = 150, labels = ['想', '做', '看']}) => {
@@ -160,8 +115,6 @@ export const Ring3: React.FC<{cx: number; cy: number; R: number; p: number; t: n
   );
 };
 export const Note: React.FC<{children: React.ReactNode; dark?: boolean; g: number; y?: number}> = ({children, dark, g, y = 1262}) => <Tx size={26} w={700} color={dark ? 'rgba(255,255,255,0.8)' : 'rgba(43,33,64,0.75)'} style={{position: 'absolute', left: 100, top: y, opacity: ease(g, 0, 8)}}>{children}</Tx>;
-/** Red words on a coloured card: the tomato of the kit is too light there. */
-export const DEEP = '#A5150F';
 /** Which of the five difficulties the scene is on. */
 export const Kick: React.FC<{n: number; f: number}> = ({n, f}) => <PillP x={540} y={308} size={32} bg="#fff" anim={slap(f, 2, 1)}>难点 {n}</PillP>;
 /** The environment is always drawn as this dashed box: it is outside the Agent. */

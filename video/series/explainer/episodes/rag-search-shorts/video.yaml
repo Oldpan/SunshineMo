@@ -1,0 +1,13 @@
+# RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏） — see `sm --help` for the fields
+title: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
+deliver:
+  drive: video_from_opus/RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）
+  files:
+  - {from: out/rag-search-shorts.mp4, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

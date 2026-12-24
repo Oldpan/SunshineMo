@@ -57,6 +57,7 @@ source env.sh
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
 | agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（「从零搭 Agent」系列第 1 集，CS329Z 第 1 讲；标题写“从零搭 Agent 01｜…”，封面左上角贴“第 1 集”，后面各集照此编号；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
+| llm-inside-shorts | （竖屏）大模型到底怎么工作？从猜下一个词讲到上下文（「从零搭 Agent」系列第 2 集，CS329Z 第 2 讲；开头三个问题，讲完一个打一个勾：问两遍答案不一样、越聊越慢越贵、塞得越多越容易答错；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
@@ -65,6 +66,10 @@ source env.sh
 `shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
 
 `shared/stickersheet.tsx`：贴纸竖版的“按主题换底纸”层，从 qwen4-local-deploy-shorts 提取，agent-anatomy-shorts 首用。`makeSheets(前缀, 定义)` 一次注册全集的底纸（颜色 + 缓慢漂移的小图案 + 对应主题），另有虚线占位 `Slot`、跟随旁白出现的 `Show`、标题 `Head`（深色底用 `dark`）等零件。配套音效在 `shared/stickersfx.py`，剧集的 `sfx.py` 只写自己的重音表。
+
+`shared/stickercast.tsx`：「从零搭 Agent」系列共用的角色和零件，从 agent-anatomy-shorts 提取：`ClawdAt` / `DotAt` / `MuseAt`、没有品牌的 `Robot` / `Person`（讲某家产品的成绩或事故时用它们，别让另一家的吉祥物站在旁边）、窗口 `Win`、箭头 `Arr`、压在彩色卡片上的深红 `DEEP`。每集自己的 `scenes/kit.tsx` 只注册底纸和放本集独有的零件。
+
+`shared/subs.py`：手工断字幕。引擎按标点贪心地拼字幕，半句话可能粘到上一条。在 `script.yaml` 的句子里加 `subs:`，用 `|` 分条、`/` 换行，字幕里就能保留正常逗号。引擎的 `build_timeline.py` 不认识 `subs:`，每跑一次都会把断句冲掉，所以 llm-inside-shorts 改完旁白后要跑该集的 `timeline.sh`（时间线、断句、音效按依赖顺序各跑一遍），别直接 `./sm build`。
 
 `shared/mascots.tsx`：AI 吉祥物客串组件（`Clawd`、`GrokBot`、`Dot`、`MuseChar`、`MuseLogo`），素材在仓库素材库 `video/assets/mascots/`，全部取自官方素材，出处见 `video/assets/README.md`；harness-loop-graph-shorts 首用。用它们演角色时要在画面或旁白里说明不代表各家产品真这么工作。
 

@@ -192,15 +192,15 @@ export const Train: React.FC = () => {
       {sieve >= 0 && more < 0 && <>
         <CardP x={100} y={478} w={860} h={758} r={36} bg="#fff" anim={slap(sieve, 0, -0.4, 1.12)}>
           {STEP.map((s, i) => (
-            <B key={s.t} x={36} y={50 + i * 240} style={{opacity: ease(s.g, 0, 6)}}>
+            <B key={s.t} x={36} y={50 + i * 300} style={{opacity: ease(s.g, 0, 6)}}>
               <Tx size={44} style={{display: 'block'}}>{s.t}</Tx>
               <div style={{display: 'flex', alignItems: 'center', gap: 18, marginTop: 10}}><div style={{width: Math.max(14, 540 * s.p * ease(s.g, 2, 22)), height: 90, background: i ? S.tomato : '#E3C48A', border: `5px solid ${S.ink}`, borderRadius: 14, boxSizing: 'border-box'}} /><Mo size={i ? 110 : 60} color={i ? DEEP : S.ink}>{s.n}</Mo></div>
             </B>
           ))}
-          <B x={36} y={626}><Show g={sieve - 30}><Tx size={38} w={800}>一半多，是因为不是英文被去掉</Tx></Show></B>
+          <B x={36} y={222}><Show g={sieve - 14}><Tx size={36} w={800}>其中一半多不是英文，先去掉</Tx></Show></B>
         </CardP>
-        <DotAt who="alfred" x={840} y={900} w={160} f={f} anim={slap(sieve, 8, 5)} />
-        {sub(2, 1) >= 0 && Array.from({length: 9}, (_, i) => { const k = ((sub(2, 1) + i * 9) % 60) / 60; const x = 775 + r() * 130; return <div key={i} style={{position: 'absolute', left: x, top: 610 + 190 * k, width: 26, height: 34, background: '#fff', border: `4px solid ${S.ink}`, borderRadius: 6, opacity: 0.5 * Math.sin(k * Math.PI)}} />; })}
+        <DotAt who="alfred" x={840} y={980} w={160} f={f} anim={slap(sieve, 8, 5)} />
+        {sub(2, 1) >= 0 && Array.from({length: 9}, (_, i) => { const k = ((sub(2, 1) + i * 9) % 60) / 60; const x = 760 + r() * 150; return <div key={i} style={{position: 'absolute', left: x, top: 690 + 200 * k, width: 26, height: 34, background: '#fff', border: `4px solid ${S.ink}`, borderRadius: 6, opacity: 0.5 * Math.sin(k * Math.PI)}} />; })}
       </>}
       {more >= 0 && <>
         <CardP x={100} y={478} w={860} h={758} r={36} bg="#fff" anim={slap(more, 0, 0.4, 1.12)}>

@@ -77,7 +77,7 @@ export const Next: React.FC = () => {
       </>}
       {chain && <>
         <CardP x={76} y={478} w={908} h={236} r={34} bg="#fff" anim={slap(b[2], 0, -0.4, 1.15)}>
-          <B x={36} y={148}>{b[3] < 0 ? <Show g={sub(2, 1)}><Tx size={42}>每个候选，都算一个概率</Tx></Show> : pick < 0 && <Show g={sub(3, 2)}><Tx size={42}>{sub(3, 4) >= 0 ? '接 how：课讲的是怎么……' : '接 to：课正要……'}</Tx></Show>}</B>
+          <B x={36} y={148}>{b[3] >= 0 && sub(3, 2) < 0 ? <Show g={b[3]}><Tx size={42}>每个候选，都算一个概率</Tx></Show> : pick < 0 && <Show g={sub(3, 2)}><Tx size={42}>{sub(3, 4) >= 0 ? '接 how：课讲的是怎么……' : '接 to：课正要……'}</Tx></Show>}</B>
         </CardP>
         {words.map((t, i) => <TokP key={t} x={wx[i]} y={560} size={44} w={ww[i]} anim={slap(b[2], 4 + i * 4, 0)}>{t}</TokP>)}
         {n === 0 && <TokP x={834} y={560} size={44} w={130} ghost anim={slap(sub(2, 2), 0, 0)}>？</TokP>}
@@ -139,7 +139,7 @@ export const Sample: React.FC = () => {
         <PillP x={600} y={572} size={38} bg="#fff" anim={slap(sub(1, 1), 0, -1)}>第一遍：to</PillP><PillP x={746} y={650} size={38} bg={S.yellow} anim={slap(sub(1, 2), 0, 2)}>第二遍：as</PillP></>}
       {cutK > 0 && <><div style={{position: 'absolute', left: CX(2) + 48, top: 560, width: 0, height: 440 * cutK, borderLeft: `8px dashed ${S.tomato}`}} /><Pin x={CX(2) + 52} y={546} anim={{opacity: cutK, transform: 'rotate(90deg)'}}><Scissors w={76} /></Pin></>}
       {cutP > 0 && <div style={{position: 'absolute', left: CX(0) - 46, top: base - 326, width: (CX(3) - CX(0) + 92) * cutP, height: 328, border: `7px dashed ${S.blue}`, borderRadius: 24, boxSizing: 'border-box'}} />}
-      {b[2] >= 0 && !T && <><TagP x={330} y={1100} size={42} bg={S.peach} anim={slap(sub(2, 1) + 30, 0, -1.5)}>top-k：留前几名</TagP><TagP x={740} y={1178} size={42} bg={S.sky} anim={slap(kp, 0, 1.5)}>top-p：凑够九成就停</TagP></>}
+      {b[2] >= 0 && !T && <><TagP x={330} y={1100} size={42} bg={S.peach} anim={slap(sub(2, 1) + 30, 0, -1.5)}>top-k：留前几名</TagP><TagP x={740} y={1178} size={42} bg={S.sky} anim={slap(kp, 0, 1.5)}>top-p：概率凑够数就停</TagP></>}
       {T && b[4] < 0 && <CardP x={100} y={1050} w={860} h={186} r={34} bg={S.lemon} anim={slap(b[3], 0, 0.5, 1.2)}>
         <B x={34} y={20}><Tx size={36}>低：更爱选第一名</Tx></B><B x={500} y={20}><Show g={sub(3, 2)}><Tx size={36}>高：冷门机会变大</Tx></Show></B>
         <div style={{position: 'absolute', left: 60, top: 116, width: 728, height: 18, borderRadius: 9, background: `linear-gradient(90deg, ${S.sky}, ${S.tomato})`, border: `4px solid ${S.ink}`}} />

@@ -123,7 +123,7 @@ export const Context: React.FC = () => {
             <React.Fragment key={t as string}>
               <B x={34 + c * 410} y={24}><Tx size={42}>{t}</Tx></B>
               {Array.from({length: n as number}, (_, i) => { const h = c ? 11 : 26; const key = i === k; return <div key={i} style={{position: 'absolute', left: 34 + c * 410, top: 96 + i * (c ? 11.4 : 58), width: [330, 280, 350, 300][i % 4], height: c ? 7 : h, borderRadius: 13, background: key ? S.tomato : S.grey, opacity: ease(rot, 4 + (i * (c ? 1 : 4)), 9 + (i * (c ? 1 : 4)))}} />; })}
-              <B x={34 + c * 410} y={344}><Show g={sub(4, 2)}><Tx size={34} w={800}>注意力分给每一句</Tx></Show></B>
+              <B x={34 + c * 410} y={344}><Show g={sub(4, 2)}><Tx size={34} w={800}>假如平均分给每一句</Tx></Show></B>
               <div style={{position: 'absolute', left: 34 + c * 410, top: 398, width: 360, height: 66, border: `5px solid ${S.ink}`, borderRadius: 14, boxSizing: 'border-box', overflow: 'hidden', display: 'flex', opacity: ease(sub(4, 2), 2, 8)}}>{Array.from({length: n as number}, (_, i) => <div key={i} style={{flex: 1, background: i === k ? S.tomato : S.lemon, borderLeft: i ? `${c ? 2 : 4}px solid ${S.ink}` : undefined, opacity: ease(sub(4, 2), 4 + i, 10 + i)}} />)}</div>
             </React.Fragment>
           ))}
@@ -144,7 +144,7 @@ export const Context: React.FC = () => {
           <CardP x={100} y={1002} w={420} h={234} r={34} bg={S.lemon} anim={slap(sub(4, 1), 0, -0.8, 1.2)}><B x={30} y={24}><Tx size={36} w={800}>内容越长</Tx></B><B x={30} y={92}><Show g={sub(4, 2)}><Tx size={52}>注意力越散</Tx></Show></B><B x={30} y={172}><Show g={sub(4, 2)}><Tx size={30} w={800}>常见的解释</Tx></Show></B></CardP>
           <Slot x={540} y={1002} w={420} h={234} r={34} f={rot} gone={sub(4, 3)} />
           <CardP x={540} y={1002} w={420} h={234} r={34} bg={S.sky} anim={slap(sub(4, 3), 0, 0.8, 1.2)}><B x={30} y={24}><Tx size={36} w={800}>训练时多半读短的</Tx></B><B x={30} y={92}><Show g={sub(4, 4)}><Tx size={52}>长的练得少</Tx></Show></B></CardP>
-          <Solved n={3} x={852} y={484} g={sub(4, 4)} />
+          <Solved n={3} x={876} y={468} g={sub(4, 4)} />
         </>}
       </>}
     </Sheet>

@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）
+  url: https://drive.google.com/drive/folders/1r0pmPkUfsjmGEdt-_t2RwnXyVF9U3FpQ
+  files:
+  - {name: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）.mp4, id: 1v6TVDeWyVhli4g65lI0ZPCY3tw07UMMf, bytes: 157488023}
+  - {name: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_9x16.png, id: 1vXMeiGwGr3263zhI6VQwm4lTIXHU-_M9, bytes: 585661}
+  - {name: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_3x4.png, id: 1o4bLzyfcfGBz5O5izZ8zBfZLQvjPiOTl, bytes: 554539}
+  - {name: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_6x7.png, id: 1-bRx9e6xi5azu8xuZaoaFLPr7Qz03xLQ, bytes: 546935}
+  - {name: 介绍和文案.md, id: 1a4Mm3xqWaylmBhc3EmZ4khakEUN6c7dd, bytes: 2820}

@@ -133,11 +133,12 @@ export const Num: React.FC<{n: React.ReactNode; s?: number; bg?: string; color?:
   </div>
 );
 /** Speech bubble with a tail. */
-export const Bubble: React.FC<{w?: number; bg?: string; tail?: 'l' | 'r' | 'bl' | 'br'; size?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({w, bg = '#fff', tail = 'bl', size = 40, children, style}) => {
+export const Bubble: React.FC<{w?: number; bg?: string; tail?: 'l' | 'r' | 'bl' | 'br' | 'tl'; size?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({w, bg = '#fff', tail = 'bl', size = 40, children, style}) => {
   const tp: React.CSSProperties =
     tail === 'l' ? {left: -26, top: '50%', marginTop: -16, borderWidth: '16px 28px 16px 0', borderColor: `transparent ${S.ink} transparent transparent`}
     : tail === 'r' ? {right: -26, top: '50%', marginTop: -16, borderWidth: '16px 0 16px 28px', borderColor: `transparent transparent transparent ${S.ink}`}
     : tail === 'br' ? {right: 46, bottom: -30, borderWidth: '30px 0 0 30px', borderColor: `${S.ink} transparent transparent transparent`}
+    : tail === 'tl' ? {left: 46, top: -30, borderWidth: '0 30px 30px 0', borderColor: `transparent transparent ${S.ink} transparent`}
     : {left: 46, bottom: -30, borderWidth: '30px 30px 0 0', borderColor: `${S.ink} transparent transparent transparent`};
   return (
     <div style={{position: 'relative', width: w, background: bg, border: `6px solid ${S.ink}`, borderRadius: size * 0.7, padding: `${size * 0.35}px ${size * 0.55}px`, boxSizing: 'border-box', ...style}}>

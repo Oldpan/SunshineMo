@@ -51,27 +51,27 @@ meta:
     - {at: "flow:43", sound: build/sfx/tick2.wav, db: -24}
     - {at: "flow:52", sound: build/sfx/tick3.wav, db: -24}
     - {at: "flow:68", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "flow:185", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "flow:191", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "flow:197", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "flow:252", sound: build/sfx/ding.wav, db: -23}
-    - {at: "flow:290", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "flow:321", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "flow:389", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "flow:486", sound: build/sfx/wood_c.wav, db: -23}
-    - {at: "flow:574", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "flow:575", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "flow:638", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "flow:644", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "flow:650", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "flow:710", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "flow:786", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "flow:907", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "flow:991", sound: build/sfx/thud.wav, db: -21}
-    - {at: "flow:1040", sound: build/sfx/ding.wav, db: -23}
-    - {at: "flow:1120", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "flow:1177", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "flow:1194", sound: build/sfx/ding.wav, db: -23}
+    - {at: "flow:192", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "flow:198", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "flow:204", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "flow:259", sound: build/sfx/ding.wav, db: -23}
+    - {at: "flow:297", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "flow:328", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "flow:396", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "flow:493", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "flow:581", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "flow:582", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "flow:645", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "flow:651", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "flow:657", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "flow:717", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "flow:793", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "flow:915", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "flow:997", sound: build/sfx/thud.wav, db: -21}
+    - {at: "flow:1046", sound: build/sfx/ding.wav, db: -23}
+    - {at: "flow:1127", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "flow:1184", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "flow:1201", sound: build/sfx/ding.wav, db: -23}
     - {at: "code:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "code:142", sound: build/sfx/tick1.wav, db: -24}
     - {at: "code:148", sound: build/sfx/tick2.wav, db: -24}
@@ -107,11 +107,12 @@ meta:
     - {at: "plan:414", sound: build/sfx/tick1.wav, db: -23}
     - {at: "plan:458", sound: build/sfx/slap_c.wav, db: -24}
     - {at: "plan:493", sound: build/sfx/thud.wav, db: -21}
-    - {at: "plan:525", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "plan:531", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "plan:537", sound: build/sfx/tick3.wav, db: -24}
-    - {at: "plan:608", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "plan:695", sound: build/sfx/ding.wav, db: -23}
+    - {at: "plan:526", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "plan:532", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "plan:538", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "plan:611", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "plan:647", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "plan:694", sound: build/sfx/ding.wav, db: -23}
     - {at: "log:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "log:130", sound: build/sfx/thud.wav, db: -23}
     - {at: "log:160", sound: build/sfx/tick1.wav, db: -24}
@@ -166,9 +167,11 @@ meta:
     - {at: "compact:289", sound: build/sfx/tick1.wav, db: -23}
     - {at: "compact:352", sound: build/sfx/thud.wav, db: -21}
     - {at: "compact:419", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "compact:554", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "compact:568", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "compact:582", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "compact:487", sound: build/sfx/wood_a.wav, db: -24}
+    - {at: "compact:499", sound: build/sfx/wood_b.wav, db: -24}
+    - {at: "compact:511", sound: build/sfx/wood_c.wav, db: -24}
+    - {at: "compact:554", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "compact:582", sound: build/sfx/tick2.wav, db: -24}
     - {at: "compact:605", sound: build/sfx/wood_a.wav, db: -23}
     - {at: "compact:623", sound: build/sfx/wood_b.wav, db: -23}
     - {at: "compact:657", sound: build/sfx/tick1.wav, db: -22}
@@ -212,10 +215,10 @@ meta:
     - {at: "split:380", sound: build/sfx/thud.wav, db: -22}
     - {at: "split:428", sound: build/sfx/ding.wav, db: -22}
     - {at: "split:482", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "split:544", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "split:609", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "split:617", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "split:625", sound: build/sfx/ding.wav, db: -23}
+    - {at: "split:546", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "split:613", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "split:621", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "split:668", sound: build/sfx/ding.wav, db: -23}
     - {at: "outro:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "outro:131", sound: build/sfx/ding.wav, db: -21}
     - {at: "outro:195", sound: build/sfx/slap_a.wav, db: -24}
@@ -283,15 +286,15 @@ scenes:
     theme: c_rail
     data: {join: both}
     beats:
-      - text: 先说少绕。步骤固定的活，拿代码把流程写死，这叫工作流。它不一定省次数，可每一步只看自己那份材料，对话就滚不大。
-        subs: 先说少绕 | 步骤固定的活 | 拿代码把流程写死，这叫工作流 | 它不一定省次数 | 可每一步只看自己那份材料 | 对话就滚不大
+      - text: 先说少绕。步骤固定的活，拿代码把流程写死，这叫工作流。它不一定少问模型，可每一步只看自己那份材料，对话就滚不大。
+        subs: 先说少绕 | 步骤固定的活 | 拿代码把流程写死，这叫工作流 | 它不一定少问模型 | 可每一步只看自己那份材料 | 对话就滚不大
       - text: 常见的有五种。接力：邀请信写好，再翻译。分流：问报销的走一路，问行程的走一路。并行：酒店、餐厅、大巴，同时查。
         subs: 常见的有五种 | 接力：邀请信写好，再翻译 | 分流：问报销的走一路 | 问行程的走一路 | 并行：酒店、餐厅、大巴，同时查
       - text: 派活：要拆成几件还说不准，就让一个模型当场拆，当场派。最后一种，一个写，一个挑毛病。
         subs: 派活：要拆成几件还说不准 | 就让一个模型当场拆，当场派 | 最后一种 | 一个写，一个挑毛病
       - text: 挑毛病，得有依据。推理模型出来之前，有论文试过，让 GPT-4 Turbo 光靠自己重查一遍，分数没涨，反倒低了。现在的推理模型，边想就会边改。
         say: 挑毛病，得有依据。推理模型出来之前，有论文试过，让 GPT 四 Turbo 光靠自己重查一遍，分数没涨，反倒低了。现在的推理模型，边想就会边改。
-        subs: 挑毛病，得有依据 | 推理模型出来之前，有论文试过 | 让 GPT-4 Turbo 光靠自己重查一遍 | 分数没涨，反倒低了 | 现在的推理模型，边想就会边改
+        subs: 挑毛病，得有依据 | 推理模型出来之前，有论文试过 | 让 GPT-4 Turbo | 光靠自己重查一遍 | 分数没涨，反倒低了 | 现在的推理模型，边想就会边改
       - text: 真要挑，就让它跑一下代码，查一下资料，拿着结果来挑。
         subs: 真要挑，就让它跑一下代码 | 查一下资料，拿着结果来挑
 
@@ -317,7 +320,7 @@ scenes:
         say: 论文瑞屋试了六套题，跟边想边查比，token 平均少用 64%，答对的也没变少。
         subs: 论文 ReWOO 试了六套题 | 跟边想边查比 | token 平均少用 64% | 答对的也没变少
       - text: 可要是第一步就发现，酒店满了，后面的计划就白列了。现在更常见的是：互不相干的几样，一圈里同时发出去查。看了结果，再定下一步。
-        subs: 可要是第一步就发现，酒店满了 | 后面的计划就白列了 | 现在更常见的是 | 互不相干的几样，一圈里同时发出去查 | 看了结果，再定下一步
+        subs: 可要是第一步就发现，酒店满了 | 后面的计划就白列了 | 现在更常见的是 | 互不相干的几样 | 一圈里同时发出去查 | 看了结果，再定下一步
 
   - id: log
     theme: c_log
@@ -377,7 +380,7 @@ scenes:
       - text: 干活的说明书，也别一次全给。平时只放名字和一句介绍，用到哪份，再打开哪份。Skills 就是这么做的。
         subs: 干活的说明书，也别一次全给 | 平时只放名字和一句介绍 | 用到哪份，再打开哪份 | Skills 就是这么做的
       - text: 这些招能叠着用，也不用全上。像 Pi，默认就没有子 Agent，靠记录、摘要和 Skills，照样干活。
-        subs: 这些招能叠着用，也不用全上 | 像 Pi，默认就没有子 Agent | 靠记录、摘要和 Skills，照样干活
+        subs: 这些招能叠着用，也不用全上 | 像 Pi，默认就没有子 Agent | 靠记录、摘要和 Skills | 照样干活
 
   - id: outro
     theme: c_cream

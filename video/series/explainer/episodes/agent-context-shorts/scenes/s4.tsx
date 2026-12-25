@@ -46,7 +46,7 @@ export const Split: React.FC = () => {
   const back = sub(0, 4);
   const open = sub(1, 2);
   return (
-    <Sheet id="split" foot={pi >= 0 ? '第 6 讲 PDF 第 71、78、81 页' : sk >= 0 ? '例子是我们配的；第 6 讲 PDF 第 70 页' : 'Anthropic：往往带回一两千 token；第 6 讲 PDF 第 69 页'}>
+    <Sheet id="split" foot={pi >= 0 ? '第 6 讲 PDF 第 71、78、81 页' : sk >= 0 ? '例子是我们配的；第 6 讲 PDF 第 70 页' : '场地是举例；分给子 Agent 见第 6 讲 PDF 第 69 页'}>
       <Head f={pi >= 0 ? pi : sk >= 0 ? sk : f} size={84}>{pi >= 0 ? '能叠着用，不用全上' : sk >= 0 ? '用到哪份，开哪份' : '大块的活，分出去'}</Head>
       <Routes cur={1} f={f} t={pi >= 0 ? '挑着用' : sk >= 0 ? '说明书' : '子 Agent'} />
       {sk < 0 && <>
@@ -72,7 +72,7 @@ export const Split: React.FC = () => {
         {sub(2, 1) >= 0 && <TagP x={250} y={930} size={62} bg={S.ink} color="#fff" anim={slap(sub(2, 1), 0, -2)}>Pi</TagP>}
         {([['记录', S.sky, sub(2, 2)], ['摘要', S.lemon, sub(2, 2) - 8], ['Skills', C.carry, sub(2, 2) - 16]] as const).map(([t, c, g], i) => g >= 0 ? <CardP key={t} x={460} y={590 + i * 138} w={500} h={118} bg={c} anim={slap(g, 0, i % 2 ? 0.6 : -0.6, 1.15)}><B x={36} y={24}><Tx size={54}>{t}</Tx></B><B x={350} y={32}><Pill size={36}>有</Pill></B></CardP> : <Slot key={t} x={460} y={590 + i * 138} w={500} h={118} r={30} f={pi} gone={-1} />)}
         <Slot x={460} y={1004} w={500} h={118} r={30} f={pi} gone={-1}>{sub(2, 1) >= 0 && <><B x={36} y={24}><Tx size={50} color="#5B5470">子 Agent</Tx></B><B x={300} y={30}><Pill size={34} bg="#EFEBF7">默认没有</Pill></B></>}</Slot>
-        {sub(2, 2) >= 20 && <TagP x={530} y={1186} size={48} bg="#fff" anim={slap(sub(2, 2), 20, -1)}>照样干活</TagP>}
+        {sub(2, 3) >= 0 && <TagP x={530} y={1186} size={48} bg="#fff" anim={slap(sub(2, 3), 0, -1)}>照样干活</TagP>}
       </>}
     </Sheet>
   );
@@ -86,9 +86,8 @@ export const Outro: React.FC = () => {
   const [, how, name, next, bye] = b;
   const seen = sub(0, 2);
   const HOW: [string, string, string, number][] = [['流程固定', '写死', C.turn, how], ['能合成一步', '合起来', C.turn, sub(1, 1)], ['旧结果', '先省略', C.carry, sub(1, 2)], ['还不够', '再写摘要', C.carry, sub(1, 3)], ['大块的活', '分出去', C.carry, sub(1, 4)]];
-  const FOUR: [string, string, string][] = [['写出去', '记录、文件', S.sky], ['挑进来', 'Skills', S.lemon], ['压短', '省略、摘要', S.mint], ['隔开', '子 Agent、代码', S.peach]];
   return (
-    <Sheet id="cream" foot={name >= 0 && next < 0 ? '四分法来自 LangChain；第 6 讲 PDF 第 73 页' : next >= 0 || how >= 0 ? undefined : '卡通角色只负责演示'}>
+    <Sheet id="cream" foot={name >= 0 && next < 0 ? '讲义分四类：写出去、挑进来、压短、隔开；第 6 讲 PDF 第 73 页' : next >= 0 || how >= 0 ? undefined : '卡通角色只负责演示，不代表各家产品'}>
       {bye < 0 && <Head f={next >= 0 ? next : name >= 0 ? name : how >= 0 ? how : f} size={86}>{next >= 0 ? (sub(3, 2) >= 0 ? '下一集：记忆和分工' : '下个月，还记得吗？') : name >= 0 ? '上下文工程' : how >= 0 ? '怎么做到的' : seen >= 0 ? '还在它眼前' : '再问它一遍'}</Head>}
       {how < 0 && <>
         <MuseAt x={210} y={620} w={220} anim={slap(f, 2, -3)} />
@@ -97,10 +96,12 @@ export const Outro: React.FC = () => {
         <Pin x={380} y={990} r={26} anim={slap(f, 6, -0.4, 1.1)}><Win w={560} h={440} title="这一圈给它看的" ts={38} bar={C.carry} bg="#fff">{[RES, S.peach, S.mint].map((c, i) => <div key={i} style={{position: 'absolute', left: 30, right: 30, top: 316 + i * 34, height: 24, background: c, border: `4px solid ${S.ink}`, borderRadius: 9, boxSizing: 'border-box'}} />)}</Win></Pin>
         <WantP x={380} y={970} w={480} size={56} on={seen >= 0} anim={slap(seen >= 0 ? seen : f, 0, -1.5, 1.15)} />
         <ClawdAt x={826} y={1010} s={230} anim={slap(f, 8, 3)} pose={{eyes: seen >= 0 ? 'left' : 'open'}} hop={seen >= 0} />
+        {seen >= 0 && <Pin x={826} y={800} anim={slap(seen, 8, 2)}><Bubble size={46} tail="bl">$18,450<br />博尔德</Bubble></Pin>}
       </>}
       {how >= 0 && name < 0 && HOW.map(([t, d, c, g], i) => <React.Fragment key={t}><Slot x={100} y={484 + i * 150} w={860} h={130} r={30} f={how - i * 2} gone={g} />{g >= 0 && <CardP x={100} y={484 + i * 150} w={860} h={130} bg={c} anim={slap(g, 0, i % 2 ? 0.5 : -0.5, 1.15)}><B x={34} y={30}><Tx size={54}>{t}</Tx></B><B x={400} y={34}><svg width={70} height={48} viewBox="0 0 70 48" fill="none" stroke={S.ink} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round"><path d="M6 24H62M46 8L62 24L46 40" /></svg></B><B x={520} y={26}><Tx size={60} color={DEEP}>{d}</Tx></B></CardP>}</React.Fragment>)}
       {name >= 0 && next < 0 && <>
-        {FOUR.map(([t, d, c], i) => <CardP key={t} x={100 + (i % 2) * 446} y={484 + Math.floor(i / 2) * 220} w={414} h={196} r={34} bg={c} anim={slap(name, 4 + i * 6, i % 2 ? 1 : -1, 1.2)}><B x={0} y={28} w={402} style={{textAlign: 'center'}}><Tx size={62}>{t}</Tx></B><B x={0} y={116} w={402} style={{textAlign: 'center'}}><Tx size={38} color="#4A4260">{d}</Tx></B></CardP>)}
+        <DotAt who="felipe" x={230} y={690} w={210} f={f} anim={slap(name, 4, -4)} />
+        <Pin x={640} y={680} anim={slap(name, 10, 1)}><Bubble size={56} tail="l">每一圈<br />挑对东西给它看</Bubble></Pin>
         {([['记录', '要留全', S.lilac, sub(2, 1)], ['你的要求', '一直看得见', WANT, sub(2, 2)]] as const).map(([t, d, c, g], i) => <React.Fragment key={t}><Slot x={100} y={940 + i * 150} w={860} h={130} r={30} f={name - 6} gone={g} />{g >= 0 && <CardP x={100} y={940 + i * 150} w={860} h={130} bg={c} anim={slap(g, 0, i ? 0.5 : -0.5, 1.15)}><B x={40} y={28}><Tx size={56}>{t}</Tx></B><B x={400} y={26}><Tx size={60} color={DEEP}>{d}</Tx></B></CardP>}</React.Fragment>)}
       </>}
       {next >= 0 && bye < 0 && <>
@@ -110,11 +111,11 @@ export const Outro: React.FC = () => {
         {([['记忆', '下次还记得', sub(3, 2), S.sky], ['几个 Agent', '怎么分工', sub(3, 3), S.mint]] as const).map(([t, d, g, c], i) => <React.Fragment key={t}><Slot x={100} y={850 + i * 186} w={860} h={162} r={34} f={next - 4} gone={g} />{g >= 0 && <CardP x={100} y={850 + i * 186} w={860} h={162} r={34} bg={c} anim={slap(g, 0, i ? 0.5 : -0.5, 1.15)}><B x={44} y={38}><Tx size={64}>{t}</Tx></B><B x={440} y={46}><Tx size={52} color="#4A4260">{d}</Tx></B></CardP>}</React.Fragment>)}
       </>}
       {bye >= 0 && <>
+        <Confetti f={bye} />
         <Pin x={540} y={560} r={40} anim={slap(bye, 0, -1.5)}><div style={{background: S.yellow, border: `8px solid ${S.ink}`, borderRadius: 44, padding: '16px 48px'}}><Tx size={104}>我们下集见</Tx></div></Pin>
         <ClawdAt x={540} y={880} s={360} anim={slap(bye, 4, 0)} hop wave={9} pose={{eyes: 'open'}} />
         <MuseAt x={210} y={960} w={220} anim={slap(bye, 8, -3)} /><DotAt who="alfred" x={840} y={840 + bob(f, 6, 44)} w={170} f={f} anim={slap(bye, 10, 4)} /><DotAt who="felipe" x={880} y={1050} w={170} f={f + 20} anim={slap(bye, 13, -4)} />
         <TagP x={540} y={1180} size={50} bg="#fff" anim={slap(bye, 12, -0.8)}>从零搭 Agent · 第 5 集</TagP>
-        <Confetti f={bye} />
       </>}
     </Sheet>
   );

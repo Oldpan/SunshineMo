@@ -91,9 +91,9 @@ export const Ctx: React.FC<{w: number; h: number; v: Ev[]; f?: number; over?: bo
       <div style={{position: 'absolute', left: 10, top: 4, width: w - 32, height: over ? h - 10 + spill : h - 20, overflow: 'hidden'}}>
         {v.map((e) => {
           const first = e.id === 0;
-          const hh = Math.max(first ? 30 : 5, e.t * px - 3);
+          const hh = Math.max(first ? 42 : 5, e.t * px - 3);
           const top = y; y += hh + 3;
-          return <div key={e.id} style={{position: 'absolute', left: 0, top, width: w - 32, height: hh, background: first ? WANT : COL[e.k], borderRadius: Math.min(8, hh / 2), border: hh > 16 ? `3px solid ${S.ink}` : undefined, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>{first && <Tx size={22}>两条要求</Tx>}</div>;
+          return <div key={e.id} style={{position: 'absolute', left: 0, top, width: w - 32, height: hh, background: first ? WANT : COL[e.k], borderRadius: Math.min(8, hh / 2), border: hh > 16 ? `3px solid ${S.ink}` : undefined, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>{first && <Tx size={30}>两条要求</Tx>}{e.k === 'sum' && <Tx size={34}>摘要（含两条要求）</Tx>}</div>;
         })}
       </div>
     </div>
@@ -111,10 +111,10 @@ export const Eleven: React.FC<{n: number; stop?: number; c?: string; s?: number;
 // ------------------------------------------------------------------ the note
 /** The two requirements. `on` false = the model cannot see it (dashed, faded). `a`/`b`: 0..1 reveal of each line. */
 export const Want: React.FC<{w?: number; on?: boolean; a?: number; b?: number; size?: number}> = ({w = 400, on = true, a = 1, b = 1, size: want = 42}) => { const size = Math.min(want, (w - 12) / 9.7); return (
-  <div style={{position: 'relative', width: w, boxSizing: 'border-box', background: on ? WANT : 'rgba(255,255,255,0.5)', border: `6px ${on ? 'solid' : 'dashed'} ${on ? S.ink : S.greyDk}`, borderRadius: '10px 10px 40px 10px', padding: `${size * 0.5}px ${size * 0.6}px`}}>
+  <div style={{position: 'relative', width: w, boxSizing: 'border-box', background: on ? WANT : '#FFE4EF', border: `6px ${on ? 'solid' : 'dashed'} ${on ? S.ink : S.greyDk}`, borderRadius: '10px 10px 40px 10px', padding: `${size * 0.5}px ${size * 0.6}px`}}>
     {on && <svg width={44} height={44} style={{position: 'absolute', left: w / 2 - 28, top: -30, overflow: 'visible'}}><circle cx={22} cy={20} r={16} fill={S.tomato} {...L} /></svg>}
-    <div style={{opacity: a, height: size * 1.35, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 10}}><Tx size={size} color={on ? S.ink : S.greyDk}>预算最多</Tx><Mo size={size} color={on ? S.ink : S.greyDk}>$18,450</Mo></div>
-    <div style={{opacity: b, height: size * 1.35, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}><Tx size={size} color={on ? S.ink : S.greyDk}>地点：博尔德</Tx></div>
+    <div style={{opacity: a, height: size * 1.35, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 10}}><Tx size={size} color={on ? S.ink : '#6B5E86'}>预算最多</Tx><Mo size={size} color={on ? S.ink : '#6B5E86'}>$18,450</Mo></div>
+    <div style={{opacity: b, height: size * 1.35, whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}><Tx size={size} color={on ? S.ink : '#6B5E86'}>地点：博尔德</Tx></div>
   </div>
 ); };
 export const WantP: React.FC<{x: number; y: number; anim?: React.CSSProperties} & React.ComponentProps<typeof Want>> = ({x, y, anim, ...p}) => <Pin x={x} y={y} r={14} anim={anim} shadow={p.on !== false}><Want {...p} /></Pin>;

@@ -6,7 +6,7 @@ import {useFonts} from '@atv/lib/Video';
 import {Arr, Clawd, COL, Dot, Mo, MuseChar, Pin, S, SheetId, SheetPattern, SHEETS, Tag, Title, Tx, Want} from './kit';
 
 const rot = (r: number) => ({transform: `rotate(${r}deg)`});
-const ROWS: [keyof typeof COL, number][] = [['ai', 26], ['res', 84], ['ai', 26], ['res', 96], ['me', 30], ['res', 72], ['ai', 26]];
+const ROWS: [keyof typeof COL, number][] = [['ai', 26], ['res', 84], ['ai', 26], ['res', 96], ['me', 30], ['res', 84], ['ai', 26], ['res', 84]];
 export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w, h, variant = 'A'}) => {
   useFonts();
   const id: SheetId = variant === 'B' ? 'tape' : 'split';
@@ -23,11 +23,11 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
       <Pin x={722} y={y(790)} r={32} anim={rot(0.6)}><div style={{width: 500, height: 480, boxSizing: 'border-box', background: '#fff', border: `8px solid ${S.tomato}`, borderRadius: 32, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 7}}>
         {ROWS.map(([c, hh], i) => <div key={i} style={{height: hh, flex: 'none', background: COL[c], border: `5px solid ${S.ink}`, borderRadius: 14, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{c === 'res' && <Tx size={44}>工具返回的结果</Tx>}</div>)}
       </div></Pin>
-      <Pin x={252} y={y(664)} r={14} anim={rot(-9)} o={6}><Want w={440} size={46} /></Pin>
-      <Arr x1={452} y1={y(560)} x2={372} y2={y(540)} bend={0.2} w={12} />
+      <Pin x={264} y={y(676)} r={14} anim={rot(-9)} o={6}><Want w={430} size={46} /></Pin>
+      <Arr x1={668} y1={y(556)} x2={446} y2={y(566)} bend={0.34} w={18} color={S.tomato} under="#fff" />
       <Pin x={226} y={y(944)} o={6}><Clawd size={250} blink={false} /></Pin>
       <Pin x={396} y={y(830)} anim={rot(8)} o={5}><Mo size={130} color={S.tomato}>?</Mo></Pin>
-      <Pin x={952} y={y(1060)} o={5}><Dot who="felipe" w={150} /></Pin>
+      <Pin x={986} y={y(1104)} o={5}><Dot who="felipe" w={136} /></Pin>
       <Pin x={540} y={y(1176)} r={30} anim={rot(-0.8)}><Tag bg={S.ink} color="#fff" size={50}>Agent 每一圈，该给模型看什么</Tag></Pin>
       </AbsoluteFill>
     </AbsoluteFill>

@@ -1,0 +1,13 @@
+# 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏） — see `sm --help` for the fields
+title: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture07.pdf
+deliver:
+  drive: video_from_opus/换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）
+  files:
+  - {from: out/agent-memory-shorts.mp4, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

@@ -60,6 +60,7 @@ source env.sh
 | llm-inside-shorts | （竖屏）大模型到底怎么工作？从猜下一个词讲到上下文（「从零搭 Agent」系列第 2 集，CS329Z 第 2 讲；开头三个问题，讲完一个打一个勾：问两遍答案不一样、越聊越慢越贵、塞得越多越容易答错；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏） |
 | rag-search-shorts | （竖屏）RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（「从零搭 Agent」系列第 3 集，CS329Z 第 3 讲；全集盯住一个数“漏掉的比例”，补来历、两种一起找、重排各降一截，5.7% 到 1.9%；向量、字面、重排、找到、漏掉各用一种颜色；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏） |
 | agent-tools-shorts | （竖屏）怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（「从零搭 Agent」系列第 4 集，CS329Z 第 4、5 讲加第一份作业的 Harness 部分；全集用“把周三的咖啡往后推半小时”一个例子，顶部进度条逐块点亮五块：约好写法、工具说明、先检查、循环、刹车；贴纸竖版，12 段，约 5 分半） | Drive video_from_opus/怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏） |
+| agent-context-shorts | （竖屏）对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（「从零搭 Agent」系列第 5 集，CS329Z 第 6 讲加第一份作业 5.7 节；全集用“办一次团建”一个例子，盯着预算和地点两条要求丢没丢，顶部标签分两半：少让它绕、每圈少带；token 模拟是自己写的，没调真模型；贴纸竖版，11 段，约 5 分半） | Drive video_from_opus/对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
@@ -70,6 +71,8 @@ source env.sh
 `shared/stickersheet.tsx`：贴纸竖版的“按主题换底纸”层，从 qwen4-local-deploy-shorts 提取，agent-anatomy-shorts 首用。`makeSheets(前缀, 定义)` 一次注册全集的底纸（颜色 + 缓慢漂移的小图案 + 对应主题），另有虚线占位 `Slot`、跟随旁白出现的 `Show`、标题 `Head`（深色底用 `dark`）等零件。配套音效在 `shared/stickersfx.py`，剧集的 `sfx.py` 只写自己的重音表。
 
 `shared/stickercast.tsx`：「从零搭 Agent」系列共用的角色和零件，从 agent-anatomy-shorts 提取：`ClawdAt` / `DotAt` / `MuseAt`、没有品牌的 `Robot` / `Person`（讲某家产品的成绩或事故时用它们，别让另一家的吉祥物站在旁边）、窗口 `Win`、箭头 `Arr`、压在彩色卡片上的深红 `DEEP`。每集自己的 `scenes/kit.tsx` 只注册底纸和放本集独有的零件。
+
+`shared/stickerparts.tsx`：同一系列再往下一层的零件，从 agent-tools-shorts 提取，agent-context-shorts 起共用：模型写出的调用 `CallCard`、一行行的对话、小道具、带虚线占位的条形图和自己画出来的箭头。第 4 集的 `scenes/kit.tsx` 只做转出口，画面没变。
 
 `shared/subs.py`：手工断字幕。引擎按标点贪心地拼字幕，半句话可能粘到上一条。在 `script.yaml` 的句子里加 `subs:`，用 `|` 分条、`/` 换行，字幕里就能保留正常逗号。引擎的 `build_timeline.py` 不认识 `subs:`，每跑一次都会把断句冲掉，所以 llm-inside-shorts、rag-search-shorts 改完旁白后要跑该集的 `timeline.sh`（时间线、断句、音效按依赖顺序各跑一遍），别直接 `./sm build`。
 

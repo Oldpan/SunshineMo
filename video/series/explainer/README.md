@@ -59,6 +59,7 @@ source env.sh
 | agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（「从零搭 Agent」系列第 1 集，CS329Z 第 1 讲；标题写“从零搭 Agent 01｜…”，封面左上角贴“第 1 集”，后面各集照此编号；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
 | llm-inside-shorts | （竖屏）大模型到底怎么工作？从猜下一个词讲到上下文（「从零搭 Agent」系列第 2 集，CS329Z 第 2 讲；开头三个问题，讲完一个打一个勾：问两遍答案不一样、越聊越慢越贵、塞得越多越容易答错；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏） |
 | rag-search-shorts | （竖屏）RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（「从零搭 Agent」系列第 3 集，CS329Z 第 3 讲；全集盯住一个数“漏掉的比例”，补来历、两种一起找、重排各降一截，5.7% 到 1.9%；向量、字面、重排、找到、漏掉各用一种颜色；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏） |
+| agent-tools-shorts | （竖屏）怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（「从零搭 Agent」系列第 4 集，CS329Z 第 4、5 讲加第一份作业的 Harness 部分；全集用“把周三的咖啡往后推半小时”一个例子，顶部进度条逐块点亮五块：约好写法、工具说明、先检查、循环、刹车；贴纸竖版，12 段，约 5 分半） | Drive video_from_opus/怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 

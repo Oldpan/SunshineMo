@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）
+  url: https://drive.google.com/drive/folders/1aurwrGk1-ZHT_xeGyngyeZNejRDl2YrN
+  files:
+  - {name: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）.mp4, id: 1sGgf1tGZU-zuLaJJ08aQ0qkHfOdNFnr4, bytes: 160422330}
+  - {name: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_9x16.png, id: 1bM0ZulO-nmlvPEsWUdlBAw9D6Nt8dI8b, bytes: 603438}
+  - {name: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_3x4.png, id: 1xj5TKTe7iW4ZrlkrtOnTpMqT1EhXPnB4, bytes: 579513}
+  - {name: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_6x7.png, id: 11pk3pNFPxim5FD2cE_Y894DNtJnNLo6k, bytes: 535125}
+  - {name: 介绍和文案.md, id: 1gb_QBjICP1llVL-5Yrdot7c_trQYwAHr, bytes: 2849}

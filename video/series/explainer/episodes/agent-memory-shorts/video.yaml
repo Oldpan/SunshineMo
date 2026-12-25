@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）
+  url: https://drive.google.com/drive/folders/110mONLSvo5W7Db62GPvpXvxNYib6anjB
+  files:
+  - {name: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）.mp4, id: 19rmSW_pW08aPBbjLX4059YYDASy06fgi, bytes: 168177413}
+  - {name: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_9x16.png, id: 1tY2BZDbMRI1-2emE1MupoSXmRQGPuLRS, bytes: 546205}
+  - {name: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_3x4.png, id: 1tJgie7BaKYwnz0LKytF9R3zyuqIcHr4r, bytes: 522900}
+  - {name: 换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏）_封面_6x7.png, id: 1GSdebKkbCPl0_kXCEuKkHH75oHgOHcoV, bytes: 492936}
+  - {name: 介绍和文案.md, id: 1H-jGZhJ5IuRClNvH1KhH3U0Ah79lB00k, bytes: 2766}

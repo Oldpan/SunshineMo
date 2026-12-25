@@ -87,13 +87,13 @@ meta:
     - {at: "loop:685", sound: build/sfx/thud.wav, db: -22}
     - {at: "loop:790", sound: build/sfx/thud.wav, db: -21}
     - {at: "loop:830", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "loop:866", sound: build/sfx/tick1.wav, db: -24}
-    - {at: "loop:890", sound: build/sfx/tick2.wav, db: -24}
-    - {at: "loop:958", sound: build/sfx/wood_a.wav, db: -21}
-    - {at: "loop:1005", sound: build/sfx/wood_b.wav, db: -21}
-    - {at: "loop:1112", sound: build/sfx/wood_c.wav, db: -21}
-    - {at: "loop:1147", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "loop:1168", sound: build/sfx/ding.wav, db: -21}
+    - {at: "loop:864", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "loop:888", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "loop:952", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "loop:998", sound: build/sfx/wood_b.wav, db: -21}
+    - {at: "loop:1106", sound: build/sfx/wood_c.wav, db: -21}
+    - {at: "loop:1139", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "loop:1160", sound: build/sfx/ding.wav, db: -21}
     - {at: "learn:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "learn:53", sound: build/sfx/wood_a.wav, db: -23}
     - {at: "learn:87", sound: build/sfx/wood_b.wav, db: -23}
@@ -292,8 +292,8 @@ scenes:
         subs: 最后再读一遍日历 | 三点半到四点，这回真的变了
       - text: 它不再要工具，直接回话，循环就停。可停了，不等于办成了。开头那句“改好了”，也会这么停下来。
         subs: 它不再要工具，直接回话，循环就停 | 可停了，不等于办成了 | 开头那句“改好了” | 也会这么停下来
-      - text: 第五块，刹车。先定好最多转几轮，花多少 token，到了就停。连着三次写错，停。同样的动作，同样的结果，重复四次，也停。
-        subs: 第五块，刹车 | 先定好最多转几轮，花多少 token | 到了就停 | 连着三次写错，停 | 同样的动作，同样的结果 | 重复四次，也停
+      - text: 第五块，刹车。先定好最多转几轮，花多少 token，到了就停。格式连着错三次，停。同样的动作，同样的结果，重复四次，也停。
+        subs: 第五块，刹车 | 先定好最多转几轮，花多少 token | 到了就停 | 格式连着错三次，停 | 同样的动作，同样的结果 | 重复四次，也停
       - 五块装好，就是一个最小的 Harness。
 
   - id: learn

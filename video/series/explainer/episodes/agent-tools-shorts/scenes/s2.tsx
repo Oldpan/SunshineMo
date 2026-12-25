@@ -39,11 +39,11 @@ export const Check: React.FC = () => {
         </>}
         {how >= 0 && <>
           {['直接崩掉', '替它猜一个'].map((t, i) => <Pin key={t} x={307 + i * 446} y={946} r={26} anim={fade(slap(how, 2 + i * 14, i ? 1 : -1, 1.2), sub(2, 1) >= 0 ? 0.55 : 1)}><div style={{width: 414, height: 116, background: S.grey, border: `6px solid ${S.ink}`, borderRadius: 26, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22}}><Tx size={46}>{t}</Tx><CrossI s={44} p={ease(how, 12 + i * 14, 24 + i * 14)} /></div></Pin>)}
-          {sub(2, 1) >= 0 && <><Pin x={806} y={888} anim={slap(sub(2, 1), 0, 4)}><Pill bg={S.yellow} size={42}>原样写回去</Pill></Pin></>}
           <Slot x={100} y={1040} w={860} h={96} r={22} f={how - 4} gone={sub(2, 1)} />
           <TurnP y={1040} h={96} g={sub(2, 1)} who="程序" bad><Tx size={40} color={DEEP}>日历报错：只收 15:30 这种写法</Tx></TurnP>
           <Slot x={100} y={1152} w={860} h={96} r={22} f={how - 8} gone={sub(2, 2)} />
           <TurnP y={1152} h={96} g={sub(2, 2)} who="模型" ok><Tx size={42}>开始时间：</Tx><Mo size={46}>15:30</Mo><TickI s={46} p={ease(sub(2, 2), 10, 20)} /></TurnP>
+          {sub(2, 1) >= 0 && <><Pin x={826} y={1020} anim={slap(sub(2, 1), 0, 4)}><Pill bg={S.yellow} size={42}>原样写回去</Pill></Pin></>}
         </>}
       </>}
       {ask >= 0 && hole < 0 && <>
@@ -63,7 +63,7 @@ export const Check: React.FC = () => {
         {sub(4, 2) >= 0 && again < 0 && sub(4, 4) < 0 && <TagP x={330} y={1180} size={46} bg={S.yellow} anim={slap(sub(4, 2), 0, -3)}>结束还是 15:30</TagP>}
         {sub(4, 3) >= 0 && again < 0 && <TagP x={770} y={1180} size={46} bg={S.mint} anim={slap(sub(4, 3), 0, 3)}>日历：收下了</TagP>}
         {sub(4, 4) >= 0 && again < 0 && <><Pin x={170} y={1186} anim={slap(sub(4, 4), 0, -6)}><CoffeeI w={106} f={f} empty={ease(sub(4, 4), 2, 16)} /></Pin><TagP x={420} y={1180} size={62} bg={S.tomato} color="#fff" anim={slap(sub(4, 4), 6, -3)}>0 分钟</TagP></>}
-        {again >= 0 && <><div style={{position: 'absolute', left: 692 + 26 * Math.sin(again / 9), top: 852 + 8 * Math.cos(again / 9), ...slap(again, 0, -8)}}><Lens w={270} c="rgba(233,248,255,0)" /></div><ClawdAt x={190} y={1192} s={150} anim={slap(again, 4, -3)} pose={{eyes: 'right'}} /><TagP x={610} y={1190} size={48} bg="#fff" anim={slap(again, 8, 1)}>开始、结束，都对吗？</TagP></>}
+        {again >= 0 && <><div style={{position: 'absolute', left: 757 + 6 * Math.sin(again / 9), top: 882 + 5 * Math.cos(again / 9), ...slap(again, 0, -8)}}><Lens w={250} c="rgba(233,248,255,0)" /></div><ClawdAt x={190} y={1192} s={150} anim={slap(again, 4, -3)} pose={{eyes: 'right'}} /><TagP x={610} y={1190} size={48} bg="#fff" anim={slap(again, 8, 1)}>开始、结束，都对吗？</TagP></>}
       </>}
     </Sheet>
   );
@@ -102,7 +102,7 @@ export const Loop: React.FC = () => {
       <Head f={five >= 0 ? five : brake >= 0 ? brake : stop >= 0 ? (sub(3, 1) >= 0 ? sub(3, 1) : stop) : real >= 0 ? real : walk >= 0 ? walk : f} size={84}>{five >= 0 ? '最小的 Harness' : brake >= 0 ? '四种情况，都得停' : stop >= 0 ? (sub(3, 1) >= 0 ? '停了，不等于办成了' : '不要工具，就停') : real >= 0 ? '这回真的变了' : walk >= 0 ? '再走一遍那杯咖啡' : '一圈一圈转起来'}</Head>
       {five < 0 && <Blocks f={f} n={brake >= 0 ? 5 : 4} cur={brake >= 0 ? 4 : 3} g={brake >= 0 ? brake : f - 4} />}
       {walk < 0 && <>
-        {([[260, 956, 398, 716, sub(0, 1), 0], [662, 716, 800, 952, sub(0, 2), 1], [632, 1060, 440, 1060, sub(0, 3), 2]] as const).map(([x1, y1, x2, y2, g, k]) => <Arr key={k} x1={x1} y1={y1} x2={x2} y2={y2} p={g >= 0 ? ease(g, 2, 14) : 0} w={13} bend={k === 2 ? 0 : 0.2} color={sub(0, 4) >= 0 && phase === (k + 0) % 3 ? S.tomato : S.green} />)}
+        {([[260, 956, 398, 716, sub(0, 1), 0], [662, 716, 800, 952, sub(0, 2), 1], [632, 1060, 440, 1060, sub(0, 3), 2]] as const).map(([x1, y1, x2, y2, g, k]) => <Arr key={k} x1={x1} y1={y1} x2={x2} y2={y2} p={g >= 0 ? ease(g, 2, 14) : 0} w={13} bend={k === 2 ? 0 : 0.2} color={sub(0, 4) >= 0 && phase === k ? S.green : S.ink} />)}
         <ClawdAt x={530} y={690} s={230} anim={slap(f, 4, -2)} pose={{eyes: phase === 0 ? 'open' : 'right'}} />
         <Node x={260} y={1060} w={330} h={190} bg="#fff" anim={slap(f, 10, -1.5)} hot={sub(0, 4) >= 0 && phase === 2}><div><Tx size={50} style={{display: 'block', textAlign: 'center'}}>对话</Tx><Tx size={34} w={800} style={{display: 'block', marginTop: 10}}>一条条往后接</Tx></div></Node>
         {sub(0, 2) >= 0 ? <Node x={800} y={1060} w={320} h={190} bg={C.check} anim={slap(sub(0, 2), 0, 1.5)} hot={sub(0, 4) >= 0 && phase === 1}><div><Tx size={50} style={{display: 'block', textAlign: 'center'}}>程序</Tx><Tx size={34} w={800} style={{display: 'block', marginTop: 10}}>检查、执行</Tx></div></Node> : <Slot x={640} y={965} w={320} h={190} r={30} f={f - 10} gone={-1} />}
@@ -114,17 +114,17 @@ export const Loop: React.FC = () => {
       </>}
       {walk >= 0 && stop < 0 && T.map(([g, who, t, k], i) => g < 0 ? <Slot key={i} x={100} y={570 + i * 75} w={860} h={69} r={20} f={walk - i * 2} gone={-1} /> : <TurnP key={i} y={570 + i * 75} h={69} g={g} rot={i % 2 ? 0.3 : -0.3} who={who} bad={k === 'bad'} ok={k === 'ok'}><Tx size={38} color={k === 'bad' ? DEEP : S.ink}>{t}</Tx>{k === 'ok' && <TickI s={42} p={ease(g, 8, 18)} />}</TurnP>)}
       {stop >= 0 && brake < 0 && <>
-        <CardP x={100} y={580} w={860} h={190} r={34} bg="#fff" anim={slap(stop, 0, -0.4, 1.12)}><B x={36} y={62}><Tx size={46}>没有调用，直接回话</Tx></B><B x={506} y={76}><Arrow2 /></B><B x={640} y={30}><div style={slap(stop, 20, 4, 1.4)}><BrakeI w={126} c={S.green} /></div></B></CardP>
+        <CardP x={100} y={580} w={860} h={190} r={34} bg="#fff" anim={slap(stop, 0, -0.4, 1.12)}><B x={36} y={62}><Tx size={46}>不要工具，直接回话</Tx></B><B x={506} y={76}><Arrow2 /></B><B x={640} y={30}><div style={slap(stop, 20, 4, 1.4)}><BrakeI w={126} c={S.greyDk} /></div></B></CardP>
         <Slot x={100} y={806} w={860} h={420} r={36} f={stop - 6} gone={sub(3, 2)}>{sub(3, 1) >= 0 ? <Tx size={64} style={{position: 'absolute', left: 190, top: 168, ...slap(sub(3, 1), 0, -1.5, 1.3)}}>那，办成了吗？</Tx> : <Hint y={180}>停了，然后呢？</Hint>}</Slot>
         {sub(3, 2) >= 0 && <><CardP x={100} y={806} w={860} h={420} r={36} bg="#fff" anim={slap(sub(3, 2), 0, 0.4, 1.12)} /><ClawdAt x={236} y={916} s={180} anim={slap(sub(3, 2), 4, -3)} /><Pin x={630} y={908} anim={slap(sub(3, 2), 8, 1)}><Bubble size={56} tail="l">好的，改好了</Bubble></Pin>
-          {sub(3, 3) >= 0 && <><Pin x={440} y={1112} r={20} anim={slap(sub(3, 3), 0, -0.6)}><div style={{display: 'flex', gap: 24, alignItems: 'center', background: '#FFE1DD', border: `6px solid ${S.ink}`, borderRadius: 20, padding: '20px 28px'}}><Tx size={42}>日历上，还是</Tx><Mo size={48} color={DEEP}>15:00</Mo></div></Pin><Pin x={840} y={1100} anim={slap(sub(3, 3), 10, 8)}><BrakeI w={130} c={S.green} /></Pin></>}</>}
+          {sub(3, 3) >= 0 && <><Pin x={440} y={1112} r={20} anim={slap(sub(3, 3), 0, -0.6)}><div style={{display: 'flex', gap: 24, alignItems: 'center', background: '#FFE1DD', border: `6px solid ${S.ink}`, borderRadius: 20, padding: '20px 28px'}}><Tx size={42}>日历上，还是</Tx><Mo size={48} color={DEEP}>15:00</Mo></div></Pin><Pin x={840} y={1100} anim={slap(sub(3, 3), 10, 8)}><BrakeI w={130} c={S.greyDk} /></Pin></>}</>}
       </>}
       {brake >= 0 && five < 0 && <>
-        {[0, 1, 2, 3].map((i) => <Slot key={i} x={100 + (i % 2) * 446} y={574 + Math.floor(i / 2) * 334} w={414} h={310} r={34} f={brake - i * 2} gone={[sub(4, 1), sub(4, 1) - 26, sub(4, 3), sub(4, 4)][i]}><Hint y={124}>{['转太多圈？', '花太多？', '老是写错？', '原地打转？'][i]}</Hint></Slot>)}
-        <Meter x={100} y={574} t="最多转几圈" g={sub(4, 1)} full={sub(4, 2)}><div style={{display: 'grid', gridTemplateColumns: 'repeat(5, 46px)', gap: 12, marginTop: 6}}>{Array.from({length: 10}, (_, i) => <div key={i} style={{width: 46, height: 46, borderRadius: 46, border: `5px solid ${S.ink}`, boxSizing: 'border-box', background: ease(sub(4, 1), i * 2.4, 4 + i * 2.4) > 0.5 ? (sub(4, 2) >= 0 ? S.tomato : S.mint) : '#fff'}} />)}</div></Meter>
+        {[0, 1, 2, 3].map((i) => <Slot key={i} x={100 + (i % 2) * 446} y={574 + Math.floor(i / 2) * 334} w={414} h={310} r={34} f={brake - i * 2} gone={[sub(4, 1), sub(4, 1) - 26, sub(4, 3), sub(4, 4)][i]}><Hint y={124}>{['转太多轮？', '花太多？', '格式老写错？', '原地打转？'][i]}</Hint></Slot>)}
+        <Meter x={100} y={574} t="最多转几轮" g={sub(4, 1)} full={sub(4, 2)}><div style={{display: 'grid', gridTemplateColumns: 'repeat(5, 46px)', gap: 12, marginTop: 6}}>{Array.from({length: 10}, (_, i) => <div key={i} style={{width: 46, height: 46, borderRadius: 46, border: `5px solid ${S.ink}`, boxSizing: 'border-box', background: ease(sub(4, 1), i * 2.4, 4 + i * 2.4) > 0.5 ? (sub(4, 2) >= 0 ? S.tomato : S.mint) : '#fff'}} />)}</div></Meter>
         <Meter x={546} y={574} t="花多少 token" g={sub(4, 1) - 26} full={sub(4, 2)}><div style={{width: 340, height: 62, border: `6px solid ${S.ink}`, borderRadius: 20, overflow: 'hidden', background: '#fff', boxSizing: 'border-box', marginTop: 10}}><div style={{width: `${100 * clamp01((sub(4, 1) - 26) / 34)}%`, height: '100%', background: sub(4, 2) >= 0 ? S.tomato : S.peach}} /></div></Meter>
-        <Meter x={100} y={908} t="连着写错三次" g={sub(4, 3)} full={sub(4, 3) - 24}><div style={{display: 'flex', gap: 26, marginTop: 8}}>{[0, 1, 2].map((i) => <CrossI key={i} s={62} p={ease(sub(4, 3), 4 + i * 6, 12 + i * 6)} />)}</div></Meter>
-        <Meter x={546} y={908} t="同样的动作和结果" g={sub(4, 4)} full={sub(4, 5) - 14}><div style={{display: 'flex', gap: 12, marginTop: 8}}>{[0, 1, 2, 3].map((i) => <div key={i} style={{width: 76, height: 76, borderRadius: 18, border: `5px solid ${S.ink}`, boxSizing: 'border-box', background: S.sky, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: ease(sub(4, 4), 4 + i * 8, 9 + i * 8)}}><Mo size={40}>{i + 1}</Mo></div>)}</div></Meter>
+        <Meter x={100} y={908} t="格式连错三次" g={sub(4, 3)} full={sub(4, 3) - 24}><div style={{display: 'flex', gap: 26, marginTop: 8}}>{[0, 1, 2].map((i) => <CrossI key={i} s={62} p={ease(sub(4, 3), 4 + i * 6, 12 + i * 6)} />)}</div></Meter>
+        <Meter x={546} y={908} t="同样的动作和结果" g={sub(4, 4)} full={sub(4, 5) - 14}><div style={{display: 'flex', gap: 12, marginTop: 8}}>{[0, 1, 2, 3].map((i) => <div key={i} style={{width: 78, height: 84, borderRadius: 16, border: `5px solid ${S.ink}`, boxSizing: 'border-box', background: '#fff', overflow: 'hidden', opacity: ease(sub(4, 4), 4 + i * 14, 9 + i * 14)}}><div style={{height: 20, background: S.tomato, borderBottom: `5px solid ${S.ink}`, boxSizing: 'border-box'}} /><Tx size={32} style={{display: 'block', textAlign: 'center', marginTop: 8}}>查</Tx></div>)}</div></Meter>
       </>}
       {five >= 0 && <>
         <CardP x={100} y={490} w={860} h={740} r={44} bg="rgba(255,255,255,0.78)" anim={slap(five, 0, 0, 1.1)} />

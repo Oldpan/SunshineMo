@@ -54,7 +54,7 @@ export const Hook: React.FC = () => {
 };
 
 // ------------------------------------------------------------------ format
-const CALL = ['<call>', '{"tool": "update_event",', ' "start": "15:30", "end": "16:00"}', '</call>'];
+const CALL = ['<call>', '{"tool": "update_event", "id": "a7",', ' "start": "15:30", "end": "16:00"}', '</call>'];
 const RM = ['<call>', '{"tool": "run_terminal",', ' "cmd": "rm -r project/img/old.png"}', '</call>'];
 const RM_CUT = RM[0].length + RM[1].length + ' "cmd": "rm -r project'.length;
 export const Format: React.FC = () => {
@@ -74,10 +74,10 @@ export const Format: React.FC = () => {
       <Blocks f={f} n={1} g={f - 4} />
       {cut < 0 && <>
         <Slot x={100} y={576} w={860} h={280} r={26} f={f} gone={sub(0, 2)}><Hint y={112}>想用工具，怎么开口？</Hint></Slot>
-        {sub(0, 2) >= 0 && <CallP y={576} h={280} size={38} anim={slap(sub(0, 2), 0, -0.4, 1.12)} lines={run >= 0 ? CALL : [sub(0, 3) >= 0 ? CALL[0] : ' ', sub(0, 2) >= 0 ? CALL[1] : ' ', sub(0, 2) >= 18 ? CALL[2] : ' ', sub(0, 3) >= 0 ? CALL[3] : ' ']} cut={run >= 0 && !done ? typed : 1e4} caret={run >= 0 && !done} hot={run < 0 ? ['update_event', '"15:30"', '"16:00"'] : []} />}
+        {sub(0, 2) >= 0 && <CallP y={576} h={280} size={36} anim={slap(sub(0, 2), 0, -0.4, 1.12)} lines={run >= 0 ? CALL : [sub(0, 3) >= 0 ? CALL[0] : ' ', sub(0, 2) >= 0 ? CALL[1] : ' ', sub(0, 2) >= 18 ? CALL[2] : ' ', sub(0, 3) >= 0 ? CALL[3] : ' ']} cut={run >= 0 && !done ? typed : 1e4} caret={run >= 0 && !done} hot={run < 0 ? ['update_event'] : []} hot2={run < 0 ? ['"a7"', '"15:30"', '"16:00"'] : []} />}
         {run < 0 && <>
           {sub(0, 1) >= 0 && <ClawdAt x={220} y={1060} s={230} anim={slap(sub(0, 1), 4, -3)} pose={{eyes: 'open'}} />}
-          {[['工具名', S.yellow, sub(0, 2)], ['参数', S.yellow, sub(0, 2) - 18], ['前后加标记', C.fmt, sub(0, 3)]].map(([t, c, g], i) => (g as number) >= 0 ? <TagP key={i} x={670} y={940 + i * 116} size={52} bg={c as string} anim={slap(g as number, 0, [-2, 1.5, -1][i])}>{t}</TagP> : <Slot key={i} x={500} y={894 + i * 116} w={340} h={92} r={26} f={f - 6 - i * 2} gone={-1} />)}
+          {[['工具名', S.yellow, sub(0, 2)], ['参数', S.mint, sub(0, 2) - 18], ['前后加标记', C.fmt, sub(0, 3)]].map(([t, c, g], i) => (g as number) >= 0 ? <TagP key={i} x={670} y={940 + i * 116} size={52} bg={c as string} anim={slap(g as number, 0, [-2, 1.5, -1][i])}>{t}</TagP> : <Slot key={i} x={500} y={894 + i * 116} w={340} h={92} r={26} f={f - 6 - i * 2} gone={-1} />)}
         </>}
         {run >= 0 && <>
           <DotAt who="felipe" x={210} y={980} w={150} f={f} anim={slap(run, 4, -4)} /><TagP x={210} y={1090} size={38} bg="#fff" anim={slap(run, 8, -2)}>程序</TagP>
@@ -94,12 +94,12 @@ export const Format: React.FC = () => {
         {brk >= 0 && <TagP x={782} y={820} size={44} bg={S.tomato} color="#fff" anim={slap(brk, 6, 4)}>断在这儿</TagP>}
         <Slot x={100} y={896} w={860} h={330} r={36} f={cut - 6} gone={sub(2, 2)}><Hint y={138}>照着做，会怎样？</Hint></Slot>
         {sub(2, 2) >= 0 && <CardP x={100} y={896} w={860} h={330} r={36} bg="#fff" anim={slap(sub(2, 2), 0, 0.4, 1.12)}>
-          <B x={36} y={24}><Tx size={42}>{boom >= 0 ? '整个项目都删了' : '本来只想删这张旧图'}</Tx></B>
+          <B x={36} y={24}><Tx size={42}>{boom >= 0 ? '要是照着执行，整个项目就没了' : '本来只想删这张旧图'}</Tx></B>
           <B x={40} y={104}><FolderI w={190} c={boom >= 0 ? '#FFC2BB' : S.lemon} x={boom >= 0} /></B><B x={70} y={262}><Mo size={36}>project</Mo></B>
           {['code', 'data', 'img'].map((t, i) => <B key={t} x={300 + i * 180} y={112}><FolderI w={130} c={boom >= 0 ? '#FFC2BB' : S.sky} x={boom >= 6 + i * 4} /><div style={{textAlign: 'center', width: 130}}><Mo size={32}>{t}</Mo></div></B>)}
           <B x={664} y={258}>{boom < 0 ? <Pill bg={S.yellow} size={32} mono>old.png</Pill> : null}</B>
         </CardP>}
-        {boom >= 26 && <Pin x={690} y={1208} r={26} anim={slap(boom, 26, -1)}><div style={{display: 'flex', alignItems: 'center', gap: 16, background: C.fmt, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '12px 26px'}}><BrakeI w={64} /><Tx size={42}>没看到结尾，不执行</Tx></div></Pin>}
+        {boom >= 26 && <Pin x={398} y={810} r={26} anim={slap(boom, 26, -1)}><div style={{display: 'flex', alignItems: 'center', gap: 16, background: C.fmt, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '12px 26px'}}><BrakeI w={64} /><Tx size={42}>没看到结尾，不执行</Tx></div></Pin>}
       </>}
     </Sheet>
   );
@@ -113,7 +113,7 @@ export const Manual: React.FC = () => {
   const read = b[1];
   const ex = b[2];
   const fix = b[3];
-  const ROWS: [string, React.ReactNode, number][] = [['名字', <Mo key="n" size={42}>update_event</Mo>, sub(0, 3)], ['干什么用', <Tx key="d" size={42}>改一个已有的日程</Tx>, sub(0, 3) - 16], ['填哪些参数', <span key="p" style={{display: 'flex', gap: 14}}><Pill mono size={38}>start</Pill><Pill mono size={38}>end</Pill></span>, sub(0, 4)]];
+  const ROWS: [string, React.ReactNode, number][] = [['名字', <Mo key="n" size={42}>update_event</Mo>, sub(0, 3)], ['干什么用', <Tx key="d" size={42}>改一个已有的日程</Tx>, sub(0, 3) - 16], ['填哪些参数', <span key="p" style={{display: 'flex', gap: 14}}><Pill size={38} bg={S.mint}>id 必填</Pill><Pill mono size={38}>start</Pill><Pill mono size={38}>end</Pill></span>, sub(0, 4)]];
   const many = sub(2, 2);
   const added = sub(2, 3);
   const ok = sub(2, 4);
@@ -129,7 +129,7 @@ export const Manual: React.FC = () => {
         {sub(0, 1) >= 0 && <TagP x={530} y={682} size={48} bg="#fff" anim={slap(sub(0, 1), 10, -2)}>里面的代码，它看不到</TagP>}
         <CardP x={100} y={822} w={860} h={410} r={36} bg={C.doc} anim={slap(sub(0, 2), 0, 0.4, 1.12)} />
         <Slot x={100} y={822} w={860} h={410} r={36} f={f - 6} gone={sub(0, 2)}><Hint y={176}>那它看得到什么？</Hint></Slot>
-        {sub(0, 2) >= 0 && ROWS.map(([t, v, g], i) => <Pin key={t} x={530} y={894 + i * 132} r={22} shadow={false} anim={slap(sub(0, 2), 2 + i * 3, 0, 1.05)}><div style={{width: 804, height: 112, background: read >= 0 && Math.floor(read / 14) % 3 === i ? S.yellow : '#fff', border: `5px ${g >= 0 ? 'solid' : 'dashed'} ${g >= 0 ? S.ink : S.greyDk}`, borderRadius: 22, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 26px'}}>{g >= 0 && <><Tx size={38} w={800} style={{width: 236, display: 'inline-block'}}>{t}</Tx>{v}</>}</div></Pin>)}
+        {sub(0, 2) >= 0 && ROWS.map(([t, v, g], i) => <Pin key={t} x={530} y={894 + i * 132} r={22} shadow={false} anim={slap(sub(0, 2), 2 + i * 3, 0, 1.05)}><div style={{width: 804, height: 112, background: read >= 0 && (sub(1, 1) >= 0 || Math.floor(read / 14) % 3 === i) ? S.yellow : '#fff', border: `5px ${g >= 0 ? 'solid' : 'dashed'} ${g >= 0 ? S.ink : S.greyDk}`, borderRadius: 22, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 26px'}}>{g >= 0 && <><Tx size={38} w={800} style={{width: 236, display: 'inline-block'}}>{t}</Tx>{v}</>}</div></Pin>)}
         {read >= 0 && <ClawdAt x={856} y={800} s={170} anim={slap(read, 0, 5)} pose={{eyes: f % 40 < 20 ? 'left' : 'open'}} />}
       </>}
       {ex >= 0 && <>

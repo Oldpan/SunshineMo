@@ -29,8 +29,8 @@ export const Learn: React.FC = () => {
     ['靠不靠得住', C.check, sub(0, 3), <svg key="c" width={104} height={104} viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff" stroke={S.ink} strokeWidth="7" /><circle cx="50" cy="50" r="24" fill={S.tomato} stroke={S.ink} strokeWidth="7" /><circle cx="50" cy="50" r="7" fill="#fff" /></svg>],
   ];
   return (
-    <Sheet id="school" foot={flip >= 0 ? '讲义 PDF 第 47 页：从改模型，变成改工具的说明' : up >= 0 ? '答对的比例；论文表 4 的 ASDiv 题，模型是 60 亿参数的 GPT-J' : how >= 0 ? '第一句是论文图 1 的例子，译成中文；第二句是编的' : undefined}>
-      <Head f={flip >= 0 ? (turn >= 0 ? turn : flip) : up >= 0 ? up : how >= 0 ? how : paper >= 0 ? paper : f} size={84}>{flip >= 0 ? (turn >= 0 ? '改说明，不改模型' : '每个工具都重练？') : up >= 0 ? '会按计算器以后' : how >= 0 ? (drop >= 0 ? '没用的，删掉' : keep >= 0 ? '有用的，留下' : '试着按一次计算器') : paper >= 0 ? '早先的办法：练' : '能动了，还不够'}</Head>
+    <Sheet id="school" foot={flip >= 0 ? '第 4 讲 PDF 第 47 页：从改模型，变成改工具的说明' : up >= 0 ? '答对的比例；论文表 4 的 ASDiv 题，模型是 60 亿参数的 GPT-J' : how >= 0 ? '第一句是论文图 1 的例子，译成中文；第二句是编的' : undefined}>
+      <Head f={flip >= 0 ? (turn >= 0 ? turn : flip) : up >= 0 ? up : how >= 0 ? how : paper >= 0 ? paper : f} size={84}>{flip >= 0 ? (turn >= 0 ? '只练一次，学会看说明' : '每个工具都重练？') : up >= 0 ? '会按计算器以后' : how >= 0 ? (drop >= 0 ? '没用的，删掉' : keep >= 0 ? '有用的，留下' : '试着按一次计算器') : paper >= 0 ? '早先的办法：练' : '能动了，还不够'}</Head>
       {paper < 0 && <>{RD.map(([t, c, g, ic], i) => g < 0 ? <Slot key={t} x={120} y={500 + i * 236} w={820} h={204} r={40} f={f - i * 3} gone={-1}><Hint y={74}>{['来了新工具？', '跑到一半断了？', '能放心交给它吗？'][i]}</Hint></Slot> : <Pin key={t} x={530} y={602 + i * 236} r={40} anim={slap(g, 0, [-1, 1, -0.7][i], 1.25)}><div style={{width: 820, height: 204, background: c, border: `7px solid ${S.ink}`, borderRadius: 40, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 44, padding: '0 50px'}}><div style={{width: 110, display: 'flex', justifyContent: 'center'}}>{ic}</div><Tx size={68}>{t}</Tx></div></Pin>)}</>}
       {paper >= 0 && how < 0 && <>
         <Slot x={100} y={490} w={860} h={330} r={36} f={paper} gone={sub(1, 1)}><Hint y={138}>让模型练着用工具</Hint></Slot>
@@ -127,9 +127,9 @@ export const Many: React.FC = () => {
 };
 
 // ------------------------------------------------------------------ shell
-const Term: React.FC<{y: number; g: number; name: string; bar: string; lines: [string, string | null, number][]; note: React.ReactNode; ng: number; bad?: boolean}> = ({y, g, name, bar, lines, note, ng}) => g < 0 ? null : (
+const Term: React.FC<{y: number; g: number; name: string; bar: string; lines: [string, string | null, number, string?][]; note: React.ReactNode; ng: number; bad?: boolean}> = ({y, g, name, bar, lines, note, ng}) => g < 0 ? null : (
   <Pin x={530} y={y + 172} r={26} anim={slap(g, 0, y > 700 ? 0.4 : -0.4, 1.12)}><Win w={860} h={344} bar={bar} title={name} ts={38} bg={S.ink}><div style={{padding: '14px 30px'}}>
-    {lines.map(([c, r, lg], i) => <div key={i} style={{height: 54, opacity: ease(lg, 0, 5)}}>{r === null ? <Mo size={42} color="#fff"><span style={{color: S.mint}}>$ </span>{c}</Mo> : <Mo size={42} color={S.yellow}>{c}</Mo>}</div>)}
+    {lines.map(([c, r, lg, tip], i) => <div key={i} style={{height: 54, opacity: ease(lg, 0, 5)}}>{r === null ? <Mo size={42} color="#fff"><span style={{color: S.mint}}>$ </span>{c}</Mo> : <Mo size={42} color={S.yellow}>{c}</Mo>}{tip && <Tx size={36} color="#B9AFD6" style={{position: 'absolute', left: 390}}>{tip}</Tx>}</div>)}
     <div style={{marginTop: 14, opacity: ease(ng, 0, 6)}}><Pill bg="#fff" size={38}>{note}</Pill></div>
   </div></Win></Pin>
 );
@@ -144,20 +144,20 @@ export const Shell: React.FC = () => {
   const rate = sub(2, 4);
   const cost = sub(2, 5);
   return (
-    <Sheet id="shell" foot={rate >= 0 ? '花费按其中一套测试的平均画；成功率的柱子是示意' : cmp >= 0 ? 'HarnessTax（Arena，2026 年 9 月），两套编程测试，各抽 30 题' : 'mini-SWE-agent 和 OpenHands 都是写代码用的 Agent；目录是举例'}>
+    <Sheet id="shell" foot={rate >= 0 ? '花费按其中一套测试的平均画，个别模型差到 5 倍；成功率是示意' : cmp >= 0 ? 'HarnessTax（Arena，2026 年 9 月），两套编程测试，各抽 30 题' : 'mini-SWE-agent 和 OpenHands 都是写代码用的 Agent；目录是举例'}>
       <Head f={pick >= 0 ? pick : cmp >= 0 ? cmp : f} size={84}>{pick >= 0 ? '分数和花费，都要看' : cmp >= 0 ? '换一套，差多少？' : '同样五块，装法不同'}</Head>
       {cmp < 0 && <>
         <Slot x={100} y={490} w={860} h={344} r={26} f={f - 2} gone={sub(0, 1)}><Hint y={146}>有的只给一个工具……</Hint></Slot>
         <Slot x={100} y={880} w={860} h={344} r={26} f={f - 6} gone={oh}><Hint y={146}>换一家呢？</Hint></Slot>
-        <Term y={490} g={sub(0, 1)} name="mini-SWE-agent：只有命令行" bar={S.sky} lines={[['cd src', null, sub(0, 2)], ['pwd', null, sub(0, 3) - 6], ['/project', '', sub(0, 3) - 18]]} note="又回到原处" ng={sub(0, 3) - 28} />
-        <Term y={880} g={oh} name="OpenHands：终端一直开着" bar={S.peach} lines={[['cd src', null, sub(1, 0) - 14], ['pwd', null, sub(1, 1)], ['/project/src', '', sub(1, 1) - 10]]} note="就留在那儿" ng={sub(1, 1) - 18} />
+        <Term y={490} g={sub(0, 1)} name="mini-SWE-agent：只有命令行" bar={S.sky} lines={[['cd src', null, sub(0, 2), '进 src 文件夹'], ['pwd', null, sub(0, 3) - 6, '我现在在哪？'], ['/project', '', sub(0, 3) - 18, '还在外面']]} note="又回到原处" ng={sub(0, 3) - 28} />
+        <Term y={880} g={oh} name="OpenHands：终端一直开着" bar={S.peach} lines={[['cd src', null, sub(1, 0) - 14, '进 src 文件夹'], ['pwd', null, sub(1, 1), '我现在在哪？'], ['/project/src', '', sub(1, 1) - 10, '在 src 里']]} note="就留在那儿" ng={sub(1, 1) - 18} />
       </>}
       {cmp >= 0 && <>
         <CardP x={100} y={490} w={860} h={330} r={36} bg="#fff" anim={slap(cmp, 0, -0.4, 1.12)}><B x={36} y={22}><Tx size={42}>{sub(2, 2) >= 0 ? <>7 个模型 × 3 套 Harness</> : '统一条件，测编程任务'}</Tx></B></CardP>
         {Array.from({length: 21}, (_, i) => { const c = i % 7; const r = Math.floor(i / 7); const g = sub(2, 2) - c * 2 - r * 4; const lit = same >= 0 && c === 3; return g < 0 ? <div key={i} style={{position: 'absolute', left: 126 + c * 118, top: 583 + r * 72, width: 100, height: 58, borderRadius: 16, boxSizing: 'border-box', border: `4px dashed ${S.greyDk}`, opacity: 0.6 * clamp01((cmp - 6) / 8)}} /> : <Pin key={i} x={176 + c * 118} y={612 + r * 72} r={16} shadow={false} anim={slap(g, 0, 0, 1.3)}><div style={{width: 100, height: 58, borderRadius: 16, boxSizing: 'border-box', border: `${lit ? 7 : 5}px solid ${S.ink}`, background: [S.sky, S.lemon, S.peach][r], opacity: same >= 0 && !lit ? 0.35 : 1}} /></Pin>; })}
-        {same >= 0 && rate < 0 && <TagP x={700} y={800} size={42} bg={S.yellow} anim={slap(same, 4, 3)}>模型不变，只换外壳</TagP>}
+        {same >= 0 && rate < 0 && <TagP x={770} y={832} size={42} bg={S.yellow} anim={slap(same, 4, 3)}>只换 Harness</TagP>}
         {[['成功率', '平均差几个点', rate], ['花的钱', '能差一倍', cost]].map(([t, n, g], i) => (g as number) < 0 ? <Slot key={i} x={100 + i * 446} y={870} w={414} h={356} r={36} f={cmp - 6 - i * 3} gone={-1}><Hint y={26}>{i ? '钱？' : '成功率？'}</Hint></Slot> : <CardP key={i} x={100 + i * 446} y={870} w={414} h={356} r={36} bg="#fff" anim={slap(g as number, 0, i ? 1 : -1, 1.18)}><B x={30} y={22}><Tx size={44}>{t}</Tx></B>
-          <B x={40} y={96} w={334} h={170}><div style={{display: 'flex', alignItems: 'flex-end', gap: 26, height: 164, borderBottom: `6px solid ${S.ink}`}}>{(i ? [0.46, 0.58, 0.92] : [0.87, 0.9, 0.93]).map((v, k) => <div key={k} style={{width: 90, height: 160 * v * ease(g as number, 4 + k * 4, 16 + k * 4), background: [S.sky, S.lemon, S.peach][k], border: `6px solid ${S.ink}`, borderBottom: 'none', borderRadius: '14px 14px 0 0', boxSizing: 'border-box'}} />)}</div></B>
+          <B x={40} y={96} w={334} h={170}><div style={{display: 'flex', alignItems: 'flex-end', gap: 26, height: 164, borderBottom: `6px solid ${S.ink}`}}>{(i ? [0.46, 0.58, 0.92] : [0.91, 0.88, 0.9]).map((v, k) => <div key={k} style={{width: 90, height: 160 * v * ease(g as number, 4 + k * 4, 16 + k * 4), background: [S.sky, S.lemon, S.peach][k], border: `6px solid ${S.ink}`, borderBottom: 'none', borderRadius: '14px 14px 0 0', boxSizing: 'border-box'}} />)}</div></B>
           <B x={30} y={286}><Tx size={42} color={i ? DEEP : S.ink}>{n}</Tx></B></CardP>)}
         {pick >= 0 && <><Pin x={462} y={920} anim={slap(pick, 6, -4)}><div style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 60, padding: 14}}><TickI s={52} p={ease(pick, 8, 18)} /></div></Pin><Pin x={908} y={920} anim={slap(pick, 20, 4)}><div style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 60, padding: 14}}><TickI s={52} p={ease(pick, 22, 32)} /></div></Pin></>}
       </>}

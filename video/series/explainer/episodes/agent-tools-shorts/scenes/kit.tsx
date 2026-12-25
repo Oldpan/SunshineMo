@@ -72,15 +72,15 @@ export const Cal: React.FC<{w?: number; from: number; to: number; hot?: string; 
 
 // ------------------------------------------------------------------ calls, code, records
 /** One call as the model writes it. `cut`: number of characters shown (typing or a cut-off). */
-export const CallCard: React.FC<{lines: string[]; w?: number; size?: number; cut?: number; bg?: string; hot?: string[]; bad?: string[]; r?: number; h?: number; caret?: boolean}> = ({lines, w = 860, size = 38, cut = 1e4, bg = S.ink, hot = [], bad = [], r = 26, h, caret}) => {
+export const CallCard: React.FC<{lines: string[]; w?: number; size?: number; cut?: number; bg?: string; hot?: string[]; hot2?: string[]; bad?: string[]; r?: number; h?: number; caret?: boolean}> = ({lines, w = 860, size = 38, cut = 1e4, bg = S.ink, hot = [], hot2 = [], bad = [], r = 26, h, caret}) => {
   let left = cut;
   return (
     <div style={{width: w, height: h, boxSizing: 'border-box', background: bg, border: `6px solid ${S.ink}`, borderRadius: r, padding: '22px 30px'}}>
       {lines.map((l, i) => {
         const s = l.slice(0, Math.max(0, left)); const last = left > 0 && left <= l.length; left -= l.length;
         const tag = /^<\/?\w+>$/.test(l);
-        const parts = s.split(new RegExp(`(${[...hot, ...bad].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '\u0000'})`));
-        return <div key={i} style={{height: size * 1.42, fontFamily: FONT_MONO, fontWeight: 800, fontSize: size, letterSpacing: -size * 0.02, color: tag ? C.fmt : '#fff', whiteSpace: 'pre'}}>{parts.map((p, k) => <span key={k} style={bad.includes(p) ? {color: '#fff', background: S.tomato, borderRadius: 8, padding: '0 6px'} : hot.includes(p) ? {color: S.ink, background: S.yellow, borderRadius: 8, padding: '0 6px'} : undefined}>{p}</span>)}{caret && last && <span style={{color: S.yellow}}>▌</span>}</div>;
+        const parts = s.split(new RegExp(`(${[...hot, ...hot2, ...bad].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '\u0000'})`));
+        return <div key={i} style={{height: size * 1.42, fontFamily: FONT_MONO, fontWeight: 800, fontSize: size, letterSpacing: -size * 0.02, color: tag ? C.fmt : '#fff', whiteSpace: 'pre'}}>{parts.map((p, k) => <span key={k} style={bad.includes(p) ? {color: '#fff', background: S.tomato, borderRadius: 8, padding: '0 6px'} : hot.includes(p) || hot2.includes(p) ? {color: S.ink, background: hot.includes(p) ? S.yellow : S.mint, borderRadius: 8, padding: '0 6px'} : undefined}>{p}</span>)}{caret && last && <span style={{color: S.yellow}}>▌</span>}</div>;
       })}
     </div>
   );

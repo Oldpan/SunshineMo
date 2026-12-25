@@ -1,0 +1,13 @@
+# 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏） — see `sm --help` for the fields
+title: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture06.pdf
+deliver:
+  drive: video_from_opus/对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）
+  files:
+  - {from: out/agent-context-shorts.mp4, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: 对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

@@ -8,6 +8,7 @@ import {B, CardP, clamp01, ease, FONT_MONO, FONT_ST, makeSheets, Mo, Pin, S, She
 
 export * from '../../../shared/stickersheet';
 export * from '../../../shared/stickercast';
+export * from '../../../shared/stickerparts';
 
 export const C = {fmt: S.sky, doc: S.lemon, check: S.lilac, loop: S.mint, brake: S.peach} as const;
 export const BLOCKS = [{t: '约好写法', c: C.fmt}, {t: '工具说明', c: C.doc}, {t: '先检查', c: C.check}, {t: '循环', c: C.loop}, {t: '刹车', c: C.brake}] as const;
@@ -70,66 +71,15 @@ export const Cal: React.FC<{w?: number; from: number; to: number; hot?: string; 
   );
 };
 
-// ------------------------------------------------------------------ calls, code, records
-/** One call as the model writes it. `cut`: number of characters shown (typing or a cut-off). */
-export const CallCard: React.FC<{lines: string[]; w?: number; size?: number; cut?: number; bg?: string; hot?: string[]; hot2?: string[]; bad?: string[]; r?: number; h?: number; caret?: boolean}> = ({lines, w = 860, size = 38, cut = 1e4, bg = S.ink, hot = [], hot2 = [], bad = [], r = 26, h, caret}) => {
-  let left = cut;
-  return (
-    <div style={{width: w, height: h, boxSizing: 'border-box', background: bg, border: `6px solid ${S.ink}`, borderRadius: r, padding: '22px 30px'}}>
-      {lines.map((l, i) => {
-        const s = l.slice(0, Math.max(0, left)); const last = left > 0 && left <= l.length; left -= l.length;
-        const tag = /^<\/?\w+>$/.test(l);
-        const parts = s.split(new RegExp(`(${[...hot, ...hot2, ...bad].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '\u0000'})`));
-        return <div key={i} style={{height: size * 1.42, fontFamily: FONT_MONO, fontWeight: 800, fontSize: size, letterSpacing: -size * 0.02, color: tag ? C.fmt : '#fff', whiteSpace: 'pre'}}>{parts.map((p, k) => <span key={k} style={bad.includes(p) ? {color: '#fff', background: S.tomato, borderRadius: 8, padding: '0 6px'} : hot.includes(p) || hot2.includes(p) ? {color: S.ink, background: hot.includes(p) ? S.yellow : S.mint, borderRadius: 8, padding: '0 6px'} : undefined}>{p}</span>)}{caret && last && <span style={{color: S.yellow}}>▌</span>}</div>;
-      })}
-    </div>
-  );
-};
-export const CallP: React.FC<{x?: number; y: number; w?: number; h: number; anim?: React.CSSProperties} & Omit<React.ComponentProps<typeof CallCard>, 'w' | 'h'>> = ({x = 100, y, w = 860, h, anim, ...p}) => (
-  <Pin x={x + w / 2} y={y + h / 2} r={p.r ?? 26} anim={anim}><CallCard w={w} h={h} {...p} /></Pin>
-);
-/** One line of the conversation: who said it, and what. */
-export const Turn: React.FC<{who: '你' | '模型' | '程序'; w?: number; h?: number; children: React.ReactNode; bad?: boolean; ok?: boolean}> = ({who, w = 860, h = 92, children, bad, ok}) => (
-  <div style={{width: w, height: h, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 20, background: bad ? '#FFE1DD' : ok ? '#DDF8EA' : '#fff', border: `5px solid ${S.ink}`, borderRadius: 22, padding: '0 22px', overflow: 'hidden'}}>
-    <div style={{width: 96, height: 54, flex: 'none', borderRadius: 14, border: `4px solid ${S.ink}`, boxSizing: 'border-box', background: who === '你' ? S.mint : who === '模型' ? S.peach : S.grey, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={32}>{who}</Tx></div>
-    <div style={{whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 12}}>{children}</div>
-  </div>
-);
-export const TurnP: React.FC<{y: number; g: number; rot?: number} & React.ComponentProps<typeof Turn>> = ({y, g, rot = 0.4, ...p}) => g < 0 ? null : (
-  <Pin x={100 + (p.w ?? 860) / 2} y={y + (p.h ?? 92) / 2} r={22} anim={slap(g, 0, rot, 1.12)}><Turn {...p} /></Pin>
-);
-
 // ------------------------------------------------------------------ props
 export const CoffeeI: React.FC<D & {empty?: number}> = ({w = 130, f = 0, empty = 0}) => box(w, 120, 120, <>
   {empty < 0.5 && [44, 62].map((x, i) => <path key={x} d={`M${x} 26Q${x - 8 + 3 * Math.sin((f + i * 20) / 9)} 16 ${x} 6`} fill="none" {...L} strokeWidth={5} opacity={0.6} />)}
   <path d="M86 50H98Q112 50 112 66Q112 82 96 82H88" fill="none" {...L} strokeWidth={8} /><path d="M18 38H88V78Q88 100 66 100H40Q18 100 18 78Z" fill="#fff" {...L} /><clipPath id="cup"><path d="M18 38H88V78Q88 100 66 100H40Q18 100 18 78Z" /></clipPath><rect x="18" y={46 + 60 * empty} width="70" height="60" fill="#9A6240" clipPath="url(#cup)" /><path d="M18 38H88V78Q88 100 66 100H40Q18 100 18 78Z" fill="none" {...L} /><path d="M10 110H96" {...L} />
 </>);
-export const FolderI: React.FC<D & {c?: string; x?: boolean}> = ({w = 150, c = S.lemon, x}) => box(w, 130, 104, <><path d="M8 20Q8 10 18 10H48L60 24H112Q122 24 122 34V86Q122 96 112 96H18Q8 96 8 86Z" fill={c} {...L} /><path d="M8 40H122" {...L} strokeWidth={5} />{x && <path d="M48 54L82 86M82 54L48 86" stroke={S.tomato} strokeWidth={11} strokeLinecap="round" />}</>);
 export const PlugI: React.FC<D & {c?: string}> = ({w = 90, c = S.mint}) => box(w, 90, 110, <><path d="M28 8V32M62 8V32" {...L} strokeWidth={9} /><path d="M12 32H78V54Q78 78 45 78Q12 78 12 54Z" fill={c} {...L} /><path d="M45 78V104" {...L} strokeWidth={9} /></>);
 /** Road barrier: `open` 0..1 lifts the arm. */
 export const Barrier: React.FC<D & {open?: number}> = ({w = 260, open = 0}) => box(w, 260, 170, <>
   <rect x="14" y="60" width="40" height="100" rx="10" fill={C.check} {...L} /><circle cx="34" cy="60" r="16" fill={open > 0.5 ? S.green : S.tomato} {...L} />
   <g transform={`rotate(${-68 * open} 34 92)`}><rect x="30" y="80" width="214" height="24" rx="12" fill="#fff" {...L} />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${72 + i * 44} 82L${60 + i * 44} 102`} stroke={S.tomato} strokeWidth={12} />)}</g>
 </>);
-export const BrakeI: React.FC<D & {c?: string; t?: string}> = ({w = 130, c = S.tomato, t = '停'}) => box(w, 120, 120, <><path d="M40 8H80L112 40V80L80 112H40L8 80V40Z" fill={c} {...L} /><text x="60" y="80" textAnchor="middle" fontFamily={FONT_ST} fontWeight={900} fontSize={58} fill="#fff">{t}</text></>);
-export const LogI: React.FC<D & {n?: number; c?: string}> = ({w = 150, n = 4, c = '#fff'}) => box(w, 120, 150, <><rect x="10" y="10" width="100" height="132" rx="12" fill={c} {...L} /><path d="M36 4V20M60 4V20M84 4V20" {...L} strokeWidth={7} />{[0, 1, 2, 3].map((i) => <g key={i} opacity={i < n ? 1 : 0.15}><path d={`M24 ${42 + i * 25}l6 6l11 -13`} fill="none" stroke={S.green} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /><path d={`M52 ${42 + i * 25}H94`} stroke={S.greyDk} strokeWidth={7} strokeLinecap="round" /></g>)}</>);
-export const DocI: React.FC<D & {c?: string; n?: number}> = ({w = 150, c = '#fff', n = 5}) => box(w, 120, 150, <><path d="M14 8H82L108 34V142H14Z" fill={c} {...L} /><path d="M82 8V34H108" fill="none" {...L} />{Array.from({length: n}, (_, i) => <path key={i} d={`M30 ${50 + i * 19}H${i % 3 === 2 ? 74 : 92}`} stroke={S.greyDk} strokeWidth={7} strokeLinecap="round" />)}</>);
-export const Lens: React.FC<D & {c?: string}> = ({w = 130, c = '#E9F8FF'}) => box(w, 120, 120, <><path d="M78 78L108 108" {...L} strokeWidth={18} /><path d="M80 80L106 106" stroke={S.yellow} strokeWidth={7} strokeLinecap="round" /><circle cx="48" cy="48" r="36" fill={c} {...L} strokeWidth={8} /><path d="M28 40Q34 26 48 24" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" /></>);
-
-// ------------------------------------------------------------------ charts
-/** Bars with the number at the end. `max` = value that fills `full` px. A row with g < 0 is a dashed placeholder. */
-export const Bars: React.FC<{rows: {t: React.ReactNode; v: number; g: number; c?: string; s?: string; hot?: boolean}[]; full: number; max: number; lw?: number; rh?: number; size?: number}> = ({rows, full, max, lw = 240, rh = 96, size = 38}) => (
-  <>{rows.map((r, i) => (
-    <div key={i} style={{display: 'flex', alignItems: 'center', height: rh}}>
-      <div style={{width: lw, flex: 'none'}}><Tx size={size}>{r.t}</Tx></div>
-      {r.g >= 0 ? <><div style={{width: Math.max(12, (full * r.v * ease(r.g, 2, 20)) / max), height: rh * 0.58, background: r.c ?? S.grey, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={r.hot ? size * 1.45 : size * 1.2} style={{marginLeft: 16}}>{r.s ?? `${r.v}%`}</Mo></>
-        : <><div style={{width: 116, height: rh * 0.52, border: `5px dashed ${S.greyDk}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={size} color={S.greyDk} style={{marginLeft: 14}}>?</Mo></>}
-    </div>
-  ))}</>
-);
-/** Line art over the page, and a line that draws itself. */
-export const Ink: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none', ...style}} fill="none" strokeLinecap="round" strokeLinejoin="round">{children}</svg>;
-export const Draw: React.FC<{d: string; p: number; c?: string; w?: number; edge?: string}> = ({d, p, c = S.ink, w = 9, edge = '#fff'}) => p <= 0 ? null : <><path d={d} stroke={edge} strokeWidth={w + 10} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp01(p)} /><path d={d} stroke={c} strokeWidth={w} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp01(p)} /></>;
-/** Hint text inside a Slot. */
-export const Hint: React.FC<{y: number; children: React.ReactNode; dark?: boolean; size?: number}> = ({y, children, dark, size = 42}) => <Tx size={size} color={dark ? '#CFC6EA' : S.greyDk} style={{position: 'absolute', left: 36, top: y}}>{children}</Tx>;
 export {B, CardP};

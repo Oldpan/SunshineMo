@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）
+  url: https://drive.google.com/drive/folders/1q6g9n7LSCKQY2I41eICd9Zlv2o8qBw88
+  files:
+  - {name: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）.mp4, id: 1UTUMFPpFeftABUo2tIoWvedwUp6iJ4FZ, bytes: 192886751}
+  - {name: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_9x16.png, id: 1SDLlA_1ogntLps7cAII_c8ll2Irj-R92, bytes: 685363}
+  - {name: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_3x4.png, id: 1ie8u5F3uHg48rEFZpd0UTSpcXhCC4Q5K, bytes: 647189}
+  - {name: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）_封面_6x7.png, id: 1mlkwWsSJ9hvBycixcKB9B0hOZ-ao1T1j, bytes: 590956}
+  - {name: 介绍和文案.md, id: 1CMNmuXlEWtn1fCZbnr8igWeD9vD6_OkS, bytes: 2606}

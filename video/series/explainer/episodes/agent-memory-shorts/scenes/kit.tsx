@@ -100,7 +100,7 @@ export const Five: React.FC<{one: number; four: number[]; best: number; g1: numb
       {four.map((v, i) => bar(v, 260 + i * 134, g4 - (i === best ? 10 : i * 3), i === best ? c : '#E9E4F5', i === best ? `${Math.round(v)}%` : null, true))}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 56, height: 8, borderRadius: 4, background: S.ink}} />
       <div style={{position: 'absolute', left: 12, width: 160, bottom: 0, textAlign: 'center'}}><Tx size={42}>一个做</Tx></div>
-      <div style={{position: 'absolute', left: 260, width: 506, bottom: 0, textAlign: 'center'}}><Tx size={42}>几个一起，四种摆法</Tx></div>
+      <div style={{position: 'absolute', left: 260, width: 506, bottom: 0, textAlign: 'center'}}><Tx size={42}>几个一起，试了四种</Tx></div>
     </div>
   );
 };

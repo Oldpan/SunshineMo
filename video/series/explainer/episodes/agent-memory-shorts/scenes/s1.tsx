@@ -19,7 +19,7 @@ export const Hook: React.FC = () => {
   const zero = sub(2, 4);
   const h = two >= 0 ? two : gone >= 0 ? (zero >= 0 ? zero : shut >= 0 ? shut : gone) : again >= 0 ? (sub(1, 2) >= 0 ? sub(1, 2) : again) : f;
   return (
-    <Sheet id="note" foot={two >= 0 ? undefined : gone >= 0 ? '例子是我们配的；博尔德是美国城市' : again >= 0 ? '改自斯坦福 CS329Z 作业 1 的记忆测试' : '卡通角色只负责演示，不代表各家产品'}>
+    <Sheet id="note" foot={two >= 0 ? undefined : gone >= 0 ? '例子是我们配的；博尔德是美国城市' : again >= 0 ? '改自斯坦福 CS329Z 作业 1 的记忆测试' : '博尔德是美国城市；除了讲 Claude 的地方，角色只负责演示'}>
       <Head f={h} size={84}>{two >= 0 ? '这一集讲两件事' : gone >= 0 ? (zero >= 0 ? '下一次，从零开始' : shut >= 0 ? '可对话一关……' : '一次对话里，不丢') : again >= 0 ? (sub(1, 2) >= 0 ? '它不记得了' : '这个月，又要办') : '上次说好的一句话'}</Head>
       {again < 0 && <>
         <MuseAt x={220} y={630} w={250} anim={slap(f, 2, -3)} />
@@ -50,7 +50,7 @@ export const Hook: React.FC = () => {
         {zero >= 0 && <><Pin x={755} y={820} r={26} anim={slap(zero, 0, 1, 1.12)}><Win w={410} h={560} title="新对话" ts={36} bar={S.sky} bg="#fff"><div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center'}}><Tx size={64} color={S.greyDk}>空的</Tx></div></Win></Pin><Arr x1={506} y1={820} x2={556} y2={820} p={ease(zero, 0, 10)} w={12} /><ClawdAt x={755} y={1160} s={180} anim={slap(zero, 6, 3)} pose={{eyes: 'closed'}} /></>}
       </>}
       {two >= 0 && <>
-        {([['换一次对话', '还记得', C.mem, sub(3, 1)], ['活太大了', '分给几个 Agent', C.team, sub(3, 2)]] as const).map(([t, d, c, g], i) => <React.Fragment key={t}><Slot x={100} y={500 + i * 370} w={860} h={330} r={36} f={two - i * 3} gone={g} />{g >= 0 && <CardP x={100} y={500 + i * 370} w={860} h={330} r={36} bg={c} anim={slap(g, 0, i ? 0.8 : -0.8, 1.12)}><B x={44} y={40}><Tx size={50} color="#4A4260">{t}</Tx></B><B x={44} y={130}><Tx size={78}>{d}</Tx></B><B x={44} y={246}>{i === 0 ? <Tx size={40} color="#4A4260">记忆</Tx> : <Tx size={40} color="#4A4260">分工</Tx>}</B><B x={i ? 610 : 560} y={i ? 190 : 70}>{i === 0 ? <MemBox w={230} /> : <div style={{display: 'flex', gap: 6}}>{[0, 1].map((k) => <Bot key={k} w={96} f={f} seed={k} c={k ? '#B9C6DB' : S.yellow} />)}</div>}</B></CardP>}</React.Fragment>)}
+        {([['换一次对话', '还记得', C.mem, sub(3, 1)], ['活太大了', '分给几个 Agent', C.team, sub(3, 2)]] as const).map(([t, d, c, g], i) => <React.Fragment key={t}><Slot x={100} y={500 + i * 370} w={860} h={330} r={36} f={two - i * 3} gone={g} />{g >= 0 && <CardP x={100} y={500 + i * 370} w={860} h={330} r={36} bg={c} anim={slap(g, 0, i ? 0.8 : -0.8, 1.12)}><B x={44} y={40}><Tx size={50} color="#4A4260">{t}</Tx></B><B x={44} y={130}><Tx size={78}>{d}</Tx></B><B x={44} y={246}>{i === 0 ? <Tx size={40} color="#4A4260">记忆</Tx> : <Tx size={36} color="#4A4260">Agent：会自己动手的 AI</Tx>}</B><B x={i ? 610 : 560} y={i ? 190 : 70}>{i === 0 ? <MemBox w={230} /> : <div style={{display: 'flex', gap: 6}}>{[0, 1].map((k) => <Bot key={k} w={96} f={f} seed={k} c={k ? '#B9C6DB' : S.yellow} />)}</div>}</B></CardP>}</React.Fragment>)}
       </>}
     </Sheet>
   );

@@ -15,11 +15,11 @@ export const Team: React.FC = () => {
   const sub = useSub();
   const [, fin, craft, all] = b;
   const wait = sub(0, 3);
-  const first = sub(3, 2);
-  const h = all >= 0 ? (first >= 0 ? first : all) : craft >= 0 ? (sub(2, 5) >= 0 ? sub(2, 5) : craft) : fin >= 0 ? fin : sub(0, 4) >= 0 ? sub(0, 4) : sub(0, 1) >= 0 ? sub(0, 1) : f;
+  const first = sub(3, 3);
+  const h = all >= 0 ? (first >= 0 ? first : sub(3, 2) >= 0 ? sub(3, 2) : all) : craft >= 0 ? (sub(2, 5) >= 0 ? sub(2, 5) : craft) : fin >= 0 ? fin : sub(0, 5) >= 0 ? sub(0, 5) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   return (
-    <Sheet id="team" foot={all >= 0 ? (first >= 0 ? '第 8 讲 PDF 第 14 页' : '同一篇论文：六套测试、四种摆法合起来，−0.3%') : craft >= 0 ? '同一篇论文的 PlanCraft 测试；第 8 讲 PDF 第 23 页' : fin >= 0 ? '论文 2512.08296，九个模型平均；第 8 讲 PDF 第 23 页' : '例子是我们配的；第 8 讲 PDF 第 14 页'}>
-      <Head f={h} size={84}>{all >= 0 ? (first >= 0 ? '先让一个干' : '平均下来，几乎没差') : craft >= 0 ? (sub(2, 5) >= 0 ? '一拆开，前后断了' : '一步等一步的活') : fin >= 0 ? '能分头查的活' : sub(0, 4) >= 0 ? '能不能分，就看这个' : sub(0, 1) >= 0 ? '几个一起干呢？' : '一个，记得住了'}</Head>
+    <Sheet id="team" foot={all >= 0 ? (first >= 0 ? '第 8 讲 PDF 第 14 页' : '同一篇论文；六套测试、四种摆法合起来算') : craft >= 0 ? '同一篇论文的 PlanCraft 测试；第 8 讲 PDF 第 23 页' : fin >= 0 ? '论文 2512.08296，九个模型平均；第 8 讲 PDF 第 23 页' : '例子是我们配的；第 8 讲 PDF 第 14 页'}>
+      <Head f={h} size={84}>{all >= 0 ? (first >= 0 ? '先让一个干' : sub(3, 2) >= 0 ? '平均下来，几乎没差' : '一共考了六套') : craft >= 0 ? (sub(2, 5) >= 0 ? '一拆开，前后断了' : '一步等一步的活') : fin >= 0 ? '能分头查的活' : sub(0, 5) >= 0 ? '要不要等前一步？' : sub(0, 1) >= 0 ? '几个一起干呢？' : '一个，记得住了'}</Head>
       <Strip cur={1} f={f} t="该不该加人" />
       {fin < 0 && <>
         <Slot x={100} y={580} w={420} h={270} r={34} f={f} gone={sub(0, 2)}><Hint y={100}>团建的活……</Hint></Slot><Slot x={540} y={580} w={420} h={270} r={34} f={f} gone={sub(0, 2)} />
@@ -39,8 +39,8 @@ export const Team: React.FC = () => {
         {sub(2, 5) >= 0 && <TagP x={690} y={836} size={46} bg={S.yellow} anim={slap(sub(2, 5), 0, 3)}>各拿一截，看不全</TagP>}
       </>}
       {all >= 0 && <>
-        <CardP x={100} y={580} w={860} h={210} r={34} bg="#fff" anim={slap(all, 0, -0.3, 1.12)}><B x={36} y={28}><Tx size={46} color="#4A4260">多叫几个，六套题平均</Tx></B>{sub(3, 1) >= 0 ? <B x={36} y={96}><span style={{display: 'block', ...slap(sub(3, 1), 0, 0, 1.2)}}><Mo size={84}>−0.3%</Mo></span></B> : <B x={36} y={100} w={240} h={76} style={{border: `5px dashed ${S.greyDk}`, borderRadius: 16, boxSizing: 'border-box'}} />}<B x={400} y={98}><div style={{display: 'flex', gap: 14}}>{[0, 1, 2, 3].map((i) => <Bot key={i} w={92} f={f} seed={i} c={i ? '#B9C6DB' : S.sky} />)}</div></B></CardP>
-        {([['先让一个 Agent 干', sub(3, 2), S.mint], ['看够不够用', sub(3, 3), S.lemon], ['不够，又拆得开，再加', sub(3, 4), C.team]] as const).map(([t, g, c], i) => <React.Fragment key={t}><Slot x={100} y={820 + i * 138} w={860} h={120} r={30} f={all - 4} gone={g} />{g >= 0 && <CardP x={100} y={820 + i * 138} w={860} h={120} bg={c} anim={slap(g, 0, i % 2 ? 0.5 : -0.5, 1.15)}><B x={30} y={22}><Num n={i + 1} s={66} /></B><B x={130} y={22}><Tx size={56}>{t}</Tx></B></CardP>}</React.Fragment>)}
+        <CardP x={100} y={580} w={860} h={210} r={34} bg="#fff" anim={slap(all, 0, -0.3, 1.12)}><B x={36} y={28}><Tx size={46} color="#4A4260">成绩，跟一个做比</Tx></B>{sub(3, 2) >= 0 ? <B x={36} y={96}><span style={{display: 'block', ...slap(sub(3, 2), 6, 0, 1.2)}}><Mo size={84}>−0.3%</Mo></span></B> : <B x={36} y={100} w={240} h={76} style={{border: `5px dashed ${S.greyDk}`, borderRadius: 16, boxSizing: 'border-box'}} />}<B x={400} y={98}><div style={{display: 'flex', gap: 14}}>{[0, 1, 2, 3].map((i) => <Bot key={i} w={92} f={f} seed={i} c={i ? '#B9C6DB' : S.sky} />)}</div></B></CardP>
+        {([['先让一个 Agent 干', sub(3, 3), S.mint], ['看够不够用', sub(3, 4), S.lemon], ['不够，又拆得开，再加', sub(3, 5), C.team]] as const).map(([t, g, c], i) => <React.Fragment key={t}><Slot x={100} y={820 + i * 138} w={860} h={120} r={30} f={all - 4} gone={g} />{g >= 0 && <CardP x={100} y={820 + i * 138} w={860} h={120} bg={c} anim={slap(g, 0, i % 2 ? 0.5 : -0.5, 1.15)}><B x={30} y={22}><Num n={i + 1} s={66} /></B><B x={130} y={22}><Tx size={56}>{t}</Tx></B></CardP>}</React.Fragment>)}
       </>}
     </Sheet>
   );
@@ -55,7 +55,7 @@ export const Shape: React.FC = () => {
   const sub = useSub();
   const [, cost, pass] = b;
   const lead = sub(1, 2);
-  const wide = sub(1, 3);
+  const wide = sub(1, 4);
   const help = sub(2, 3);
   const h = pass >= 0 ? pass : cost >= 0 ? (lead >= 0 ? lead : cost) : f;
   return (
@@ -68,7 +68,7 @@ export const Shape: React.FC = () => {
           {TURN.map(([t, v], i) => { const g = i < 4 ? cost - 6 - i * 7 : sub(1, 1); const mark = (t === '有领头' && lead >= 0) || (t === '互相商量' && wide >= 0); return <B key={t} x={14} y={78 + i * 112} w={820} h={104} style={{background: mark ? '#FFF3B0' : undefined, borderRadius: 24}}><div style={{display: 'flex', alignItems: 'center', height: 104, paddingLeft: 16}}><div style={{width: 230}}><Tx size={42}>{t}</Tx></div>{g >= 0 ? <><div style={{width: 280 * (v / 44.3) * ease(g, 0, 18), height: 60, background: i === 0 ? S.grey : i === 4 ? S.tomato : C.team, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={i === 4 ? 54 : 48} style={{marginLeft: 16}}>{v}</Mo></> : <><div style={{width: 116, height: 54, border: `5px dashed ${S.greyDk}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={44} color={S.greyDk} style={{marginLeft: 14}}>?</Mo></>}</div></B>; })}
         </CardP>
         {sub(1, 1) >= 14 && lead < 0 && <TagP x={886} y={1148} size={38} bg={S.yellow} anim={slap(sub(1, 1), 14, 3)}>多五倍</TagP>}
-        {lead >= 0 && <TagP x={824} y={1036} size={38} bg={S.mint} anim={slap(lead, 0, 2)}>先用它，好管</TagP>}
+        {lead >= 0 && <TagP x={824} y={1036} size={38} bg={S.mint} anim={slap(lead, 0, 2)}>{sub(1, 3) >= 0 ? '好管，但会忙' : '好管'}</TagP>}
         {wide >= 0 && <TagP x={824} y={924} size={38} bg={S.yellow} anim={slap(wide, 0, -2)}>撒开了找</TagP>}
       </>}
       {pass >= 0 && <>

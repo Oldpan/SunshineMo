@@ -21,15 +21,16 @@ export const Clash: React.FC = () => {
   const [, msg, why, good] = b;
   const deaf = sub(2, 2);
   const wall = sub(2, 3);
-  const h = good >= 0 ? good : why >= 0 ? (wall >= 0 ? wall : why) : msg >= 0 ? (sub(1, 2) >= 0 ? sub(1, 2) : msg) : sub(0, 4) >= 0 ? sub(0, 4) : f;
+  const h = good >= 0 ? (sub(3, 3) >= 0 ? sub(3, 3) : good) : why >= 0 ? (wall >= 0 ? wall : deaf >= 0 ? deaf : why) : msg >= 0 ? (sub(1, 2) >= 0 ? sub(1, 2) : msg) : sub(0, 6) >= 0 ? sub(0, 6) : f;
   return (
-    <Sheet id="clash" foot={good >= 0 ? '行号的例子出自第 8 讲 PDF 第 66 页' : why >= 0 ? '看了 50 份失败记录，这类占 42%；第 8 讲第 59 页' : msg >= 0 ? '合并冲突少了，成功率没有显著变化；第 8 讲第 57 页' : '论文 2601.13295，652 道题；第 8 讲 PDF 第 56 页'}>
-      <Head f={h} size={84}>{good >= 0 ? '说到第几行' : why >= 0 ? (wall >= 0 ? '看不见，没法核对' : '听见了，没当回事') : msg >= 0 ? (sub(1, 2) >= 0 ? '做成的，没变多' : '让它们发消息呢？') : sub(0, 4) >= 0 ? '两个一起，反而差' : '拆得开，也会砸'}</Head>
+    <Sheet id="clash" foot={good >= 0 ? sub(3, 3) >= 0 ? '论文附录 I：地方分清了，参数没商量，还是没做成' : '行号的例子出自第 8 讲 PDF 第 66 页' : why >= 0 ? '50 份失败记录里占 42%，第 8 讲第 76 页；对话是示意' : msg >= 0 ? '成功率没有显著变化，见论文图 5；对话是示意' : '论文 2601.13295，652 道题；第 8 讲 PDF 第 74–75 页'}>
+      <Head f={h} size={84}>{good >= 0 ? (sub(3, 3) >= 0 ? '做法也得对上' : '说到第几行') : why >= 0 ? (wall >= 0 ? '看不见，没法核对' : deaf >= 0 ? '听见了，没当回事' : '最常见的原因') : msg >= 0 ? (sub(1, 2) >= 0 ? '做成的，没变多' : '让它们发消息呢？') : sub(0, 6) >= 0 ? '两个一起，反而差' : '活有重叠呢？'}</Head>
       <Strip cur={1} f={f} t={good >= 0 ? '怎么说才有用' : '为什么会砸'} />
       {msg < 0 && <>
         <Slot x={100} y={580} w={860} h={210} r={34} f={f} gone={sub(0, 2)}><Hint y={72}>考题是……</Hint></Slot>
         {sub(0, 2) >= 0 && <CardP x={100} y={580} w={860} h={210} r={34} bg="#fff" anim={slap(sub(0, 2), 0, -0.3, 1.12)}><B x={34} y={26}><DocI w={120} /></B><B x={190} y={24}><Tx size={50}>同一个项目</Tx></B>{['功能一', '功能二'].map((t, i) => <B key={t} x={190 + i * 262} y={104}><div style={{background: i ? S.sky : S.lemon, border: `5px solid ${S.ink}`, borderRadius: 20, padding: '4px 28px 8px', ...slap(sub(0, 2), 8 + i * 7, i ? 2 : -2, 1.2)}}><Tx size={46}>＋{t}</Tx></div></B>)}</CardP>}
-        <CardP x={100} y={830} w={860} h={390} r={34} bg="#fff" anim={slap(f, 5, 0.2, 1.08)}><B x={34} y={24}><Tx size={40} color="#5B5470">GPT-5，两个功能都做成的比例</Tx></B><B x={34} y={100}><Bars full={300} max={60} lw={300} rh={128} size={46} rows={[{t: '一个全做', v: 48, g: sub(0, 3), c: C.up, s: '48%'}, {t: '一人做一个', v: 28, g: sub(0, 5), c: C.down, s: '28%', hot: true}]} /></B></CardP>
+        <CardP x={100} y={830} w={860} h={390} r={34} bg="#fff" anim={slap(f, 5, 0.2, 1.08)}><B x={34} y={24}><Tx size={40} color="#5B5470">GPT-5，两个功能都做成的比例</Tx></B><B x={34} y={100}><Bars full={300} max={60} lw={300} rh={128} size={46} rows={[{t: '一个全做', v: 48, g: sub(0, 4), c: C.up, s: '48%'}, {t: '一人做一个', v: 28, g: sub(0, 6), c: C.down, s: '28%', hot: true}]} /></B></CardP>
+        {sub(0, 3) >= 0 && <TagP x={620} y={814} size={40} bg={S.tomato} color="#fff" anim={slap(sub(0, 3), 0, -1.5)}>常会改到同一段代码</TagP>}
         {sub(0, 1) >= 0 && <TagP x={800} y={592} size={38} bg={S.ink} color="#fff" anim={slap(sub(0, 1), 0, 2)}>CooperBench</TagP>}
       </>}
       {msg >= 0 && why < 0 && <>
@@ -43,7 +44,7 @@ export const Clash: React.FC = () => {
         <Desk x={800} y={880} g={why - 3} c={S.sky} f={f} seed={2} w={340}><B x={26} y={30}><Tx size={38} color={deaf >= 0 ? DEEP : S.greyDk}>{deaf >= 0 ? '也在改 A 文件' : '……'}</Tx></B><B x={26} y={94}>{bar(200, deaf >= 0 ? S.tomato : S.grey, 20)}</B><B x={26} y={130}>{bar(150)}</B></Desk>
         <Slot x={100} y={580} w={440} h={140} r={34} f={why} gone={sub(2, 1)} />
         {sub(2, 1) >= 0 && <Pin x={310} y={650} anim={slap(sub(2, 1), 0, -1)}><Bubble size={50} tail="bl">{sub(2, 4) >= 0 ? '我这边改好了' : '我在改 A 文件'}</Bubble></Pin>}
-        {deaf >= 0 && <Pin x={790} y={650} anim={slap(deaf, 0, 1)}><Bubble size={50} tail="br" bg="#FFE1DD">{sub(2, 4) >= 0 ? '真的？看不到' : '嗯嗯'}</Bubble></Pin>}
+        {deaf >= 0 && <Pin x={790} y={650} anim={slap(deaf, 0, 1)}><Bubble size={50} tail="br" bg="#FFE1DD">{sub(2, 5) >= 0 ? '真的？看不到' : '嗯嗯'}</Bubble></Pin>}
         {wall >= 0 && <div style={{position: 'absolute', left: 0, top: 0, ...slap(wall, 0, 0, 1.05)}}><svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><rect x={508} y={750} width={44} height={440} rx={10} fill="#F2A58C" {...L} />{Array.from({length: 9}, (_, i) => <path key={i} d={`M508 ${794 + i * 44}H552M${i % 2 ? 522 : 538} ${794 + i * 44 - 44}V${794 + i * 44}`} stroke={S.ink} strokeWidth={5} />)}</svg></div>}
         {wall >= 0 && <PillP x={530} y={1212} size={40} bg="#fff" anim={slap(wall, 6, 0)}>各在各的机器上</PillP>}
       </>}
@@ -56,6 +57,7 @@ export const Clash: React.FC = () => {
         </Win></Pin>
         {sub(3, 1) >= 0 && <Pin x={890} y={604} anim={slap(sub(3, 1), 6, 4)}><Bot w={120} c={S.lemon} f={f} /></Pin>}
         {sub(3, 2) >= 0 && <Pin x={890} y={1176} anim={slap(sub(3, 2), 6, -4)}><Bot w={120} c={S.sky} f={f} seed={2} /></Pin>}
+        {sub(3, 4) >= 0 && <TagP x={560} y={890} size={52} bg="#fff" anim={slap(sub(3, 4), 0, -1.5)}>参数填多少，也要说好</TagP>}
       </>}
     </Sheet>
   );
@@ -70,11 +72,12 @@ export const Board: React.FC = () => {
   const [, claim, own, notes, linux] = b;
   const late = sub(2, 2);
   const big = sub(4, 2);
-  const fix = sub(4, 5);
-  const h = linux >= 0 ? (fix >= 0 ? fix : big >= 0 ? big : linux) : notes >= 0 ? notes : own >= 0 ? (late >= 0 ? late : own) : claim >= 0 ? claim : sub(0, 2) >= 0 ? sub(0, 2) : f;
+  const fix = sub(4, 6);
+  const stuck = sub(4, 4);
+  const h = linux >= 0 ? (fix >= 0 ? fix : stuck >= 0 ? stuck : big >= 0 ? big : linux) : notes >= 0 ? notes : own >= 0 ? (late >= 0 ? late : own) : claim >= 0 ? claim : sub(0, 2) >= 0 ? sub(0, 2) : f;
   return (
-    <Sheet id="board" foot={linux >= 0 ? (fix >= 0 ? '两周，不到 2 万美元；个别环节还得借助现成的编译器' : big >= 0 ? '同一篇文章：一个改好，又被另一个盖掉' : '同一篇文章；第 8 讲 PDF 第 52 页') : claim >= 0 && own < 0 ? '同一篇文章；格子里的活是示意' : notes >= 0 ? '同一篇文章；文件内容是示意' : 'Nicholas Carlini 的文章，2026-02-05；第 8 讲第 52 页'}>
-      <Head f={h} size={84}>{linux >= 0 ? (fix >= 0 ? '把它也拆开' : big >= 0 ? '一整件大事，卡住了' : '各挑一个，很顺') : notes >= 0 ? '第三，都写进文件' : own >= 0 ? (late >= 0 ? '别弄坏能用的' : '第二，各改各的') : claim >= 0 ? '第一，先认领' : sub(0, 2) >= 0 ? '16 个一起写' : '怎么才能配合好？'}</Head>
+    <Sheet id="board" foot={linux >= 0 ? (fix >= 0 ? '两周，不到 2 万美元；个别环节还得借助现成的编译器' : big >= 0 ? '同一篇文章：一个改好，又被另一个盖掉' : '同一篇文章；第 8 讲 PDF 第 84–89 页') : claim >= 0 && own < 0 ? '同一篇文章；格子里的活是示意' : notes >= 0 ? '同一篇文章；文件内容是示意' : 'Nicholas Carlini 的文章，2026-02-05；第 8 讲第 84–89 页'}>
+      <Head f={h} size={84}>{linux >= 0 ? (fix >= 0 ? '把它也拆开' : stuck >= 0 ? '一整件大事，卡住了' : big >= 0 ? '轮到 Linux 了' : '各挑一个，很顺') : notes >= 0 ? '第三，都写进文件' : own >= 0 ? (late >= 0 ? '别弄坏能用的' : '第二，各改各的') : claim >= 0 ? '第一，先认领' : sub(0, 2) >= 0 ? '16 个一起写' : '怎么才能配合好？'}</Head>
       <Strip cur={1} f={f} t={linux >= 0 ? '什么时候才管用' : claim >= 0 ? '三个办法' : '一个真做成的例子'} />
       {claim < 0 && <>
         {sub(0, 2) < 0 ? <><Slot x={100} y={580} w={860} h={250} r={34} f={f} gone={sub(0, 2)}><Hint y={90}>{sub(0, 1) >= 0 ? 'Anthropic 的一个实验' : '……'}</Hint></Slot></> : <Pit n={16} f={f} g={sub(0, 2)} />}
@@ -84,13 +87,13 @@ export const Board: React.FC = () => {
       </>}
       {claim >= 0 && own < 0 && <>
         <Pin x={530} y={790} r={26} anim={slap(claim, 0, 0.2, 1.08)}><Win w={860} h={420} title="共用的文件夹" ts={40} bar={C.mem} bg="#fff">
-          {['读懂 if', '读懂循环', '报错提示', '算加减', '存变量', '调用函数'].map((t, i) => { const mine = i === 1 && sub(1, 2) >= 0; const other = i === 5 && sub(1, 3) >= 0; const old = i === 0 || i === 3; return <div key={t} style={{position: 'absolute', left: 26 + (i % 3) * 270, top: 84 + Math.floor(i / 3) * 158, width: 252, height: 140, borderRadius: 20, boxSizing: 'border-box', border: `5px ${old || mine || other ? 'solid' : 'dashed'} ${old || mine || other ? S.ink : S.greyDk}`, background: mine ? S.yellow : other ? S.mint : old ? '#EFEBF7' : 'transparent', padding: '14px 20px'}}><Tx size={42}>{t}</Tx>{(old || mine || other) && <div style={{marginTop: 6, ...(mine ? slap(sub(1, 2), 2, 0, 1.3) : other ? slap(sub(1, 3), 12, 0, 1.3) : {})}}><Tx size={36} color="#5B5470">{mine ? '1 号在做' : other ? '2 号在做' : `${i + 5} 号在做`}</Tx></div>}</div>; })}
+          {['读懂 if', '读懂循环', '报错提示', '算加减', '存变量', '调用函数'].map((t, i) => { const mine = i === 4 && sub(1, 2) >= 0; const other = i === 5 && sub(1, 3) >= 28; const old = i === 0 || i === 3; return <div key={t} style={{position: 'absolute', left: 26 + (i % 3) * 270, top: 84 + Math.floor(i / 3) * 158, width: 252, height: 140, borderRadius: 20, boxSizing: 'border-box', border: `5px ${old || mine || other ? 'solid' : 'dashed'} ${old || mine || other ? S.ink : S.greyDk}`, background: mine ? S.yellow : other ? S.mint : old ? '#EFEBF7' : 'transparent', padding: '14px 20px'}}><Tx size={42}>{t}</Tx>{(old || mine || other) && <div style={{marginTop: 6, ...(mine ? slap(sub(1, 2), 2, 0, 1.3) : other ? slap(sub(1, 3), 30, 0, 1.3) : {})}}><Tx size={36} color="#5B5470">{mine ? '1 号在做' : other ? '2 号在做' : `${i + 5} 号在做`}</Tx></div>}</div>; })}
         </Win></Pin>
         <ClawdAt x={260} y={1130} s={200} anim={slap(claim, 5, -3)} pose={{eyes: 'open', arms: sub(1, 2) >= 0 ? 'one-up' : undefined}} />
         <ClawdAt x={700} y={1130} s={200} seed={4} anim={slap(claim, 8, 3)} pose={{eyes: sub(1, 3) >= 0 ? 'right' : 'left'}} />
         <PillP x={424} y={1190} size={40} bg={S.yellow} anim={slap(claim, 9, -3)}>1 号</PillP><PillP x={866} y={1190} size={40} bg={S.mint} anim={slap(claim, 12, 3)}>2 号</PillP>
-        {sub(1, 2) >= 0 && <Arr x1={300} y1={1030} x2={470} y2={800} bend={-0.2} p={ease(sub(1, 2), 0, 12)} w={12} color={S.tomato} />}
-        {sub(1, 3) >= 0 && <Arr x1={740} y1={1030} x2={850} y2={960} bend={0.2} p={ease(sub(1, 3), 8, 20)} w={12} color={S.green} />}
+        {sub(1, 2) >= 0 && <Arr x1={330} y1={1040} x2={450} y2={978} bend={-0.15} p={ease(sub(1, 2), 0, 12)} w={12} color={S.tomato} />}
+        {sub(1, 3) >= 0 && <><Arr x1={650} y1={1040} x2={596} y2={978} p={ease(sub(1, 3), 0, 9)} w={12} color={S.greyDk} /><Pin x={600} y={1036} anim={slap(sub(1, 3), 8, 0)}><CrossI s={56} p={ease(sub(1, 3), 8, 15)} /></Pin><Arr x1={760} y1={1040} x2={840} y2={976} bend={0.15} p={ease(sub(1, 3), 20, 32)} w={12} color={S.green} /></>}
       </>}
       {own >= 0 && notes < 0 && <>
         {[0, 1, 2].map((i) => <React.Fragment key={i}><Pin x={226 + i * 304} y={680} anim={slap(own, i * 5, [-1, 0.5, 1][i])}><PcI w={264}><B x={20} y={22}>{bar(150, [S.lemon, S.sky, S.mint][i], 20)}</B><B x={20} y={58}>{bar(180)}</B><B x={20} y={90}>{bar(110)}</B></PcI></Pin><ClawdAt x={306 + i * 304} y={782} s={112} seed={i * 3} anim={slap(own, i * 5 + 4, 4)} /><Arr x1={196 + i * 304} y1={812} x2={196 + i * 304} y2={late >= 0 ? 884 : 1018} p={ease(sub(2, 1), i * 4, 12 + i * 4)} w={13} color={S.tomato} /></React.Fragment>)}
@@ -100,7 +103,7 @@ export const Board: React.FC = () => {
       </>}
       {notes >= 0 && linux < 0 && <>
         <Pin x={530} y={810} r={26} anim={slap(notes, 0, -0.2, 1.08)}><Win w={860} h={470} title="进度文件" ts={40} bar={C.mem} bg="#fff">
-          {([['做到哪儿了', ['循环，做完了', '函数，做到一半'], true], ['走不通的路', ['这个写法，试过，慢', '那个写法，试过，错'], false]] as const).map(([t, a, ok], k) => <div key={t} style={{position: 'absolute', left: 24 + k * 406, top: 84, width: 390, height: 350, borderRadius: 24, background: ok ? '#E3F7E8' : '#FFE1DD', border: `5px solid ${S.ink}`, boxSizing: 'border-box', padding: '14px 18px', ...slap(notes, 6 + k * 18, 0, 1.12)}}><Tx size={50}>{t}</Tx>{a.map((s, i) => <div key={s} style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: i ? 34 : 36}}>{ok ? (i ? <div style={{width: 36, height: 36, borderRadius: 18, border: `6px solid ${S.green}`, borderRightColor: 'transparent', boxSizing: 'border-box', flex: 'none'}} /> : <TickI s={38} />) : <CrossI s={36} />}<Tx size={34}>{s}</Tx></div>)}</div>)}
+          {([['做到哪儿了', ['循环，做完了', '函数，做到一半'], true], ['走不通的路', ['这个写法，太慢', '那个写法，报错'], false]] as const).map(([t, a, ok], k) => <div key={t} style={{position: 'absolute', left: 24 + k * 406, top: 84, width: 390, height: 350, borderRadius: 24, background: ok ? '#E3F7E8' : '#FFE1DD', border: `5px solid ${S.ink}`, boxSizing: 'border-box', padding: '14px 18px', ...slap(notes, 6 + k * 18, 0, 1.12)}}><Tx size={50}>{t}</Tx>{a.map((s, i) => <div key={s} style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: i ? 34 : 36}}>{ok ? (i ? <div style={{width: 36, height: 36, borderRadius: 18, border: `6px solid ${S.green}`, borderRightColor: 'transparent', boxSizing: 'border-box', flex: 'none'}} /> : <TickI s={38} />) : <CrossI s={36} />}<Tx size={34}>{s}</Tx></div>)}</div>)}
         </Win></Pin>
         <Slot x={100} y={1070} w={860} h={160} r={34} f={notes - 4} gone={sub(3, 1)} />
         {sub(3, 1) >= 0 && <><ClawdAt x={220} y={1144} s={190} anim={slap(sub(3, 1), 0, -3)} pose={{eyes: f % 50 < 25 ? 'left' : 'right'}} hop={sub(3, 2) >= 0} />{sub(3, 2) >= 0 ? <TagP x={640} y={1146} size={56} bg={C.mem} anim={slap(sub(3, 2), 0, 1.5)}>大家共用的记忆</TagP> : <Pin x={620} y={1146} anim={slap(sub(3, 1), 5, 1)}><Bubble size={52} tail="l">刚来，先读一遍</Bubble></Pin>}</>}
@@ -108,11 +111,11 @@ export const Board: React.FC = () => {
       {linux >= 0 && <>
         {big < 0 && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const x = 100 + (i % 4) * 219; const y = 590 + Math.floor(i / 4) * 316; const g = sub(4, 1) - 4 - i * 4; return <CardP key={i} x={x} y={y} w={203} h={296} bg={g >= 14 ? '#D7F5DE' : '#fff'} anim={slap(linux, i * 2, i % 2 ? 0.8 : -0.8, 1.12)}><B x={20} y={18}><Tx size={36}>测试 {i + 1}</Tx></B><B x={62} y={74}>{g >= 14 ? <TickI s={70} p={ease(g, 14, 22)} /> : <CrossI s={62} />}</B>{g >= 0 && <B x={34} y={168}><div style={slap(g, 0, 0, 1.2)}><MiniClawd f={f} i={i} /></div></B>}</CardP>; })}
         {big >= 0 && fix < 0 && <>
-          <CardP x={100} y={580} w={860} h={330} r={36} bg="#3A3357" anim={slap(big, 0, -0.3, 1.15)}><B x={44} y={34}><Tx size={76} color="#fff">编译 Linux</Tx></B><B x={44} y={140}><Tx size={46} color="#CFC6EA">一整件，拆不开</Tx></B><B x={640} y={70}><svg width={170} height={170} viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="#FFB3AB" {...L} /><path d="M58 58L112 112M112 58L58 112" stroke={S.tomato} strokeWidth={18} strokeLinecap="round" /></svg></B>{sub(4, 3) >= 0 && <B x={44} y={222}><div style={{display: 'inline-block', background: S.tomato, border: `5px solid ${S.ink}`, borderRadius: 18, padding: '4px 24px 10px', ...slap(sub(4, 3), 0, 0, 1.2)}}><Tx size={46} color="#fff">都卡在同一个错上</Tx></div></B>}</CardP>
-          <Pit n={16} f={f} g={big - 6} y={1010} dizzy={sub(4, 3) >= 0} />
-          {sub(4, 4) >= 0 && <TagP x={530} y={1204} size={46} bg={S.yellow} anim={slap(sub(4, 4), 0, 1)}>你改完，我又盖掉</TagP>}
+          <CardP x={100} y={580} w={860} h={330} r={36} bg="#3A3357" anim={slap(big, 0, -0.3, 1.15)}><B x={44} y={34}><Tx size={76} color="#fff">编译 Linux</Tx></B><B x={44} y={140}><Tx size={46} color="#CFC6EA">一整件，不好拆</Tx></B><B x={640} y={70}><svg width={170} height={170} viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="#FFB3AB" {...L} /><path d="M58 58L112 112M112 58L58 112" stroke={S.tomato} strokeWidth={18} strokeLinecap="round" /></svg></B>{stuck >= 0 && <B x={44} y={222}><div style={{display: 'inline-block', background: S.tomato, border: `5px solid ${S.ink}`, borderRadius: 18, padding: '4px 24px 10px', ...slap(stuck, 0, 0, 1.2)}}><Tx size={46} color="#fff">都卡在同一个错上</Tx></div></B>}</CardP>
+          <Pit n={16} f={f} g={big - 6} y={1010} dizzy={stuck >= 0} />
+          {sub(4, 5) >= 0 && <TagP x={530} y={1204} size={46} bg={S.yellow} anim={slap(sub(4, 5), 0, 1)}>你改完，我又盖掉</TagP>}
         </>}
-        {fix >= 0 && Array.from({length: 16}, (_, i) => { const x = 100 + (i % 4) * 219; const y = 580 + Math.floor(i / 4) * 162; const g = sub(4, 6) - i * 2; return <CardP key={i} x={x} y={y} w={203} h={146} r={22} bg={g >= 24 ? '#D7F5DE' : '#fff'} anim={slap(fix, i, i % 2 ? 0.8 : -0.8, 1.2)}><B x={16} y={10}><Tx size={34}>文件 {i + 1}</Tx></B>{g >= 0 && <B x={14} y={58}><div style={slap(g, 0, 0, 1.2)}><MiniClawd f={f} i={i} w={84} /></div></B>}<B x={120} y={66}>{g >= 24 ? <TickI s={52} p={ease(g, 24, 32)} /> : <div style={{width: 48, height: 48, borderRadius: 24, border: `6px dashed ${S.greyDk}`, boxSizing: 'border-box'}} />}</B></CardP>; })}
+        {fix >= 0 && Array.from({length: 16}, (_, i) => { const x = 100 + (i % 4) * 219; const y = 580 + Math.floor(i / 4) * 162; const g = sub(4, 7) - i * 2; const done = i % 5 === 1 && g >= 24; return <CardP key={i} x={x} y={y} w={203} h={146} r={22} bg={done ? '#D7F5DE' : g >= 0 ? '#FFF3B0' : '#fff'} anim={slap(fix, i, i % 2 ? 0.8 : -0.8, 1.2)}><B x={16} y={10}><Tx size={34}>文件 {i + 1}</Tx></B>{g >= 0 && <B x={14} y={58}><div style={slap(g, 0, 0, 1.2)}><MiniClawd f={f} i={i} w={84} /></div></B>}<B x={g >= 0 && !done ? 108 : 120} y={66}>{done ? <TickI s={52} p={ease(g, 24, 32)} /> : g >= 0 ? <Tx size={36} color="#5B4E1E">在修</Tx> : <div style={{width: 48, height: 48, borderRadius: 24, border: `6px dashed ${S.greyDk}`, boxSizing: 'border-box'}} />}</B></CardP>; })}
       </>}
     </Sheet>
   );
@@ -131,7 +134,7 @@ export const Outro: React.FC = () => {
   const sum = sub(0, 6);
   const LIST: [number, [string, string, number][]] = mem >= 0 && team < 0 ? [mem, [['原话', '别删', mem], ['要紧的', '一开场就给它看', sub(1, 1)], ['过时的', '及时改掉', sub(1, 2)]]] : [team, [['先用一个', '拆得开再加', team], ['谁在干哪块', '写出来，都看得到', sub(2, 1)], ['合到一起', '要过测试', sub(2, 2)]]];
   return (
-    <Sheet id="cream" foot={next >= 0 ? undefined : mem >= 0 ? undefined : '卡通角色只负责演示，不代表各家产品'}>
+    <Sheet id="cream" foot={next >= 0 ? undefined : mem >= 0 ? undefined : '除了讲 Claude 的地方，卡通角色只负责演示'}>
       {bye < 0 && <Head f={next >= 0 ? (sub(3, 2) >= 0 ? sub(3, 2) : next) : team >= 0 ? team : mem >= 0 ? mem : split >= 0 ? split : look >= 0 ? look : f} size={86}>{next >= 0 ? (sub(3, 2) >= 0 ? '下一集：优化' : '还能更好用吗？') : team >= 0 ? '分工这块' : mem >= 0 ? '记忆这块' : split >= 0 ? '派人分头去问' : look >= 0 ? '这回，它记得' : '回到这次团建'}</Head>}
       {mem < 0 && split < 0 && <>
         <MuseAt x={210} y={620} w={220} anim={slap(f, 2, -3)} /><Pin x={600} y={600} anim={slap(f, 6, 1)}><Bubble size={54} tail="l">还是老地方，帮我订</Bubble></Pin>
@@ -142,7 +145,7 @@ export const Outro: React.FC = () => {
       {mem < 0 && split >= 0 && <>
         <ClawdAt x={530} y={680} s={280} anim={slap(split, 0, 0)} pose={{eyes: sum >= 0 ? 'wink' : 'open', arms: 'one-up'}} hop={sum >= 0} />
         {([['问酒店', '博尔德，有房', S.lemon, 0], ['问餐厅', '不点面食', S.sky, 2]] as const).map(([t, r, c, k], i) => <React.Fragment key={t}><CardP x={100 + i * 440} y={900} w={420} h={320} r={34} bg="#fff" anim={slap(split, 6 + i * 6, i ? 0.8 : -0.8, 1.15)}><B x={30} y={26}><Bot w={110} c={c} f={f} seed={k} /></B><B x={164} y={44}><Tx size={62}>{t}</Tx></B>{sum >= 0 ? <B x={30} y={170} w={348} h={110} style={{background: c, border: `5px solid ${S.ink}`, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', ...slap(sum, i * 5, 0, 1.15)}}><Tx size={50}>{r}</Tx></B> : <B x={30} y={170} w={348} h={110} style={{border: `5px dashed ${S.greyDk}`, borderRadius: 20, boxSizing: 'border-box'}} />}</CardP>
-          <Arr x1={530 + (i ? 120 : -120)} y1={770} x2={i ? 770 : 290} y2={880} bend={i ? 0.2 : -0.2} p={ease(split, 6 + i * 6, 18 + i * 6)} w={12} color={S.tomato} /></React.Fragment>)}
+          <Arr x1={530 + (i ? 120 : -120)} y1={770} x2={i ? 770 : 290} y2={880} bend={i ? 0.2 : -0.2} p={ease(split, 6 + i * 6, 18 + i * 6)} w={12} color={S.tomato} /><Arr x1={i ? 850 : 210} y1={884} x2={530 + (i ? 170 : -170)} y2={720} bend={i ? -0.25 : 0.25} p={ease(sum, i * 5, 14 + i * 5)} w={12} color={S.green} /></React.Fragment>)}
       </>}
       {mem >= 0 && next < 0 && LIST[1].map(([t, d, g], i) => <React.Fragment key={t}><Slot x={100} y={560 + i * 224} w={860} h={200} r={36} f={LIST[0] - i * 2} gone={g} />{g >= 0 && <CardP x={100} y={560 + i * 224} w={860} h={200} r={36} bg={team >= 0 ? C.team : C.mem} anim={slap(g, 0, i % 2 ? 0.5 : -0.5, 1.15)}><B x={34} y={62}><Num n={i + 1} s={72} /></B><B x={140} y={22}><Tx size={46} color="#4A4260">{t}</Tx></B><B x={140} y={86}><Tx size={70}>{d}</Tx></B></CardP>}</React.Fragment>)}
       {next >= 0 && bye < 0 && <>

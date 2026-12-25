@@ -1,0 +1,390 @@
+# 怎么让模型真的动手（竖屏，「从零搭 Agent」第 4 集，对应 CS329Z 第 4、5 讲，穿插作业 1 第二部分）
+# 资料只认 source/article.md。原理课口吻，不介绍课程本身。1080×1920，关键画面放 y 330–1290，字幕由引擎放在底部。
+# 改完旁白跑 synth.py，再跑本集的 timeline.sh（subs: 的断句靠它，别直接 ./sm build）。
+meta:
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:30", sound: build/sfx/ding.wav, db: -24}
+    - {at: "hook:59", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "hook:121", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:142", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:179", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "hook:267", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:324", sound: build/sfx/thud.wav, db: -21}
+    - {at: "hook:381", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:406", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "hook:490", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:528", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "hook:581", sound: build/sfx/thud.wav, db: -23}
+    - {at: "hook:636", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "hook:641", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "hook:646", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "hook:651", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "hook:656", sound: build/sfx/ding.wav, db: -23}
+    - {at: "format:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "format:89", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "format:107", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "format:138", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "format:175", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "format:223", sound: build/sfx/ding.wav, db: -23}
+    - {at: "format:258", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "format:311", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "format:406", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "format:469", sound: build/sfx/thud.wav, db: -21}
+    - {at: "format:519", sound: build/sfx/thud.wav, db: -20}
+    - {at: "format:545", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "manual:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "manual:68", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "manual:161", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "manual:177", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "manual:202", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "manual:240", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "manual:325", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "manual:369", sound: build/sfx/thud.wav, db: -22}
+    - {at: "manual:404", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "manual:410", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "manual:468", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "manual:527", sound: build/sfx/ding.wav, db: -22}
+    - {at: "manual:556", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "manual:557", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "check:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "check:94", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "check:150", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "check:174", sound: build/sfx/ding.wav, db: -22}
+    - {at: "check:212", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "check:273", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "check:318", sound: build/sfx/thud.wav, db: -21}
+    - {at: "check:364", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "check:373", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "check:387", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "check:422", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "check:481", sound: build/sfx/ding.wav, db: -22}
+    - {at: "check:505", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "check:583", sound: build/sfx/ding.wav, db: -23}
+    - {at: "check:617", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "check:653", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "check:724", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "check:776", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "check:895", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "check:935", sound: build/sfx/thud.wav, db: -20}
+    - {at: "check:989", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "check:994", sound: build/sfx/ding.wav, db: -23}
+    - {at: "loop:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "loop:52", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "loop:96", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "loop:184", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "loop:232", sound: build/sfx/ding.wav, db: -23}
+    - {at: "loop:286", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "loop:324", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "loop:348", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "loop:395", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "loop:450", sound: build/sfx/thud.wav, db: -23}
+    - {at: "loop:472", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "loop:490", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "loop:537", sound: build/sfx/ding.wav, db: -21}
+    - {at: "loop:602", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "loop:619", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "loop:685", sound: build/sfx/thud.wav, db: -22}
+    - {at: "loop:790", sound: build/sfx/thud.wav, db: -21}
+    - {at: "loop:830", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "loop:866", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "loop:890", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "loop:958", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "loop:1005", sound: build/sfx/wood_b.wav, db: -21}
+    - {at: "loop:1112", sound: build/sfx/wood_c.wav, db: -21}
+    - {at: "loop:1147", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "loop:1168", sound: build/sfx/ding.wav, db: -21}
+    - {at: "learn:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "learn:53", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "learn:87", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "learn:128", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "learn:184", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "learn:249", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "learn:332", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "learn:377", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "learn:444", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "learn:508", sound: build/sfx/ding.wav, db: -22}
+    - {at: "learn:600", sound: build/sfx/thud.wav, db: -22}
+    - {at: "learn:631", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "learn:665", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "learn:752", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "learn:833", sound: build/sfx/ding.wav, db: -21}
+    - {at: "learn:852", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "learn:859", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "learn:871", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "learn:938", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "learn:1027", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "learn:1035", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "learn:1096", sound: build/sfx/ding.wav, db: -22}
+    - {at: "many:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "many:93", sound: build/sfx/thud.wav, db: -22}
+    - {at: "many:161", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "many:204", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "many:212", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "many:220", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "many:261", sound: build/sfx/ding.wav, db: -23}
+    - {at: "many:282", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "many:291", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "many:344", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "many:358", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "many:383", sound: build/sfx/thud.wav, db: -21}
+    - {at: "many:436", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "many:443", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "many:467", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "many:513", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "many:618", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "many:623", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "many:628", sound: build/sfx/ding.wav, db: -22}
+    - {at: "shell:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "shell:160", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "shell:255", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "shell:328", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "shell:385", sound: build/sfx/ding.wav, db: -23}
+    - {at: "shell:422", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "shell:522", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "shell:601", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "shell:645", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "shell:698", sound: build/sfx/thud.wav, db: -20}
+    - {at: "shell:739", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "shell:744", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "shell:758", sound: build/sfx/ding.wav, db: -23}
+    - {at: "frame:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "frame:85", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "frame:91", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "frame:141", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "frame:169", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "frame:206", sound: build/sfx/ding.wav, db: -23}
+    - {at: "frame:303", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "frame:369", sound: build/sfx/thud.wav, db: -21}
+    - {at: "frame:397", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "durable:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "durable:69", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "durable:81", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "durable:154", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "durable:219", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "durable:243", sound: build/sfx/ding.wav, db: -23}
+    - {at: "durable:257", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "durable:295", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "durable:313", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "durable:331", sound: build/sfx/ding.wav, db: -23}
+    - {at: "durable:373", sound: build/sfx/thud.wav, db: -23}
+    - {at: "durable:449", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "durable:510", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "durable:545", sound: build/sfx/thud.wav, db: -21}
+    - {at: "durable:603", sound: build/sfx/thud.wav, db: -21}
+    - {at: "durable:661", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "durable:695", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "durable:742", sound: build/sfx/ding.wav, db: -22}
+    - {at: "durable:779", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "durable:802", sound: build/sfx/ding.wav, db: -23}
+    - {at: "durable:846", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "durable:865", sound: build/sfx/tick4.wav, db: -22}
+    - {at: "test:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "test:62", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "test:70", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "test:78", sound: build/sfx/thud.wav, db: -23}
+    - {at: "test:98", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "test:133", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "test:216", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "test:273", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "test:317", sound: build/sfx/thud.wav, db: -20}
+    - {at: "test:380", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "test:437", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "test:488", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "test:522", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "test:585", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "test:632", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "test:733", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "test:799", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "test:827", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "outro:44", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:103", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:127", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "outro:157", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "outro:180", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:225", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:282", sound: build/sfx/thud.wav, db: -22}
+    - {at: "outro:327", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:375", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "outro:411", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "outro:466", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "outro:553", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:606", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "outro:641", sound: build/sfx/thud.wav, db: -22}
+    - {at: "outro:721", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:722", sound: build/sfx/confetti.wav, db: -22}
+  title: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）
+  topic: 怎么让模型真的动手（竖屏）
+  source: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.04
+  scene_tail: 0.2
+
+lexicon: {}
+
+scenes:
+  - id: hook
+    theme: t_cal
+    data: {join: both}
+    beats:
+      - 上一集讲怎么查资料，这一集讲怎么让模型动手。
+      - text: 你跟它说：周三三点到三点半，我约了 John 喝咖啡，往后推半小时。
+        subs: 你跟它说 | 周三三点到三点半 | 我约了 John 喝咖啡，往后推半小时
+      - text: 它回：好的，改好了。可打开日历一看，还是三点。
+        subs: 它回：好的，改好了 | 可打开日历一看，还是三点
+      - text: 模型只会写字。“改好了”，也只是它写出来的一句话。
+        subs: 模型只会写字 | “改好了”，/也只是它写出来的一句话
+      - text: 想让它真的动手，得在外面搭一层程序。这层程序叫 Harness。今天从零搭一个，分五块。
+        subs: 想让它真的动手 | 得在外面搭一层程序 | 这层程序叫 Harness | 今天从零搭一个，分五块
+
+  - id: format
+    theme: t_mark
+    data: {join: both}
+    beats:
+      - text: 第一块，约好写法。想用哪个工具，就写出工具名和参数，前后加上标记。
+        subs: 第一块，约好写法 | 想用哪个工具 | 就写出工具名和参数 | 前后加上标记
+      - text: 程序等到结尾的标记，才替它去执行，再把结果写回对话里。
+        subs: 程序等到结尾的标记 | 才替它去执行 | 再把结果写回对话里
+      - text: 为什么要等结尾？因为它可能写到一半就断了。比如要删项目里的一张旧图，路径刚写到项目名就断了。照着执行，整个项目就没了。
+        subs: 为什么要等结尾？ | 因为它可能写到一半就断了 | 比如要删项目里的一张旧图 | 路径刚写到项目名就断了 | 照着执行，整个项目就没了
+
+  - id: manual
+    theme: t_book
+    data: {join: both}
+    beats:
+      - text: 第二块，工具说明。模型看不到工具里面的代码，只看得到三样：名字，干什么用，要填哪些参数。
+        subs: 第二块，工具说明 | 模型看不到工具里面的代码 | 只看得到三样 | 名字，干什么用 | 要填哪些参数
+      - 该不该用，怎么填，它主要看这几行字。
+      - text: 比如有一种命令写法，给它的终端不收，可试过的几个模型都爱那么写。说明里加一句，别这么写，它们才改过来。
+        subs: 比如有一种命令写法 | 给它的终端不收 | 可试过的几个模型都爱那么写 | 说明里加一句，别这么写 | 它们才改过来
+      - 所以它一用错，先回来改这几行字。
+
+  - id: check
+    theme: t_gate
+    data: {join: both}
+    beats:
+      - text: 第三块，先检查，再执行。工具名是不是它编的，参数缺没缺，都对了才放行。
+        subs: 第三块，先检查，再执行 | 工具名是不是它编的 | 参数缺没缺 | 都对了才放行
+      - text: 放行了，也可能被退回来。它写的是 3:30pm，日历只认 15:30。
+        say: 放行了，也可能被退回来。它写的是下午三点半，日历只认十五点三十。
+        subs: 放行了，也可能被退回来 | 它写的是 3:30pm | 日历只认 15:30
+      - text: 程序别崩，也别替它猜，把报错原样写回去，让它自己改。
+        subs: 程序别崩，也别替它猜 | 把报错原样写回去 | 让它自己改
+      - text: 凡是要改日历、发消息的，动手前还得先问你一声。拿不准的，也别猜。给它一个工具，专门用来问你。
+        subs: 凡是要改日历、发消息的 | 动手前还得先问你一声 | 拿不准的，也别猜 | 给它一个工具，专门用来问你
+      - text: 再小心，也有漏网的。它要是只把开始改到三点半，结束没动，还是三点半，日历照样收下，这杯咖啡就成了零分钟。
+        subs: 再小心，也有漏网的 | 它要是只把开始改到三点半 | 结束没动，还是三点半 | 日历照样收下 | 这杯咖啡就成了零分钟
+      - 所以改完，得让它再读一遍日历。
+
+  - id: loop
+    theme: t_ring
+    data: {join: both}
+    beats:
+      - text: 第四块，循环。把对话交给模型。它要用工具，程序就检查、执行，结果接在对话后面，再交给它看下一步。
+        subs: 第四块，循环 | 把对话交给模型 | 它要用工具，程序就检查、执行 | 结果接在对话后面 | 再交给它看下一步
+      - text: 再走一遍那杯咖啡。先查周三的日程，找到是哪一条。再提出要改，时间写错了，看到报错，改对。
+        subs: 再走一遍那杯咖啡 | 先查周三的日程，找到是哪一条 | 再提出要改，时间写错了 | 看到报错，改对
+      - text: 最后再读一遍日历，三点半到四点，这回真的变了。
+        subs: 最后再读一遍日历 | 三点半到四点，这回真的变了
+      - text: 它不再要工具，直接回话，循环就停。可停了，不等于办成了。开头那句“改好了”，也会这么停下来。
+        subs: 它不再要工具，直接回话，循环就停 | 可停了，不等于办成了 | 开头那句“改好了” | 也会这么停下来
+      - text: 第五块，刹车。先定好最多转几轮，花多少 token，到了就停。连着三次写错，停。同样的动作，同样的结果，重复四次，也停。
+        subs: 第五块，刹车 | 先定好最多转几轮，花多少 token | 到了就停 | 连着三次写错，停 | 同样的动作，同样的结果 | 重复四次，也停
+      - 五块装好，就是一个最小的 Harness。
+
+  - id: learn
+    theme: t_school
+    data: {join: both}
+    beats:
+      - text: 能动了，还不够。新工具怎么学，半路断了怎么办，靠不靠得住，一件件看。
+        subs: 能动了，还不够 | 新工具怎么学 | 半路断了怎么办 | 靠不靠得住 | 一件件看
+      - text: 先说新工具。早先的办法是练。2023 年的论文 Toolformer，让模型自己给自己做教材。
+        subs: 先说新工具，早先的办法是练 | 2023 年的论文 Toolformer | 让模型自己给自己做教材
+      - text: 比如读到文章里要算数的地方，它就试着按一次计算器。按完，后面的数更容易猜对，就留下。没帮上忙，就删掉。
+        subs: 比如读到文章里要算数的地方 | 它就试着按一次计算器 | 按完，后面的数更容易猜对，就留下 | 没帮上忙，就删掉
+      - text: 拿留下的去练，同一个小模型，就学会用计算器了。小学应用题，从答对不到一成，涨到四成。
+        subs: 拿留下的去练 | 同一个小模型，就学会用计算器了 | 小学应用题，从答对不到一成 | 涨到四成
+      - text: 可每来一个新工具就重练一回，太费事。后来倒过来，模型只练一次怎么看说明，工具都按同一种格式写。新工具递过去，当场就能用。
+        subs: 可每来一个新工具就重练一回，太费事 | 后来倒过来，模型只练一次怎么看说明 | 工具都按同一种格式写 | 新工具递过去，当场就能用
+
+  - id: many
+    theme: t_plug
+    data: {join: both}
+    beats:
+      - text: 说明多了，又占地方，又容易选错。有人接了一万六千多个接口，办法和上一集一样：先搜出最相关的五个，再交给模型。
+        subs: 说明多了，又占地方，又容易选错 | 有人接了一万六千多个接口 | 办法和上一集一样 | 先搜出最相关的五个 | 再交给模型
+      - text: 同一个日历，换个 AI 软件，又得重新接一遍。MCP 就是把接法统一了。
+        say: 同一个日历，换个 AI 软件，又得重新接一遍。M C P，就是把接法统一了。
+        subs: 同一个日历，换个 AI 软件 | 又得重新接一遍 | MCP 就是把接法统一了
+      - text: 软件先问日历：你有哪些工具？再告诉它：用这个，参数是这些。日历这边接一次，支持 MCP 的软件都能用。
+        say: 软件先问日历：你有哪些工具？再告诉它：用这个，参数是这些。日历这边接一次，支持 M C P 的软件都能用。
+        subs: 软件先问日历：你有哪些工具？ | 再告诉它：用这个，参数是这些 | 日历这边接一次 | 支持 MCP 的软件都能用
+
+  - id: shell
+    theme: t_shell
+    data: {join: both}
+    beats:
+      - text: 同样五块，各家装法不一样。mini-SWE-agent 只给一个工具，就是命令行，每条命令各跑各的：这条换了目录，下一条又回到原处。
+        say: 同样五块，各家装法不一样。mini S W E agent，只给一个工具，就是命令行，每条命令各跑各的：这条换了目录，下一条又回到原处。
+        subs: 同样五块，各家装法不一样 | mini-SWE-agent 只给一个工具 | 就是命令行，每条命令各跑各的 | 这条换了目录，下一条又回到原处
+      - text: OpenHands 的终端一直开着，换到哪儿，就留在哪儿。
+        say: Open Hands 的终端一直开着，换到哪儿，就留在哪儿。
+        subs: OpenHands 的终端一直开着 | 换到哪儿，就留在哪儿
+      - text: 换一套，差多少？有人统一条件测编程任务，拿七个模型，各配三套 Harness。同一个模型换一套，成功率平均只差几个点，花的钱却能差一倍。
+        subs: 换一套，差多少？ | 有人统一条件测编程任务 | 拿七个模型，各配三套 Harness | 同一个模型换一套 | 成功率平均只差几个点 | 花的钱却能差一倍
+      - 所以挑的时候，分数要看，花多少钱也要看。
+
+  - id: frame
+    theme: t_graph
+    data: {join: both}
+    beats:
+      - text: 不想自己写，也有现成的框架。LangGraph 把流程画成图：每个圈是一步，箭头指下一步。刚才的循环，就是在模型和工具之间来回走。
+        say: 不想自己写，也有现成的框架。Lang Graph 把流程画成图：每个圈是一步，箭头指下一步。刚才的循环，就是在模型和工具之间来回走。
+        subs: 不想自己写，也有现成的框架 | LangGraph 把流程画成图 | 每个圈是一步，箭头指下一步 | 刚才的循环 | 就是在模型和工具之间来回走
+      - text: 框架省事，也把细节藏了起来。出了错，你还得看得懂底下这五块。
+        subs: 框架省事，也把细节藏了起来 | 出了错 | 你还得看得懂底下这五块
+
+  - id: durable
+    theme: t_log
+    data: {join: both}
+    beats:
+      - text: 活一长，难免半路断掉。所以每做完一步，就记一笔。再打开，记过的直接读结果，从断的地方接着干。
+        subs: 活一长，难免半路断掉 | 所以每做完一步，就记一笔 | 再打开，记过的直接读结果 | 从断的地方接着干
+      - text: 出错分两种。断网、超时，程序自己多试几次。时间写错了，重试一百遍也没用，得把报错交给模型去改。
+        subs: 出错分两种 | 断网、超时，程序自己多试几次 | 时间写错了，重试一百遍也没用 | 得把报错交给模型去改
+      - text: 还有个坑：刚办完，还没记上就断了，重试就会再办一次。所以别写往后推半小时，要写改到三点半到四点，做几遍都一样。
+        subs: 还有个坑 | 刚办完，还没记上就断了 | 重试就会再办一次 | 所以别写往后推半小时 | 要写改到三点半到四点 | 做几遍都一样
+      - text: 付款这种，每笔带个单号，重试也不换，对方一看付过了，就不再扣。
+        subs: 付款这种，每笔带个单号 | 重试也不换 | 对方一看付过了，就不再扣
+
+  - id: test
+    theme: t_exam
+    data: {join: both}
+    beats:
+      - text: 怎么知道它靠得住？同一件事多做几遍，遍遍都对才算。
+        subs: 怎么知道它靠得住？ | 同一件事多做几遍 | 遍遍都对才算
+      - text: 2024 年有个测试，模拟网店客服。GPT-4o 做一遍，六成能对。同一件事做八遍，八遍全对的，不到四分之一。
+        say: 2024 年有个测试，模拟网店客服。GPT 四 o 做一遍，六成能对。同一件事做八遍，八遍全对的，不到四分之一。
+        subs: 2024 年有个测试，模拟网店客服 | GPT-4o 做一遍，六成能对 | 同一件事做八遍 | 八遍全对的，不到四分之一
+      - text: 作者翻了 36 次做错的：一半多，是参数填错，或者信息给错。其余的，有的没看懂规则，有的只办了一部分。
+        subs: 作者翻了 36 次做错的 | 一半多，是参数填错 | 或者信息给错 | 其余的，有的没看懂规则 | 有的只办了一部分
+      - text: 还得考它，办不到的时候，肯不肯直说。只给它一个查日历的工具，却让它订机票，它该说订不了。
+        subs: 还得考它，办不到的时候，肯不肯直说 | 只给它一个查日历的工具 | 却让它订机票 | 它该说订不了
+
+  - id: outro
+    theme: t_cream
+    data: {join: both}
+    beats:
+      - text: 回到那杯咖啡。它按约好的写法提出要改，程序检查完，你点了头，真的去改，改完再读一遍日历。
+        subs: 回到那杯咖啡 | 它按约好的写法提出要改 | 程序检查完，你点了头 | 真的去改 | 改完再读一遍日历
+      - text: 所以改没改，看日历，别看那句“改好了”。
+        subs: 所以改没改，看日历 | 别看那句“改好了”
+      - text: 出了错，先翻记录，看断在哪一块。选错工具，去改说明。参数老填错，说明和报错都要改。
+        subs: 出了错，先翻记录 | 看断在哪一块 | 选错工具，去改说明 | 参数老填错，说明和报错都要改
+      - text: 不过，循环每转一圈，对话就长一截。太长了怎么办？下一集接着讲。
+        subs: 不过，循环每转一圈 | 对话就长一截 | 太长了怎么办？ | 下一集接着讲
+      - 我是老潘，我们下集见。

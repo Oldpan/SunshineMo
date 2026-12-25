@@ -1,0 +1,13 @@
+# 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏） — see `sm --help` for the fields
+title: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture04.pdf
+deliver:
+  drive: video_from_opus/怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）
+  files:
+  - {from: out/agent-tools-shorts.mp4, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: 怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}

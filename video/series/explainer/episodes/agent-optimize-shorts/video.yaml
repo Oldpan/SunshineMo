@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）
+  url: https://drive.google.com/drive/folders/1RRiRhGSEp1ECygPUbvCZFouftL1zo9P3
+  files:
+  - {name: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）.mp4, id: 1llq4T9WJIn_vZLhZJeJ9ueG8b4WrAOqn, bytes: 168980657}
+  - {name: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）_封面_9x16.png, id: 1fKYUDpoqZAJzPZYUw6Ce3H8WuRvosiL8, bytes: 595363}
+  - {name: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）_封面_3x4.png, id: 14eAakFyYbZKDt5osJQApW-F106WUDxKi, bytes: 568154}
+  - {name: 它老出错，该改提示词，还是再训练？Agent 的优化（竖屏）_封面_6x7.png, id: 1Vjz7nio6OclQ6vRqVkTUVu77XTbtK4XF, bytes: 523590}
+  - {name: 介绍和文案.md, id: 15YaEAxDAIh8RBElfKhF02g96tzzFlq7c, bytes: 2974}

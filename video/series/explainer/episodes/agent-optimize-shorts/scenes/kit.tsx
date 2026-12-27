@@ -5,6 +5,7 @@
 // Colours: 提示词 lemon, 训练 sky, 交给 Agent lilac; right green, wrong red.
 import React from 'react';
 import {box, D, L, Robot} from '../../../shared/stickercast';
+import {Name} from '../../../shared/stickerparts';
 import {clamp01, ease, FONT_ST, makeSheets, Mo, Pin, S, SheetDef, slap, Tx} from '../../../shared/stickersheet';
 
 export * from '../../../shared/stickersheet';
@@ -71,7 +72,6 @@ export const PromptP: React.FC<{x: number; y: number; anim?: React.CSSProperties
 // ------------------------------------------------------------------ models
 export const SmallP: React.FC<{x: number; y: number; w?: number; f: number; mood?: 'ok' | 'busy' | 'dizzy'; anim?: React.CSSProperties; t?: string}> = ({x, y, w = 170, f, mood, anim, t}) => <><Pin x={x} y={y} anim={anim}><Robot w={w} f={f} mood={mood} c={C.small} /></Pin>{t && <Name x={x} y={y + w * 0.66} anim={anim}>{t}</Name>}</>;
 export const BigP: React.FC<{x: number; y: number; w?: number; f: number; mood?: 'ok' | 'busy' | 'dizzy'; anim?: React.CSSProperties; t?: string}> = ({x, y, w = 230, f, mood, anim, t}) => <><Pin x={x} y={y} anim={anim}><Robot w={w} f={f} mood={mood} c={C.big} /></Pin>{t && <Name x={x} y={y + w * 0.64} bg={C.big} anim={anim}>{t}</Name>}</>;
-export const Name: React.FC<{x: number; y: number; bg?: string; size?: number; anim?: React.CSSProperties; children: React.ReactNode}> = ({x, y, bg = '#fff', size = 34, anim, children}) => <Pin x={x} y={y} r={size * 0.7} anim={anim}><div style={{background: bg, border: `4px solid ${S.ink}`, borderRadius: size * 0.7, padding: '4px 18px'}}><Tx size={size}>{children}</Tx></div></Pin>;
 
 // ------------------------------------------------------------------ chess
 type Pc = [number, number, 'p' | 'k' | 'q', 0 | 1];
@@ -91,10 +91,6 @@ export const Grade: React.FC<{t: string; c: string; size?: number}> = ({t, c, si
 
 // ------------------------------------------------------------------ props
 export const ScaleI: React.FC<D & {tilt?: number}> = ({w = 170, tilt = 0}) => box(w, 160, 140, <><path d="M80 18V120M46 128H114" {...L} strokeWidth={9} /><g transform={`rotate(${tilt} 80 26)`}><path d="M22 26H138" {...L} strokeWidth={9} /><path d="M22 26L6 74H38ZM138 26L122 74H154Z" fill="none" {...L} strokeWidth={5} /><path d="M2 74H42Q40 94 22 94Q4 94 2 74Z" fill={C.prompt} {...L} /><path d="M118 74H158Q156 94 138 94Q120 94 118 74Z" fill={C.train} {...L} /></g><circle cx="80" cy="20" r="9" fill={S.yellow} {...L} strokeWidth={5} /></>);
-export const CrownI: React.FC<D> = ({w = 80}) => box(w, 100, 70, <path d="M10 60L4 16L30 34L50 6L70 34L96 16L90 60Z" fill={S.yellow} {...L} />);
-export const LockI: React.FC<D & {bg?: string}> = ({w = 90, bg = S.yellow}) => box(w, 100, 110, <><path d="M30 50V32Q30 12 50 12Q70 12 70 32V50" fill="none" {...L} strokeWidth={9} /><rect x="14" y="48" width="72" height="54" rx="12" fill={bg} {...L} /><circle cx="50" cy="70" r="7" fill={S.ink} /><path d="M50 72V84" {...L} /></>);
-export const BinI: React.FC<D> = ({w = 120}) => box(w, 110, 120, <><path d="M18 34H92L84 112H26Z" fill={S.grey} {...L} /><path d="M8 32H102M40 32V18H70V32" fill="none" {...L} /><path d="M42 50V96M56 50V96M70 50V96" {...L} strokeWidth={5} /></>);
-export const FlagI: React.FC<D & {c?: string}> = ({w = 60, c = S.tomato}) => box(w, 60, 80, <><path d="M12 6V74" {...L} strokeWidth={7} /><path d="M14 10H52L42 24L52 38H14Z" fill={c} {...L} /></>);
 /** A run that was kept as an example: mail in, steps, tick. */
 export const Trace: React.FC<{w?: number; h?: number; ok?: boolean | null; n?: number; c?: string}> = ({w = 170, h = 200, ok = null, n = 4, c = '#fff'}) => (
   <div style={{position: 'relative', width: w, height: h, boxSizing: 'border-box', background: ok === false ? '#FFE1DD' : c, border: `5px solid ${S.ink}`, borderRadius: 20, padding: '18px 18px'}}>

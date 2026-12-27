@@ -50,19 +50,19 @@ export const Of20: React.FC<{n: React.ReactNode; size?: number; c?: string; d?: 
 /** One answer: field name, value, right or wrong. */
 export const Field: React.FC<{k: string; v?: React.ReactNode; ok?: boolean | null; w?: number; h?: number; size?: number; g?: number}> = ({k, v, ok = null, w = 400, h = 96, size = 46, g = 99}) => (
   <div style={{width: w, height: h, boxSizing: 'border-box', display: 'flex', alignItems: 'center', background: ok === false ? '#FFE1DD' : ok ? '#DDF8EA' : '#fff', border: `5px ${v == null ? 'dashed' : 'solid'} ${v == null ? S.greyDk : S.ink}`, borderRadius: 22, padding: '0 20px', whiteSpace: 'nowrap', overflow: 'hidden'}}>
-    <Tx size={size * 0.74} color="#5F5778" style={{width: size * 1.9, flex: 'none'}}>{k}</Tx>{v != null && <span style={{opacity: ease(g, 0, 6)}}><Mo size={size} color={ok === false ? S.tomato : S.ink}>{v}</Mo></span>}
+    <Tx size={size * 0.74} color="#5F5778" style={{width: size * 1.9, flex: 'none'}}>{k}</Tx>{v != null && <span style={{opacity: ease(g, 0, 6)}}><Mo size={size} color={ok === false ? '#A31212' : S.ink}>{v}</Mo></span>}
     {ok != null && <div style={{marginLeft: 'auto', width: size, height: size, borderRadius: size, background: ok ? S.green : S.tomato, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${ease(g, 0, 8)})`}}><svg width={size * 0.6} height={size * 0.6} viewBox="-12 -12 24 24">{ok ? <path d="M-9 1L-2 8L10 -7" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /> : <path d="M-7 -7L7 7M7 -7L-7 7" stroke="#fff" strokeWidth={5} strokeLinecap="round" />}</svg></div>}
   </div>
 );
 
 // ------------------------------------------------------------------ the prompt
 /** The prompt as a sheet of paper. `lines`: texts, the ones from `hot` on are freshly added. `ghost`: number of blank lines after them. */
-export const Prompt: React.FC<{w?: number; h?: number; lines: React.ReactNode[]; hot?: number; size?: number; t?: string; ghost?: number; c?: string}> = ({w = 400, h = 480, lines, hot = 99, size = 34, t = '提示词', ghost = 0, c = '#fff'}) => (
+export const Prompt: React.FC<{w?: number; h?: number; lines: React.ReactNode[]; hot?: number; size?: number; t?: string; ghost?: number; mark?: number; c?: string}> = ({w = 400, h = 480, lines, hot = 99, size = 34, t = '提示词', ghost = 0, mark = 0, c = '#fff'}) => (
   <div style={{position: 'relative', width: w, height: h, boxSizing: 'border-box', background: c, border: `6px solid ${S.ink}`, borderRadius: 24, overflow: 'hidden'}}>
     <div style={{height: 62, background: C.prompt, borderBottom: `5px solid ${S.ink}`, display: 'flex', alignItems: 'center', paddingLeft: 24}}><Tx size={36}>{t}</Tx></div>
     <div style={{padding: '18px 22px'}}>
       {lines.map((l, i) => <div key={i} style={{display: 'inline-block', clear: 'both', float: 'left', background: i >= hot ? '#FFE98A' : 'transparent', borderRadius: 10, padding: '4px 8px', marginBottom: size * 0.24, whiteSpace: 'nowrap'}}><Tx size={size}>{l}</Tx></div>)}
-      {Array.from({length: ghost}, (_, i) => <div key={i} style={{clear: 'both', height: 14, borderRadius: 7, background: '#D8D2E6', width: `${[92, 78, 86, 64, 90, 72, 82, 58, 88, 70][i % 10]}%`, marginTop: 18}} />)}
+      {Array.from({length: ghost}, (_, i) => <div key={i} style={{clear: 'both', height: 14, borderRadius: 7, background: [3, 9, 1, 12, 6, 15].indexOf(i) >= 0 && [3, 9, 1, 12, 6, 15].indexOf(i) < mark ? '#F2A900' : '#D8D2E6', width: `${[92, 78, 86, 64, 90, 72, 82, 58, 88, 70][i % 10]}%`, marginTop: 18}} />)}
     </div>
   </div>
 );

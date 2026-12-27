@@ -56,24 +56,28 @@ meta:
     - {at: "need:800", sound: build/sfx/tick1.wav, db: -23}
     - {at: "need:870", sound: build/sfx/ding.wav, db: -22}
     - {at: "guess:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "guess:93", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "guess:231", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "guess:281", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "guess:363", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "guess:496", sound: build/sfx/ding.wav, db: -21}
-    - {at: "guess:497", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "guess:555", sound: build/sfx/thud.wav, db: -22}
-    - {at: "guess:580", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "guess:592", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "guess:696", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "guess:761", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "guess:814", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "guess:861", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "guess:902", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "guess:999", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "guess:1050", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "guess:1125", sound: build/sfx/thud.wav, db: -22}
-    - {at: "guess:1137", sound: build/sfx/thud.wav, db: -23}
+    - {at: "guess:75", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "guess:80", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "guess:85", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "guess:90", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "guess:147", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "guess:214", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "guess:263", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "guess:343", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "guess:478", sound: build/sfx/ding.wav, db: -21}
+    - {at: "guess:479", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "guess:534", sound: build/sfx/thud.wav, db: -22}
+    - {at: "guess:557", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "guess:569", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "guess:660", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "guess:722", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "guess:775", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "guess:822", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "guess:863", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "guess:960", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "guess:1011", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "guess:1086", sound: build/sfx/thud.wav, db: -22}
+    - {at: "guess:1098", sound: build/sfx/thud.wav, db: -23}
     - {at: "demos:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "demos:52", sound: build/sfx/tick1.wav, db: -23}
     - {at: "demos:59", sound: build/sfx/tick2.wav, db: -23}
@@ -94,29 +98,29 @@ meta:
     - {at: "demos:611", sound: build/sfx/tick1.wav, db: -23}
     - {at: "demos:655", sound: build/sfx/tick2.wav, db: -23}
     - {at: "demos:700", sound: build/sfx/tick3.wav, db: -22}
-    - {at: "demos:750", sound: build/sfx/ding.wav, db: -22}
+    - {at: "demos:722", sound: build/sfx/ding.wav, db: -22}
     - {at: "reflect:15", sound: build/sfx/slap_b.wav, db: -21}
     - {at: "reflect:47", sound: build/sfx/thud.wav, db: -22}
     - {at: "reflect:101", sound: build/sfx/tick1.wav, db: -23}
     - {at: "reflect:107", sound: build/sfx/tick2.wav, db: -23}
     - {at: "reflect:140", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "reflect:166", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "reflect:219", sound: build/sfx/wood_b.wav, db: -23}
-    - {at: "reflect:289", sound: build/sfx/thud.wav, db: -21}
-    - {at: "reflect:363", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "reflect:440", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "reflect:520", sound: build/sfx/ding.wav, db: -22}
-    - {at: "reflect:600", sound: build/sfx/wood_b.wav, db: -21}
-    - {at: "reflect:665", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "reflect:684", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "reflect:715", sound: build/sfx/ding.wav, db: -22}
-    - {at: "reflect:750", sound: build/sfx/thud.wav, db: -22}
-    - {at: "reflect:780", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "reflect:831", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "reflect:908", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "reflect:948", sound: build/sfx/wood_a.wav, db: -23}
-    - {at: "reflect:1030", sound: build/sfx/ding.wav, db: -20}
-    - {at: "reflect:1068", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "reflect:168", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "reflect:230", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "reflect:305", sound: build/sfx/thud.wav, db: -21}
+    - {at: "reflect:384", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "reflect:465", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "reflect:542", sound: build/sfx/ding.wav, db: -22}
+    - {at: "reflect:620", sound: build/sfx/wood_b.wav, db: -21}
+    - {at: "reflect:684", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "reflect:734", sound: build/sfx/ding.wav, db: -22}
+    - {at: "reflect:741", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "reflect:769", sound: build/sfx/thud.wav, db: -22}
+    - {at: "reflect:799", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "reflect:850", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "reflect:927", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "reflect:967", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "reflect:1049", sound: build/sfx/ding.wav, db: -20}
+    - {at: "reflect:1087", sound: build/sfx/wood_b.wav, db: -22}
     - {at: "pool:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "pool:51", sound: build/sfx/tick1.wav, db: -23}
     - {at: "pool:58", sound: build/sfx/tick2.wav, db: -23}
@@ -129,18 +133,18 @@ meta:
     - {at: "pool:336", sound: build/sfx/tick1.wav, db: -24}
     - {at: "pool:378", sound: build/sfx/thud.wav, db: -22}
     - {at: "pool:406", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "pool:530", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "pool:565", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "pool:619", sound: build/sfx/ding.wav, db: -21}
-    - {at: "pool:671", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "pool:732", sound: build/sfx/thud.wav, db: -21}
-    - {at: "pool:794", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "pool:828", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "pool:898", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "pool:956", sound: build/sfx/ding.wav, db: -22}
-    - {at: "pool:1003", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "pool:1040", sound: build/sfx/thud.wav, db: -22}
-    - {at: "pool:1096", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "pool:528", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "pool:562", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "pool:615", sound: build/sfx/ding.wav, db: -21}
+    - {at: "pool:666", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "pool:738", sound: build/sfx/thud.wav, db: -21}
+    - {at: "pool:815", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "pool:849", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "pool:919", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "pool:977", sound: build/sfx/ding.wav, db: -22}
+    - {at: "pool:1024", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "pool:1061", sound: build/sfx/thud.wav, db: -22}
+    - {at: "pool:1117", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "teach:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "teach:59", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "teach:105", sound: build/sfx/wood_b.wav, db: -22}
@@ -220,7 +224,6 @@ meta:
     - {at: "self:982", sound: build/sfx/wood_b.wav, db: -22}
     - {at: "self:994", sound: build/sfx/thud.wav, db: -22}
     - {at: "self:1029", sound: build/sfx/ding.wav, db: -21}
-    - {at: "self:1092", sound: build/sfx/thud.wav, db: -21}
     - {at: "self:1100", sound: build/sfx/thud.wav, db: -22}
     - {at: "self:1145", sound: build/sfx/wood_a.wav, db: -21}
     - {at: "self:1180", sound: build/sfx/slap_b.wav, db: -24}
@@ -282,12 +285,12 @@ scenes:
     theme: o_dice
     data: {join: both}
     beats:
-      - text: 不打分，光凭感觉行不行？你来猜：同一个模型做小学应用题，开头只差一句话，哪句分最高？
-        subs: 不打分，光凭感觉行不行？ | 你来猜 | 同一个模型做小学应用题 | 开头只差一句话，哪句分最高？
-      - text: 第一句，一步一步想。第二句，深呼吸，再一步一步做。第三句，用上算力和清晰的思路，又快又准地解出来。
-        subs: 第一句，一步一步想 | 第二句，深呼吸，再一步一步做 | 第三句，用上算力和清晰的思路 | 又快又准地解出来
-      - text: 答案是第二句，深呼吸，对了八成。最常用的第一句，七成二。而且，深呼吸这句也是模型自己试出来的。
-        subs: 答案是第二句，深呼吸 | 对了八成 | 最常用的第一句，七成二 | 而且，深呼吸这句 | 也是模型自己试出来的
+      - text: 不打分，光凭感觉行不行？你来猜：同一个模型做小学应用题，只差一句话，哪句分最高？
+        subs: 不打分，光凭感觉行不行？ | 你来猜 | 同一个模型做小学应用题 | 只差一句话，哪句分最高？
+      - text: 第一句，一步一步想。第二句，深呼吸，再一步一步做。第三句，用好算数本事和清晰思路，又快又准地解出来。
+        subs: 第一句，一步一步想 | 第二句，深呼吸，再一步一步做 | 第三句，用好算数本事和清晰思路 | 又快又准地解出来
+      - text: 答案是第二句，深呼吸，对了八成。第一句最有名，七成二。而且，深呼吸这句也是模型自己试出来的。
+        subs: 答案是第二句，深呼吸 | 对了八成 | 第一句最有名，七成二 | 而且，深呼吸这句 | 也是模型自己试出来的
       - text: 事先谁也说不准，只能试。不过那是老模型了，今天不用这么抠字眼。真正难的，是你心里默认的要求，忘了写给它。比如日期写成什么格式，一封信里有两个活动，怎么记。拿题一考，漏了什么就露出来了。
         subs: 事先谁也说不准，只能试 | 不过那是老模型了 | 今天不用这么抠字眼 | 真正难的，是你心里默认的要求 | 忘了写给它 | 比如日期写成什么格式 | 一封信里有两个活动，怎么记 | 拿题一考，漏了什么就露出来了
 
@@ -308,10 +311,10 @@ scenes:
     beats:
       - text: 第二招更直接：让另一个更强的模型，去看它的错题。
         subs: 第二招更直接 | 让另一个更强的模型 | 去看它的错题
-      - text: 比如这封信：这周五上午十点开会。没说开多久，时长就该空着。假如它自作主张，填了六十。
-        subs: 比如这封信 | 这周五上午十点开会 | 没说开多久，时长就该空着 | 假如它自作主张，填了六十
-      - text: 只说错了，强模型看不出毛病。告诉它，该空着，却填了六十，它就明白了，提示词里得写清楚：信里没写时长，就别猜。
-        subs: 只说错了，强模型看不出毛病 | 告诉它，该空着，却填了六十 | 它就明白了 | 提示词里得写清楚 | 信里没写时长，就别猜
+      - text: 比如这封信：十月九号上午十点开会。没说开多久，时长就该空着。假如它自作主张，填了六十。
+        subs: 比如这封信 | 十月九号上午十点开会 | 没说开多久，时长就该空着 | 假如它自作主张，填了六十
+      - text: 只说错了，强模型得自己猜毛病。告诉它，该空着，却填了六十，它就明白了，提示词里得写清楚：信里没写时长，就别猜。
+        subs: 只说错了，强模型得自己猜毛病 | 告诉它，该空着，却填了六十 | 它就明白了 | 提示词里得写清楚 | 信里没写时长，就别猜
       - text: 改完先拿几道题试试。分涨了，留下。没涨，扔掉。再去看下一批错题。
         subs: 改完先拿几道题试试 | 分涨了，留下 | 没涨，扔掉 | 再去看下一批错题
       - text: 开头那个演示，用的就是这一招，前后三分钟左右。强模型自己考，本来就全对。现在小模型也能全对，平时就不用一直花大模型的钱。
@@ -326,8 +329,8 @@ scenes:
         subs: 这一招叫 GEPA | 一轮轮改下来，提示词有很多版 | 它不光留总分最高的 | 只要有一道题是这版答得最好 | 也先留着
       - text: 因为每一版学到的不一样。老盯着第一名改，很容易就改不动了。
         subs: 因为每一版学到的不一样 | 老盯着第一名改 | 很容易就改不动了
-      - text: 论文拿它跟训练比过，用一个小模型，考六项取平均。原来四十五分。让它反复练，四十九。只改提示词，五十五。最省的一项，试的次数只有训练的三十五分之一。
-        subs: 论文拿它跟训练比过 | 用一个小模型，考六项取平均 | 原来四十五分 | 让它反复练，四十九 | 只改提示词，五十五 | 最省的一项，试的次数 | 只有训练的三十五分之一
+      - text: 论文拿它跟训练比过，用一个小模型，考六项取平均。原来四十五分。让它反复练，四十九。只改提示词，五十五。最省的一项，找到最好那版，试的次数是训练的三十五分之一。
+        subs: 论文拿它跟训练比过 | 用一个小模型，考六项取平均 | 原来四十五分 | 让它反复练，四十九 | 只改提示词，五十五 | 最省的一项，找到最好那版 | 试的次数是训练的三十五分之一
       - text: 为什么这么省？反复练，每次只拿到一个分数。看错题，还知道错在哪儿，一次能学到的更多。
         subs: 为什么这么省？ | 反复练，每次只拿到一个分数 | 看错题，还知道错在哪儿 | 一次能学到的更多
       - text: 也不是样样都赢。六项里有一项竞赛数学，还是训练更好。

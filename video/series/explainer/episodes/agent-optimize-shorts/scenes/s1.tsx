@@ -2,7 +2,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {
-  Arr, B, BigP, bob, Bubble, C, CalI, CardP, clamp01, count, CrossI, DEEP, DiceI, ease, Field, Head, Hint, LockI, Loop3, Mail, MailsP, Mo, MuseAt, Name, Num, Of20, PillP, Pin, PromptP, Robot, S, Sheet, slap, Slot, SmallP, Show, TagP, TickI, Tx, useBeats, useSub,
+  Arr, B, BigP, bob, Bubble, C, CalI, CardP, clamp01, ClawdAt, count, CrossI, DEEP, DiceI, DotAt, ease, Field, Head, Hint, LockI, Loop3, Mail, MailsP, Mo, MuseAt, Name, Num, Of20, PillP, Pin, PromptP, Robot, S, Sheet, slap, Slot, SmallP, Show, TagP, TickI, Tx, useBeats, useSub,
 } from './kit';
 
 // ------------------------------------------------------------------ hook
@@ -15,7 +15,7 @@ export const Hook: React.FC = () => {
   const all = sub(1, 3);
   const h = ask >= 0 ? ask : who >= 0 ? (sub(2, 1) >= 0 ? sub(2, 1) : who) : same >= 0 ? (all >= 0 ? all : sub(1, 1) >= 0 ? sub(1, 1) : same) : eleven >= 0 ? eleven : f;
   return (
-    <Sheet id="mail" foot={ask >= 0 ? undefined : who >= 0 ? '第 5 讲 PDF 第 42 页；反思用的是 gpt-5.4-nano' : same >= 0 ? '第 5 讲 PDF 第 43–44 页；日期、开始、时长全对才算对' : '第 5 讲 PDF 第 41 页的备用演示；小模型是 Gemma 3 12B'}>
+    <Sheet id="mail" foot={ask >= 0 ? undefined : who >= 0 ? '第 5 讲 PDF 第 40、42 页；更强的模型是 gpt-5.4-nano' : same >= 0 ? '第 5 讲 PDF 第 43–44 页；日期、开始、时长全对才算对' : '斯坦福 CS329Z 第 5 讲 PDF 第 41 页；小模型是 Gemma 3 12B'}>
       <Head f={h} size={84}>{ask >= 0 ? '怎么越用越准？' : who >= 0 ? (sub(2, 1) >= 0 ? '是另一个模型改的' : '这一页，不是人写的') : same >= 0 ? (all >= 0 ? '二十封，全对' : sub(1, 1) >= 0 ? '只改了提示词' : '模型没换') : eleven >= 0 ? '只对了十一封' : '读邮件，记日历'}</Head>
       {same < 0 && <>
         <SmallP x={210} y={590} w={190} f={f} mood={eleven >= 0 ? 'dizzy' : 'busy'} anim={slap(f, 2, -3)} t="小模型" />
@@ -37,14 +37,14 @@ export const Hook: React.FC = () => {
         {all >= 0 && <CardP x={550} y={1088} w={400} h={140} r={34} bg="#DDF8EA" anim={slap(all, 14, 1, 1.2)}><B x={70} y={2}><Of20 n={count(all - 14, 14, 20)} size={104} /></B></CardP>}
       </>}
       {who >= 0 && ask < 0 && <>
-        <PromptP x={680} y={860} w={560} h={730} size={38} t="提示词，一整页" lines={['提取邮件里的活动信息']} ghost={sub(2, 3) >= 0 ? 6 + Math.min(12, Math.floor(sub(2, 3) / 2)) : 6} anim={slap(who, 0, 0.6, 1.1)} />
+        <PromptP x={680} y={860} w={560} h={730} size={38} t="提示词，一整页" lines={['提取邮件里的活动信息']} ghost={18} mark={sub(2, 3) >= 0 ? Math.min(6, Math.floor(sub(2, 3) / 6)) : 0} anim={slap(who, 0, 0.6, 1.1)} />
         <Slot x={100} y={500} w={270} h={310} r={36} f={who - 2} gone={sub(2, 1)}><Hint y={120} size={42}>谁写的？</Hint></Slot>
         {sub(2, 1) >= 0 && <BigP x={235} y={620} w={250} f={f} mood="busy" anim={slap(sub(2, 1), 0, -3)} t="更强的模型" />}
         {sub(2, 2) >= 0 && <><Name x={235} y={900} size={34} bg="#FFE1DD" anim={slap(sub(2, 2), 0, -2)}>练习时的错题</Name>{[0, 1, 2].map((i) => <Pin key={i} x={185 + i * 52} y={990 + i * 62} anim={slap(sub(2, 2), 3 + i * 4, [-6, 3, -3][i])}><Mail w={140} mark="bad" /></Pin>)}<Arr x1={235} y1={874} x2={235} y2={824} p={ease(sub(2, 2), 8, 16)} w={12} color={S.tomato} /></>}
         {sub(2, 3) >= 0 && <><Arr x1={360} y1={640} x2={424} y2={690} p={ease(sub(2, 3), 0, 9)} w={13} color={S.tomato} /><TagP x={690} y={1190} size={54} bg={C.prompt} anim={slap(sub(2, 3), 6, -2)}>一轮轮改</TagP></>}
       </>}
       {ask >= 0 && <>
-        {([['提示词：写给它的说明书', '怎么自动改？', C.prompt, 2, 3], ['训练：改模型本身', '什么时候才值得？', C.train, 4, 5]] as const).map(([t, q, c, a, z], i) => { const g = sub(3, a); const q0 = sub(3, z); return <React.Fragment key={t}><Slot x={100} y={500 + i * 372} w={860} h={340} r={38} f={ask - i * 3} gone={g}><Hint y={112} size={64}>{i ? '再不行呢？' : '先从哪儿下手？'}</Hint></Slot>{g >= 0 && <CardP x={100} y={500 + i * 372} w={860} h={340} r={38} bg={c} anim={slap(g, 0, i ? 0.7 : -0.7, 1.12)}><B x={42} y={40}><Tx size={50} color="#4A4260">{t}</Tx></B><B x={42} y={170}>{q0 >= 0 ? <div style={slap(q0, 0, 0, 1.15)}><Tx size={78}>{q}</Tx></div> : <div style={{width: i ? 560 : 440, height: 104, border: `5px dashed ${S.ink}`, opacity: 0.35, borderRadius: 26, boxSizing: 'border-box'}} />}</B></CardP>}{g >= 0 && (i ? <SmallP x={850} y={972} w={150} f={f} anim={slap(g, 5, 4)} /> : <Pin x={850} y={640} r={18} anim={slap(g, 5, 4)}><div style={{width: 150, height: 180, background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', padding: 18}}>{[88, 64, 78, 50, 80].map((w, k) => <div key={k} style={{height: 12, borderRadius: 6, background: '#C9C4D6', width: `${w}%`, marginBottom: 13}} />)}</div></Pin>)}</React.Fragment>; })}
+        {([['提示词：写给它的说明书', '怎么自动改？', C.prompt, 2, 3], ['训练：改模型本身', '什么时候才值得？', C.train, 4, 5]] as const).map(([t, q, c, a, z], i) => { const g = sub(3, a); const q0 = sub(3, z); return <React.Fragment key={t}><Slot x={100} y={500 + i * 372} w={860} h={340} r={38} f={ask - i * 3} gone={g}><Hint y={112} size={64}>{i ? '办法二' : '办法一'}</Hint></Slot>{g >= 0 && <CardP x={100} y={500 + i * 372} w={860} h={340} r={38} bg={c} anim={slap(g, 0, i ? 0.7 : -0.7, 1.12)}><B x={42} y={40}><Tx size={50} color="#4A4260">{t}</Tx></B><B x={42} y={170}>{q0 >= 0 ? <div style={slap(q0, 0, 0, 1.15)}><Tx size={78}>{q}</Tx></div> : <div style={{width: i ? 560 : 440, height: 104, border: `5px dashed ${S.ink}`, opacity: 0.35, borderRadius: 26, boxSizing: 'border-box'}} />}</B></CardP>}{g >= 0 && (i ? <SmallP x={850} y={972} w={150} f={f} anim={slap(g, 5, 4)} /> : <Pin x={850} y={640} r={18} anim={slap(g, 5, 4)}><div style={{width: 150, height: 180, background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 18, boxSizing: 'border-box', padding: 18}}>{[88, 64, 78, 50, 80].map((w, k) => <div key={k} style={{height: 12, borderRadius: 6, background: '#C9C4D6', width: `${w}%`, marginBottom: 13}} />)}</div></Pin>)}</React.Fragment>; })}
       </>}
     </Sheet>
   );
@@ -63,7 +63,7 @@ export const Need: React.FC = () => {
   const h = go >= 0 ? (sub(4, 2) >= 0 ? sub(4, 2) : go) : what >= 0 ? what : score >= 0 ? (sub(2, 3) >= 0 ? sub(2, 3) : score) : hide >= 0 ? (sub(1, 1) >= 0 ? sub(1, 1) : hide) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   const sp = ease(split, 0, 12);
   return (
-    <Sheet id="kit" foot={go >= 0 ? undefined : what >= 0 ? '第 9 讲 PDF 第 8 页：数据、系统、打分，缺一不可' : score >= 0 ? '第 5 讲 PDF 第 39 页；活动名不打分；填错的是我们举的例子' : hide >= 0 ? undefined : '第 5 讲 PDF 第 37–38 页，讲义里的例信和答案'}>
+    <Sheet id="kit" foot={go >= 0 ? undefined : what >= 0 ? '第 9 讲 PDF 第 8 页：数据、系统、打分，缺一不可' : score >= 0 ? '第 5 讲 PDF 第 39 页；活动名不打分；错的那一栏是我们举的例子' : hide >= 0 ? undefined : '第 5 讲 PDF 第 37–38 页，讲义里的例信和答案；日期省了年份'}>
       <Head f={h} size={84}>{go >= 0 ? (sub(4, 2) >= 0 ? '这才敢让它自己改' : '三样齐了') : what >= 0 ? '第三样：要改的东西' : score >= 0 ? (sub(2, 3) >= 0 ? '说出错在哪儿' : '第二样：打分的办法') : hide >= 0 ? (sub(1, 1) >= 0 ? '真会，还是背的？' : '考题别拿去练') : sub(0, 1) >= 0 ? '第一样：带答案的题' : '先备三样东西'}</Head>
       {THREE.map(([t, c], i) => <Pin key={t} x={241 + i * 289} y={530} r={26} anim={slap(f, 2 + i * 3, 0, 1.12)}><div style={{width: 274, height: 92, boxSizing: 'border-box', border: `5px ${on[i] >= 0 ? 'solid' : 'dashed'} ${on[i] >= 0 ? S.ink : S.greyDk}`, borderRadius: 26, background: on[i] < 0 ? '#FFFBEA' : cur === i || cur < 0 ? c : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12}}><Num n={i + 1} s={44} bg={on[i] >= 0 ? S.ink : S.greyDk} />{on[i] >= 0 ? <Tx size={36}>{t}</Tx> : <Tx size={36} color={S.greyDk}>？</Tx>}</div></Pin>)}
       {hide < 0 && <>
@@ -110,7 +110,7 @@ export const Need: React.FC = () => {
 };
 
 // ------------------------------------------------------------------ guess
-const SAY = [['一步一步想', 71.8], ['深呼吸，再一步一步做', 80.2], ['用上算力和清晰的思路，', 74.5]] as const;
+const SAY = [['一步一步想', 71.8], ['深呼吸，再一步一步做', 80.2], ['用好算数本事和清晰思路，', 74.5]] as const;
 export const Guess: React.FC = () => {
   const f = useCurrentFrame();
   const b = useBeats();
@@ -122,11 +122,13 @@ export const Guess: React.FC = () => {
   const num = [sub(2, 2), sub(2, 1), sub(2, 2) - 12];
   return (
     <Sheet id="dice" foot={why >= 0 ? (hid >= 0 ? '第 9 讲 PDF 第 9 页；两个例子是老师讲课时举的' : '第 9 讲讲课；今天的模型没那么吃字眼') : ans >= 0 ? '论文 OPRO 表 1；做题的是 PaLM 2-L，2023 年的模型' : '论文 OPRO；三句由英文译来，原句见第 9 讲 PDF 第 3 页'}>
-      <Head f={h} size={84}>{why >= 0 ? (sub(3, 7) >= 0 ? '一考，就露出来了' : hid >= 0 ? '默认的要求，忘了写' : sub(3, 1) >= 0 ? '今天不用这么抠了' : '说不准，只能试') : ans >= 0 ? (sub(2, 3) >= 0 ? '还是模型试出来的' : '答案是第二句') : three >= 0 ? '哪句分最高？' : sub(0, 1) >= 0 ? '你来猜一猜' : '光凭感觉行不行？'}</Head>
+      <Head f={h} size={84}>{why >= 0 ? (sub(3, 7) >= 0 ? '一考，就露出来了' : hid >= 0 ? '默认的要求，忘了写' : sub(3, 1) >= 0 ? '今天不用这么抠了' : '说不准，只能试') : ans >= 0 ? (sub(2, 3) >= 0 ? '也是模型试出来的' : '答案是第二句') : three >= 0 ? '哪句分最高？' : sub(0, 1) >= 0 ? '你来猜一猜' : '光凭感觉行不行？'}</Head>
       {why < 0 && <>
-        <CardP x={100} y={490} w={860} h={150} r={34} bg="#fff" anim={slap(f, 2, 0, 1.08)}><B x={30} y={12}><Robot w={104} f={f} /></B>{sub(0, 2) >= 0 ? <B x={160} y={36}><div style={slap(sub(0, 2), 0, 0, 1.12)}><Tx size={50}>同一个模型，做小学应用题</Tx></div></B> : <B x={160} y={40}><Tx size={46} color={S.greyDk}>……</Tx></B>}</CardP>
+        <CardP x={100} y={490} w={860} h={150} r={34} bg="#fff" anim={slap(f, 2, 0, 1.08)}><B x={30} y={12}><Robot w={104} f={f} /></B>{sub(0, 2) >= 0 ? <B x={160} y={14}><div style={slap(sub(0, 2), 0, 0, 1.12)}><Tx size={48}>同一个模型，做小学应用题</Tx></div><Show g={sub(0, 3)}><Tx size={38} color="#5F5778">只在回答开头加一句话</Tx></Show></B> : <B x={160} y={40}><Tx size={46} color={S.greyDk}>……</Tx></B>}</CardP>
+        {three < 0 && <><ClawdAt x={235} y={1040} s={230} anim={slap(f, 6, -3)} pose={{eyes: 'open'}} /><DotAt who="todd" x={530} y={1040} w={230} f={f} anim={slap(f, 9, 2)} /><MuseAt x={830} y={1030} w={240} anim={slap(f, 12, 3)} />
+          {sub(0, 1) >= 0 && [0, 1, 2].map((i) => <Pin key={i} x={[260, 545, 840][i]} y={810 + bob(f, 6, 50, i * 16)} anim={slap(sub(0, 1), i * 5, [-2, 1, 2][i])}><Bubble size={46} tail="bl" bg={[C.prompt, C.up, C.train][i]}>第 {i + 1} 句？</Bubble></Pin>)}</>}
         {SAY.map(([t, v], i) => { const g = said[i]; const n = num[i]; const win = i === 1 && ans >= 0; const y = 664 + i * 192; const mt = i > 0 ? sub(2, 4) - (i - 1) * 12 : -1; return <React.Fragment key={t}>
-          <Slot x={100} y={y} w={860} h={174} r={34} f={f - 4 - i * 2} gone={g}><Hint y={52} size={52}>第 {['一', '二', '三'][i]} 句</Hint></Slot>
+          <Slot x={100} y={y} w={860} h={174} r={34} f={three - i * 2} gone={g}><Hint y={52} size={52}>第 {['一', '二', '三'][i]} 句</Hint></Slot>
           {g >= 0 && <CardP x={100} y={y} w={860} h={174} r={34} bg={win ? S.yellow : ans >= 0 ? '#F3EFFA' : '#fff'} anim={win ? slap(ans, 0, -0.8, 1.1) : slap(g, 0, i % 2 ? 0.4 : -0.4, 1.12)}>
             <B x={24} y={52}><Num n={i + 1} s={62} /></B>
             <B x={108} y={i === 2 ? 26 : 44}><Tx size={i === 0 ? 58 : i === 1 ? (ans >= 0 ? 46 : 54) : 44}>{t}{i === 2 && <Show g={sub(1, 3)}><br />又快又准地解出来</Show>}</Tx></B>
@@ -147,7 +149,7 @@ export const Guess: React.FC = () => {
         <MuseAt x={225} y={590} w={210} anim={slap(hid, 0, -3)} />
         <Pin x={640} y={580} anim={slap(hid, 4, 1)}><Bubble size={58} tail="l">这还用说？</Bubble></Pin>
         <CardP x={100} y={710} w={420} h={510} r={36} bg="#fff" anim={slap(hid, 2, -0.6, 1.1)}><B x={28} y={22}><Tx size={46}>你心里的要求</Tx></B>
-          {(['日期写成\n10-28 这样', '一封信两个活动\n就记两条'] as const).map((t, i) => { const g = sub(3, 5 + i); return <B key={t} x={24} y={106 + i * 192} w={360} h={172} style={{border: `5px ${g >= 0 ? 'solid' : 'dashed'} ${g >= 0 ? S.ink : S.greyDk}`, background: g >= 0 ? '#FFF3C4' : 'transparent', borderRadius: 26, boxSizing: 'border-box', padding: '22px 22px'}}>{g >= 0 && <div style={slap(g, 0, 0, 1.12)}><Tx size={42}>{t.split('\n').map((x, k) => <div key={k}>{x}</div>)}</Tx></div>}</B>; })}</CardP>
+          {(['日期写成\n2026-10-28', '一封信两个活动\n该怎么记'] as const).map((t, i) => { const g = sub(3, 5 + i); return <B key={t} x={24} y={106 + i * 192} w={360} h={172} style={{border: `5px ${g >= 0 ? 'solid' : 'dashed'} ${g >= 0 ? S.ink : S.greyDk}`, background: g >= 0 ? '#FFF3C4' : 'transparent', borderRadius: 26, boxSizing: 'border-box', padding: '22px 22px'}}>{g >= 0 && <div style={slap(g, 0, 0, 1.12)}><Tx size={42}>{t.split('\n').map((x, k) => <div key={k}>{x}</div>)}</Tx></div>}</B>; })}</CardP>
         <CardP x={540} y={710} w={420} h={510} r={24} bg="#fff" anim={slap(hid, 5, 0.6, 1.1)}><B x={0} y={0} w={408} h={78} style={{background: C.prompt, borderBottom: `5px solid ${S.ink}`, borderRadius: '16px 16px 0 0', display: 'flex', alignItems: 'center', boxSizing: 'border-box', paddingLeft: 26}}><Tx size={46}>提示词</Tx></B>
           {[0, 1].map((i) => { const miss = sub(3, 5 + i); const fix = sub(3, 7) - 8 - i * 12; return <B key={i} x={24} y={106 + i * 192} w={360} h={172} style={{border: `5px ${fix >= 0 ? 'solid' : 'dashed'} ${fix >= 0 ? S.ink : miss >= 0 ? S.tomato : S.greyDk}`, background: fix >= 0 ? '#FFE1DD' : 'transparent', borderRadius: 26, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{fix >= 0 ? <div style={{...slap(fix, 0, 0, 1.2), display: 'flex', alignItems: 'center', gap: 16}}><CrossI s={62} /><Tx size={44}>漏了这条</Tx></div> : (sub(3, 4) >= 0 || miss >= 0) && <Tx size={48} color={miss >= 0 ? DEEP : S.greyDk}>没写</Tx>}</B>; })}</CardP>
       </>}

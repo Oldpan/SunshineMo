@@ -4,11 +4,13 @@
 // parts (recording a demo, playing a customer, looking things up).
 import React from 'react';
 import {box, D, L} from '../../../shared/stickercast';
-import {clamp01, ease, FONT_ST, makeSheets, Mo, Pin, S, SheetDef, slap, Tx} from '../../../shared/stickersheet';
+import {clamp01, ease, FONT_ST, makeSheets, Mo, Pin, S, SheetDef, slap, Tx as TxI} from '../../../shared/stickersheet';
 
 export * from '../../../shared/stickersheet';
 export * from '../../../shared/stickercast';
 export * from '../../../shared/stickerparts';
+// one text per line: the shared Tx is inline, so two in a row would run together
+export const Tx: React.FC<React.ComponentProps<typeof TxI>> = ({style, ...p}) => <TxI {...p} style={{display: 'block', ...style}} />;
 
 export const C = {q: S.lemon, run: S.sky, amt: S.lilac, up: '#5FD39A', upBg: '#DDF8EA', down: '#FF8A7E', downBg: '#FFE1DD', bot: '#B9C6DB', sub: '#5F5778'} as const;
 

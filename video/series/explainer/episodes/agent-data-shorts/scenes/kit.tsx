@@ -96,5 +96,7 @@ const cells = (parts: readonly (readonly [string, string])[], cur: number, f: nu
 /** Four ways to get questions. */
 export const Roads: React.FC<{cur: number; f: number; y?: number}> = ({cur, f, y = 502}) => cells([['请人录', S.mint], ['网上挖', S.peach], ['自己造', S.lemon], ['模型演', S.pink]], cur, f, y, 38);
 /** Five things to do before training on them. */
-export const Steps: React.FC<{cur: number; f: number; y?: number}> = ({cur, f, y = 502}) => cells([['验题', C.q], ['挑难度', C.q], ['做对的', C.run], ['做错的', C.run], ['多少够', C.amt]], cur, f, y, 36);
+export const Steps: React.FC<{cur: number; f: number; y?: number}> = ({cur, f, y = 502}) => cells([['验题', C.q], ['挑难度', C.q], ['查过程', C.run], ['做错的', C.run], ['多少够', C.amt]], cur, f, y, 36);
 export {ease, clamp01, FONT_ST};
+// one worked-through run as a small card, n of them stacked: stands for 做题过程 wherever a film strip is too long
+export const Proc: React.FC<{w?: number; n?: number; c?: string}> = ({w = 130, n = 1, c = C.run}) => <div style={{position: 'relative', width: w + (n - 1) * 12, height: w * 1.1 + (n - 1) * 12}}>{Array.from({length: n}, (_, i) => <div key={i} style={{position: 'absolute', left: (n - 1 - i) * 12, top: i * 12, width: w, height: w * 1.1, boxSizing: 'border-box', background: c, border: `5px solid ${S.ink}`, borderRadius: 20, display: 'grid', gridTemplateColumns: 'repeat(2, auto)', gap: w * 0.06, justifyContent: 'center', alignContent: 'center'}}>{(['think', 'do', 'see', 'ok'] as const).map((k) => <StepI key={k} k={k} w={w * 0.34} />)}</div>)}</div>;

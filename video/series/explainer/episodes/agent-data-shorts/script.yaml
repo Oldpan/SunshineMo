@@ -133,17 +133,17 @@ meta:
     - {at: "level:521", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "level:525", sound: build/sfx/tick2.wav, db: -23}
     - {at: "level:532", sound: build/sfx/tick3.wav, db: -23}
-    - {at: "level:602", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "level:638", sound: build/sfx/thud.wav, db: -22}
-    - {at: "level:693", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "level:769", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "level:815", sound: build/sfx/ding.wav, db: -21}
-    - {at: "level:825", sound: build/sfx/thud.wav, db: -22}
-    - {at: "level:884", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "level:922", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "level:959", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "level:966", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "level:973", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "level:574", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "level:620", sound: build/sfx/thud.wav, db: -22}
+    - {at: "level:671", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "level:731", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "level:777", sound: build/sfx/ding.wav, db: -21}
+    - {at: "level:787", sound: build/sfx/thud.wav, db: -22}
+    - {at: "level:846", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "level:884", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "level:921", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "level:928", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "level:935", sound: build/sfx/wood_c.wav, db: -22}
     - {at: "audit:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "audit:66", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "audit:119", sound: build/sfx/slap_a.wav, db: -24}
@@ -190,50 +190,50 @@ meta:
     - {at: "fail:610", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "fail:691", sound: build/sfx/wood_b.wav, db: -22}
     - {at: "few:15", sound: build/sfx/slap_a.wav, db: -21}
-    - {at: "few:54", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "few:66", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "few:121", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "few:166", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "few:221", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "few:299", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "few:329", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "few:416", sound: build/sfx/ding.wav, db: -21}
-    - {at: "few:493", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "few:496", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "few:546", sound: build/sfx/thud.wav, db: -22}
-    - {at: "few:629", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "few:674", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "few:682", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "few:690", sound: build/sfx/tick3.wav, db: -23}
-    - {at: "few:719", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "few:808", sound: build/sfx/ding.wav, db: -21}
-    - {at: "few:905", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "few:56", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "few:68", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "few:125", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "few:168", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "few:219", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "few:294", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "few:374", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "few:411", sound: build/sfx/ding.wav, db: -21}
+    - {at: "few:490", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "few:493", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "few:543", sound: build/sfx/thud.wav, db: -22}
+    - {at: "few:626", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "few:682", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "few:690", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "few:698", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "few:725", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "few:810", sound: build/sfx/ding.wav, db: -21}
+    - {at: "few:904", sound: build/sfx/wood_b.wav, db: -22}
     - {at: "both:15", sound: build/sfx/slap_b.wav, db: -21}
-    - {at: "both:46", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "both:86", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "both:171", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "both:185", sound: build/sfx/tick2.wav, db: -23}
-    - {at: "both:228", sound: build/sfx/wood_c.wav, db: -22}
-    - {at: "both:355", sound: build/sfx/ding.wav, db: -21}
-    - {at: "both:385", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "both:438", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "both:495", sound: build/sfx/thud.wav, db: -22}
-    - {at: "both:562", sound: build/sfx/ding.wav, db: -21}
-    - {at: "both:602", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "both:651", sound: build/sfx/slap_a.wav, db: -24}
-    - {at: "both:731", sound: build/sfx/thud.wav, db: -22}
-    - {at: "both:739", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "both:803", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "both:842", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "both:901", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "both:975", sound: build/sfx/ding.wav, db: -21}
-    - {at: "both:1039", sound: build/sfx/thud.wav, db: -22}
-    - {at: "both:1087", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "both:1128", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "both:1177", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "both:1207", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "both:1237", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "both:1307", sound: build/sfx/thud.wav, db: -22}
+    - {at: "both:45", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "both:83", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "both:166", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "both:180", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "both:220", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "both:338", sound: build/sfx/ding.wav, db: -21}
+    - {at: "both:367", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "both:420", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "both:477", sound: build/sfx/thud.wav, db: -22}
+    - {at: "both:544", sound: build/sfx/ding.wav, db: -21}
+    - {at: "both:584", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "both:633", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "both:713", sound: build/sfx/thud.wav, db: -22}
+    - {at: "both:721", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "both:785", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "both:824", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "both:883", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "both:957", sound: build/sfx/ding.wav, db: -21}
+    - {at: "both:1021", sound: build/sfx/thud.wav, db: -22}
+    - {at: "both:1069", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "both:1110", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "both:1158", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "both:1188", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "both:1219", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "both:1280", sound: build/sfx/thud.wav, db: -22}
     - {at: "outro:15", sound: build/sfx/slap_a.wav, db: -21}
     - {at: "outro:63", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "outro:125", sound: build/sfx/wood_b.wav, db: -22}
@@ -320,8 +320,8 @@ scenes:
         subs: 第二关，挑难度 | 让模型把每道题做四遍 | 四遍全对，扔掉 | 四遍全错，也扔掉 | 有对有错的，才留下
       - text: 为什么？它练的时候，是把同一道题的几次做法放在一起比。得分都一样，就比不出哪种做法好，也就没东西可学。
         subs: 为什么？ | 它练的时候 | 是把同一道题的几次做法 | 放在一起比 | 得分都一样 | 就比不出哪种做法好 | 也就没东西可学
-      - text: 三万七千道，就这么只剩两千七。没挑过的题里，七成多一次都做不对。拿没挑过的去练，成绩没涨。
-        subs: 三万七千道，就这么只剩两千七 | 没挑过的题里 | 七成多一次都做不对 | 拿没挑过的去练，成绩没涨
+      - text: 两关走完，只剩两千七。没挑过难度的题里，七成多一次都做不对。拿它们去练，成绩没涨。
+        subs: 两关走完，只剩两千七 | 没挑过难度的题里 | 七成多一次都做不对 | 拿它们去练，成绩没涨
       - text: 而且它会越练越强。原来有对有错的题，慢慢全对了。题库也得跟着换，照着它刚做错的，再出几道差不多的。
         subs: 而且它会越练越强 | 原来有对有错的题，慢慢全对了 | 题库也得跟着换 | 照着它刚做错的 | 再出几道差不多的
 
@@ -359,29 +359,29 @@ scenes:
     theme: d_few
     data: {join: both}
     beats:
-      - text: 最后，多少才够？有两篇论文，说法正好相反。
-        subs: 最后，多少才够？ | 有两篇论文，说法正好相反
-      - text: 第一篇说，少就够。四个博士生带着模型，一份一份做，只做了七十八份。同一个模型，拿一万份现成的去学，四十八分。拿这七十八份去学，七十三分。
-        subs: 第一篇说，少就够 | 四个博士生带着模型 | 一份一份做，只做了七十八份 | 同一个模型 | 拿一万份现成的去学，四十八分 | 拿这七十八份去学，七十三分
+      - text: 最后，多少才够？有两篇论文，听着正好相反。
+        subs: 最后，多少才够？ | 有两篇论文，听着正好相反
+      - text: 第一篇说，少就够。四个博士生带着模型，一份一份做，只做了七十八份。同一个模型，拿一万份现成的去学，不到四十八分。拿这七十八份去学，七十三分多。
+        subs: 第一篇说，少就够 | 四个博士生带着模型 | 一份一份做，只做了七十八份 | 同一个模型 | 拿一万份现成的去学 | 不到四十八分 | 拿这七十八份去学，七十三分多
       - text: 不过那套考题只有十道，出题的和写论文的，好些是同一批人。
         subs: 不过那套考题只有十道 | 出题的和写论文的 | 好些是同一批人
-      - text: 第二篇说，多才行。六种挑法都试了。从五百份加到两千份，每一种都涨了，少的三分多，多的八分。而且份数越多，挑法之间差得越小。
-        subs: 第二篇说，多才行 | 六种挑法都试了 | 从五百份加到两千份 | 每一种都涨了 | 少的三分多，多的八分 | 而且份数越多 | 挑法之间差得越小
+      - text: 第二篇说，还是多更好。六种挑法都试了。从五百份加到两千份，每一种都涨了，少的三分多，多的八分。而且份数越多，挑法之间差得越小。
+        subs: 第二篇说，还是多更好 | 六种挑法都试了 | 从五百份加到两千份 | 每一种都涨了 | 少的三分多，多的八分 | 而且份数越多 | 挑法之间差得越小
 
   - id: both
     theme: d_both
     data: {join: both}
     beats:
-      - text: 到底听谁的？看你手里有多少。千问团队比过，同样九千份做题过程，挑过的，赢了随便拿的。可手里要是有一万九千份，只扔掉明显坏的，全用上，成绩还更好。
-        subs: 到底听谁的？ | 看你手里有多少 | 千问团队比过 | 同样九千份做题过程 | 挑过的，赢了随便拿的 | 可手里要是有一万九千份 | 只扔掉明显坏的，全用上 | 成绩还更好
+      - text: 到底听谁的？看你手里有多少。千问团队比过，同样九千份做题过程，挑过的，赢了随便拿的。可要是只扔掉明显坏的，还剩一万九千份，全用上，成绩还更好。
+        subs: 到底听谁的？ | 看你手里有多少 | 千问团队比过 | 同样九千份做题过程 | 挑过的，赢了随便拿的 | 可要是只扔掉明显坏的 | 还剩一万九千份，全用上 | 成绩还更好
       - text: 所以手里少，就细细挑。手里多，就先把量用足。但坏的一定先扔。有实验比过，三千道筛过的题，赢了八千道没筛的。
         subs: 所以手里少，就细细挑 | 手里多，就先把量用足 | 但坏的一定先扔 | 有实验比过 | 三千道筛过的题 | 赢了八千道没筛的
       - text: 还有重复的。Meta 攒做题过程的时候，同一个项目里，太像的就不留。
         subs: 还有重复的 | Meta 攒做题过程的时候 | 同一个项目里，太像的就不留
       - text: 来源最好也多几家。有论文试过，同样七百份，只从几个项目里取，能修好一成。从一百个项目里取，一成五。不过也有相反的结果，得拿自己的题试。
         subs: 来源最好也多几家 | 有论文试过，同样七百份 | 只从几个项目里取，能修好一成 | 从一百个项目里取，一成五 | 不过也有相反的结果 | 得拿自己的题试
-      - text: Agent 外面套的那层壳，也得多换几种。只在一种里练，它会把那一种的格式一起背下来。换一种，有的连工具都叫不动。
-        subs: Agent 外面套的那层壳 | 也得多换几种 | 只在一种里练 | 它会把那一种的格式一起背下来 | 换一种，有的连工具都叫不动
+      - text: 外壳管着它怎么用工具，也得多换几种。只在一种里练，它会把那种写法一起背下来。换一种，有的连工具都用不了。
+        subs: 外壳管着它怎么用工具 | 也得多换几种 | 只在一种里练 | 它会把那种写法一起背下来 | 换一种，有的连工具都用不了
 
   - id: outro
     theme: d_cream

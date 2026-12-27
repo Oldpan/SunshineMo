@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {useFonts} from '@atv/lib/Video';
-import {Arr, Bubble, C, Clawd, Mails, MuseChar, Of20, Pin, Prompt, S, SheetId, SheetPattern, SHEETS, Tag, Title, Tx} from './kit';
+import {Arr, Bubble, C, Clawd, Mails, MuseChar, Of20, Pin, Prompt, Robot, S, SheetId, SheetPattern, SHEETS, Tag, Title, Tx} from './kit';
 
 const rot = (r: number) => ({transform: `rotate(${r}deg)`});
 export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w, h, variant = 'A'}) => {
@@ -25,9 +25,12 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
       <Pin x={830} y={y(860)} r={34} anim={rot(2)}><div style={{background: '#DDF8EA', border: `7px solid ${S.ink}`, borderRadius: 34, padding: '0 30px 8px'}}><Of20 n={20} size={92} /></div></Pin>
       <Pin x={540} y={y(720)} r={24} anim={rot(-3)}><Prompt w={230} h={300} size={30} lines={[]} ghost={8} /></Pin>
       <Arr x1={452} y1={y(916)} x2={632} y2={y(916)} bend={-0.18} w={18} color={S.tomato} under="#fff" />
-      <Pin x={200} y={y(1036)} o={6}><Clawd size={190} blink={false} pose={{eyes: 'open'}} /></Pin>
-      <Pin x={880} y={y(1030)} o={6}><MuseChar pose="wave" w={180} /></Pin>
-      <Pin x={530} y={y(1020)} anim={rot(1)}><Bubble size={54} tail="r" bg={C.prompt}>只改了一段话</Bubble></Pin>
+      {/* the scores belong to a small model, so an unbranded robot stands under them; the mascots only frame the tag line */}
+      <Pin x={150} y={y(1024)} o={6}><Robot w={150} f={0} mood="dizzy" c={C.small} /></Pin>
+      <Pin x={930} y={y(1024)} o={6}><Robot w={150} f={0} c={C.small} /></Pin>
+      <Pin x={122} y={y(1190)} o={6}><Clawd size={150} blink={false} pose={{eyes: 'open'}} /></Pin>
+      <Pin x={958} y={y(1184)} o={6}><MuseChar pose="wave" w={132} /></Pin>
+      <Pin x={540} y={y(1032)} anim={rot(1)}><Bubble size={60} tail="r" bg={C.prompt}>只改了一段话</Bubble></Pin>
       <Pin x={540} y={y(1176)} r={30} anim={rot(-0.8)}><Tag bg={S.ink} color="#fff" size={50}>怎么让 Agent 越用越准</Tag></Pin>
       </AbsoluteFill>
     </AbsoluteFill>

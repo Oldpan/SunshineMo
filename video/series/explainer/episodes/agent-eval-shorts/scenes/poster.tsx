@@ -8,7 +8,7 @@ import {C, Clawd, Dot, Mo, MuseChar, Pin, Robot, S, SheetId, SheetPattern, SHEET
 const rot = (r: number) => ({transform: `rotate(${r}deg)`});
 const Col: React.FC<{x: number; y: number; t: string; n: number; bg: string; r: number; idle?: boolean}> = ({x, y, t, n, bg, r, idle}) => (
   <Pin x={x} y={y} r={44} o={6} anim={rot(r)}><div style={{width: 400, height: 500, boxSizing: 'border-box', background: bg, border: `8px solid ${S.ink}`, borderRadius: 44, position: 'relative'}}>
-    <div style={{position: 'absolute', left: 98, top: 26}}><Robot w={188} f={0} mood={idle ? 'ok' : 'busy'} /></div>{idle && <div style={{position: 'absolute', left: 280, top: 0}}><Zzz f={12} s={52} /></div>}
+    <div style={{position: 'absolute', left: 98, top: 26}}><Robot w={188} f={0} mood={idle ? 'ok' : 'busy'} /></div>{idle && <div style={{position: 'absolute', left: 270, top: 24}}><Zzz f={12} s={42} /></div>}
     <div style={{position: 'absolute', left: 0, top: 236, width: 384, textAlign: 'center'}}><Tx size={54}>{t}</Tx></div>
     <div style={{position: 'absolute', left: 28, top: 318, width: 328, height: 146, boxSizing: 'border-box', background: '#fff', border: `7px solid ${S.ink}`, borderRadius: 32, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><span style={{whiteSpace: 'nowrap'}}><Mo size={128}>{n}</Mo><Tx size={60} style={{display: 'inline', marginLeft: 8}}>分</Tx></span></div>
   </div></Pin>

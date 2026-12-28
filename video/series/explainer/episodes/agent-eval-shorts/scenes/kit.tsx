@@ -45,7 +45,7 @@ export const Stack: React.FC<{w?: number; n?: number; c?: string}> = ({w = 150, 
   <div style={{position: 'relative', width: w, height: w * 1.24 + (n - 1) * w * 0.09}}>{Array.from({length: n}, (_, i) => <div key={i} style={{position: 'absolute', left: (i % 2 ? 1 : -1) * w * 0.03, top: (n - 1 - i) * w * 0.09, transform: `rotate(${[-4, 3, -2, 5, -3, 2][i % 6]}deg)`}}><Paper w={w} c={i % 2 ? '#FFF7CF' : c} /></div>)}</div>
 );
 /** One answer from a contestant: its name and `n` lines of text. */
-export const Answer: React.FC<{t: string; n?: number; w?: number; c?: string; h?: number; hot?: boolean}> = ({t, n = 3, w = 250, c = '#fff', h, hot}) => <div style={{width: w, height: h, boxSizing: 'border-box', background: c, border: `6px solid ${hot ? S.tomato : S.ink}`, borderRadius: 28, padding: '14px 22px 18px'}}><Tx size={w * 0.17}>{t}</Tx>{Array.from({length: n}, (_, i) => <div key={i} style={{height: 13, borderRadius: 8, background: '#C9C4D6', marginTop: 13, width: `${[92, 78, 96, 64, 88, 72][i % 6]}%`}} />)}</div>;
+export const Answer: React.FC<{t: string; n?: number; w?: number; c?: string; h?: number; hot?: boolean; ts?: number}> = ({t, n = 3, w = 250, c = '#fff', h, hot, ts = w * 0.17}) => <div style={{width: w, height: h, boxSizing: 'border-box', background: c, border: `6px solid ${hot ? S.tomato : S.ink}`, borderRadius: 28, padding: '14px 22px 18px'}}><Tx size={ts}>{t}</Tx>{Array.from({length: n}, (_, i) => <div key={i} style={{height: 13, borderRadius: 8, background: '#C9C4D6', marginTop: 13, width: `${[92, 78, 96, 64, 88, 72][i % 6]}%`}} />)}</div>;
 
 // ------------------------------------------------------------------ props
 export const PlaneI: React.FC<D & {c?: string}> = ({w = 170, c = '#fff'}) => box(w, 150, 100, <><path d="M14 58L6 28L24 30L38 48L70 44L48 10L68 10L100 40L128 36Q146 36 146 48Q146 58 130 62L30 78Q18 78 14 58Z" fill={c} {...L} /><path d="M56 62L30 94L50 94L88 56Z" fill={S.sky} {...L} /></>);
@@ -74,6 +74,7 @@ export const Big: React.FC<{n: React.ReactNode; u?: string; size?: number; c?: s
 export const Mid: React.FC<{w: number; y: number; h?: number; children: React.ReactNode}> = ({w, y, h, children}) => <div style={{position: 'absolute', left: 0, top: y, width: w - 12, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap'}}>{children}</div>;
 /** Lines of code in a window body. */
 export const Code: React.FC<{w: number; n?: number; h?: number}> = ({w, n = 5, h = 22}) => <div style={{width: w}}>{Array.from({length: n}, (_, i) => <div key={i} style={{height: h, borderRadius: h / 2, background: '#C9C4D6', width: `${[78, 56, 88, 64, 72, 50, 82][i % 7]}%`, marginLeft: `${[0, 8, 8, 16, 8, 0, 8][i % 7]}%`, marginBottom: h * 0.75}} />)}</div>;
+export const WinCode: React.FC<{w: number}> = ({w}) => <Code w={w} n={3} h={12} />;
 export const Mono: React.FC<{size: number; color?: string; children: React.ReactNode; style?: React.CSSProperties}> = ({size, color = S.ink, children, style}) => <span style={{fontFamily: FONT_MONO, fontWeight: 800, fontSize: size, color, whiteSpace: 'nowrap', letterSpacing: -size * 0.02, ...style}}>{children}</span>;
 
 // ------------------------------------------------------------------ section strips

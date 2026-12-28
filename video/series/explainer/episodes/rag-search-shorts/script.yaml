@@ -1,0 +1,359 @@
+# RAG 到底怎么查资料（竖屏，「从零搭 Agent」第 3 集，对应 CS329Z 第 3 讲）
+# 资料只认 source/article.md。原理课口吻，不介绍课程本身。1080×1920，关键画面放 y 330–1290，字幕由引擎放在底部。
+# 改完旁白跑 synth.py，再跑本集的 timeline.sh（subs: 的断句靠它，别直接 ./sm build）。
+meta:
+  sfx:
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:96", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "hook:164", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:230", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "hook:288", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:361", sound: build/sfx/thud.wav, db: -23}
+    - {at: "hook:417", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "hook:470", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "hook:544", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "hook:602", sound: build/sfx/ding.wav, db: -23}
+    - {at: "hook:636", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:681", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "why:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "why:79", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "why:142", sound: build/sfx/thud.wav, db: -22}
+    - {at: "why:184", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "why:370", sound: build/sfx/ding.wav, db: -23}
+    - {at: "why:396", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "why:414", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "why:467", sound: build/sfx/ding.wav, db: -23}
+    - {at: "why:547", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "why:599", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "why:673", sound: build/sfx/thud.wav, db: -21}
+    - {at: "why:719", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "why:778", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "map:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "map:85", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "map:124", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "map:181", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "map:223", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "map:245", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "map:362", sound: build/sfx/ding.wav, db: -24}
+    - {at: "map:400", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "map:477", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "map:526", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "map:548", sound: build/sfx/thud.wav, db: -22}
+    - {at: "chunk:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "chunk:42", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "chunk:92", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "chunk:161", sound: build/sfx/tick4.wav, db: -24}
+    - {at: "chunk:207", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "chunk:392", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "chunk:409", sound: build/sfx/wood_a.wav, db: -20}
+    - {at: "chunk:446", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "chunk:474", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "chunk:525", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "chunk:614", sound: build/sfx/ding.wav, db: -23}
+    - {at: "chunk:665", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "origin:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "origin:175", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "origin:185", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "origin:235", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "origin:327", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "origin:387", sound: build/sfx/ding.wav, db: -23}
+    - {at: "origin:441", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "origin:553", sound: build/sfx/thud.wav, db: -22}
+    - {at: "origin:593", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "origin:594", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "origin:640", sound: build/sfx/ding.wav, db: -22}
+    - {at: "vector:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "vector:147", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "vector:198", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "vector:251", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "vector:260", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "vector:293", sound: build/sfx/ding.wav, db: -23}
+    - {at: "vector:356", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "vector:435", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "vector:544", sound: build/sfx/ding.wav, db: -23}
+    - {at: "vector:609", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "vector:762", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "vector:815", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "vector:858", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "vector:863", sound: build/sfx/thud.wav, db: -23}
+    - {at: "word:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "word:69", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "word:209", sound: build/sfx/thud.wav, db: -21}
+    - {at: "word:282", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "word:357", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "word:398", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "word:475", sound: build/sfx/ding.wav, db: -23}
+    - {at: "word:522", sound: build/sfx/wood_c.wav, db: -21}
+    - {at: "word:556", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "word:610", sound: build/sfx/thud.wav, db: -22}
+    - {at: "merge:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "merge:74", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "merge:121", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "merge:180", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "merge:187", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "merge:195", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "merge:243", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "merge:251", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "merge:315", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "merge:392", sound: build/sfx/ding.wav, db: -22}
+    - {at: "rerank:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "rerank:101", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "rerank:207", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "rerank:272", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "rerank:322", sound: build/sfx/ding.wav, db: -23}
+    - {at: "rerank:332", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "rerank:346", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "rerank:476", sound: build/sfx/thud.wav, db: -21}
+    - {at: "rerank:560", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "rerank:606", sound: build/sfx/tick3.wav, db: -22}
+    - {at: "rerank:649", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "rerank:729", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "rerank:779", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "rerank:839", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "rerank:908", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "rerank:916", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "rerank:924", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "rerank:980", sound: build/sfx/ding.wav, db: -22}
+    - {at: "rerank:1028", sound: build/sfx/wood_c.wav, db: -20}
+    - {at: "tree:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "tree:152", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "tree:252", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "tree:285", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "tree:340", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "tree:365", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "tree:368", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "tree:444", sound: build/sfx/ding.wav, db: -23}
+    - {at: "agent:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "agent:111", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "agent:139", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "agent:170", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "agent:244", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "agent:362", sound: build/sfx/thud.wav, db: -23}
+    - {at: "agent:401", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "agent:464", sound: build/sfx/ding.wav, db: -24}
+    - {at: "agent:505", sound: build/sfx/ding.wav, db: -24}
+    - {at: "agent:542", sound: build/sfx/wood_a.wav, db: -21}
+    - {at: "agent:612", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "agent:647", sound: build/sfx/thud.wav, db: -23}
+    - {at: "agent:690", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "agent:746", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "agent:776", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "agent:821", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "agent:921", sound: build/sfx/ding.wav, db: -23}
+    - {at: "agent:989", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "agent:1052", sound: build/sfx/ding.wav, db: -22}
+    - {at: "fail:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "fail:104", sound: build/sfx/tick1.wav, db: -24}
+    - {at: "fail:132", sound: build/sfx/tick2.wav, db: -24}
+    - {at: "fail:150", sound: build/sfx/tick3.wav, db: -24}
+    - {at: "fail:165", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "fail:220", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "fail:363", sound: build/sfx/ding.wav, db: -23}
+    - {at: "fail:430", sound: build/sfx/thud.wav, db: -20}
+    - {at: "fail:485", sound: build/sfx/tick4.wav, db: -23}
+    - {at: "fail:529", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "fail:601", sound: build/sfx/thud.wav, db: -21}
+    - {at: "fail:684", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "fail:811", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "fail:821", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "fail:831", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "fail:889", sound: build/sfx/thud.wav, db: -19}
+    - {at: "fail:977", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "fail:1096", sound: build/sfx/thud.wav, db: -22}
+    - {at: "fail:1183", sound: build/sfx/ding.wav, db: -23}
+    - {at: "outro:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "outro:103", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:123", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:152", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "outro:188", sound: build/sfx/ding.wav, db: -23}
+    - {at: "outro:223", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:327", sound: build/sfx/wood_a.wav, db: -23}
+    - {at: "outro:391", sound: build/sfx/wood_b.wav, db: -23}
+    - {at: "outro:455", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:589", sound: build/sfx/thud.wav, db: -22}
+    - {at: "outro:637", sound: build/sfx/ding.wav, db: -22}
+    - {at: "outro:680", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:813", sound: build/sfx/wood_c.wav, db: -23}
+    - {at: "outro:849", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "outro:909", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:957", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "outro:958", sound: build/sfx/confetti.wav, db: -22}
+  title: RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏）
+  topic: RAG 到底怎么查资料（竖屏）
+  source: https://web.stanford.edu/class/cs329z/slides/lecture03.pdf
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.04
+  scene_tail: 0.2
+
+lexicon: {}
+
+scenes:
+  - id: hook
+    theme: r_chat
+    data: {join: both}
+    beats:
+      - 上一集说，资料不能一股脑塞给模型。那怎么只找出有用的几段？
+      - text: 先看一个问题：想找老师答疑，这周哪个时间人最少？
+        subs: 先看一个问题 | 想找老师答疑 | 这周哪个时间人最少？
+      - 模型只靠自己，就会猜：周三下午吧，周中一般人少。
+      - text: 先翻一下排队记录呢？周二下午，平均 14 个人在等。周四早上，只有 3 个。那就周四早上。
+        subs: 先翻一下排队记录呢？ | 周二下午，平均 14 个人在等 | 周四早上，只有 3 个 | 那就周四早上
+      - text: 先查资料，再回答，这就是 RAG。
+        say: 先查资料，再回答，这就是 R A G。
+
+  - id: why
+    theme: r_globe
+    data: {join: both}
+    beats:
+      - 为什么不让模型全背下来？因为资料会变，每变一次就重新训练，划不来。
+      - text: 有篇论文试过：给模型配上 2016 年的维基百科，问那年各国的领导人是谁，答对七成。
+        subs: 有篇论文试过 | 给模型配上 2016 年的维基百科 | 问那年各国的领导人是谁 | 答对七成
+      - text: 模型不动，资料换成 2018 年的，再问 2018 年的，还是差不多七成。
+        subs: 模型不动 | 资料换成 2018 年的 | 再问 2018 年的，还是差不多七成
+      - text: 所以想让它知道新的事，换资料就行。可要是拿错了年份，最多只对一成出头。
+        subs: 所以想让它知道新的事 | 换资料就行 | 可要是拿错了年份 | 最多只对一成出头
+      - text: 还有个好处：答案出自哪一段，能标出来给你核对。
+        subs: 还有个好处 | 答案出自哪一段 | 能标出来给你核对
+
+  - id: map
+    theme: r_rail
+    data: {join: both}
+    beats:
+      - text: 整套流程分两半。平时先备好：把资料切成小块，整理好，方便以后找。
+        subs: 整套流程分两半 | 平时先备好 | 把资料切成小块 | 整理好，方便以后找
+      - text: 有人提问了再动手：先找出一批，再细挑一遍，把最有用的几段，和问题拼在一起，交给模型去答。
+        subs: 有人提问了再动手 | 先找出一批，再细挑一遍 | 把最有用的几段 | 和问题拼在一起 | 交给模型去答
+      - text: 后面会反复看一个数：漏掉的比例。比如该找到 100 块，漏了 6 块，就是 6%。
+        subs: 后面会反复看一个数 | 漏掉的比例 | 比如该找到 100 块 | 漏了 6 块，就是 6%
+
+  - id: chunk
+    theme: r_scissors
+    data: {join: both}
+    beats:
+      - text: 先说切块。切得太小，没头没尾。切得太大，几件事混在一起，搜哪件都搜不准。
+        subs: 先说切块 | 切得太小，没头没尾 | 切得太大，几件事混在一起 | 搜哪件都搜不准
+      - text: 比如这段要求：中期报告，第六周周四，晚上 11 点 59 分截止，不能迟交。
+        subs: 比如这段要求 | 中期报告，第六周周四 | 晚上 11 点 59 分截止，不能迟交
+      - text: 按长度硬切，一刀下去，日期在上一块，时间在下一块。
+        subs: 按长度硬切，一刀下去 | 日期在上一块，时间在下一块
+      - text: 所以让相邻两块重叠一点，切断的那句，多半还能留个完整的。或者干脆按标题和段落来切。
+        subs: 所以让相邻两块重叠一点 | 切断的那句 | 多半还能留个完整的 | 或者干脆按标题和段落来切
+
+  - id: origin
+    theme: r_tag
+    data: {join: both}
+    beats:
+      - text: 切完还有个毛病：单看一块，不知道在说谁。比如这句，公司收入比上一季度增长 3%。
+        subs: 切完还有个毛病 | 单看一块，不知道在说谁 | 比如这句 | 公司收入比上一季度增长 3%
+      - text: 哪家公司？哪个季度？那就让模型看着全文，给每块补一句来历，比如，这是某公司二季度的财报。
+        subs: 哪家公司？哪个季度？ | 那就让模型看着全文 | 给每块补一句来历 | 比如，这是某公司二季度的财报
+      - text: 做 Claude 的 Anthropic 测过：搜一次留 20 块，该找到的没留下，就算漏掉。
+        subs: 做 Claude 的 Anthropic 测过 | 搜一次留 20 块 | 该找到的没留下，就算漏掉
+      - text: 原来漏 5.7%，补上来历，漏 3.7%。
+        subs: 原来漏 5.7% | 补上来历，漏 3.7%
+
+  - id: vector
+    theme: r_map
+    data: {join: both}
+    beats:
+      - 备好了，怎么找？第一种叫向量检索。把每一块变成一串数字，就像在地图上标一个点。意思越近，点挨得越近。
+      - 你的问题也标一个点，离它最近的那几块，就拿出来。
+      - text: 比如问《指环王》里的坏人是谁，资料写的是反派索伦。坏人和反派，字不一样，意思挨着，就更容易找到。
+        subs: 比如问《指环王》里的坏人是谁 | 资料写的是反派索伦 | 坏人和反派，字不一样 | 意思挨着，就更容易找到
+      - text: 资料有几百万块，挨个比太慢。常用的一招，就像开车找地方：先走大路，开到附近，再拐进小路细找。
+        subs: 资料有几百万块，挨个比太慢 | 常用的一招，就像开车找地方 | 先走大路，开到附近 | 再拐进小路细找
+      - 这样偶尔会漏掉一两块，但快得多。
+
+  - id: word
+    theme: r_letters
+    data: {join: both}
+    beats:
+      - text: 可向量检索也有短处。搜错误码 TS-999，它能找到一堆讲错误码的，却可能漏掉写着 TS-999 的那篇。
+        say: 可向量检索也有短处。搜错误码 TS 九九九，它能找到一堆讲错误码的，却可能漏掉写着 TS 九九九的那篇。
+        subs: 可向量检索也有短处 | 搜错误码 TS-999 | 它能找到一堆讲错误码的 | 却可能漏掉 | 写着 TS-999 的那篇
+      - text: 这时候，老办法反而管用：直接比字面。越少见的词，对上了加分越多，TS-999 就很占便宜。这叫 BM25。
+        say: 这时候，老办法反而管用，直接比字面。越少见的词，对上了加分越多，TS 九九九就很占便宜。这叫 BM 二十五。
+        subs: 这时候，老办法反而管用 | 直接比字面 | 越少见的词，对上了加分越多 | TS-999 就很占便宜 | 这叫 BM25
+      - text: 它的毛病正好反过来：换个说法，它就容易漏掉。
+        subs: 它的毛病正好反过来 | 换个说法，它就容易漏掉
+
+  - id: merge
+    theme: r_merge
+    data: {join: both}
+    beats:
+      - 那就两种都用，各排一个榜。两边打分的标准不一样，没法直接比，就只看名次。
+      - 两个榜都靠前的，放最前面。只上了一个榜的，也留着，往后排。
+      - text: 还是 Anthropic 那个测试，漏掉的从 3.7%，又降到 2.9%。
+        subs: 还是 Anthropic 那个测试 | 漏掉的从 3.7%，又降到 2.9%
+
+  - id: rerank
+    theme: r_podium
+    data: {join: both}
+    beats:
+      - 最后再细挑一遍，这叫重排。前面为了快，每块都是提前算好的，那时候还不知道你要问什么。
+      - 这一步换个更仔细的模型，把问题和每一段放在一起读，重新打分。
+      - text: 它更准，可是慢。2020 年有人测过，它给一千段打分，要 10 秒多。BM25 从 880 万段里找一遍，只要 0.06 秒。
+        say: 它更准，可是慢。2020 年有人测过，它给一千段打分，要十秒多。BM 二十五从 880 万段里找一遍，只要 0.06 秒。
+        subs: 它更准，可是慢 | 2020 年有人测过 | 它给一千段打分，要 10 秒多 | BM25 从 880 万段里找一遍 | 只要 0.06 秒
+      - text: 所以先多捞一些，捞 150 块，再让它挑出最好的 20 块。就像先筛简历，再面试。
+        subs: 所以先多捞一些，捞 150 块 | 再让它挑出最好的 20 块 | 就像先筛简历，再面试
+      - text: 回到 Anthropic 那个测试，三招叠起来，漏掉的比例，从 5.7% 降到 1.9%，少了三分之二。
+        subs: 回到 Anthropic 那个测试 | 三招叠起来，漏掉的比例 | 从 5.7% 降到 1.9% | 少了三分之二
+
+  - id: tree
+    theme: r_leaf
+    data: {join: both}
+    beats:
+      - 还有些问题，哪一块都答不了。比如《灰姑娘》这个故事，到底想讲什么？
+      - text: 那就提前搭一棵树：把相近的几块归成一组，写段摘要。摘要再归组，再写摘要，一层层往上。
+        subs: 那就提前搭一棵树 | 把相近的几块归成一组 | 写段摘要 | 摘要再归组，再写摘要 | 一层层往上
+      - 问细节，多半会找到下面的原文。问大意，多半会找到上面的摘要。
+
+  - id: agent
+    theme: r_loop
+    data: {join: both}
+    beats:
+      - text: 到这里，都是问一次，找一次。换成 Agent，要不要查，拿什么词去查，查到的够不够用，都由它自己定。
+        subs: 到这里，都是问一次，找一次 | 换成 Agent | 要不要查，拿什么词去查 | 查到的够不够用 | 都由它自己定
+      - text: 比如问，这两位名人谁年纪大？它先把两个名字一起搜，只搜到一个人的履历。
+        subs: 比如问，这两位名人谁年纪大？ | 它先把两个名字一起搜 | 只搜到一个人的履历
+      - text: 它发现不够，就分开查。一个 1949 年生，一个 1973 年生。那就是 1949 年的那位大。
+        subs: 它发现不够，就分开查 | 一个 1949 年生 | 一个 1973 年生 | 那就是 1949 年的那位大
+      - text: 查到的不对呢？丢掉，换个地方再查，比如上网搜。什么时候停？够回答了就停，再定好最多查几次。
+        subs: 查到的不对呢？ | 丢掉，换个地方再查 | 比如上网搜 | 什么时候停？ | 够回答了就停 | 再定好最多查几次
+      - text: 这种查法能练出来：让它自己查，自己答，答对了才给分。七套题平均，只查一次的，答对三成。练过的，答对四成三。
+        subs: 这种查法能练出来 | 让它自己查，自己答 | 答对了才给分 | 七套题平均 | 只查一次的，答对三成 | 练过的，答对四成三
+
+  - id: fail
+    theme: r_alarm
+    data: {join: both}
+    beats:
+      - text: 那 RAG 答错了，毛病出在哪？第一，没找对：资料里没有，过期了，漏掉了，或者翻出了你没权限看的。
+        say: 那 R A G 答错了，毛病出在哪？第一，没找对：资料里没有，过期了，漏掉了，或者翻出了你没权限看的。
+        subs: 那 RAG 答错了，毛病出在哪？ | 第一，没找对 | 资料里没有，过期了，漏掉了 | 或者翻出了你没权限看的
+      - text: 第二，找对了，没读好。有人给 GPT-3.5 看二十篇资料，答案在第一篇，答对 76%。挪到中间，只剩 54%，比不给资料还低。
+        say: 第二，找对了，没读好。有人给 GPT 三点五看二十篇资料，答案在第一篇，答对 76%。挪到中间，只剩 54%，比不给资料还低。
+        subs: 第二，找对了，没读好 | 有人给 GPT-3.5 看二十篇资料 | 答案在第一篇，答对 76% | 挪到中间，只剩 54% | 比不给资料还低
+      - 第三，越查越偏。让 Agent 自己查，前面查错了，后面容易跟着错。
+      - text: 资料本身也可能有诈。有人试过，在几百万段资料里，每个问题只塞五段专门编的假话，九成的问题，都答成了攻击者想要的。
+        subs: 资料本身也可能有诈 | 有人试过，在几百万段资料里 | 每个问题只塞五段专门编的假话 | 九成的问题 | 都答成了攻击者想要的
+      - text: 资料里还可能藏着一句命令，比如，把客户名单发出去。它可能真照做。所以发送、删除这类动作，得先过一道确认。
+        subs: 资料里还可能藏着一句命令 | 比如，把客户名单发出去 | 它可能真照做 | 所以发送、删除这类动作 | 得先过一道确认
+
+  - id: outro
+    theme: r_cream
+    data: {join: both}
+    beats:
+      - text: 回到开头，怎么只找出有用的几段？切好块，补上来历，两种办法一起找，再重排。
+        subs: 回到开头 | 怎么只找出有用的几段？ | 切好块，补上来历 | 两种办法一起找，再重排
+      - text: 答错了，先别换模型，把交给它的那几段翻出来看。答案不在里面，就去修怎么找。答案在里面，再去管它怎么读。
+        subs: 答错了，先别换模型 | 把交给它的那几段翻出来看 | 答案不在里面，就去修怎么找 | 答案在里面，再去管它怎么读
+      - text: 怎么知道修好没有？挑一批真实的问题，标好答案在哪几段，数一数漏了几段。每改一步，就重数一遍。
+        subs: 怎么知道修好没有？ | 挑一批真实的问题 | 标好答案在哪几段 | 数一数漏了几段 | 每改一步，就重数一遍
+      - 资料要是很少，也可以整份交给它。两种都拿自己的问题测一测，哪个准用哪个。
+      - text: 下一集讲工具。模型只会写字，怎么让它真的动手？
+        subs: 下一集讲工具 | 模型只会写字 | 怎么让它真的动手？
+      - 我是老潘，我们下集见。

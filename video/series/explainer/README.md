@@ -56,12 +56,28 @@ source env.sh
 | harness-loop-graph-shorts | （竖屏）Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（贴纸竖版，深浅交替，Clawd / Grok Bot / dots / Muse 官方形象客串、不介绍，约 8 分钟） | Drive video_from_opus/Harness、Loop 和 Graph：怎么让 AI Agent 真正把活干完（竖屏） |
 | always-on-primitives | 别让常驻 Agent 真的一直醒着：Claude 官方拆解背后五个核心元语 | Drive video_from_opus/常驻Agent五个元语 |
 | inkling-2-mini-shorts | （竖屏）24层权重跑出48层深度！Inkling 2 Mini 怎么循环推理，对比千问 27B 和 Flash-Next 强在哪？ | Drive video_from_opus/Inkling 2 Mini 循环架构与千问对比（竖屏） |
+| agent-anatomy-shorts | （竖屏）Agent 到底由什么组成？五个部件和一个循环（「从零搭 Agent」系列第 1 集，CS329Z 第 1 讲；标题写“从零搭 Agent 01｜…”，封面左上角贴“第 1 集”，后面各集照此编号；贴纸竖版，18 段各换一张主题底纸，Clawd 演 Agent、Muse 演用户、dots 演帮手，约 6 分钟） | Drive video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） |
+| llm-inside-shorts | （竖屏）大模型到底怎么工作？从猜下一个词讲到上下文（「从零搭 Agent」系列第 2 集，CS329Z 第 2 讲；开头三个问题，讲完一个打一个勾：问两遍答案不一样、越聊越慢越贵、塞得越多越容易答错；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/大模型到底怎么工作？从猜下一个词，讲到上下文（竖屏） |
+| rag-search-shorts | （竖屏）RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（「从零搭 Agent」系列第 3 集，CS329Z 第 3 讲；全集盯住一个数“漏掉的比例”，补来历、两种一起找、重排各降一截，5.7% 到 1.9%；向量、字面、重排、找到、漏掉各用一种颜色；贴纸竖版，13 段，约 6 分钟） | Drive video_from_opus/RAG 到底怎么查资料？从切块、检索，讲到 Agent 自己查（竖屏） |
+| agent-tools-shorts | （竖屏）怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（「从零搭 Agent」系列第 4 集，CS329Z 第 4、5 讲加第一份作业的 Harness 部分；全集用“把周三的咖啡往后推半小时”一个例子，顶部进度条逐块点亮五块：约好写法、工具说明、先检查、循环、刹车；贴纸竖版，12 段，约 5 分半） | Drive video_from_opus/怎么让模型真的动手？从工具调用，搭出一个最小的 Harness（竖屏） |
+| agent-context-shorts | （竖屏）对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（「从零搭 Agent」系列第 5 集，CS329Z 第 6 讲加第一份作业 5.7 节；全集用“办一次团建”一个例子，盯着预算和地点两条要求丢没丢，顶部标签分两半：少让它绕、每圈少带；token 模拟是自己写的，没调真模型；贴纸竖版，11 段，约 5 分半） | Drive video_from_opus/对话太长，装不下了怎么办？Agent 每一圈该给模型看什么（竖屏） |
+| agent-memory-shorts | （竖屏）换个对话，它怎么就不记得了？Agent 的记忆和分工（「从零搭 Agent」系列第 6 集，CS329Z 第 7、8 讲加第一份作业 5.8 节；全集带着一张记忆卡“老地方 = 博尔德那家酒店”走，顶部标签分记忆、分工两半；讲三种长期记忆、过时的怎么改、开场给它看多少，再讲该不该加人、四种摆法、怎么递活、为什么会砸，以及 16 个 Claude 写编译器的做法；贴纸竖版，10 段，约 6 分钟） | Drive video_from_opus/换个对话，它怎么就不记得了？Agent 的记忆和分工（竖屏） |
+| agent-optimize-shorts | （竖屏）它老出错，该改提示词，还是再训练？Agent 的优化（「从零搭 Agent」系列第 7 集，CS329Z 第 9 讲加第 5 讲的邮件演示；从“20 封只对 11 封”讲起，顶部标签分改提示词、训练、交给 Agent 三段；先备题、打分和要改的东西，再讲放示范、看错题、照着老师学、请教练逐字打分，最后讲 Agent 改自己和它怎么骗过检查；老师和学生用无品牌机器人，角色只在猜题和片尾出场；贴纸竖版，10 段，约 6 分钟） | Drive video_from_opus/它老出错，该改提示词，还是再训练？Agent 的优化（竖屏） |
+| agent-data-shorts | （竖屏）好题从哪儿来？多少才够？Agent 的数据（「从零搭 Agent」系列第 8 集，CS329Z 第 11、12 讲；从一道修对了也拿不到分的 SWE-bench 题讲起，顶部标签先分四条来源，再分验题、挑难度、查过程、做错的、多少够；老师和团队都用无品牌小人和机器人，角色只在开头、猜题和片尾出场；对比都注明数据口径和例外；贴纸竖版，11 段，约 5.5 分钟） | Drive video_from_opus/好题从哪儿来？多少才够？Agent 的数据（竖屏） |
 
 （之前的 10 期在 article-to-video 的 `projects/` 里，留在原处。）
 
 ## 共用场景套件
 
 `shared/stickerv.tsx`：贴纸炸弹的竖版 + 深色贴纸板（`Stage dark`、主题 `stickerdark`）和便宜的圆角贴纸 `Pin r=`，antigravity-swarm-shorts 首用；原创蜜蜂、便利贴、门铃等零件在该集的 `scenes/kit.tsx`。
+
+`shared/stickersheet.tsx`：贴纸竖版的“按主题换底纸”层，从 qwen4-local-deploy-shorts 提取，agent-anatomy-shorts 首用。`makeSheets(前缀, 定义)` 一次注册全集的底纸（颜色 + 缓慢漂移的小图案 + 对应主题），另有虚线占位 `Slot`、跟随旁白出现的 `Show`、标题 `Head`（深色底用 `dark`）等零件。配套音效在 `shared/stickersfx.py`，剧集的 `sfx.py` 只写自己的重音表。
+
+`shared/stickercast.tsx`：「从零搭 Agent」系列共用的角色和零件，从 agent-anatomy-shorts 提取：`ClawdAt` / `DotAt` / `MuseAt`、没有品牌的 `Robot` / `Person`（讲某家产品的成绩或事故时用它们，别让另一家的吉祥物站在旁边）、窗口 `Win`、箭头 `Arr`、压在彩色卡片上的深红 `DEEP`。每集自己的 `scenes/kit.tsx` 只注册底纸和放本集独有的零件。
+
+`shared/stickerparts.tsx`：同一系列再往下一层的零件，从 agent-tools-shorts 提取，agent-context-shorts 起共用：模型写出的调用 `CallCard`、一行行的对话、小道具、带虚线占位的条形图和自己画出来的箭头。第 4 集的 `scenes/kit.tsx` 只做转出口，画面没变。
+
+`shared/subs.py`：手工断字幕。引擎按标点贪心地拼字幕，半句话可能粘到上一条。在 `script.yaml` 的句子里加 `subs:`，用 `|` 分条、`/` 换行，字幕里就能保留正常逗号。引擎的 `build_timeline.py` 不认识 `subs:`，每跑一次都会把断句冲掉，所以 llm-inside-shorts、rag-search-shorts 改完旁白后要跑该集的 `timeline.sh`（时间线、断句、音效按依赖顺序各跑一遍），别直接 `./sm build`。
 
 `shared/mascots.tsx`：AI 吉祥物客串组件（`Clawd`、`GrokBot`、`Dot`、`MuseChar`、`MuseLogo`），素材在仓库素材库 `video/assets/mascots/`，全部取自官方素材，出处见 `video/assets/README.md`；harness-loop-graph-shorts 首用。用它们演角色时要在画面或旁白里说明不代表各家产品真这么工作。
 

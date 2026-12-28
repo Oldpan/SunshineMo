@@ -1,0 +1,22 @@
+# Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏） — see `sm --help` for the fields
+title: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+engine: narrated
+style: sticker
+source: https://web.stanford.edu/class/cs329z/slides/lecture01.pdf
+deliver:
+  drive: video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+  files:
+  - {from: out/agent-anatomy-shorts.mp4, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）.mp4}
+  - {from: out/封面_9x16.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_9x16.png}
+  - {from: out/封面_3x4.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_3x4.png}
+  - {from: out/封面_6x7.png, as: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_6x7.png}
+  - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）
+  url: https://drive.google.com/drive/folders/1ogwVHI2xaSCtc2lEs5sx_3tqYIEUd7Av
+  files:
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）.mp4, id: 1e_gDfjlmP1abfX5iQoPbQJYB1b6PPftb, bytes: 195770023}
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_9x16.png, id: 1Wkz1oh7PrGeVxszi9CKH3lcxVLb5Wmvz, bytes: 581499}
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_3x4.png, id: 1hvYh6qPYGyymjKxBADos1NfhoA-qQLE0, bytes: 549945}
+  - {name: Agent 到底由什么组成？一次讲清五个部件和一个循环（竖屏）_封面_6x7.png, id: 1QCTeLVCzQicDmz9jLz6fdwW7g5rpMDYw, bytes: 502580}
+  - {name: 介绍和文案.md, id: 1KlRXLzrz5bL3Tes0kvatd9ZSqq2qM9g7, bytes: 2871}

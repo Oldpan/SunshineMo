@@ -1,4 +1,12 @@
 {
+  "permissions": {
+    "allow": [
+      "mcp__Notion__notion-create-file-upload",
+      "mcp__Notion__notion-create-pages",
+      "mcp__Notion__notion-update-page",
+      "mcp__Google_Drive__create_file"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

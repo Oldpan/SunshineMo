@@ -16,7 +16,7 @@ export const CodeS: React.FC = () => {
   const [, rigid, miss] = b;
   const h = miss >= 0 ? (sub(2, 4) >= 0 ? sub(2, 4) : miss) : rigid >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : sub(1, 2) >= 0 ? sub(1, 2) : rigid) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   return (
-    <Sheet id="code" foot={miss >= 0 ? '论文 2503.15223，三个平均 7.8%；第 15 讲 PDF 第 8 页' : rigid >= 0 ? 'CORE-Bench 官方榜；改正 8 道判错的，去掉 1 道坏题' : '第 15 讲 PDF 第 13、16 页'}>
+    <Sheet id="code" foot={miss >= 0 ? '论文 2503.15223，三个平均 7.8%；第 15 讲 PDF 第 8 页' : rigid >= 0 ? 'Anthropic 讲评测的文章；出题人说明：人工改正 8 道，去掉 1 道' : '第 15 讲 PDF 第 13、16 页'}>
       <Head dark f={h} size={84}>{miss >= 0 ? (sub(2, 4) >= 0 ? '约八份，其实是错的' : '它也会漏掉错的') : rigid >= 0 ? (sub(1, 3) >= 0 ? '改完这类毛病' : sub(1, 2) >= 0 ? '差了几位小数，判错' : '可它认死理') : sub(0, 1) >= 0 ? '第一种：写程序判' : '谁来判？有三种'}</Head>
       <Judges cur={rigid >= 0 || miss >= 0 || sub(0, 1) >= 0 ? 0 : -1} f={f} />
       {rigid < 0 && <>
@@ -30,11 +30,11 @@ export const CodeS: React.FC = () => {
         <Slot dark x={100} y={746} w={860} h={150} r={34} f={rigid - 3} gone={sub(1, 2)}><Hint dark y={44} size={48}>它写的</Hint></Slot>
         <LineP y={746} h={150} g={sub(1, 2)} rot={0.3} bg={C.downBg} size={46} right={<div style={{display: 'flex', alignItems: 'center', gap: 30}}><Mono size={74}>96.12</Mono><CrossI s={96} p={ease(sub(1, 2), 8, 16)} /></div>}>它写的</LineP>
         <Slot dark x={100} y={940} w={860} h={290} r={38} f={rigid - 5} gone={sub(1, 3)}><Hint dark y={114} size={48}>都是它的错吗？</Hint></Slot>
-        {sub(1, 3) >= 0 && <CardP x={100} y={940} w={860} h={290} r={38} bg="#fff" anim={slap(sub(1, 3), 0, -0.3, 1.08)}><B x={32} y={14}><Tx size={42} color={C.sub}>模型没变，只改判分的毛病</Tx></B>{([['改之前', 78, 0, '#B9C6DB'], ['改完', 95, 1, C.up]] as const).map(([t, v, i, c]) => { const g = sub(1, 4) - i * 16; return <B key={t} x={32} y={84 + i * 96} w={790} h={80} style={{display: 'flex', alignItems: 'center', gap: 20}}><Tx size={46} style={{width: 150}}>{t}</Tx><Bar v={v} g={g} c={c} w={420} />{g >= 0 && <Big n={v} u="分" size={72} />}</B>; })}</CardP>}
+        {sub(1, 3) >= 0 && <CardP x={100} y={940} w={860} h={290} r={38} bg="#fff" anim={slap(sub(1, 3), 0, -0.3, 1.08)}><B x={32} y={14}><Tx size={42} color={C.sub}>就是前面 42 变 78 的那套题</Tx></B>{([['改之前', 78, 0, '#B9C6DB'], ['改完', 95, 1, C.up]] as const).map(([t, v, i, c]) => { const g = sub(1, 4) - i * 16; return <B key={t} x={32} y={84 + i * 96} w={790} h={80} style={{display: 'flex', alignItems: 'center', gap: 20}}><Tx size={46} style={{width: 150}}>{t}</Tx><Bar v={v} g={g} c={c} w={420} />{g >= 0 && <Big n={v} u="分" size={72} />}</B>; })}</CardP>}
       </>}
       {miss >= 0 && <>
         <Slot dark x={100} y={570} w={860} h={140} r={34} f={miss} gone={sub(2, 1)}><Hint dark y={40} size={48}>谁交的？</Hint></Slot>
-        <LineP y={570} h={140} g={sub(2, 1)} rot={-0.3} bg="#fff" size={54} right={<div style={{display: 'flex', gap: 14}}>{[0, 1, 2].map((i) => <Robot key={i} w={78} f={f + i * 20} c={[C.a, C.b, C.up][i]} />)}</div>}>三个写代码的 Agent</LineP>
+        <LineP y={570} h={140} g={sub(2, 1)} rot={-0.3} bg="#fff" size={54} right={<div style={{display: 'flex', gap: 14}}>{[0, 1, 2].map((i) => <Robot key={i} w={78} f={f + i * 20} c={[C.a, C.b, C.up][i]} />)}</div>}>三个 Agent 交的代码</LineP>
         <Slot dark x={100} y={736} w={540} h={494} r={36} f={miss - 3} gone={sub(2, 2)}><Hint dark y={214} size={48}>判通过的代码</Hint></Slot>
         {sub(2, 2) >= 0 && <CardP x={100} y={736} w={540} h={494} r={36} bg="#fff" anim={slap(sub(2, 2), 0, 0, 1.06)}><div style={{position: 'absolute', left: 24, top: 18, display: 'grid', gridTemplateColumns: 'repeat(10, 40px)', gap: '5px 9px'}}>{Array.from({length: 100}, (_, i) => { const k = BAD8.indexOf(i); const bad = k >= 0 && sub(2, 4) - k * 3 >= 0; return <Dot1 key={i} v={bad ? 0 : 1} s={40} g={sub(2, 2) - 2 - Math.floor(i / 10)} dim={!bad && sub(2, 4) >= 24} />; })}</div></CardP>}
         {([['判通过的', 2, '100 份', C.up], ['测试全跑一遍', 3, '再查一次', S.sky], ['其实是错的', 4, '约 8 份', C.down]] as const).map(([t, c, u, bg], i) => { const g = sub(2, c); const y = 736 + i * 168; return <React.Fragment key={t}><Slot dark x={666} y={y} w={294} h={158} r={32} f={miss - 4 - i} gone={g} />{g >= 0 && <CardP x={666} y={y} w={294} h={158} r={32} bg={bg} anim={slap(g, 0, [1, -1, 1][i], 1.16)}><Mid w={294} y={10}><Tx size={40}>{t}</Tx></Mid><Mid w={294} y={66}><Tx size={i === 1 ? 50 : 60}>{u}</Tx></Mid></CardP>}</React.Fragment>; })}
@@ -49,10 +49,10 @@ export const Judge: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const [, model, ok] = b;
-  const h = ok >= 0 ? (sub(2, 5) >= 0 ? sub(2, 5) : ok) : model >= 0 ? model : sub(0, 3) >= 0 ? sub(0, 3) : sub(0, 2) >= 0 ? sub(0, 2) : f;
+  const h = ok >= 0 ? (sub(2, 6) >= 0 ? sub(2, 6) : ok) : model >= 0 ? model : sub(0, 3) >= 0 ? sub(0, 3) : sub(0, 2) >= 0 ? sub(0, 2) : f;
   return (
     <Sheet id="judge" foot={ok >= 0 ? '论文 MT-Bench 表 5，不算平局；第 15 讲 PDF 第 45–47 页' : model >= 0 ? '第 15 讲 PDF 第 20–22 页；两个问题是示意' : '第 15 讲 PDF 第 17–19 页'}>
-      <Head f={h} size={84}>{ok >= 0 ? (sub(2, 5) >= 0 ? '跟人差不多' : '模型判的，靠谱吗？') : model >= 0 ? '第三种：模型当裁判' : sub(0, 3) >= 0 ? '人和人也不一样' : sub(0, 2) >= 0 ? '可是，又慢又贵' : '第二种：请人判'}</Head>
+      <Head f={h} size={84}>{ok >= 0 ? (sub(2, 6) >= 0 ? '跟人差不多' : '模型判的，靠谱吗？') : model >= 0 ? '第三种：模型当裁判' : sub(0, 3) >= 0 ? '人和人也不一样' : sub(0, 2) >= 0 ? '可是，又慢又贵' : '第二种：请人判'}</Head>
       <Judges cur={model >= 0 || ok >= 0 ? 2 : 1} f={f} />
       {model < 0 && <>
         {([['最贴近真实感受', 1, C.upBg, 48], ['又慢，又贵', 2, C.downBg, 58]] as const).map(([t, c, bg, sz], i) => { const g = sub(0, c); return <React.Fragment key={t}><Slot x={100 + i * 440} y={570} w={420} h={170} r={36} f={f - 2 - i * 2} gone={g}><Hint y={54} size={46}>{i ? '难在哪？' : '好在哪？'}</Hint></Slot>{g >= 0 && <CardP x={100 + i * 440} y={570} w={420} h={170} r={36} bg={bg} anim={slap(g, 0, i ? 1 : -1, 1.18)}><Mid w={420} y={0} h={158}><Tx size={sz}>{t}</Tx></Mid></CardP>}</React.Fragment>; })}
@@ -70,8 +70,8 @@ export const Judge: React.FC = () => {
       </>}
       {ok >= 0 && <>
         <Slot x={100} y={570} w={860} h={116} r={32} f={ok} gone={sub(2, 2)}><Hint y={28} size={46}>怎么比？</Hint></Slot>
-        <LineP y={570} h={116} g={sub(2, 2)} rot={-0.3} bg="#fff" size={46}>一百回里，判得一样的（打平不算）</LineP>
-        {([['GPT-4 跟人', 3, 4, 85, C.model], ['人跟人', 5, 5, 81, C.human]] as const).map(([t, c, d, v, bg], i) => { const g = sub(2, c), gv = sub(2, d) - (i ? 10 : 0); const y = 712 + i * 262; return <React.Fragment key={t}><Slot x={100} y={y} w={860} h={240} r={38} f={ok - 3 - i * 2} gone={g}><Hint y={88} size={48}>{i ? '人跟人呢？' : '跟人一样吗？'}</Hint></Slot>{g >= 0 && <CardP x={100} y={y} w={860} h={240} r={38} bg="#fff" anim={slap(g, 0, i ? 0.3 : -0.3, 1.08)}><B x={30} y={20} h={110} style={{display: 'flex', alignItems: 'center', gap: 12}}>{i ? <Person w={104} f={f} /> : <Robot w={104} f={f} c={C.model} />}<Person w={104} f={f + 20} /></B><B x={268} y={38}><Tx size={58}>{t}</Tx></B>{gv >= 0 && <B x={610} y={8}><Big n={count(gv, 14, v)} u="回" size={104} /></B>}<B x={30} y={150}><Bar v={v} g={gv} c={bg} w={790} h={62} /></B></CardP>}</React.Fragment>; })}
+        {sub(2, 3) >= 0 ? <LineP key="b" y={570} h={116} g={sub(2, 3)} rot={-0.3} bg="#fff" size={46}>一百回里，挑得一样的（打平不算）</LineP> : <LineP key="a" y={570} h={116} g={sub(2, 2)} rot={0.3} bg={C.q} size={54}>两份回答，挑一份好的</LineP>}
+        {([['GPT-4 跟人', 4, 5, 85, C.model], ['人跟人', 6, 6, 81, C.human]] as const).map(([t, c, d, v, bg], i) => { const g = sub(2, c), gv = sub(2, d) - (i ? 10 : 0); const y = 712 + i * 262; return <React.Fragment key={t}><Slot x={100} y={y} w={860} h={240} r={38} f={ok - 3 - i * 2} gone={g}><Hint y={88} size={48}>{i ? '人跟人呢？' : '跟人一样吗？'}</Hint></Slot>{g >= 0 && <CardP x={100} y={y} w={860} h={240} r={38} bg="#fff" anim={slap(g, 0, i ? 0.3 : -0.3, 1.08)}><B x={30} y={20} h={110} style={{display: 'flex', alignItems: 'center', gap: 12}}>{i ? <Person w={104} f={f} /> : <Robot w={104} f={f} c={C.model} />}<Person w={104} f={f + 20} /></B><B x={268} y={38}><Tx size={58}>{t}</Tx></B>{gv >= 0 && <B x={610} y={8}><Big n={count(gv, 14, v)} u="回" size={104} /></B>}<B x={30} y={150}><Bar v={v} g={gv} c={bg} w={790} h={62} /></B></CardP>}</React.Fragment>; })}
       </>}
     </Sheet>
   );
@@ -88,7 +88,7 @@ export const Bias: React.FC = () => {
   const sw = ease(sub(1, 2), 2, 16); // the two answers trade places
   const pick = sub(1, 2) >= 16 ? 1 : sub(1, 1) >= 8 ? 0 : -1;
   return (
-    <Sheet id="bias" foot={goal >= 0 ? '第 13 讲 PDF 第 28 页、第 15 讲第 75 页' : long >= 0 ? '论文 2404.04475 第 4.1 节，22.9% 和 64.3%；第 15 讲第 75 页' : order >= 0 ? '论文 2305.17926 表 2，两份水平接近时；第 15 讲第 71 页起' : '第 15 讲 PDF 第 70 页'}>
+    <Sheet id="bias" foot={goal >= 0 ? '第 13 讲 PDF 第 28 页、第 15 讲第 75 页；三版是示意' : long >= 0 ? '论文 2404.04475 第 4.1 节，22.9% 和 64.3%；第 15 讲第 75、77 页' : order >= 0 ? '论文 2305.17926 表 2，两份水平接近时；第 15 讲第 71 页起' : '第 15 讲 PDF 第 70 页'}>
       <Head f={h} size={84}>{goal >= 0 ? (sub(3, 2) >= 0 ? '可能只学会了啰嗦' : '照着这个分数去改？') : long >= 0 ? (sub(2, 3) >= 0 ? '写长了，就赢得多' : '第二个：爱看长的') : order >= 0 ? (sub(1, 3) >= 0 ? '快一半，变了卦' : sub(1, 2) >= 0 ? '换个先后，再挑' : '让 GPT-4 挑一份') : '可它有偏心'}</Head>
       {order < 0 && <>
         <Pin x={530} y={690} anim={slap(f, 0, 0)}><Robot w={360} f={f} c={C.model} mood="busy" /></Pin>
@@ -106,8 +106,8 @@ export const Bias: React.FC = () => {
       </>}
       {long >= 0 && goal < 0 && <>
         <Slot x={100} y={490} w={860} h={120} r={32} f={long} gone={sub(2, 1)}><Hint y={30} size={46}>怎么比？</Hint></Slot>
-        <LineP y={490} h={120} g={sub(2, 1)} rot={-0.3} bg="#fff" size={50} icon={<Robot w={88} f={f} />}>同一个模型，对手也不换</LineP>
-        {([['叫它写短点', 2, 23, 1, C.a], ['叫它写详细', 3, 64, 7, C.b]] as const).map(([t, c, v, n, bg], i) => { const g = sub(2, c); const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={640} w={420} h={590} r={40} f={long - 3 - i * 3} gone={g}><Hint y={250} size={48}>{i ? '写长点呢？' : '写短点呢？'}</Hint></Slot>{g >= 0 && <CardP x={x} y={640} w={420} h={590} r={40} bg={bg} anim={slap(g, 0, i ? 0.8 : -0.8, 1.12)}><Mid w={420} y={22}><Tx size={54}>{t}</Tx></Mid><Mid w={420} y={104} h={270}><Answer t="回答" n={n} w={250} /></Mid><B x={26} y={392} w={356} h={168} style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '4px 0 0 0', textAlign: 'center'}}><Tx size={36} color={C.sub}>一百场赢</Tx><Big n={count(g - 6, 14, v)} u="场" size={96} c={i ? DEEP : S.ink} /></B></CardP>}</React.Fragment>; })}
+        <LineP y={490} h={120} g={sub(2, 1)} rot={-0.3} bg="#fff" size={50} icon={<Robot w={88} f={f} />}>同一个模型写，裁判判输赢</LineP>
+        {([['叫它写短点', 2, 23, 1, C.a], ['叫它写详细', 3, 64, 7, C.b]] as const).map(([t, c, v, n, bg], i) => { const g = sub(2, c); const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={640} w={420} h={590} r={40} f={long - 3 - i * 3} gone={g}><Hint y={250} size={48}>{i ? '写长点呢？' : '写短点呢？'}</Hint></Slot>{g >= 0 && <CardP x={x} y={640} w={420} h={590} r={40} bg={bg} anim={slap(g, 0, i ? 0.8 : -0.8, 1.12)}><Mid w={420} y={22}><Tx size={54}>{t}</Tx></Mid><Mid w={420} y={104} h={270}><Answer t="回答" n={n} w={250} /></Mid><B x={26} y={392} w={356} h={168} style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 30, boxSizing: 'border-box', padding: '4px 0 0 0', textAlign: 'center'}}><Tx size={36} color={C.sub}>一百场里，判它赢</Tx><Big n={count(g - 6, 14, v)} u="场" size={96} c={i ? DEEP : S.ink} /></B></CardP>}</React.Fragment>; })}
       </>}
       {goal >= 0 && <>
         {[1, 3, 5].map((n, i) => { const g = i === 0 ? goal : sub(3, 1) - (i - 1) * 14; const x = 100 + i * 294; return <React.Fragment key={n}><Slot x={x} y={490} w={272} h={460} r={34} f={goal - i * 3} gone={g}><Hint y={196} size={42}>第 {i + 1} 版</Hint></Slot>{g >= 0 && <CardP x={x} y={490} w={272} h={460} r={34} bg="#fff" anim={slap(g, 0, [-1, 1, -1][i], 1.15)}><Mid w={272} y={16}><Tx size={44}>第 {i + 1} 版</Tx></Mid><B x={36} y={92} w={188}>{Array.from({length: n * 2 - 1}, (_, k) => <div key={k} style={{height: 14, borderRadius: 8, background: '#C9C4D6', marginBottom: 14, width: `${[92, 74, 96, 60, 88, 70, 94, 66, 80][k % 9]}%`}} />)}</B><B x={20} y={362} w={220} h={72} style={{background: C.up, border: `5px solid ${S.ink}`, borderRadius: 22, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={40}>{['分数', '分数 ↑', '分数 ↑↑'][i]}</Tx></B></CardP>}</React.Fragment>; })}
@@ -133,23 +133,23 @@ export const Fix: React.FC = () => {
   const [, len, ask, human, look, mix] = b;
   const h = mix >= 0 ? mix : look >= 0 ? (sub(4, 1) >= 0 ? sub(4, 1) : look) : human >= 0 ? (sub(3, 3) >= 0 ? sub(3, 3) : human) : ask >= 0 ? (sub(2, 4) >= 0 ? sub(2, 4) : sub(2, 2) >= 0 ? sub(2, 2) : ask) : len >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : len) : sub(0, 3) >= 0 ? sub(0, 3) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   return (
-    <Sheet id="fix" foot={mix >= 0 ? '第 15 讲 PDF 第 23 页' : look >= 0 ? '论文 2410.10934 表 3，三个平均；第 15 讲 PDF 第 64–67 页' : human >= 0 ? '第 15 讲 PDF 第 79–81 页；对错是示意' : ask >= 0 ? 'Anthropic 讲 Agent 评测的文章' : len >= 0 ? '论文 2404.04475，扣完 41.9% 和 51.6%；第 15 讲第 76 页' : '论文 MT-Bench 第 3.4 节；两遍不一样，就算平'}>
-      <Head f={h} size={84}>{mix >= 0 ? '三种，搭着用' : look >= 0 ? (sub(4, 1) >= 0 ? '让裁判自己翻文件' : '判一整个项目？') : human >= 0 ? (sub(3, 3) >= 0 ? '差得远，改问法' : '拿人来对一对') : ask >= 0 ? (sub(2, 4) >= 0 ? '允许它说不知道' : sub(2, 2) >= 0 ? '一次只问一条' : '问法也有讲究') : len >= 0 ? (sub(1, 3) >= 0 ? '差距小多了' : '要是两份一样长？') : sub(0, 3) >= 0 ? '两遍都选它，才算' : sub(0, 1) >= 0 ? '正反各判一遍' : '怎么治？'}</Head>
+    <Sheet id="fix" foot={mix >= 0 ? '第 15 讲 PDF 第 23 页' : look >= 0 ? '论文 2410.10934 表 3，三个平均；第 15 讲 PDF 第 64–67 页' : human >= 0 ? '第 15 讲 PDF 第 22、79–82 页；对错是示意' : ask >= 0 ? 'Anthropic 讲 Agent 评测的文章；两个问句是示意' : len >= 0 ? '论文 2404.04475，扣完 41.9% 和 51.6%；第 15 讲第 76–77 页' : '论文 MT-Bench 第 3.4 节；两遍不一样，就算平'}>
+      <Head f={h} size={84}>{mix >= 0 ? '三种，搭着用' : look >= 0 ? (sub(4, 1) >= 0 ? '让裁判自己翻文件' : '判一整个项目？') : human >= 0 ? (sub(3, 3) >= 0 ? '差得远，改问法' : '拿人来对一对') : ask >= 0 ? (sub(2, 4) >= 0 ? '允许它说不知道' : sub(2, 2) >= 0 ? '一次只问一条' : '问裁判，也有讲究') : len >= 0 ? (sub(1, 3) >= 0 ? '差距小多了' : '就当两份一样长') : sub(0, 3) >= 0 ? '两遍都选它，才算' : sub(0, 1) >= 0 ? '正反各判一遍' : '怎么治？'}</Head>
       {len < 0 && <>
         {([['正着判', 1, ['甲', '乙']], ['反着判', 2, ['乙', '甲']]] as const).map(([t, c, o], i) => <React.Fragment key={t}><Slot x={100} y={490 + i * 252} w={860} h={228} r={38} f={f - i * 3} gone={sub(0, c)}><Hint y={82} size={50}>第{i ? '二' : '一'}遍</Hint></Slot>{sub(0, c) >= 0 && <Pass y={490 + i * 252} g={sub(0, c)} t={t} order={[o[0], o[1]]} />}</React.Fragment>)}
         <Slot x={100} y={994} w={860} h={236} r={38} f={f - 6} gone={sub(0, 3)}><Hint y={86} size={50}>怎么才算赢？</Hint></Slot>
         {sub(0, 3) >= 0 && <CardP x={100} y={994} w={860} h={236} r={38} bg={C.upBg} anim={slap(sub(0, 3), 0, -0.4, 1.12)}><B x={42} y={48}><TickI s={132} p={ease(sub(0, 3), 4, 12)} /></B><B x={216} y={34}><Tx size={60}>两遍都选甲，甲赢</Tx></B><B x={216} y={124}><Tx size={46} color={C.sub}>不一样，算打平</Tx></B></CardP>}
       </>}
       {len >= 0 && ask < 0 && <>
-        <Slot x={100} y={490} w={860} h={220} r={38} f={len} gone={sub(1, 1)}><Hint y={78} size={48}>算什么？</Hint></Slot>
-        {sub(1, 1) >= 0 && <CardP x={100} y={490} w={860} h={220} r={38} bg={C.q} anim={slap(sub(1, 1), 0, -0.3, 1.1)}><B x={34} y={32}><Paper w={110} c={C.a} t="短" /></B><B x={166} y={32}><Paper w={110} c={C.b} t="长" /></B><B x={320} y={32}><Tx size={52}>假如一样长，</Tx><Tx size={52}>它会选谁？</Tx></B></CardP>}
-        <Slot x={100} y={738} w={860} h={232} r={38} f={len - 3} gone={sub(1, 2)}><Hint y={84} size={48}>算之前</Hint></Slot>
-        {sub(1, 2) >= 0 && <Gap y={738} g={sub(1, 2)} t="算之前，一百场赢几场" a={22.9} z={64.3} d={41} c={DEEP} />}
-        <Slot x={100} y={998} w={860} h={232} r={38} f={len - 5} gone={sub(1, 3)}><Hint y={84} size={48}>算之后</Hint></Slot>
-        {sub(1, 3) >= 0 && <Gap y={998} g={sub(1, 3)} t="算之后" a={41.9} z={51.6} d={10} c="#1C6B43" />}
+        <Slot x={100} y={490} w={860} h={220} r={38} f={len} gone={sub(1, 1)}><Hint y={78} size={48}>怎么扣？</Hint></Slot>
+        {sub(1, 1) >= 0 && <CardP x={100} y={490} w={860} h={220} r={38} bg={C.q} anim={slap(sub(1, 1), 0, -0.3, 1.1)}><B x={34} y={32}><Paper w={110} c={C.a} t="短" /></B><B x={166} y={32}><Paper w={110} c={C.b} t="长" /></B><B x={320} y={32}><Tx size={52}>就当两份一样长，</Tx><Tx size={52}>它会选谁？</Tx></B></CardP>}
+        <Slot x={100} y={738} w={860} h={232} r={38} f={len - 3} gone={sub(1, 2)}><Hint y={84} size={48}>没扣长短</Hint></Slot>
+        {sub(1, 2) >= 0 && <Gap y={738} g={sub(1, 2)} t="没扣长短，一百场赢几场" a={22.9} z={64.3} d={41} c={DEEP} />}
+        <Slot x={100} y={998} w={860} h={232} r={38} f={len - 5} gone={sub(1, 3)}><Hint y={84} size={48}>扣掉长短</Hint></Slot>
+        {sub(1, 3) >= 0 && <Gap y={998} g={sub(1, 3)} t="扣掉长短" a={41.9} z={51.6} d={10} c="#1C6B43" />}
       </>}
       {ask >= 0 && human < 0 && <>
-        {([['“这份好不好？”', 1, 0, C.downBg, 'bad', '太笼统'], ['有没有编造？', 3, 0, C.upBg, 'ok', '只问一条'], ['说没说清楚？', 3, 26, C.upBg, 'ok', '只问一条'], ['拿不准：“不知道”', 4, 0, S.yellow, 'ok', '也算答案']] as const).map(([t, c, d, bg, k, r], i) => { const g = sub(2, c) - d; const y = 490 + i * 188; return <React.Fragment key={t}><Slot x={100} y={y} w={860} h={168} r={36} f={ask - i * 2} gone={g}><Hint y={54} size={48}>{['笼统地问', '第一问', '第二问', '拿不准呢？'][i]}</Hint></Slot><LineP y={y} h={168} g={g} rot={i % 2 ? 0.4 : -0.4} bg={bg} size={56} icon={k === 'ok' ? <TickI s={84} /> : <CrossI s={84} />} right={<Tx size={38} color={C.sub}>{r}</Tx>}>{t}</LineP></React.Fragment>; })}
+        {([['“这份好不好？”', 1, 0, C.downBg, 'bad', '太笼统'], ['有没有编造？', 3, 0, C.upBg, 'ok', '只问一条'], ['说没说清楚？', 3, 26, C.upBg, 'ok', '只问一条'], ['拿不准：“不知道”', 4, 0, S.yellow, 'ok', '也算答案']] as const).map(([t, c, d, bg, k, r], i) => { const g = sub(2, c) - d; const y = 490 + i * 188; return <React.Fragment key={t}><Slot x={100} y={y} w={860} h={168} r={36} f={ask - i * 2} gone={g}><Hint y={54} size={48}>{['笼统地问', '第一问', '第二问', '拿不准呢？'][i]}</Hint></Slot><LineP y={y} h={168} g={g} rot={i % 2 ? 0.4 : -0.4} bg={bg} size={56} icon={i === 1 || i === 2 ? <Num n={i} s={78} /> : k === 'ok' ? <TickI s={84} /> : <CrossI s={84} />} right={<Tx size={38} color={C.sub}>{r}</Tx>}>{t}</LineP></React.Fragment>; })}
       </>}
       {human >= 0 && look < 0 && <>
         <Slot x={100} y={490} w={860} h={232} r={38} f={human} gone={sub(3, 1)}><Hint y={84} size={48}>先请人判</Hint></Slot>
@@ -162,8 +162,8 @@ export const Fix: React.FC = () => {
         <Pin x={300} y={690} anim={slap(look, 0, -1)}><FolderI w={330} c={S.lemon} /></Pin><Pin x={300} y={850} r={26} anim={slap(look, 4, -1)}><div style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 26, padding: '0 26px 8px'}}><Tx size={46}>一整个项目</Tx></div></Pin>
         <Slot x={530} y={500} w={430} h={390} r={38} f={look - 3} gone={sub(4, 1)}><Hint y={162} size={46}>裁判光看材料？</Hint></Slot>
         {sub(4, 1) >= 0 && <CardP x={530} y={500} w={430} h={390} r={38} bg={C.model} anim={slap(sub(4, 1), 0, 1, 1.1)}><B x={110} y={26}><Robot w={200} f={f} c="#fff" mood="busy" /></B><B x={26} y={252}><DocI w={86} c={S.lemon} n={3} /></B><B x={300} y={252}><DocI w={86} n={4} /></B><B x={138 + bob(f, 40, 50)} y={236}><Lens w={118} /></B></CardP>}
-        <Slot x={100} y={920} w={860} h={310} r={38} f={look - 5} gone={sub(4, 3)}><Hint y={122} size={48}>有用吗？</Hint></Slot>
-        {sub(4, 3) >= 0 && <CardP x={100} y={920} w={860} h={310} r={38} bg="#fff" anim={slap(sub(4, 3), 0, -0.3, 1.08)}><B x={32} y={16}><Tx size={44} color={C.sub}>跟专家判得一样的</Tx></B>{([['只看材料', 70, 0, '#B9C6DB'], ['自己去翻', 88, 1, C.up]] as const).map(([t, v, i, c]) => { const g = sub(4, 4) - i * 20; return <B key={t} x={32} y={88 + i * 102} w={796} h={86} style={{display: 'flex', alignItems: 'center', gap: 18}}><Tx size={46} style={{width: 194, flex: 'none'}}>{t}</Tx><Bar v={v} g={g} c={c} w={390} />{g >= 0 && <Mo size={68}>{v}%</Mo>}</B>; })}</CardP>}
+        <Slot x={100} y={920} w={860} h={310} r={38} f={look - 5} gone={sub(4, 2)}><Hint y={122} size={48}>有用吗？</Hint></Slot>
+        {sub(4, 2) >= 0 && <CardP x={100} y={920} w={860} h={310} r={38} bg="#fff" anim={slap(sub(4, 2), 0, -0.3, 1.08)}><B x={32} y={16}><Tx size={44} color={C.sub}>跟专家判得一样的</Tx></B>{([['只看材料', 70, 0, '#B9C6DB'], ['自己去翻', 88, 1, C.up]] as const).map(([t, v, i, c]) => { const g = sub(4, 4) - i * 20; return <B key={t} x={32} y={88 + i * 102} w={796} h={86} style={{display: 'flex', alignItems: 'center', gap: 18}}><Tx size={46} style={{width: 194, flex: 'none'}}>{t}</Tx><Bar v={v} g={g} c={c} w={390} />{g >= 0 && <Mo size={68}>{v}%</Mo>}</B>; })}</CardP>}
       </>}
       {mix >= 0 && <>
         {([['程序', '能判的，先给它', 1, C.code, <div key="c" style={{width: 128}}><Win w={128} h={108} bar="#fff"><div style={{padding: '12px 14px'}}><Code w={92} n={3} h={12} /></div></Win></div>], ['模型', '程序判不了的', 2, C.model, <Robot key="r" w={128} f={f} c="#fff" />], ['人', '隔一阵，抽查一遍', 3, C.human, <Person key="p" w={128} f={f} />]] as const).map(([t, u, c, bg, ic], i) => { const g = sub(5, c); const y = 490 + i * 250; return <React.Fragment key={t}><Slot x={100} y={y} w={860} h={230} r={40} f={mix - i * 3} gone={g}><Hint y={82} size={50}>{['先给谁？', '判不了的呢？', '人干什么？'][i]}</Hint></Slot>{g >= 0 && <CardP x={100} y={y} w={860} h={230} r={40} bg={bg} anim={slap(g, 0, i % 2 ? 0.5 : -0.5, 1.12)}><B x={36} y={42}>{ic}</B><B x={210} y={26}><Tx size={52} color={C.sub}>{t}</Tx><Tx size={62}>{u}</Tx></B></CardP>}</React.Fragment>; })}

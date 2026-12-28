@@ -22,12 +22,12 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
     <AbsoluteFill style={{background: SHEETS[id].bg, overflow: 'hidden'}}>
       <SheetPattern id={id} w={w} h={h} />
       <AbsoluteFill style={{transform: `scale(${k})`, transformOrigin: `${w / 2}px ${h / 2}px`}}>
-      <Title x={590} y={y(146)} size={150} anim={rot(-1.5)}>分数涨了</Title>
+      <Title x={560} y={y(166)} size={122} anim={rot(-1.5)}>Agent 分数涨了</Title>
       <Pin x={540} y={y(350)} r={54} anim={rot(1.2)}><div style={{background: S.yellow, border: `9px solid ${S.ink}`, borderRadius: 54, padding: '8px 26px 16px 50px'}}><Tx size={106}>它真的变强了？</Tx></div></Pin>
       {/* series tag: same corner on every episode's cover */}
       <Pin x={172} y={y(32)} r={27} anim={rot(-7)}><Tag bg={S.ink} color="#fff" size={54}>第 9 集</Tag></Pin>
-      <Col x={312} y={y(716)} t="什么都不干" n={38} bg={C.a} r={-2} idle />
-      <Col x={768} y={y(716)} t="真去做题的" n={35} bg={C.b} r={2} />
+      <Col x={312} y={y(716)} t="一个啥都不干" n={38} bg={C.a} r={-2} idle />
+      <Col x={768} y={y(716)} t="一个真去做题" n={35} bg={C.b} r={2} />
       <Pin x={300} y={y(1124)} o={6}><Clawd size={205} blink={false} pose={{eyes: 'open'}} /></Pin>
       <Pin x={545} y={y(1122)} o={6}><Dot who="todd" w={180} /></Pin>
       <Pin x={790} y={y(1114)} o={6}><MuseChar pose="wave" w={195} /></Pin>

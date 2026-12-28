@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 好题从哪儿来？多少才够？Agent 的数据（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 好题从哪儿来？多少才够？Agent 的数据（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/好题从哪儿来？多少才够？Agent 的数据（竖屏）
+  url: https://drive.google.com/drive/folders/1PKVxPENf_leKyzQeCZQguneAfxoNjCZG
+  files:
+  - {name: 好题从哪儿来？多少才够？Agent 的数据（竖屏）.mp4, id: 1sC_IPMfBIUSpzPZzfx2nccnmRQUb6vB3, bytes: 169283690}
+  - {name: 好题从哪儿来？多少才够？Agent 的数据（竖屏）_封面_9x16.png, id: 1w5ig2UFI313K7psQuz4oYKpYDKr_pkPs, bytes: 607484}
+  - {name: 好题从哪儿来？多少才够？Agent 的数据（竖屏）_封面_3x4.png, id: 1mqK9iR6YM6r-w_2I_GbxPH7U3hSyBWYA, bytes: 577702}
+  - {name: 好题从哪儿来？多少才够？Agent 的数据（竖屏）_封面_6x7.png, id: 1v9aie0ITlxIOTD-ef032LcP3RPDMKRnl, bytes: 529556}
+  - {name: 介绍和文案.md, id: 1xVnpx0fsHFSYflm4YKxIgiV9eiTCaQO2, bytes: 2801}

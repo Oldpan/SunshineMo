@@ -34,7 +34,7 @@ const DEFS = {
   cream: {bg: '#FFF1D6', line: 'rgba(43,33,64,0.09)', pat: (c) => <><circle cx="24" cy="24" r="8" fill={c} /><circle cx="72" cy="72" r="8" fill={c} /></>},
 } satisfies Record<string, SheetDef>;
 export type SheetId = keyof typeof DEFS;
-export const {Sheet, SheetPattern, SHEETS} = makeSheets<SheetId>('z_', DEFS);
+export const {Sheet, SheetPattern, SHEETS} = makeSheets<SheetId>('z_', DEFS, 1246);
 
 // ------------------------------------------------------------------ icons
 export const PdfI: React.FC<D & {c?: string}> = ({w = 90, c = '#fff'}) => box(w, 100, 124, <><path d="M10 8H66L90 32V116H10Z" fill={c} {...L} /><path d="M66 8V32H90" fill="none" {...L} /><rect x="2" y="56" width="78" height="38" rx="8" fill={S.tomato} {...L} strokeWidth={5} /><text x="41" y="84" textAnchor="middle" fontFamily={FONT_ST} fontWeight={900} fontSize={28} fill="#fff">PDF</text></>);
@@ -43,26 +43,28 @@ export const MoonI: React.FC<D> = ({w = 110}) => box(w, 110, 110, <path d="M66 8
 export const ScreenI: React.FC<D & {c?: string}> = ({w = 150, c = '#fff'}) => box(w, 150, 128, <><rect x="8" y="8" width="134" height="84" rx="12" fill={c} {...L} /><path d="M75 92V114M44 118H106" {...L} strokeWidth={8} /></>);
 export const PhoneI: React.FC<D & {hot?: number}> = ({w = 150, hot = -1}) => box(w, 120, 190, <><rect x="8" y="8" width="104" height="174" rx="20" fill="#fff" {...L} /><path d="M46 20H74" {...L} strokeWidth={5} />{[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={24 + (i % 2) * 40} y={36 + Math.floor(i / 2) * 42} width="32" height="32" rx="9" fill={i === hot ? S.tomato : [S.lemon, S.sky, S.mint, S.lilac, S.peach, S.pink][i]} {...L} strokeWidth={5} />)}</>);
 export const ThumbI: React.FC<D & {c?: string; down?: boolean}> = ({w = 100, c = C.good, down}) => box(w, 100, 100, <g transform={down ? 'rotate(180 50 50)' : undefined}><path d="M10 46H30V90H10Z" fill="#fff" {...L} /><path d="M30 48L46 12Q62 12 58 38H82Q92 40 90 52L84 80Q82 90 70 90H30Z" fill={c} {...L} /></g>);
+export const CalI: React.FC<D> = ({w = 110}) => box(w, 110, 110, <><rect x="8" y="18" width="94" height="84" rx="14" fill="#fff" {...L} /><path d="M8 32Q8 18 22 18H88Q102 18 102 32V44H8Z" fill={S.tomato} {...L} /><path d="M32 8V26M78 8V26" {...L} strokeWidth={9} />{[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={24 + (i % 3) * 24} y={56 + Math.floor(i / 3) * 20} width="13" height="12" rx="3" fill={i === 4 ? S.tomato : S.greyDk} />)}</>);
 export const CoinI: React.FC<D & {c?: string; t?: string}> = ({w = 90, c = S.yellow, t = '+'}) => box(w, 100, 100, <><circle cx="50" cy="50" r="42" fill={c} {...L} /><text x="50" y="71" textAnchor="middle" fontFamily={FONT_ST} fontWeight={900} fontSize={62} fill={S.ink}>{t}</text></>);
 
 // ------------------------------------------------------------------ the running example: 12 PDFs into one table
 const SUMS = ['4,210', '18,650', '7,980', '2,345', '9,120', '15,400'];
-/** The table being filled by hand: `n` rows done; `g`: frames since the last one landed. */
-export const Ledger: React.FC<{w?: number; h?: number; rows?: number; n: number; g?: number; f: number; size?: number}> = ({w = 540, h = 420, rows = 4, n, g = 99, f, size = 42}) => { const rh = (h - 64 - 64 - 12) / rows; return (
+/** The table being filled: `n` rows done; `g`: frames since the last one landed; rows from `mine` on were filled by the
+ *  helper (blue); `all`: the last two rows read “……” and 12. */
+export const Ledger: React.FC<{w?: number; h?: number; rows?: number; n: number; g?: number; f: number; size?: number; mine?: number; all?: boolean}> = ({w = 540, h = 420, rows = 4, n, g = 99, f, size = 42, mine = 99, all}) => { const rh = (h - 64 - 64 - 12) / rows; return (
   <div style={{position: 'relative', width: w, height: h, boxSizing: 'border-box', background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 26, overflow: 'hidden'}}>
     <div style={{height: 64, background: C.good, borderBottom: `5px solid ${S.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', paddingLeft: 24}}><TxI size={38}>对账表</TxI></div>
     <div style={{height: 64, display: 'flex', borderBottom: `4px solid ${S.ink}`, boxSizing: 'border-box', background: '#F4F1FB'}}>{['第几份', '合计'].map((t, i) => <div key={t} style={{width: i ? undefined : w * 0.4, flex: i ? 1 : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', borderLeft: i ? `4px solid ${S.ink}` : undefined}}><TxI size={36} color={C.sub}>{t}</TxI></div>)}</div>
-    {Array.from({length: rows}, (_, i) => { const on = i < n, last = i === n - 1; return <div key={i} style={{height: rh, display: 'flex', borderBottom: i < rows - 1 ? '3px solid rgba(43,33,64,0.25)' : undefined, boxSizing: 'border-box', background: last ? '#FFF6D0' : undefined}}>
-      <div style={{width: w * 0.4, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Mo size={size} color={on ? S.ink : S.greyDk}>{i + 1}</Mo></div>
-      <div style={{flex: 1, borderLeft: `4px solid ${S.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{on ? <Mo size={size}>{last ? SUMS[i].slice(0, Math.max(0, Math.floor(ease(g, 0, 12) * SUMS[i].length))) : SUMS[i]}</Mo> : i === n ? <div style={{width: 5, height: size, background: S.ink, opacity: f % 30 < 16 ? 1 : 0}} /> : null}</div>
+    {Array.from({length: rows}, (_, i) => { const on = i < n, last = i === n - 1, dots = all && i === rows - 2; const sum = dots ? '……' : all && i === rows - 1 ? '6,730' : SUMS[i]; return <div key={i} style={{height: rh, display: 'flex', borderBottom: i < rows - 1 ? '3px solid rgba(43,33,64,0.25)' : undefined, boxSizing: 'border-box', background: on && i >= mine ? C.itBg : last && mine > 90 ? '#FFF6D0' : undefined}}>
+      <div style={{width: w * 0.4, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Mo size={size} color={on ? S.ink : S.greyDk}>{dots ? '…' : all && i === rows - 1 ? 12 : i + 1}</Mo></div>
+      <div style={{flex: 1, borderLeft: `4px solid ${S.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{on ? <Mo size={size}>{last ? sum.slice(0, Math.max(0, Math.floor(ease(g, 0, 12) * sum.length))) : sum}</Mo> : i === n ? <div style={{width: 5, height: size, background: S.ink, opacity: f % 30 < 16 ? 1 : 0}} /> : null}</div>
     </div>; })}
   </div>
 ); };
-/** What pops up beside it. */
-export const Pop: React.FC<{w?: number; h?: number; size?: number; children: React.ReactNode; btn?: boolean; on?: boolean}> = ({w = 620, h, size = 56, children, btn, on}) => (
+/** What pops up beside it. Both buttons stay white until one is pressed (`on`). */
+export const Pop: React.FC<{w?: number; h?: number; size?: number; children: React.ReactNode; btn?: boolean; on?: 'yes' | 'no'; bs?: number}> = ({w = 620, h, size = 56, children, btn, on, bs = size * 0.82}) => (
   <div style={{width: w, height: h, whiteSpace: 'nowrap', display: 'flex', flexDirection: 'column', alignItems: 'center', boxSizing: 'border-box', background: C.it, border: `6px solid ${S.ink}`, borderRadius: 34, padding: `${size * 0.4}px ${size * 0.4}px ${size * 0.52}px`}}>
     <Tx size={size} style={{lineHeight: 1.25}}>{children}</Tx>
-    {btn && <div style={{display: 'flex', gap: 22, marginTop: size * 0.36}}>{['好', '不用'].map((t, i) => <div key={t} style={{background: i ? '#fff' : on ? S.yellow : C.good, border: `5px solid ${S.ink}`, borderRadius: 24, padding: '4px 40px 12px', transform: !i && on ? 'scale(1.08)' : undefined}}><TxI size={size * 0.82}>{t}</TxI></div>)}</div>}
+    {btn && <div style={{display: 'flex', gap: 22, marginTop: size * 0.36}}>{(['yes', 'no'] as const).map((k) => <div key={k} style={{background: on === k ? S.yellow : '#fff', border: `5px solid ${S.ink}`, borderRadius: 24, padding: `${bs * 0.08}px ${bs * 0.72}px ${bs * 0.24}px`, transform: on === k ? 'scale(1.1)' : undefined, opacity: on && on !== k ? 0.5 : 1}}><TxI size={bs}>{k === 'yes' ? '好' : '不用'}</TxI></div>)}</div>}
   </div>
 );
 
@@ -76,15 +78,15 @@ export const Term: React.FC<{w?: number; h: number; title?: string; size?: numbe
 );
 /** 300 questions as dots, 30 to a row; the first `n` solved, the ones past `was` in a second colour. */
 export const Three: React.FC<{n: number; was?: number; g: number; s?: number; gap?: number; c?: string}> = ({n, was = 0, g, s = 21, gap = 6, c = S.green}) => (
-  <div style={{display: 'grid', gridTemplateColumns: `repeat(30, ${s}px)`, gap}}>{Array.from({length: 300}, (_, i) => { const on = i < was || (i < n && g >= ((i - was) / Math.max(1, n - was)) * 20); return <div key={i} style={{width: s, height: s, borderRadius: s, boxSizing: 'border-box', background: on ? (i < was ? '#BDEBD4' : c) : '#fff', border: `3px solid ${on ? S.ink : 'rgba(43,33,64,0.3)'}`}} />; })}</div>
+  <div style={{display: 'grid', gridTemplateColumns: `repeat(30, ${s}px)`, gap}}>{Array.from({length: 300}, (_, i) => { const on = i < was || (i < n && g >= ((i - was) / Math.max(1, n - was)) * 20); return <div key={i} style={{width: s, height: s, borderRadius: s, boxSizing: 'border-box', background: on ? (i < was ? '#BDEBD4' : c) : s < 16 ? '#DAD5EA' : '#fff', border: s < 16 ? undefined : `3px solid ${on ? S.ink : 'rgba(43,33,64,0.3)'}`}} />; })}</div>
 );
 
 // ------------------------------------------------------------------ guesses and the reckoning
-/** One guess about you with how sure it is, 0..10 lamps. */
+/** One guess about you with how sure it is, 0..10 lamps (below 0: not said yet). */
 export const Guess: React.FC<{w?: number; h?: number; t: React.ReactNode; k: number; size?: number; off?: boolean; bg?: string}> = ({w = 860, h = 150, t, k, size = 52, off, bg = '#fff'}) => (
   <div style={{width: w, height: h, boxSizing: 'border-box', background: off ? C.idle : bg, border: `6px solid ${S.ink}`, borderRadius: 30, padding: '0 30px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', whiteSpace: 'nowrap'}}>
     <TxI size={size}>{t}</TxI>
-    <div style={{display: 'flex', alignItems: 'center', gap: 16}}><div style={{display: 'flex', gap: 5}}>{Array.from({length: 10}, (_, i) => <div key={i} style={{width: 17, height: 46, borderRadius: 7, boxSizing: 'border-box', border: `4px solid ${S.ink}`, background: i < Math.round(k) ? S.sky : '#fff'}} />)}</div><TxI size={size * 0.86} style={{width: size * 2, textAlign: 'right'}}>{['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][Math.round(k)]}成</TxI></div>
+    {k >= 0 && <div style={{display: 'flex', alignItems: 'center', gap: 16}}><div style={{display: 'flex', gap: 5}}>{Array.from({length: 10}, (_, i) => <div key={i} style={{width: 17, height: 46, borderRadius: 7, boxSizing: 'border-box', border: `4px solid ${S.ink}`, background: i < Math.round(k) ? S.sky : '#fff'}} />)}</div><TxI size={size * 0.86} style={{width: size * 2, textAlign: 'right'}}>{['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][Math.round(k)]}成</TxI></div>}
   </div>
 );
 export const GuessP: React.FC<{x?: number; y: number; g: number; rot?: number} & React.ComponentProps<typeof Guess>> = ({x = 100, y, g, rot = 0.4, ...p}) => g < 0 ? null : <Pin x={x + (p.w ?? 860) / 2} y={y + (p.h ?? 150) / 2} r={30} anim={slap(g, 0, rot, 1.1)}><Guess {...p} /></Pin>;

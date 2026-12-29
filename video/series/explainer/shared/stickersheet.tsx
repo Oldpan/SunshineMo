@@ -45,7 +45,7 @@ export const Pin: typeof PinV = ({x, y, anim, o = 4, shadow = true, r, style, ch
 
 // ------------------------------------------------------------------ sheets
 export type SheetDef = {bg: string; line: string; pat: (c: string) => React.ReactNode; dark?: boolean; tile?: number};
-export const makeSheets = <K extends string>(prefix: string, defs: Record<K, SheetDef>) => {
+export const makeSheets = <K extends string>(prefix: string, defs: Record<K, SheetDef>, footY = 1262) => {
   for (const [k, v] of Object.entries(defs) as [K, SheetDef][]) THEMES[`${prefix}${k}`] = {bg: v.bg, bg2: v.bg, accent: S.tomato, accentSoft: v.dark ? '#3A2F66' : '#FFD9D4', ink: v.dark ? '#FFFFFF' : S.ink, dark: v.dark};
   const SheetPattern: React.FC<{id: K; ox?: number; oy?: number; w: number; h: number}> = ({id, ox = 0, oy = 0, w, h}) => {
     const d = defs[id];
@@ -60,7 +60,7 @@ export const makeSheets = <K extends string>(prefix: string, defs: Record<K, She
       </svg>
     );
   };
-  /** The sticker sheet: drifting pattern and a slow push-in. `foot`: one small line of sources or caveats at y 1262.
+  /** The sticker sheet: drifting pattern and a slow push-in. `foot`: one small line of sources or caveats at `footY`; 1246 keeps it clear of two-line subtitles.
    * With `data: {join: both}` in script.yaml the engine leaves the scene alone and the paper changes on a clean cut: only
    * the stickers fade out at the end. (The engine's own fade lifts the page 20 px, which shows a strip of the last paper along
    * the top edge, and lets the stars behind dark themes through.) */
@@ -75,7 +75,7 @@ export const makeSheets = <K extends string>(prefix: string, defs: Record<K, She
         <SheetPattern id={id} ox={f * 0.55} oy={f * 0.35} w={1080} h={1920} />
         <AbsoluteFill style={{transform: `translate(${shake?.dx ?? 0}px, ${shake?.dy ?? 0}px) scale(${zoom})`, transformOrigin: '540px 800px', opacity: out}}>
           {children}
-          {foot && <Tx size={26} w={700} color={d.dark ? 'rgba(255,255,255,0.72)' : 'rgba(43,33,64,0.72)'} style={{position: 'absolute', left: 100, top: 1262}}>{foot}</Tx>}
+          {foot && <Tx size={26} w={700} color={d.dark ? 'rgba(255,255,255,0.72)' : 'rgba(43,33,64,0.72)'} style={{position: 'absolute', left: 100, top: footY}}>{foot}</Tx>}
         </AbsoluteFill>
       </AbsoluteFill>
     );

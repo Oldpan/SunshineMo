@@ -32,13 +32,14 @@ export const Robot: React.FC<D & {mood?: 'ok' | 'busy' | 'dizzy'; c?: string}> =
   <path d={`M38 112Q20 ${112 + bob(f, 6, 22)} 14 ${126 + bob(f, 6, 22)}M102 112Q120 ${112 - bob(f, 6, 22)} 126 ${126 - bob(f, 6, 22)}`} fill="none" {...L} strokeWidth={8} />
 </>);
 /** Unbranded person, the other half of that pair. */
-/** `mask`: a burglar's eye mask, for the one who is up to no good. */
-export const Person: React.FC<D & {alarm?: boolean; mask?: boolean}> = ({w = 170, f = 0, alarm, mask}) => box(w, 140, 150, <>
-  <path d="M16 146Q16 98 70 98Q124 98 124 146Z" fill={S.mint} {...L} />
-  <path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.ink} strokeWidth={22} strokeLinecap="round" /><path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.mint} strokeWidth={11} strokeLinecap="round" />
+/** `mask`: a burglar's eye mask, for the one who is up to no good. `c`: shirt; `bun`: hair up, to tell two people apart;
+ *  `flat`: a straight mouth, for someone who is not amused. */
+export const Person: React.FC<D & {alarm?: boolean; mask?: boolean; c?: string; bun?: boolean; flat?: boolean}> = ({w = 170, f = 0, alarm, mask, c = S.mint, bun, flat}) => box(w, 140, 150, <>
+  {bun && <circle cx="70" cy="8" r="15" fill={S.ink} {...L} />}<path d="M16 146Q16 98 70 98Q124 98 124 146Z" fill={c} {...L} />
+  <path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={S.ink} strokeWidth={22} strokeLinecap="round" /><path d={`M108 112Q128 ${104 + bob(f, 5, 20)} 130 ${80 + bob(f, 8, 20)}`} fill="none" stroke={c} strokeWidth={11} strokeLinecap="round" />
   <circle cx="70" cy="58" r="40" fill={S.peach} {...L} />
   <path d="M30 56Q26 12 70 12Q114 12 110 56Q98 36 78 34Q50 40 30 56Z" fill={S.ink} {...L} />
-  {mask && <path d="M31 52Q70 44 109 52L108 70Q90 78 70 68Q50 78 32 70Z" fill={S.ink} />}<circle cx="56" cy="62" r="5" fill={mask ? '#fff' : S.ink} /><circle cx="84" cy="62" r="5" fill={mask ? '#fff' : S.ink} />{alarm ? <><ellipse cx="70" cy="81" rx="8" ry="9" fill={S.ink} /><path d="M46 48L62 53M94 48L78 53" fill="none" {...L} strokeWidth={5} /></> : <path d="M60 78Q70 84 80 78" fill="none" {...L} strokeWidth={5} />}
+  {mask && <path d="M31 52Q70 44 109 52L108 70Q90 78 70 68Q50 78 32 70Z" fill={S.ink} />}<circle cx="56" cy="62" r="5" fill={mask ? '#fff' : S.ink} /><circle cx="84" cy="62" r="5" fill={mask ? '#fff' : S.ink} />{alarm ? <><ellipse cx="70" cy="81" rx="8" ry="9" fill={S.ink} /><path d="M46 48L62 53M94 48L78 53" fill="none" {...L} strokeWidth={5} /></> : <path d={flat ? 'M59 81H81' : 'M60 78Q70 84 80 78'} fill="none" {...L} strokeWidth={5} />}
 </>);
 
 /** App window with a title bar. */

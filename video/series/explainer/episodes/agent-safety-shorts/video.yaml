@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 有人存心骗它，怎么办？Agent 的安全（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 有人存心骗它，怎么办？Agent 的安全（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/有人存心骗它，怎么办？Agent 的安全（竖屏）
+  url: https://drive.google.com/drive/folders/1c_dP96-auHpD4Ghu2GD9ZyIWnqmQ9wqw
+  files:
+  - {name: 有人存心骗它，怎么办？Agent 的安全（竖屏）.mp4, id: 1cMi6ViyzWuD4dAAl0F_zYrvNSqoNAHvE, bytes: 207460089}
+  - {name: 有人存心骗它，怎么办？Agent 的安全（竖屏）_封面_9x16.png, id: 1bc_GIPSw1EM-xaej1sbMVfXx3VZkx9zT, bytes: 592351}
+  - {name: 有人存心骗它，怎么办？Agent 的安全（竖屏）_封面_3x4.png, id: 16JPHnFr3ds_G5t_SxtGH-hX_K2EvU6Wb, bytes: 568417}
+  - {name: 有人存心骗它，怎么办？Agent 的安全（竖屏）_封面_6x7.png, id: 1wzrgqXmGyvVfS5ERhcemBCyZInHKTXAs, bytes: 517521}
+  - {name: 介绍和文案.md, id: 1CwOQMIo9ZhyzxQ2oulVcg_hgcck1PJKc, bytes: 2802}

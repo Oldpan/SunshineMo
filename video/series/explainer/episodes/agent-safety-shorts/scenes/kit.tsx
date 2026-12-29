@@ -61,9 +61,9 @@ export const Words: React.FC<{who: 'you' | 'out' | 'plain'; w?: number; h?: numb
 export const WordsP: React.FC<{x?: number; y: number; g: number; h: number; w?: number; rot?: number} & Omit<React.ComponentProps<typeof Words>, 'h' | 'w'>> = ({x = 100, y, g, h, w = 860, rot = 0.4, ...p}) => g < 0 ? null : <Pin x={x + w / 2} y={y + h / 2} r={28} anim={slap(g, 0, rot, 1.12)}><Words w={w} h={h} {...p} /></Pin>;
 
 // ------------------------------------------------------------------ one hundred goes
-/** `n` of 100 dots filled in `c`, landing one after another. */
-export const Hundred: React.FC<{n: number; g: number; s?: number; gap?: number; c?: string; cols?: number; rest?: string; dur?: number}> = ({n, g, s = 30, gap = 8, c = S.tomato, cols = 20, rest = '#fff', dur = 22}) => (
-  <div style={{display: 'grid', gridTemplateColumns: `repeat(${cols}, ${s}px)`, gap}}>{Array.from({length: 100}, (_, i) => { const on = i < n && g >= (i / Math.max(1, n)) * dur; return <div key={i} style={{width: s, height: s, borderRadius: s, boxSizing: 'border-box', background: on ? c : rest, border: `${Math.max(3, s * 0.12)}px solid ${on ? S.ink : 'rgba(43,33,64,0.38)'}`}} />; })}</div>
+/** `n` of 100 dots filled in `c`, landing one after another; `more`: the rest of a range, hatched lighter. */
+export const Hundred: React.FC<{n: number; more?: number; g: number; s?: number; gap?: number; c?: string; cols?: number; rest?: string; dur?: number}> = ({n, more = 0, g, s = 30, gap = 8, c = S.tomato, cols = 20, rest = '#fff', dur = 22}) => (
+  <div style={{display: 'grid', gridTemplateColumns: `repeat(${cols}, ${s}px)`, gap}}>{Array.from({length: 100}, (_, i) => { const at = g >= (i / Math.max(1, n + more)) * dur; const on = i < n && at, half = i >= n && i < n + more && at; return <div key={i} style={{width: s, height: s, borderRadius: s, boxSizing: 'border-box', background: on ? c : half ? '#FFC2BB' : rest, border: `${Math.max(3, s * 0.12)}px solid ${on || half ? S.ink : 'rgba(43,33,64,0.38)'}`}} />; })}</div>
 );
 
 // ------------------------------------------------------------------ cards

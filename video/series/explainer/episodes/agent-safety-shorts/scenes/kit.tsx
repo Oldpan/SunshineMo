@@ -82,13 +82,13 @@ export const Btn: React.FC<{w?: number; h?: number; c?: string; on?: boolean; si
 export const Wall: React.FC<{w: number; h: number; c?: string; hole?: number}> = ({w, h, c = C.guard, hole = 0}) => { const rh = 46, bw = 104, rows = Math.floor(h / rh); return <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{display: 'block', overflow: 'visible'}}><rect x="3" y="3" width={w - 6} height={h - 6} rx="14" fill={c} {...L} /><g {...L} strokeWidth={4}>{Array.from({length: rows}, (_, r) => <React.Fragment key={r}>{r > 0 && <path d={`M4 ${r * rh}H${w - 4}`} />}{Array.from({length: Math.ceil(w / bw)}, (_, k) => { const x = k * bw + (r % 2 ? bw / 2 : 0); return x > 14 && x < w - 14 ? <path key={k} d={`M${x} ${r * rh + 3}V${Math.min(h - 4, (r + 1) * rh)}`} /> : null; })}</React.Fragment>)}</g>{hole > 0 && <path transform={`translate(${w / 2} ${h / 2}) scale(${clamp01(hole)})`} d="M-70 -20L-40 -66L-8 -44L30 -72L48 -26L80 4L46 34L50 72L8 52L-34 70L-46 30L-84 18Z" fill="#FFF7E8" {...L} />}</svg>; };
 
 // ------------------------------------------------------------------ section strips
-const cells = (parts: readonly (readonly [string, string])[], cur: number, f: number, y: number, size: number) => (
+const cells = (parts: readonly (readonly [string, string])[], cur: number, f: number, y: number, size: number, also: number[] = []) => (
   <Pin x={530} y={y} r={26} anim={slap(f, 2, 0, 1.08)}><div style={{display: 'flex', width: 860, background: '#fff', border: `5px solid ${S.ink}`, borderRadius: 26, overflow: 'hidden', height: 76, boxSizing: 'border-box'}}>
-    {parts.map(([n, c], i) => <div key={n} style={{flex: i === cur ? 1.25 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: i === cur ? c : i < cur ? '#FFFDF5' : C.idle, borderRight: i < parts.length - 1 ? `4px solid ${S.ink}` : undefined, whiteSpace: 'nowrap'}}><Tx size={i === cur ? size * 1.08 : size} color={i <= cur ? S.ink : S.greyDk}>{n}</Tx></div>)}
+    {parts.map(([n, c], i) => <div key={n} style={{flex: i === cur ? 1.25 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: i === cur || also.includes(i) ? c : i < cur ? '#FFFDF5' : C.idle, borderRight: i < parts.length - 1 ? `4px solid ${S.ink}` : undefined, whiteSpace: 'nowrap'}}><Tx size={i === cur ? size * 1.08 : size} color={i <= cur ? S.ink : S.greyDk}>{n}</Tx></div>)}
   </div></Pin>
 );
 /** The four ways it messes up on its own. */
 export const Fails: React.FC<{cur: number; f: number; y?: number}> = ({cur, f, y = 502}) => cells([['只顾过关', '#E2DBFF'], ['手太勤', S.peach], ['嘴不严', S.mint], ['没干完', S.lemon]], cur, f, y, 38);
 /** The three builds that keep outside text away from the tools. */
-export const Builds: React.FC<{cur: number; f: number; y?: number}> = ({cur, f, y = 502}) => cells([['给按钮', S.mint], ['先定步骤', S.lemon], ['分两个', S.lilac]], cur, f, y, 42);
+export const Builds: React.FC<{cur: number; f: number; y?: number; also?: number[]}> = ({cur, f, y = 502, also}) => cells([['给按钮', S.mint], ['先定步骤', S.lemon], ['两个模型', S.lilac]], cur, f, y, 42, also);
 export {ease, clamp01, FONT_ST};

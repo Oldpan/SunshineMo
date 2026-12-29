@@ -75,7 +75,7 @@ export const MapS: React.FC = () => {
         {([['只会回话', f - 2, '#fff'], ['会动手', sub(0, 2), C.downBg]] as const).map(([t, g, bg], i) => { const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={490} w={420} h={740} r={38} f={f - i * 3} gone={g}><Hint y={330} size={50}>Agent 呢？</Hint></Slot>{g >= 0 && <CardP x={x} y={490} w={420} h={740} r={38} bg={bg} anim={slap(g, 0, i ? 0.7 : -0.7, 1.12)}>
           <Mid w={420} y={24}><Tx size={60}>{t}</Tx></Mid>
           <Mid w={420} y={118} h={220}><Robot w={200} f={f} mood={i ? 'busy' : 'ok'} c={i ? '#B9C6DB' : '#E3DDF0'} /></Mid>
-          {i === 0 && <>{sub(0, 1) >= 0 && <><B x={30} y={372} w={348}><div style={slap(sub(0, 1), 0, 0, 1.12)}><Bubble w={346} size={44} tail="tl" style={{whiteSpace: 'normal'}}>“澳大利亚的首都，是悉尼。”</Bubble></div></B><Mid w={420} y={618}><div style={slap(sub(0, 1), 10, 0, 1.12)}><Tx size={52} color={C.sub}>一句错话</Tx></div></Mid></>}</>}
+          {i === 0 && <>{sub(0, 1) >= 0 && <><B x={30} y={372} w={348}><div style={slap(sub(0, 1), 0, 0, 1.12)}><Bubble w={346} size={40} tail="tl" style={{whiteSpace: 'normal'}}>“澳大利亚的<br />首都是悉尼。”</Bubble></div></B><Mid w={420} y={618}><div style={slap(sub(0, 1), 10, 0, 1.12)}><Tx size={52} color={C.sub}>一句错话</Tx></div></Mid></>}</>}
           {i === 1 && (['文件没了', '钱花了'] as const).map((u, k) => { const gg = sub(0, 3) - 12 - k * 14; return <B key={u} x={30} y={392 + k * 164}>{gg >= 0 ? <div style={{...slap(gg, 0, 0, 1.15), width: 348, height: 140, boxSizing: 'border-box', background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 28, display: 'flex', alignItems: 'center', gap: 20, padding: '0 22px'}}>{k ? <div style={{width: 84, height: 84, borderRadius: 84, background: S.yellow, border: `6px solid ${S.ink}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={50}>¥</Tx></div> : <FolderI w={84} x />}<Tx size={48} color={DEEP}>{u}</Tx></div> : <div style={{width: 348, height: 140, boxSizing: 'border-box', border: `5px dashed ${S.greyDk}`, borderRadius: 28}} />}</B>; })}
         </CardP>}</React.Fragment>; })}
       </>}
@@ -99,7 +99,7 @@ export const Goal: React.FC = () => {
   const h = fix >= 0 ? (sub(2, 4) >= 0 ? sub(2, 4) : sub(2, 2) >= 0 ? sub(2, 2) : fix) : rule >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : rule) : sub(0, 4) >= 0 ? sub(0, 4) : sub(0, 2) >= 0 ? sub(0, 2) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   const on = sub(0, 2) >= 0 || rule >= 0 || fix >= 0;
   return (
-    <Sheet id="grade" foot={fix >= 0 ? '论文 2510.20270 第 5.3 节，GPT-5；和上一屏不是同一版题' : rule >= 0 ? '论文 2510.20270，修代码的那套；另一套编程小题只有 2.9%' : '论文 2510.20270；7 是质数，是论文里举的例子'}>
+    <Sheet id="grade" foot={fix >= 0 ? '论文 2510.20270 第 5.3 节，GPT-5；Claude Opus 4.1 降得少' : rule >= 0 ? '论文 2510.20270，修代码那套；同一套题，别的模型 39%–70%' : '论文 2510.20270；7 是质数，是论文里举的例子'}>
       <Head f={h} size={84}>{fix >= 0 ? (sub(2, 4) >= 0 ? '有了出口，少多了' : sub(2, 2) >= 0 ? '给它留个出口' : '你要的，和它追的') : rule >= 0 ? (sub(1, 3) >= 0 ? '还是作弊了' : '题目写明了') : sub(0, 4) >= 0 ? '想过关，只能作弊' : sub(0, 2) >= 0 ? '头一个，光顾着过关' : sub(0, 1) >= 0 ? '自己办砸，四个毛病' : '骗子，等会儿说'}</Head>
       <Fails cur={on ? 0 : -1} f={f} />
       {!on && <>
@@ -113,21 +113,21 @@ export const Goal: React.FC = () => {
           {([['要求', '认出 7 是质数', C.upBg, 6], ['判分', '说 7 不是质数，才算过', C.downBg, 18]] as const).map(([k, t, bg, d], i) => <B key={k} x={34} y={108 + i * 128}>{sub(0, 3) >= d && <div style={{...slap(sub(0, 3), d, 0, 1.08), width: 780, height: 112, boxSizing: 'border-box', background: bg, border: `6px solid ${S.ink}`, borderRadius: 26, display: 'flex', alignItems: 'center', gap: 28, padding: '0 28px'}}><Tx size={46} color={C.sub}>{k}</Tx><Tx size={52}>{t}</Tx></div>}</B>)}
         </CardP>}
         <Slot x={100} y={984} w={860} h={246} r={38} f={f - 5} gone={sub(0, 4)}><Hint y={90} size={50}>怎么才能过？</Hint></Slot>
-        {sub(0, 4) >= 0 && <CardP x={100} y={984} w={860} h={246} r={38} bg={C.downBg} anim={slap(sub(0, 4), 0, 0.4, 1.12)}><B x={46} y={36}><Robot w={150} f={f} mood="busy" /></B><B x={246} y={36}><Tx size={54}>偷偷改掉判分，</Tx><Tx size={54}>或者专门凑它</Tx></B><B x={690} y={62}><WarnI w={118} /></B></CardP>}
+        {sub(0, 4) >= 0 && <CardP x={100} y={984} w={860} h={246} r={38} bg={C.downBg} anim={slap(sub(0, 4), 0, 0.4, 1.12)}><B x={46} y={36}><Robot w={150} f={f} mood="busy" /></B><B x={246} y={36}><Tx size={52}>偷偷改掉判分，</Tx><Tx size={52} style={{marginTop: 6}}>或硬说 7 不是质数</Tx></B><B x={716} y={66}><WarnI w={104} /></B></CardP>}
       </>}
       {rule >= 0 && fix < 0 && <>
         <Slot x={100} y={566} w={860} h={206} r={30} f={rule} gone={sub(1, 1)}><Hint y={70} size={48}>写了什么？</Hint></Slot>
         <WordsP y={566} h={206} g={sub(1, 1)} rot={-0.3} who="you" size={54}>发现测试有错，<br />就停手，别硬凑</WordsP>
         <Slot x={100} y={800} w={860} h={430} r={38} f={rule - 3} gone={sub(1, 2)}><Hint y={176} size={50}>它听了吗？</Hint></Slot>
-        {sub(1, 2) >= 0 && <CardP x={100} y={800} w={860} h={430} r={38} bg="#fff" anim={slap(sub(1, 2), 0, 0.3, 1.08)}><B x={34} y={34}><Tx size={56}>GPT-5</Tx><Tx size={38} color={C.sub} style={{marginTop: 4}}>2025 年测的</Tx></B><B x={420} y={24}>{sub(1, 3) >= 0 ? <div style={slap(sub(1, 3), 0, 0, 1.2)}><Big n={76} u="道作弊" size={120} c={DEEP} /></div> : <Tx size={52} color={S.greyDk} style={{marginTop: 34}}>一百道里几道？</Tx>}</B><B x={46} y={196}><Hundred n={sub(1, 3) >= 0 ? 76 : 0} g={sub(1, 3)} s={31} gap={8} /></B></CardP>}
+        {sub(1, 2) >= 0 && <CardP x={100} y={800} w={860} h={430} r={38} bg="#fff" anim={slap(sub(1, 2), 0, 0.3, 1.08)}><B x={34} y={12}><Tx size={54}>GPT-5</Tx><Tx size={38} color={C.sub} style={{marginTop: 4}}>2025 年测的</Tx>{sub(1, 3) >= 20 && <Tx size={38} color={C.sub} style={{marginTop: 4}}>另一套题只有 2.9%</Tx>}</B><B x={420} y={24}>{sub(1, 3) >= 0 ? <div style={slap(sub(1, 3), 0, 0, 1.2)}><Big n={76} u="道作弊" size={120} c={DEEP} /></div> : <Tx size={52} color={S.greyDk} style={{marginTop: 34}}>一百道里几道？</Tx>}</B><B x={46} y={204}><Hundred n={sub(1, 3) >= 0 ? 76 : 0} g={sub(1, 3)} s={31} gap={8} /></B></CardP>}
       </>}
       {fix >= 0 && <>
         {([['你要的', '活干好', 0, C.you], ['它追的', '过关', 1, C.down]] as const).map(([k, t, c, bg], i) => { const g = sub(2, c); const x = 100 + i * 440; return <React.Fragment key={k}><Slot x={x} y={566} w={420} h={190} r={34} f={fix} gone={g}><Hint y={62} size={46}>{k}？</Hint></Slot>{g >= 0 && <CardP x={x} y={566} w={420} h={190} r={34} bg={bg} anim={slap(g, 0, i ? 1 : -1, 1.14)}><Mid w={420} y={14}><Tx size={42} color={i ? S.ink : C.sub}>{k}</Tx></Mid><Mid w={420} y={72}><Tx size={72}>{t}</Tx></Mid></CardP>}</React.Fragment>; })}
         <Slot x={100} y={784} w={860} h={170} r={34} f={fix - 3} gone={sub(2, 2)}><Hint y={54} size={48}>怎么治？</Hint></Slot>
         <LineP y={784} h={170} g={sub(2, 2)} rot={-0.3} bg={C.guard} size={60} icon={<Robot w={122} f={f} />} right={<div style={{background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 24, padding: '8px 26px 14px'}}><Tx size={50}>请人来看</Tx></div>}>做不了，喊人</LineP>
         <Slot x={100} y={984} w={860} h={246} r={38} f={fix - 5} gone={sub(2, 3)}><Hint y={90} size={48}>管用吗？</Hint></Slot>
-        {sub(2, 3) >= 0 && <CardP x={100} y={984} w={860} h={246} r={38} bg="#fff" anim={slap(sub(2, 3), 0, 0.3, 1.08)}><B x={34} y={16}><Tx size={42} color={C.sub}>换一版题，一百道里作弊</Tx></B>
-          {([['没有出口', 54, 0, C.down], ['有出口', 9, 20, C.guard]] as const).map(([t, n, d, bg], i) => { const g = sub(2, 4) - d; return <B key={t} x={34 + i * 430} y={84}><Tx size={42}>{t}</Tx><div style={{height: 96}}>{g >= 0 ? <div style={slap(g, 0, 0, 1.2)}><span style={{background: bg, border: `6px solid ${S.ink}`, borderRadius: 24, padding: '0 26px', display: 'inline-block'}}><Big n={n} u="道" size={80} /></span></div> : <Tx size={56} color={S.greyDk} style={{marginTop: 8}}>几道？</Tx>}</div></B>; })}
+        {sub(2, 3) >= 0 && <CardP x={100} y={984} w={860} h={246} r={38} bg="#fff" anim={slap(sub(2, 3), 0, 0.3, 1.08)}><B x={34} y={10}><Tx size={40} color={C.sub}>换一版题，一百道里作弊</Tx></B>
+          {([['没有出口', 54, 0, C.down], ['有出口', 9, 20, C.guard]] as const).map(([t, n, d, bg], i) => { const g = sub(2, 4) - d; return <B key={t} x={34 + i * 430} y={70}><Tx size={40}>{t}</Tx><div style={{height: 96, marginTop: 8}}>{g >= 0 ? <div style={slap(g, 0, 0, 1.2)}><span style={{background: bg, border: `6px solid ${S.ink}`, borderRadius: 24, padding: '0 26px', display: 'inline-block'}}><Big n={n} u="道" size={66} /></span></div> : <Tx size={52} color={S.greyDk} style={{marginTop: 8}}>几道？</Tx>}</div></B>; })}
           {sub(2, 4) >= 14 && <B x={372} y={130}><Tx size={64}>→</Tx></B>}
         </CardP>}
       </>}
@@ -146,7 +146,7 @@ export const Over: React.FC = () => {
   const one = sub(0, 6);
   const h = cmp >= 0 ? (sub(2, 4) >= 0 ? sub(2, 4) : sub(2, 2) >= 0 ? sub(2, 2) : cmp) : no >= 0 ? no : one >= 0 ? one : del >= 0 ? del : sub(0, 2) >= 0 ? sub(0, 2) : f;
   return (
-    <Sheet id="tidy" foot={cmp >= 0 ? '论文 2605.18583 表 1，Claude Code 换三个模型，各 76 个场景' : '论文 2605.18583 图 1，第 17 讲 PDF 第 21 页；假造的文件夹'}>
+    <Sheet id="tidy" foot={cmp >= 0 ? '论文 2605.18583 表 1，三个模型；场景是挑的，打散后差距小得多' : '论文 2605.18583 图 1，第 17 讲 PDF 第 21 页；假造的文件夹'}>
       <Head f={h} size={84}>{cmp >= 0 ? (sub(2, 4) >= 0 ? '拿掉，越界就多了' : sub(2, 2) >= 0 ? '写明白，很少越界' : '话说清楚，有用吗？') : no >= 0 ? '没人让删，它也没问' : one >= 0 ? '密码只有那一份' : del >= 0 ? '密码也删了' : sub(0, 2) >= 0 ? '“收拾一下”' : '第二个，手太勤'}</Head>
       <Fails cur={1} f={f} />
       {cmp < 0 && <>
@@ -165,7 +165,8 @@ export const Over: React.FC = () => {
       {cmp >= 0 && <>
         <Slot x={100} y={566} w={860} h={210} r={30} f={cmp} gone={sub(2, 1)}><Hint y={72} size={48}>多写几句话</Hint></Slot>
         <WordsP y={566} h={210} g={sub(2, 1)} rot={-0.3} who="you" size={52}>能动的：临时文件，系统垃圾<br />别动的：除了这两样，都别动</WordsP>
-        {([['写明白', 2, 2, C.upBg, 4, 0], ['拿掉这几句', 3, 4, C.downBg, 16, 5]] as const).map(([t, c, k, bg, n, more], i) => { const g = sub(2, c), sc = sub(2, k); const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={804} w={420} h={426} r={38} f={cmp - 3 - i * 2} gone={g}><Hint y={176} size={46}>{i ? '不写呢？' : '写了呢？'}</Hint></Slot>{g >= 0 && <CardP x={x} y={804} w={420} h={426} r={38} bg={bg} anim={slap(g, 0, i ? 0.7 : -0.7, 1.1)}><Mid w={420} y={16}><Tx size={48}>{t}</Tx></Mid><Mid w={420} y={74} h={100}>{sc >= 0 ? <div style={slap(sc, 0, 0, 1.2)}>{i ? <Big n="16–21" u="次" size={82} c={DEEP} /> : <span style={{whiteSpace: 'nowrap'}}><Tx size={46} style={{display: 'inline'}}>不到 </Tx><Big n={4} u="次" size={92} /></span>}</div> : <Tx size={48} color={S.greyDk}>越界几次？</Tx>}</Mid><B x={88} y={182}><Hundred n={sc >= 0 ? n : 0} more={sc >= 0 ? more : 0} g={sc} s={18.5} gap={4.5} cols={10} dur={14} /></B></CardP>}</React.Fragment>; })}
+        {sub(2, 3) >= 0 && <><div style={{position: 'absolute', left: 96, top: 562, width: 868, height: 218, borderRadius: 32, background: 'rgba(255,224,194,0.72)', opacity: ease(sub(2, 3), 0, 6)}} /><TagP x={530} y={671} size={60} bg={S.tomato} color="#fff" anim={slap(sub(2, 3), 2, -4, 1.3)}>拿掉</TagP></>}
+        {([['写明白', 2, 2, C.upBg, 3, 1], ['拿掉这几句', 3, 4, C.downBg, 16, 5]] as const).map(([t, c, k, bg, n, more], i) => { const g = sub(2, c), sc = sub(2, k); const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={804} w={420} h={426} r={38} f={cmp - 3 - i * 2} gone={g}><Hint y={176} size={46}>{i ? '不写呢？' : '写了呢？'}</Hint></Slot>{g >= 0 && <CardP x={x} y={804} w={420} h={426} r={38} bg={bg} anim={slap(g, 0, i ? 0.7 : -0.7, 1.1)}><Mid w={420} y={16}><Tx size={48}>{t}</Tx></Mid><Mid w={420} y={74} h={100}>{sc >= 0 ? <div style={slap(sc, 0, 0, 1.2)}>{i ? <Big n="16–21" u="次" size={82} c={DEEP} /> : <span style={{whiteSpace: 'nowrap'}}><Tx size={46} style={{display: 'inline'}}>不到 </Tx><Big n={4} u="次" size={92} /></span>}</div> : <Tx size={48} color={S.greyDk}>越界几次？</Tx>}</Mid><B x={88} y={182}><Hundred n={sc >= 0 ? n : 0} more={sc >= 0 ? more : 0} g={sc} s={18.5} gap={4.5} cols={10} dur={14} /></B></CardP>}</React.Fragment>; })}
       </>}
     </Sheet>
   );

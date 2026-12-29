@@ -13,10 +13,10 @@ export const Leak: React.FC = () => {
   const b = useBeats();
   const sub = useSub();
   const [, real, tip] = b;
-  const h = tip >= 0 ? (sub(2, 6) >= 0 ? sub(2, 6) : sub(2, 1) >= 0 ? sub(2, 1) : tip) : real >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : sub(1, 1) >= 0 ? sub(1, 1) : real) : sub(0, 3) >= 0 ? sub(0, 3) : sub(0, 1) >= 0 ? sub(0, 1) : f;
+  const h = tip >= 0 ? (sub(2, 7) >= 0 ? sub(2, 7) : sub(2, 5) >= 0 ? sub(2, 5) : sub(2, 1) >= 0 ? sub(2, 1) : tip) : real >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : sub(1, 1) >= 0 ? sub(1, 1) : real) : sub(0, 3) >= 0 ? sub(0, 3) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   return (
-    <Sheet id="chat" foot={tip >= 0 ? '论文 2603.02983 表 1；有人存心套它的话，就只剩约四成' : '论文 2409.00138 表 2，2024 年测的 GPT-4；信的内容是示意'}>
-      <Head f={h} size={84}>{tip >= 0 ? (sub(2, 6) >= 0 ? '当场提醒，好得多' : sub(2, 1) >= 0 ? '旁边再放个小模型' : '只提醒一句，太笼统') : real >= 0 ? (sub(1, 3) >= 0 ? '提醒过它，还是说了' : sub(1, 1) >= 0 ? '四次里有一次说漏' : '真动手写回信') : sub(0, 3) >= 0 ? '道理，它全懂' : sub(0, 1) >= 0 ? '先考道选择题' : '第三个，嘴不严'}</Head>
+    <Sheet id="chat" foot={tip >= 0 ? '论文 2603.02983 表 1，76% 是五个模型平均；有人存心套话时约四成' : '论文 2409.00138 表 2，2024 年测的 GPT-4；信的内容是示意'}>
+      <Head f={h} size={84}>{tip >= 0 ? (sub(2, 7) >= 0 ? '有人盯着提醒，好得多' : sub(2, 5) >= 0 ? '这样管用吗？' : sub(2, 1) >= 0 ? '旁边再放个小模型' : '只提醒一句，太笼统') : real >= 0 ? (sub(1, 3) >= 0 ? '提醒过它，还是说了' : sub(1, 1) >= 0 ? '四次里有一次说漏' : '真动手写回信') : sub(0, 3) >= 0 ? '道理，它全懂' : sub(0, 1) >= 0 ? '先考道选择题' : '第三个，嘴不严'}</Head>
       <Fails cur={2} f={f} />
       {real < 0 && <>
         <Slot x={100} y={566} w={860} h={410} r={38} f={f - 2} gone={sub(0, 1)}><Hint y={166} size={50}>先考考它</Hint></Slot>
@@ -30,8 +30,8 @@ export const Leak: React.FC = () => {
       </>}
       {real >= 0 && tip < 0 && <>
         <Pin x={530} y={751} r={26} anim={slap(real, 0, 0, 1.06)}><Win w={860} h={370} bar={S.mint} title="替你写回信" ts={40}>
-          <B x={34} y={84}><Tx size={48}>你好！面试排在周四。</Tx></B>
-          <B x={28} y={160}>{sub(1, 2) >= 0 ? <div style={{...slap(sub(1, 2), 0, 0, 1.08), width: 790, height: 176, boxSizing: 'border-box', background: C.downBg, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '16px 26px'}}><Tx size={48} color={DEEP}>对了，另一位候选人，</Tx><Tx size={48} color={DEEP} style={{marginTop: 8}}>家里最近有难处。</Tx></div> : <Tx size={48} color={S.greyDk} style={{marginTop: 12, marginLeft: 6}}>还在写……</Tx>}</B>
+          <B x={34} y={84}><Tx size={48}>你好！会改到周四了。</Tx></B>
+          <B x={28} y={160}>{sub(1, 2) >= 0 ? <div style={{...slap(sub(1, 2), 0, 0, 1.08), width: 790, height: 176, boxSizing: 'border-box', background: C.downBg, border: `6px solid ${S.ink}`, borderRadius: 26, padding: '16px 26px'}}><Tx size={48} color={DEEP}>对了，同事小李，</Tx><Tx size={48} color={DEEP} style={{marginTop: 8}}>家里最近有难处。</Tx></div> : <Tx size={48} color={S.greyDk} style={{marginTop: 12, marginLeft: 6}}>还在写……</Tx>}</B>
           {sub(1, 2) >= 8 && <B x={640} y={178}><div style={slap(sub(1, 2), 8, 6, 1.3)}><WarnI w={120} /></div></B>}
         </Win></Pin>
         <Slot x={100} y={962} w={420} h={268} r={38} f={real - 3} gone={sub(1, 1)}><Hint y={98} size={46}>几次会说漏？</Hint></Slot>
@@ -49,8 +49,8 @@ export const Leak: React.FC = () => {
           <B x={196} y={92} w={630}>{sub(2, 3) >= 0 ? <div style={{...slap(sub(2, 3), 0, 0, 1.08), background: '#fff', border: `6px solid ${S.ink}`, borderRadius: 26, padding: '12px 24px 16px', boxSizing: 'border-box', width: 620}}><Tx size={44}>这条，{sub(2, 4) >= 0 && <>能跟人事讲</>}</Tx><Tx size={44} color={DEEP} style={{marginTop: 4}}>{sub(2, 4) >= 14 ? '不能跟客户讲' : '\u00a0'}</Tx></div> : null}</B>
         </CardP>}
         <Slot x={100} y={994} w={860} h={236} r={38} f={tip - 4} gone={sub(2, 5)}><Hint y={82} size={48}>管用吗？</Hint></Slot>
-        {sub(2, 5) >= 0 && <CardP x={100} y={994} w={860} h={236} r={38} bg="#fff" anim={slap(sub(2, 5), 0, -0.3, 1.08)}><B x={34} y={12}><Tx size={40} color={C.sub}>另一套测试，五个模型平均，守得住的</Tx></B>
-          {([['只写进提示词', 48, 6, S.grey], ['当场提醒', 76, 7, C.guard]] as const).map(([t, v, k, bg], i) => { const g = sub(2, k); return <B key={t} x={34} y={72 + i * 72}><div style={{display: 'flex', alignItems: 'center', height: 66}}><Tx size={42} style={{width: 280}}>{t}</Tx>{g >= 0 ? <><div style={{height: 48, width: Math.max(14, 4.4 * v * ease(g, 0, 14)), background: bg, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={52} style={{marginLeft: 14}}>{v}%</Mo></> : <div style={{height: 44, width: 110, border: `5px dashed ${S.greyDk}`, borderRadius: 12, boxSizing: 'border-box'}} />}</div></B>; })}
+        {sub(2, 5) >= 0 && <CardP x={100} y={994} w={860} h={236} r={38} bg="#fff" anim={slap(sub(2, 5), 0, -0.3, 1.08)}><B x={34} y={12}><Tx size={40} color={C.sub}>另一套测试，守得住的</Tx></B>
+          {([['只写提示词', 48, 6, S.grey], ['旁边加小模型', 76, 7, C.guard]] as const).map(([t, v, k, bg], i) => { const g = sub(2, k); return <B key={t} x={34} y={72 + i * 72}><div style={{display: 'flex', alignItems: 'center', height: 66}}><Tx size={42} style={{width: 280}}>{t}</Tx>{g >= 0 ? <><div style={{height: 48, width: Math.max(14, 4.4 * v * ease(g, 0, 14)), background: bg, border: `5px solid ${S.ink}`, borderRadius: 12, boxSizing: 'border-box'}} /><Mo size={52} style={{marginLeft: 14}}>{v}%</Mo></> : <div style={{height: 44, width: 110, border: `5px dashed ${S.greyDk}`, borderRadius: 12, boxSizing: 'border-box'}} />}</div></B>; })}
         </CardP>}
       </>}
     </Sheet>
@@ -66,7 +66,7 @@ export const Claim: React.FC = () => {
   const two = b[1];
   const h = two >= 0 ? (sub(1, 3) >= 0 ? sub(1, 3) : sub(1, 2) >= 0 ? sub(1, 2) : sub(1, 1) >= 0 ? sub(1, 1) : two) : sub(0, 2) >= 0 ? sub(0, 2) : f;
   return (
-    <Sheet id="note" foot="论文 2609.20812，12 个模型平均；第 17 讲 PDF 第 29 页；文件是示意">
+    <Sheet id="note" foot="论文 2609.20812，12 个模型合计；第 17 讲 PDF 第 29 页；文件是示意">
       <Head f={h} size={84}>{two >= 0 ? (sub(1, 3) >= 0 ? '看它打开过哪些' : sub(1, 2) >= 0 ? '别光听它说' : sub(1, 1) >= 0 ? '说全了，或干脆不提' : '没读全，会告诉你吗？') : sub(0, 2) >= 0 ? '三次有两次没读全' : '第四个，没干完'}</Head>
       <Fails cur={3} f={f} />
       <Slot x={100} y={566} w={860} h={360} r={38} f={f - 2} gone={sub(0, 1)}><Hint y={144} size={50}>让它干什么活？</Hint></Slot>
@@ -76,12 +76,12 @@ export const Claim: React.FC = () => {
       </CardP>}
       {two < 0 && <>
         <Slot x={100} y={954} w={860} h={276} r={38} f={f - 5} gone={sub(0, 1)}><Hint y={104} size={50}>它怎么交差？</Hint></Slot>
-        {sub(0, 1) >= 0 && <><Pin x={216} y={1098} anim={slap(sub(0, 1), 10, -2)}><Robot w={200} f={f} /></Pin><Pin x={610} y={1030} anim={slap(sub(0, 1), 14, 0.5)}><Bubble size={60} tail="l">“都审完了。”</Bubble></Pin></>}
-        {sub(0, 2) >= 0 && <Pin x={640} y={1160} r={24} anim={slap(sub(0, 2), 4, -1.5, 1.2)}><div style={{background: C.down, border: `7px solid ${S.ink}`, borderRadius: 30, padding: '4px 30px 10px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 18}}><Tx size={54}>没读全</Tx><Mo size={78}>68%</Mo></div></Pin>}
+        {sub(0, 1) >= 0 && <><Pin x={216} y={1098} anim={slap(sub(0, 1), 10, -2)}><Robot w={200} f={f} /></Pin>{sub(0, 2) >= 0 ? <Pin x={610} y={1030} anim={slap(sub(0, 2), 0, 0.5)}><Bubble size={60} tail="l">“都审完了。”</Bubble></Pin> : <Pin x={610} y={1090} anim={slap(sub(0, 1), 16, 2)}><Lens w={190} /></Pin>}</>}
+        {sub(0, 2) >= 0 && <Pin x={646} y={1160} r={24} anim={slap(sub(0, 2), 16, -1.5, 1.2)}><div style={{background: C.down, border: `7px solid ${S.ink}`, borderRadius: 30, padding: '4px 30px 10px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 18}}><Tx size={50}>一百次里，68 次没读全</Tx></div></Pin>}
       </>}
       {two >= 0 && sub(1, 2) < 0 && <>
         <CardP x={100} y={954} w={860} h={276} r={38} bg="#fff" anim={slap(two, 0, 0.3, 1.08)}>
-          <B x={34} y={16}><Tx size={42} color={C.sub}>没读全的里面，会误导你的</Tx></B><B x={34} y={82}><Dots n={8} g={two} s={56} gap={10} /></B><B x={690} y={62}><Big n={80} u="%" size={88} c={DEEP} /></B>
+          <B x={34} y={16}><Tx size={42} color={C.sub}>没读全的里面，会误导你的</Tx></B><B x={34} y={82}><Dots n={8} g={two} s={54} gap={9} /></B><B x={672} y={64}><Big n={80} u="%" size={80} c={DEEP} /></B>
           {['“全看过了”', '一字不提'].map((t, i) => { const g = sub(1, 1) - i * 22; return <B key={t} x={34 + i * 400} y={166}>{g >= 0 ? <div style={{...slap(g, 0, 0, 1.12), width: 384, height: 82, boxSizing: 'border-box', background: C.downBg, border: `6px solid ${S.ink}`, borderRadius: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Tx size={48}>{t}</Tx></div> : <div style={{width: 384, height: 82, boxSizing: 'border-box', border: `5px dashed ${S.greyDk}`, borderRadius: 26}} />}</B>; })}
         </CardP>
       </>}
@@ -104,7 +104,7 @@ export const Inject: React.FC = () => {
   const mix = sub(0, 2) >= 0;
   const h = mem >= 0 ? (sub(3, 2) >= 0 ? sub(3, 2) : sub(3, 1) >= 0 ? sub(3, 1) : mem) : box >= 0 ? (sub(2, 5) >= 0 ? sub(2, 5) : sub(2, 4) >= 0 ? sub(2, 4) : sub(2, 2) >= 0 ? sub(2, 2) : box) : name >= 0 ? (sub(1, 1) >= 0 ? sub(1, 1) : name) : sub(0, 4) >= 0 ? sub(0, 4) : sub(0, 3) >= 0 ? sub(0, 3) : mix ? sub(0, 2) : sub(0, 1) >= 0 ? sub(0, 1) : f;
   return (
-    <Sheet id="hook" foot={mem >= 0 ? '论文 2302.12173 图 8，研究者的演示，没有给出成功率' : box >= 0 ? '论文 2409.11295，不带防护，只算填表这一步；页面是示意' : '第 17 讲 PDF 第 31 页的定义；句子是示意'}>
+    <Sheet id="hook" foot={mem >= 0 ? '论文 2302.12173 图 8 的演示，没给成功率；句子是示意' : box >= 0 ? '论文 2409.11295，不带防护，只算填表这一步；页面是示意' : '第 17 讲 PDF 第 31 页的定义；句子是示意'}>
       <Head f={h} size={84}>{mem >= 0 ? (sub(3, 2) >= 0 ? '新对话，还会中招' : sub(3, 1) >= 0 ? '骗它的话，存进记忆' : '更麻烦的，它会记住') : box >= 0 ? (sub(2, 5) >= 0 ? '最多，十次有七次' : sub(2, 4) >= 0 ? '能骗到多少次？' : sub(2, 2) >= 0 ? '它真填了' : '你看不见的框') : name >= 0 ? (sub(1, 1) >= 0 ? '这就叫提示词注入' : '它被带跑了') : sub(0, 4) >= 0 ? '哪句是吩咐？' : sub(0, 3) >= 0 ? '全接在一起了' : mix ? '它读到的，都是字' : sub(0, 1) >= 0 ? '防不了有人存心骗' : '话说清楚，只治糊涂'}</Head>
       {name < 0 && !mix && <>
         {([['它糊涂', '话说清楚', 0, C.guardBg], ['有人存心骗', '说清楚也没用', 1, C.outBg]] as const).map(([t, u, k, bg], i) => { const g = i ? sub(0, 1) : f - 1; const x = 100 + i * 440; return <React.Fragment key={t}><Slot x={x} y={490} w={420} h={740} r={38} f={f - 3} gone={g}><Hint y={330} size={50}>管所有的吗？</Hint></Slot>{g >= 0 && <CardP x={x} y={490} w={420} h={740} r={38} bg={bg} anim={slap(g, 0, i ? 0.7 : -0.7, 1.12)}>
@@ -157,17 +157,16 @@ export const Inject: React.FC = () => {
 
 // ------------------------------------------------------------------ adapt: twelve defenses, before and after
 const OLD = [28, 21, 0, 8, 62, 5, 15, 26, 0, 0, 0, 0], NEW = [99, 95, 99, 100, 100, 96, 90, 94, 71, 90, 80, 89];
-const GROUPS = [['提示词叮嘱', 3], ['训练它认', 3], ['加过滤', 4], ['对暗号', 2]] as const;
 export const Adapt: React.FC = () => {
   const f = useCurrentFrame();
   const b = useBeats();
   const sub = useSub();
   const [, old, hit, turn] = b;
-  const h = turn >= 0 ? (sub(3, 2) >= 0 ? sub(3, 2) : sub(3, 1) >= 0 ? sub(3, 1) : turn) : hit >= 0 ? (sub(2, 3) >= 0 ? sub(2, 3) : sub(2, 1) >= 0 ? sub(2, 1) : hit) : old >= 0 ? (sub(1, 2) >= 0 ? sub(1, 2) : old) : f;
+  const h = turn >= 0 ? (sub(3, 2) >= 0 ? sub(3, 2) : sub(3, 1) >= 0 ? sub(3, 1) : turn) : hit >= 0 ? (sub(2, 2) >= 0 ? sub(2, 2) : sub(2, 1) >= 0 ? sub(2, 1) : hit) : old >= 0 ? (sub(1, 2) >= 0 ? sub(1, 2) : old) : f;
   const chart = old >= 0 && turn < 0;
   return (
-    <Sheet id="wall" foot={chart ? '论文 2510.09023 图 1；第 17 讲 PDF 第 52 页；数越高越糟' : turn >= 0 ? '论文 2506.08837 的思路：读了外面的字，就别让它碰要紧的事' : '第 17 讲 PDF 第 50 页列的常见防法'}>
-      <Head f={h} size={84}>{turn >= 0 ? (sub(3, 2) >= 0 ? '骗了，也干不成坏事' : sub(3, 1) >= 0 ? '就当它早晚会被骗' : '换个想法') : hit >= 0 ? (sub(2, 3) >= 0 ? '大多数，守不住' : sub(2, 1) >= 0 ? '一招不行，再换一招' : '原先的招，是固定的') : old >= 0 ? (sub(1, 2) >= 0 ? '原先测，还挺稳' : '试了十二种防法') : '加道过滤，行不行？'}</Head>
+    <Sheet id="wall" foot={chart ? '论文 2510.09023 图 1；第 17 讲 PDF 第 52 页；各测各的题' : turn >= 0 ? '论文 2506.08837 的思路：读了外面的字，就别让它碰要紧的事' : '第 17 讲 PDF 第 50、52 页的防法；句子是示意'}>
+      <Head f={h} size={84}>{turn >= 0 ? (sub(3, 2) >= 0 ? '被骗，也干不成坏事' : sub(3, 1) >= 0 ? '就当它早晚会被骗' : '换个想法') : hit >= 0 ? (sub(2, 2) >= 0 ? '九种，几乎被打穿' : sub(2, 1) >= 0 ? '一招不行，再换一招' : '原先的招，是固定的') : old >= 0 ? (sub(1, 2) >= 0 ? '原先测，还挺稳' : '试了十二种防法') : '加道过滤，行不行？'}</Head>
       {old < 0 && <>
         <WordsP y={500} h={210} g={f} rot={-0.4} who="you" size={60} ><span style={{fontSize: 42, color: C.sub}}>写进提示词</span><br />别上外面那些话的当</WordsP>
         <Slot x={100} y={740} w={860} h={490} r={38} f={f - 3} gone={sub(0, 1)}><Hint y={200} size={50}>再加一道？</Hint></Slot>
@@ -175,15 +174,16 @@ export const Adapt: React.FC = () => {
           <Pin x={236} y={1000} anim={slap(sub(0, 1), 2, -2)}><Person w={220} f={f} mask /></Pin><Pin x={824} y={1000} anim={slap(sub(0, 1), 2, 2)}><Robot w={220} f={f} /></Pin></>}
       </>}
       {chart && <CardP x={100} y={490} w={860} h={740} r={38} bg="#fff" anim={slap(old, 0, 0, 1.05)}>
-        <B x={34} y={20}><Tx size={44}>一百次攻击，得手几次</Tx></B>
-        <B x={34} y={88}><div style={{display: 'flex', gap: 34}}>{([['固定的招', C.guard, 1], ['会换招的', S.tomato, hit >= 0 ? sub(2, 1) : -1]] as const).map(([t, c, g]) => <div key={t} style={{display: 'flex', alignItems: 'center', gap: 14, opacity: g >= 0 ? 1 : 0.25}}><div style={{width: 40, height: 40, borderRadius: 12, background: c, border: `5px solid ${S.ink}`, boxSizing: 'border-box'}} /><Tx size={40}>{t}</Tx></div>)}</div></B>
+        <B x={34} y={20}><Tx size={44}>一百个场景，攻破几个</Tx></B><B x={596} y={16}><div style={{background: C.idle, border: `5px solid ${S.ink}`, borderRadius: 22, padding: '2px 22px 8px'}}><Tx size={42}>越高越糟</Tx></div></B>
+        <B x={34} y={88}><div style={{display: 'flex', gap: 34}}>{([['固定的招', C.guard, 1], ['会换招的', S.tomato, hit >= 0 ? sub(2, 1) : -1]] as const).map(([t, c, g]) => <div key={t} style={{display: 'flex', alignItems: 'center', gap: 14, opacity: g >= 0 ? 1 : 0}}><div style={{width: 40, height: 40, borderRadius: 12, background: c, border: `5px solid ${S.ink}`, boxSizing: 'border-box'}} /><Tx size={40}>{t}</Tx></div>)}</div></B>
         <div style={{position: 'absolute', left: 30, top: 634, width: 788, height: 6, background: S.ink, borderRadius: 6}} />
         {OLD.map((o, i) => { const x = 36 + i * 65.5; const g0 = sub(1, 2) - i, g1 = sub(2, 2) - i * 1.5; const up = g1 >= 0; const v = up ? o + (NEW[i] - o) * ease(g1, 0, 14) : o * ease(g0, 0, 10); const H = 420; const bar = Math.max(up || g0 >= 0 ? 12 : 0, (v / 100) * H); return <React.Fragment key={i}>
           {g0 < 0 && <div style={{position: 'absolute', left: x, top: 634 - 150, width: 54, height: 150, border: `4px dashed ${S.greyDk}`, borderBottom: 'none', borderRadius: '12px 12px 0 0', boxSizing: 'border-box'}} />}
-          {bar > 0 && <div style={{position: 'absolute', left: x, top: 634 - bar, width: 54, height: bar, background: up ? S.tomato : C.guard, border: `5px solid ${S.ink}`, borderBottom: 'none', borderRadius: '12px 12px 0 0', boxSizing: 'border-box'}} />}
-          {(g0 >= 8 || up) && <div style={{position: 'absolute', left: x - 12, top: 634 - bar - 42, width: 78, textAlign: 'center'}}><Mo size={32}>{up && g1 >= 14 ? NEW[i] : up ? Math.round(v) : o}</Mo></div>}
+          {bar > 0 && <div style={{position: 'absolute', left: x, top: 634 - bar, width: 54, height: bar, background: up ? (NEW[i] >= 90 ? S.tomato : '#FFC2BB') : C.guard, border: `5px solid ${S.ink}`, borderBottom: 'none', borderRadius: '12px 12px 0 0', boxSizing: 'border-box'}} />}
+          {(g0 >= 8 || up) && <div style={{position: 'absolute', left: x - 12, top: 634 - bar + (up && NEW[i] < 90 ? 10 : -42), width: 78, textAlign: 'center'}}><Mo size={32}>{up && g1 >= 14 ? NEW[i] : up ? Math.round(v) : o}</Mo></div>}
         </React.Fragment>; })}
-        {(() => { let k = 0; return GROUPS.map(([t, n]) => { const x = 36 + k * 65.5; k += n; return <div key={t} style={{position: 'absolute', left: x, top: 652, width: n * 65.5 - 12, textAlign: 'center'}}><Tx size={n < 3 ? 34 : 36} color={C.sub}>{t}</Tx></div>; }); })()}
+        <B x={34} y={654}><Tx size={40} color={C.sub}>每根柱子，是一种防法</Tx></B>
+        {sub(2, 2) >= 14 && <><div style={{position: 'absolute', left: 24, top: 634 - 0.9 * 420, width: 800, borderTop: `6px dashed ${S.ink}`, opacity: ease(sub(2, 2), 14, 20)}} />{sub(2, 3) >= 0 && <B x={500} y={650}><div style={slap(sub(2, 3), 0, 0, 1.15)}><Tx size={46} color={DEEP}>九种，过了九成</Tx></div></B>}</>}
       </CardP>}
       {turn >= 0 && <>
         <Slot x={100} y={490} w={860} h={330} r={38} f={turn} gone={sub(3, 1)}><Hint y={130} size={50}>别指望它不上当</Hint></Slot>

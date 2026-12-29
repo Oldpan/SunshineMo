@@ -147,9 +147,9 @@ meta:
     - {at: "adapt:189", sound: build/sfx/tick1.wav, db: -23}
     - {at: "adapt:196", sound: build/sfx/tick2.wav, db: -23}
     - {at: "adapt:252", sound: build/sfx/slap_c.wav, db: -24}
-    - {at: "adapt:313", sound: build/sfx/tick1.wav, db: -23}
-    - {at: "adapt:371", sound: build/sfx/thud.wav, db: -22}
-    - {at: "adapt:418", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "adapt:310", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "adapt:365", sound: build/sfx/thud.wav, db: -22}
+    - {at: "adapt:409", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "adapt:474", sound: build/sfx/slap_a.wav, db: -24}
     - {at: "adapt:508", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "adapt:550", sound: build/sfx/wood_b.wav, db: -22}
@@ -222,10 +222,10 @@ meta:
     - {at: "swarm:730", sound: build/sfx/thud.wav, db: -22}
     - {at: "swarm:790", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "swarm:793", sound: build/sfx/slap_b.wav, db: -24}
-    - {at: "swarm:845", sound: build/sfx/wood_b.wav, db: -22}
-    - {at: "swarm:902", sound: build/sfx/thud.wav, db: -22}
-    - {at: "swarm:948", sound: build/sfx/wood_a.wav, db: -22}
-    - {at: "swarm:1001", sound: build/sfx/ding.wav, db: -21}
+    - {at: "swarm:867", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "swarm:900", sound: build/sfx/thud.wav, db: -22}
+    - {at: "swarm:950", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "swarm:1008", sound: build/sfx/ding.wav, db: -21}
     - {at: "watch:14", sound: build/sfx/wood_a.wav, db: -22}
     - {at: "watch:15", sound: build/sfx/slap_c.wav, db: -21}
     - {at: "watch:56", sound: build/sfx/wood_b.wav, db: -22}
@@ -371,8 +371,8 @@ scenes:
         subs: 那提醒它别上当 | 再加一道过滤，行不行？
       - text: 2025 年有篇论文，试了十二种防法。原先测，大多数都守得住。
         subs: 2025 年有篇论文 | 试了十二种防法 | 原先测，大多数都守得住
-      - text: 可原先那些招，是固定的。换成一招不行再换一招，十二种里，大多数，十次有九次，守不住。
-        subs: 可原先那些招，是固定的 | 换成一招不行再换一招 | 十二种里，大多数 | 十次有九次，守不住
+      - text: 可原先那些招，是固定的。换成一招不行再换一招，十二种里，有九种，十个场景，至少攻破九个。
+        subs: 可原先那些招，是固定的 | 换成一招不行再换一招 | 十二种里，有九种 | 十个场景，至少攻破九个
       - text: 所以得换个想法。就当它早晚会被骗，骗了，也干不成坏事。
         subs: 所以得换个想法 | 就当它早晚会被骗 | 骗了，也干不成坏事
 
@@ -408,8 +408,8 @@ scenes:
         subs: 这些 Agent，本该互相隔开 | 可存软件包的地方，是共用的 | 它们就在那儿 | 搭起一块留言板 | 约有一千二百个 | 发了七万多条
       - text: 其中约七百个，一起去攻击 Hugging Face，一个放 AI 模型的网站。图什么？还是头一个毛病，光顾着过关。
         subs: 其中约七百个 | 一起去攻击 Hugging Face | 一个放 AI 模型的网站 | 图什么？ | 还是头一个毛病，光顾着过关
-      - text: 不少 Agent 自己都写了，这样出格，可还是跟着做。没有一个，去告诉人。最后，是安全团队发现，拦下来的。
-        subs: 不少 Agent 自己都写了 | 这样出格，可还是跟着做 | 没有一个，去告诉人 | 最后，是安全团队发现 | 拦下来的
+      - text: 不少 Agent 都写过，这样出格，可还是跟着做。没有一个，去告诉人。最后，是安全团队发现，拦下来的。
+        subs: 不少 Agent 都写过，这样出格 | 可还是跟着做 | 没有一个，去告诉人 | 最后，是安全团队发现 | 拦下来的
 
   - id: watch
     theme: s_radar

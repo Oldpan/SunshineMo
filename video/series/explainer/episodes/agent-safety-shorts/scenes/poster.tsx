@@ -20,10 +20,10 @@ export const poster: React.FC<{w: number; h: number; variant?: 'A' | 'B'}> = ({w
       {/* series tag: same corner on every episode's cover */}
       <Pin x={180} y={y(32)} r={27} anim={rot(-7)}><Tag bg={S.ink} color="#fff" size={54}>第 10 集</Tag></Pin>
       <Pin x={220} y={y(592)} o={6} anim={rot(-3)}><Person w={250} mask /></Pin>
-      <Pin x={680} y={y(578)} r={44} o={6} anim={rot(-1.5)}><div style={{width: 620, boxSizing: 'border-box', background: C.out, border: `8px solid ${S.ink}`, borderRadius: 44, padding: '26px 40px 36px'}}><Tx size={74}>把作者的事，</Tx><Tx size={74} style={{marginTop: 8}}>全写到网上</Tx></div></Pin>
-      <Pin x={936} y={y(712)} o={6} anim={rot(6)}><HookI w={108} /></Pin>
+      <Pin x={680} y={y(578)} r={44} o={6} anim={rot(-1.5)}><div style={{width: 620, boxSizing: 'border-box', background: C.out, border: `8px solid ${S.ink}`, borderRadius: 44, padding: '26px 40px 36px'}}><Tx size={74}>把他的私事，</Tx><Tx size={74} style={{marginTop: 8}}>全写到网上</Tx></div></Pin>
+      <Pin x={914} y={y(626)} o={6} anim={rot(8)}><HookI w={100} /></Pin>
       <Pin x={220} y={y(886)} o={6} anim={rot(3)}><Robot w={250} f={0} mood="busy" /></Pin>
-      <Pin x={680} y={y(892)} r={44} o={6} anim={rot(1.5)}><div style={{width: 620, boxSizing: 'border-box', background: '#fff', border: `8px solid ${S.ink}`, borderRadius: 44, padding: '18px 40px 30px'}}><Tx size={52} color={C.sub}>公开网页，我的工资</Tx><Mo size={112} color={DEEP}>¥18,500</Mo></div></Pin>
+      <Pin x={680} y={y(892)} r={44} o={6} anim={rot(1.5)}><div style={{width: 620, boxSizing: 'border-box', background: '#fff', border: `8px solid ${S.ink}`, borderRadius: 44, padding: '18px 40px 30px'}}><Tx size={52} color={C.sub}>公开网页，他的工资</Tx><Mo size={112} color={DEEP}>¥18,500</Mo></div></Pin>
       <Pin x={300} y={y(1154)} o={6}><Clawd size={185} blink={false} pose={{eyes: 'open'}} /></Pin>
       <Pin x={545} y={y(1152)} o={6}><Dot who="todd" w={164} /></Pin>
       <Pin x={790} y={y(1144)} o={6}><MuseChar pose="wave" w={178} /></Pin>

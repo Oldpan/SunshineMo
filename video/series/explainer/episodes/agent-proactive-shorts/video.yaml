@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）
+  url: https://drive.google.com/drive/folders/10bAUT7aVfb_SPERGb64GZO6a6HyfcBwE
+  files:
+  - {name: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）.mp4, id: 1a_AS9-HMg8MtshDeS_pEXyFhr-BwqqPs, bytes: 198909910}
+  - {name: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）_封面_9x16.png, id: 1eOq72ZNRrQhEE67HjQ1US78eD0U9fDq5, bytes: 572198}
+  - {name: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）_封面_3x4.png, id: 1Y987AGFons1DbeHZ2sR65_DslUyve7eE, bytes: 545845}
+  - {name: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）_封面_6x7.png, id: 1uVx5x0UMl6i-h3xVdC_VC9dSX_1rAPuz, bytes: 505463}
+  - {name: 介绍和文案.md, id: 1GTL4gtXcoSvMq1Bf-ncppGycF5B94gRT, bytes: 2931}

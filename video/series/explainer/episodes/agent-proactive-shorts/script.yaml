@@ -1,0 +1,398 @@
+# 你没叫它，它该不该来？（竖屏，「从零搭 Agent」第 11 集，最后一集，对应 CS329Z 第 18、19 讲）
+# 资料只认 source/article.md。原理课口吻，不介绍课程本身。1080×1920，关键画面放 y 330–1290，字幕由引擎放在底部。
+# 改完旁白跑 synth.py，再跑本集的 timeline.sh（subs: 的断句靠它，别直接 ./sm build）。
+meta:
+  title: 你没叫它，它该不该来？写代码的和会主动的 Agent（竖屏）
+  topic: 你没叫它，它该不该来（竖屏）
+  source: https://web.stanford.edu/class/cs329z/slides/lecture19.pdf
+  voice: qwen-longanhuan
+  fps: 30
+  width: 1080
+  height: 1920
+  gap: 0.04
+  scene_tail: 0.2
+  sfx:
+    - {at: "hook:12", sound: build/sfx/thud.wav, db: -22}
+    - {at: "hook:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "hook:18", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "hook:56", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "hook:127", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "hook:135", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "hook:187", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "hook:213", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "hook:244", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "hook:275", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "hook:278", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "hook:321", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "hook:389", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "hook:391", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "hook:394", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "hook:422", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "hook:529", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "hook:617", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "hook:676", sound: build/sfx/thud.wav, db: -22}
+    - {at: "code:14", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "code:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "code:48", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "code:177", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "code:195", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "code:218", sound: build/sfx/thud.wav, db: -22}
+    - {at: "code:234", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "code:248", sound: build/sfx/ding.wav, db: -21}
+    - {at: "code:267", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "code:268", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "code:339", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "code:412", sound: build/sfx/thud.wav, db: -22}
+    - {at: "code:501", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "code:550", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "code:572", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "code:629", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "code:678", sound: build/sfx/ding.wav, db: -21}
+    - {at: "iface:14", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "iface:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "iface:58", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "iface:70", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "iface:156", sound: build/sfx/thud.wav, db: -22}
+    - {at: "iface:201", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "iface:204", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "iface:304", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "iface:388", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "iface:493", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "iface:513", sound: build/sfx/ding.wav, db: -21}
+    - {at: "iface:578", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "iface:581", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "iface:660", sound: build/sfx/thud.wav, db: -22}
+    - {at: "iface:739", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "iface:787", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "iface:847", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "iface:850", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "iface:918", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "iface:979", sound: build/sfx/thud.wav, db: -22}
+    - {at: "iface:1068", sound: build/sfx/ding.wav, db: -21}
+    - {at: "iface:1074", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "iface:1082", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "thin:13", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "thin:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "thin:109", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "thin:199", sound: build/sfx/ding.wav, db: -21}
+    - {at: "thin:262", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "thin:265", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "thin:345", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "thin:403", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "thin:485", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "thin:578", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "sweep:12", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "sweep:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "sweep:24", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "sweep:36", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "sweep:87", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "sweep:156", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "sweep:236", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "sweep:284", sound: build/sfx/thud.wav, db: -22}
+    - {at: "sweep:370", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "sweep:373", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "sweep:410", sound: build/sfx/thud.wav, db: -22}
+    - {at: "sweep:476", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "sweep:530", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "sweep:546", sound: build/sfx/ding.wav, db: -21}
+    - {at: "sweep:563", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "sweep:566", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "sweep:610", sound: build/sfx/thud.wav, db: -22}
+    - {at: "wake:14", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "wake:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "wake:86", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "wake:142", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "wake:160", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "wake:227", sound: build/sfx/ding.wav, db: -21}
+    - {at: "wake:282", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "wake:285", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "wake:332", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "wake:377", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "wake:414", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "wake:483", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "wake:486", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "wake:568", sound: build/sfx/thud.wav, db: -22}
+    - {at: "wake:626", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "wake:652", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "wake:691", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "wake:709", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "wake:727", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "wake:754", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "wake:757", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "wake:812", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "wake:865", sound: build/sfx/ding.wav, db: -21}
+    - {at: "wake:907", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "know:14", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "know:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "know:28", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "know:103", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "know:178", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "know:202", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "know:289", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "know:299", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "know:345", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "know:348", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "know:390", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "know:404", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "know:431", sound: build/sfx/thud.wav, db: -22}
+    - {at: "know:495", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "know:538", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "know:540", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "know:631", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "know:651", sound: build/sfx/ding.wav, db: -21}
+    - {at: "know:693", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "know:694", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "know:701", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "know:769", sound: build/sfx/thud.wav, db: -22}
+    - {at: "know:784", sound: build/sfx/ding.wav, db: -21}
+    - {at: "speak:14", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "speak:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "speak:89", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "speak:152", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "speak:210", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "speak:329", sound: build/sfx/thud.wav, db: -22}
+    - {at: "speak:403", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "speak:406", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "speak:465", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "speak:532", sound: build/sfx/ding.wav, db: -21}
+    - {at: "speak:566", sound: build/sfx/thud.wav, db: -22}
+    - {at: "speak:606", sound: build/sfx/thud.wav, db: -22}
+    - {at: "speak:651", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "speak:663", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "speak:710", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "speak:712", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "speak:832", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "speak:909", sound: build/sfx/ding.wav, db: -21}
+    - {at: "speak:946", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "speak:949", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "speak:1025", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "speak:1072", sound: build/sfx/thud.wav, db: -22}
+    - {at: "speak:1086", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "two:12", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "two:15", sound: build/sfx/slap_c.wav, db: -21}
+    - {at: "two:27", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "two:113", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "two:184", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "two:281", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "two:287", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "two:334", sound: build/sfx/ding.wav, db: -21}
+    - {at: "learn:13", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "learn:80", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "learn:183", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:197", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "learn:237", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "learn:251", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "learn:286", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "learn:300", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "learn:365", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:368", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "learn:460", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "learn:472", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "learn:544", sound: build/sfx/thud.wav, db: -22}
+    - {at: "learn:608", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:610", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "learn:653", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "learn:729", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "learn:761", sound: build/sfx/ding.wav, db: -21}
+    - {at: "learn:782", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:785", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "learn:837", sound: build/sfx/thud.wav, db: -22}
+    - {at: "learn:921", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "learn:978", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "learn:998", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "priv:13", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "priv:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "priv:88", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "priv:96", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "priv:168", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "priv:219", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "priv:237", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "priv:276", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "priv:278", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "priv:341", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "priv:406", sound: build/sfx/thud.wav, db: -22}
+    - {at: "priv:454", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "priv:457", sound: build/sfx/slap_a.wav, db: -24}
+    - {at: "priv:539", sound: build/sfx/thud.wav, db: -22}
+    - {at: "priv:577", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "outro:12", sound: build/sfx/thud.wav, db: -22}
+    - {at: "outro:15", sound: build/sfx/slap_b.wav, db: -21}
+    - {at: "outro:17", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "outro:92", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:139", sound: build/sfx/ding.wav, db: -21}
+    - {at: "outro:147", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:155", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:163", sound: build/sfx/tick3.wav, db: -23}
+    - {at: "outro:190", sound: build/sfx/tick1.wav, db: -23}
+    - {at: "outro:202", sound: build/sfx/tick2.wav, db: -23}
+    - {at: "outro:259", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "outro:260", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "outro:311", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "outro:376", sound: build/sfx/ding.wav, db: -21}
+    - {at: "all:12", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:15", sound: build/sfx/slap_a.wav, db: -21}
+    - {at: "all:50", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:62", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "all:76", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "all:122", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:136", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "all:221", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:255", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "all:269", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "all:309", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:391", sound: build/sfx/ding.wav, db: -21}
+    - {at: "all:480", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:483", sound: build/sfx/slap_b.wav, db: -24}
+    - {at: "all:545", sound: build/sfx/thud.wav, db: -22}
+    - {at: "all:630", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:680", sound: build/sfx/wood_b.wav, db: -22}
+    - {at: "all:745", sound: build/sfx/wood_c.wav, db: -22}
+    - {at: "all:825", sound: build/sfx/ding.wav, db: -21}
+    - {at: "all:877", sound: build/sfx/thud.wav, db: -22}
+    - {at: "all:879", sound: build/sfx/slap_c.wav, db: -24}
+    - {at: "all:883", sound: build/sfx/wood_a.wav, db: -22}
+    - {at: "all:890", sound: build/sfx/wood_b.wav, db: -22}
+scenes:
+  - id: hook
+    theme: z_desk
+    data: {join: both}
+    beats:
+      - text: '“要不要我替你填？”你没叫它，它自己冒出来这么一句。这会儿，你正对着十二份 PDF，一个数一个数，往表格里填，刚填到第三份。'
+        subs: '“要不要我替你填？” | 你没叫它，它自己冒出来这么一句。 | 这会儿，你正对着十二份 PDF， | 一个数一个数，往表格里填， | 刚填到第三份。'
+      - text: 它怎么知道你在干这个？又凭什么觉得，现在可以来打扰你？
+        subs: 它怎么知道你在干这个？ | 又凭什么觉得，现在可以来打扰你？
+      - text: 这是最后一集。能自己动手干活的 AI，也就是 Agent，分两种。一种，你喊了它才动，比如替你写代码。一种，你没喊，它自己来。两种都卡在同一件事上：看出该干什么。
+        subs: 这是最后一集。 | 能自己动手干活的 AI，也就是 Agent，分两种。 | 一种，你喊了它才动，比如替你写代码。 | 一种，你没喊，它自己来。 | 两种都卡在同一件事上：看出该干什么。
+
+  - id: code
+    theme: z_term
+    data: {join: both}
+    beats:
+      - text: 先看你喊它的。写代码的 Agent，就是第四集那个循环，搬进了命令行。写一段，跑一下，看哪儿报错，再改。
+        subs: 先看你喊它的。 | 写代码的 Agent，就是第四集那个循环，搬进了命令行。 | 写一段，跑一下， | 看哪儿报错，再改。
+      - text: 为什么非得跑？有道题，算阶乘。一份答案，写法全变了，算得对。另一份，只漏了一个“加一”，算错了。光比像不像标准答案，对的二十三分，错的反而八十六分。所以考它，得跑测试。它自己写，也得跑一下，才知道往哪儿改。
+        subs: 为什么非得跑？有道题，算阶乘。 | 一份答案，写法全变了，算得对。 | 另一份，只漏了一个“加一”，算错了。 | 光比像不像标准答案， | 对的二十三分，错的反而八十六分。 | 所以考它，得跑测试。 | 它自己写，也得跑一下，才知道往哪儿改。
+
+  - id: iface
+    theme: z_shell
+    data: {join: both}
+    beats:
+      - text: 真干起来，难多了。考它的题里，一个项目平均三千多个文件，要改的，就一两个。
+        subs: 真干起来，难多了。 | 考它的题里，一个项目平均三千多个文件， | 要改的，就一两个。
+      - text: 2024 年有个实验，三百道真题，同一个模型。替它搜出几个文件，直接改，对八道。放它进命令行，自己翻，自己跑，对三十三道。再给它配一套专门的工具，五十四道。
+        subs: 2024 年有个实验，三百道真题，同一个模型。 | 替它搜出几个文件，直接改，对八道。 | 放它进命令行，自己翻，自己跑，对三十三道。 | 再给它配一套专门的工具，五十四道。
+      - text: 差在哪儿？命令行，是给人用的。一口气吐一千多行，它看不过来。改完没有一点回音，它拿不准，改上了没有。
+        subs: 差在哪儿？命令行，是给人用的。 | 一口气吐一千多行，它看不过来。 | 改完没有一点回音， | 它拿不准，改上了没有。
+      - text: 给它配的工具，一次只看一百行。搜出来太多，就叫它换个词。语法写错了，当场退回，告诉它错在哪儿。整个文件一次摊开，或者只给三十行，都会掉。
+        subs: 给它配的工具，一次只看一百行。 | 搜出来太多，就叫它换个词。 | 语法写错了，当场退回，告诉它错在哪儿。 | 整个文件一次摊开，或者只给三十行，都会掉。
+
+  - id: thin
+    theme: z_thin
+    data: {join: both}
+    beats:
+      - text: 到了 2025 年，同一批人又写了一个，核心大约一百行，工具只剩命令行。配上新模型，照样好使。
+        subs: 到了 2025 年，同一批人又写了一个， | 核心大约一百行，工具只剩命令行。 | 配上新模型，照样好使。
+      - text: 外壳为什么能这么薄？讲义的说法是，模型强了，不用处处照看。外壳里的好办法，又拿去练了新模型。第四集也比过，同一个模型，换一套外壳，成功率平均只差几个点。
+        subs: 外壳为什么能这么薄？讲义的说法是， | 模型强了，不用处处照看。 | 外壳里的好办法，又拿去练了新模型。 | 第四集也比过，同一个模型，换一套外壳， | 成功率平均只差几个点。
+
+  - id: sweep
+    theme: z_bugs
+    data: {join: both}
+    beats:
+      - text: 考题和模型，是互相逼着长的。一套练会了，就得出更难的。原来的题，都告诉它有什么毛病。新的一套，不说了。整个项目交给它，自己找，自己修。
+        subs: 考题和模型，是互相逼着长的。 | 一套练会了，就得出更难的。 | 原来的题，都告诉它有什么毛病。 | 新的一套，不说了。 | 整个项目交给它，自己找，自己修。
+      - text: 结果呢？你不说，一百个毛病，它修好不到五个。把别人报的问题给它看，修好七十五个。
+        subs: 结果呢？你不说， | 一百个毛病，它修好不到五个。 | 把别人报的问题给它看， | 修好七十五个。
+      - text: 修，它已经挺在行了。难的是看出来，这儿有毛病。
+        subs: 修，它已经挺在行了。 | 难的是看出来，这儿有毛病。
+
+  - id: wake
+    theme: z_night
+    data: {join: both}
+    beats:
+      - text: 自己找毛病，好歹是你叫它去的。第二种 Agent，没人叫。来了封邮件，或者到点了，它自己醒，自己看，有没有该做的。
+        subs: 自己找毛病，好歹是你叫它去的。 | 第二种 Agent，没人叫。 | 来了封邮件，或者到点了，它自己醒， | 自己看，有没有该做的。
+      - text: 为什么这两年又火起来？模型更懂你的意思了，跑一趟也便宜了，邮件、日历、文件，它都碰得到。
+        subs: 为什么这两年又火起来？ | 模型更懂你的意思了， | 跑一趟也便宜了， | 邮件、日历、文件，它都碰得到。
+      - text: 听着像一直开着，其实平时都在睡，一个 token 也不花。事来了，醒一下，翻翻记忆，把活备好，记下来，再睡。
+        subs: 听着像一直开着，其实平时都在睡， | 一个 token 也不花。 | 事来了，醒一下，翻翻记忆， | 把活备好，记下来，再睡。
+      - text: 比前面搭的，多装三样。待办箱，事情先排队。闹钟，到点叫它。发件箱，备好的先放这儿，挑要紧的来问你。
+        subs: 比前面搭的，多装三样。 | 待办箱，事情先排队。 | 闹钟，到点叫它。 | 发件箱，备好的先放这儿，挑要紧的来问你。
+
+  - id: know
+    theme: z_eye
+    data: {join: both}
+    beats:
+      - text: 可光等邮件和闹钟，看不见你在填表格。想看见，就得一直看着你的屏幕。斯坦福有个做法，一边看，一边写下对你的猜测，每条标上，有几成把握。
+        subs: 可光等邮件和闹钟，看不见你在填表格。 | 想看见，就得一直看着你的屏幕。 | 斯坦福有个做法，一边看，一边写下对你的猜测， | 每条标上，有几成把握。
+      - text: 看见新的，就回头改。猜偏了，把握调低。银行账单这种，查出来就不记，不过，也有漏网的。
+        subs: 看见新的，就回头改。 | 猜偏了，把握调低。 | 银行账单这种，查出来就不记， | 不过，也有漏网的。
+      - text: 准不准？十八个人，把自己的邮件给它读。它猜的，四分之三是对的。
+        subs: 准不准？十八个人，把自己的邮件给它读。 | 它猜的，四分之三是对的。
+      - text: 猜你下一步要干什么，就难多了。拿手机屏幕试过，六回里，大体猜中一回。
+        subs: 猜你下一步要干什么，就难多了。 | 拿手机屏幕试过，六回里，大体猜中一回。
+
+  - id: speak
+    theme: z_scale
+    data: {join: both}
+    beats:
+      - text: 猜对你在干什么，也不一定该开口。找毛病那回，它是看不出来。这回反过来，什么都想管。2024 年有个测试，该帮的时候，GPT-4o 几乎没漏过。可它开的口，一半多，是白打扰。
+        subs: 猜对你在干什么，也不一定该开口。 | 找毛病那回，它是看不出来。 | 这回反过来，什么都想管。 | 2024 年有个测试，该帮的时候，GPT-4o 几乎没漏过。 | 可它开的口，一半多，是白打扰。
+      - text: 该不该开口，得算笔账。1999 年，就有人这么算。帮上了，赚。白打扰你，亏。该帮没帮，也亏。再看它，有几成把握。
+        subs: 该不该开口，得算笔账。 | 1999 年，就有人这么算。 | 帮上了，赚。 | 白打扰你，亏。 | 该帮没帮，也亏。 | 再看它，有几成把握。
+      - text: 填表格这回，同一个动作，你做了三遍，它把握不小。后面还有九份，能省你不少工夫。划得来，开口。
+        subs: 填表格这回，同一个动作，你做了三遍，它把握不小。 | 后面还有九份，能省你不少工夫。 | 划得来，开口。
+      - text: 可开口，是先问一句，别直接动手。问错了，你关掉就行。做错了，得你来收拾。
+        subs: 可开口，是先问一句，别直接动手。 | 问错了，你关掉就行。 | 做错了，得你来收拾。
+
+  - id: two
+    theme: z_pair
+    data: {join: both}
+    beats:
+      - text: 你点了头，谁来干？就是前面那种，写代码的。有个助手叫 Coco，拆成了两个。一个一直看着屏幕，只管一件事，该不该帮。真要动手，才叫另一个，底子就是第二集讲过的编程 Agent Pi。
+        subs: 你点了头，谁来干？就是前面那种，写代码的。 | 有个助手叫 Coco，拆成了两个。 | 一个一直看着屏幕，只管一件事，该不该帮。 | 真要动手，才叫另一个， | 底子就是第二集讲过的编程 Agent Pi。
+
+  - id: learn
+    theme: z_notes
+    data: {join: both}
+    beats:
+      - text: 写代码，跑一下就知道对没对。来得对不对，没有测试可跑，只能看你的反应。你点了赞，算它帮对了。随手关掉，算白打扰。你自己跑来问它，说明它刚才漏了。
+        subs: 写代码，跑一下就知道对没对。 | 来得对不对，没有测试可跑，只能看你的反应。 | 你点了赞，算它帮对了。 | 随手关掉，算白打扰。 | 你自己跑来问它，说明它刚才漏了。
+      - text: 学久了，能细到这样。同样是写文档，这个人在填空着的那几处，它来。在从头通读，它不出声。
+        subs: 学久了，能细到这样。同样是写文档， | 这个人在填空着的那几处，它来。 | 在从头通读，它不出声。
+      - text: 十个人用了一周。来得是不是时候，满分十分，从两分，涨到五分。
+        subs: 十个人用了一周。 | 来得是不是时候，满分十分， | 从两分，涨到五分。
+      - text: 头一天，它还不认识你，十个人里有六个，一条有用的也没等到。做这种 Agent 的人建议，一开始，先安静点，熟了再多说。
+        subs: 头一天，它还不认识你， | 十个人里有六个，一条有用的也没等到。 | 做这种 Agent 的人建议， | 一开始，先安静点，熟了再多说。
+
+  - id: priv
+    theme: z_lock
+    data: {join: both}
+    beats:
+      - text: 还有件更大的事。屏幕上不光有你，还有给你发消息的人，他们可没答应过。它还会猜出你没说的事，身体怎么样，手头紧不紧。
+        subs: 还有件更大的事。屏幕上不光有你， | 还有给你发消息的人，他们可没答应过。 | 它还会猜出你没说的事， | 身体怎么样，手头紧不紧。
+      - text: 有个试用的人，对开发的人说：要不是认识你们，信得过你们，这东西，我绝不会装。
+        subs: 有个试用的人，对开发的人说： | 要不是认识你们，信得过你们， | 这东西，我绝不会装。
+      - text: 所以，能在自己电脑上跑，就别往外传。用不着的，不记。要往外发，先问你。
+        subs: 所以，能在自己电脑上跑，就别往外传。 | 用不着的，不记。 | 要往外发，先问你。
+
+  - id: outro
+    theme: z_desk
+    data: {join: both}
+    beats:
+      - text: 回到那张表格。“要不要我替你填？”它算过账，才来问你。你点了头，它才动手。填完，你再抽两行，跟原文核对。
+        subs: 回到那张表格。“要不要我替你填？” | 它算过账，才来问你。 | 你点了头，它才动手。 | 填完，你再抽两行，跟原文核对。
+      - text: 你没叫它，它该不该来？帮得上，又不添乱，就该来。来了，先问一句，再动手。
+        subs: 你没叫它，它该不该来？ | 帮得上，又不添乱，就该来。 | 来了，先问一句，再动手。
+
+  - id: all
+    theme: z_map
+    data: {join: both}
+    beats:
+      - text: 十一集讲完了。模型，查资料，工具和循环，上下文，记忆和分工，这是把它搭起来。改提示词，再训练，攒考题，考试，防住骗它的人，这是让它靠得住。今天补上最后一块：什么时候该来。
+        subs: 十一集讲完了。 | 模型，查资料，工具和循环， | 上下文，记忆和分工，这是把它搭起来。 | 改提示词，再训练，攒考题，考试， | 防住骗它的人，这是让它靠得住。 | 今天补上最后一块：什么时候该来。
+      - text: 想真懂，就自己从零写一个，先别用现成的框架，一百来行就能跑。它不知道，去补资料。它忘了，去看上下文和记忆。它办砸了，翻记录，看断在哪一步。改完，拿题再考一遍。
+        subs: 想真懂，就自己从零写一个， | 先别用现成的框架，一百来行就能跑。 | 它不知道，去补资料。 | 它忘了，去看上下文和记忆。 | 它办砸了，翻记录，看断在哪一步。 | 改完，拿题再考一遍。
+      - text: 我是老潘，我们下期见。
+        subs: 我是老潘，我们下期见。

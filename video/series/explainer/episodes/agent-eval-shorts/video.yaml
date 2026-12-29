@@ -11,3 +11,12 @@ deliver:
   - {from: out/封面_3x4.png, as: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）_封面_3x4.png}
   - {from: out/封面_6x7.png, as: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）_封面_6x7.png}
   - {from: source/video.md, as: 介绍和文案.md}
+drive:
+  folder: video_from_opus/分数涨了，它真的变强了吗？Agent 的评测（竖屏）
+  url: https://drive.google.com/drive/folders/140j9o4gembCM4NFm1hGgM8pNt5kI11Ze
+  files:
+  - {name: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）.mp4, id: 1WQKkc6RIbFJdW80WgNXN6nZEZNecNdsM, bytes: 195361922}
+  - {name: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）_封面_9x16.png, id: 1c9qTJIP87voDHEesTEwUEz5-BCWFv39B, bytes: 544085}
+  - {name: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）_封面_3x4.png, id: 1JSMM4dFk1sAGO_Zfs1Y2_FUv8j9u_TIP, bytes: 516220}
+  - {name: 分数涨了，它真的变强了吗？Agent 的评测（竖屏）_封面_6x7.png, id: 1dMluLJ-pnoNHoGRhuornbc1Y2iBb3AbM, bytes: 472033}
+  - {name: 介绍和文案.md, id: 17Br7nbAGcaHW9snn7tKWTtRTQHeaQ-37, bytes: 2692}

@@ -2,6 +2,10 @@
 """Upload a file of any size to Google Drive via resumable upload (stdlib only).
 
   gdrive_upload.py <local_file> [--name NAME] [--parent FOLDER_ID | --folder FOLDER[/SUB...]]
+  gdrive_upload.py <local_file> --replace FILE_ID
+
+--replace puts new content into a file this app uploaded before: same id, name, folder and
+link; Drive keeps the previous content as a revision (about 30 days).
 
 --folder reuses a folder of that name created by this app (drive.file scope can
 only see those), or creates it in My Drive.  A path like "video_from_opus/你来啦"
@@ -58,16 +62,19 @@ def ensure_folder(name, token, parent=None):
     return json.load(urllib.request.urlopen(req))["id"]
 
 
-def upload(path, name=None, parent=None, token=None):
+def upload(path, name=None, parent=None, token=None, replace=None):
     size = os.path.getsize(path)
     mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
     auth = {"Authorization": "Bearer " + (token or access_token())}
-    meta = {"name": name or os.path.basename(path)}
-    if parent:
+    meta = {} if replace else {"name": name or os.path.basename(path)}
+    if name:
+        meta["name"] = name
+    if parent and not replace:
         meta["parents"] = [parent]
     start = urllib.request.Request(
-        "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size,webViewLink",
-        json.dumps(meta).encode(), method="POST",
+        "https://www.googleapis.com/upload/drive/v3/files%s?uploadType=resumable&fields=id,name,size,webViewLink"
+        % ("/" + replace if replace else ""),
+        json.dumps(meta).encode(), method="PATCH" if replace else "POST",
         headers={**auth, "Content-Type": "application/json; charset=UTF-8",
                  "X-Upload-Content-Type": mime, "X-Upload-Content-Length": str(size)})
     session = urllib.request.urlopen(start).headers["Location"]
@@ -83,7 +90,10 @@ if __name__ == "__main__":
     ap.add_argument("--name")
     ap.add_argument("--parent")
     ap.add_argument("--folder")
+    ap.add_argument("--replace", metavar="FILE_ID")
     a = ap.parse_args()
+    if a.replace and (a.parent or a.folder):
+        ap.error("--replace keeps the file where it is; drop --parent/--folder")
     token = access_token()
     parent = ensure_folder(a.folder, token) if a.folder else a.parent
-    print(json.dumps(upload(a.file, a.name, parent, token), indent=2))
+    print(json.dumps(upload(a.file, a.name, parent, token, a.replace), indent=2))

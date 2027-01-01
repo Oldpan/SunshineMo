@@ -23,4 +23,4 @@ EXTRA = [
 ]
 
 if __name__ == "__main__":
-    run(HERE, EXTRA)
+    run(HERE, EXTRA, hold=(("outro", 4),))  # the sign-off keeps the last screen

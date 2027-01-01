@@ -6,7 +6,7 @@ writes build/sfx/*.wav and, when build/timeline.json exists, rewrites meta.sfx i
 in meta). Run it BEFORE the first build_timeline (the wavs must exist), and again after any re-synth that moves the beats;
 then build_timeline once more so the mix picks the new frames up. A quiet slap lands on every beat (rotating a/b/c); EXTRA
 holds the accents as (scene, beat, subtitle chunk, frames after the chunk starts, sound, dB peak), the same anchors as
-sub(beat, chunk) in scenes/.
+sub(beat, chunk) in scenes/. HOLD lists (scene, beat) pairs where the picture stays as it is, so no slap lands there.
 """
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def write_wavs(ep: Path) -> None:
         print(f"  {name:9s} {len(y) / SR:4.2f}s")
 
 
-def write_table(ep: Path, extra: list[tuple]) -> None:
+def write_table(ep: Path, extra: list[tuple], hold: tuple = ()) -> None:
     tl_path = ep / "build" / "timeline.json"
     if not tl_path.exists():
         print("no build/timeline.json yet: meta.sfx left as it is")
@@ -153,7 +153,8 @@ def write_table(ep: Path, extra: list[tuple]) -> None:
     k = 0
     for sid, sc in scenes.items():
         for i, bt in enumerate(sc["beats"]):
-            hits.append((sid, bt["from"] + 5, CYC[k % 3], -24 if i else -21))
+            if (sid, i) not in hold:
+                hits.append((sid, bt["from"] + 5, CYC[k % 3], -24 if i else -21))
             k += 1
     for sid, beat, chunk, off, snd, db in extra:
         subs = scenes[sid]["beats"][beat]["subs"]
@@ -169,6 +170,6 @@ def write_table(ep: Path, extra: list[tuple]) -> None:
     print(f"meta.sfx rewritten: {len(lines)} hits")
 
 
-def run(ep: Path, extra: list[tuple]) -> None:
+def run(ep: Path, extra: list[tuple], hold: tuple = ()) -> None:
     write_wavs(ep)
-    write_table(ep, extra)
+    write_table(ep, extra, hold)

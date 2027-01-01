@@ -33,4 +33,4 @@ for scene, cues in CUES.items():
         EXTRA.append((scene, int(beat), int(chunk), int(off), *MAP[k]))
 
 if __name__ == "__main__":
-    run(HERE, EXTRA)
+    run(HERE, EXTRA, hold=(("outro", 3),))  # the sign-off keeps the last screen
